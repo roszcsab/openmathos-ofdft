@@ -1,0 +1,9 @@
+# Active environment: Python 3.12.14 (atomic units: Bohr, Hartree)
+# Core numeric/symbolic stack used by verifier gates 0-2
+numpy==2.5.3
+scipy==1.18.1
+sympy==1.14.0
+# Gate 3 orbital-free DFT SCF engine (no PySCF / no KS-DFT solver)
+dftpy==2.2.0
+ase==3.30.0
+xmltodict==1.1.1

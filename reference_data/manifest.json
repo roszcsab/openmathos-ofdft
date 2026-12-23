@@ -1,0 +1,210 @@
+{
+  "generator": "generate_ks_references.py",
+  "xc": "lda,vwn",
+  "units": "atomic_units_bohr_hartree",
+  "gate1": {
+    "He": {
+      "split": "train",
+      "file": "train/gate1_He.npz",
+      "symbol": "He",
+      "Z": 2,
+      "xc": "lda,vwn",
+      "basis": "def2-qzvp",
+      "n_radial": 401,
+      "T_s": 2.7686437677212403,
+      "T_vw": 2.7686437677211844,
+      "E_total": -2.8347258849968062,
+      "mu": -0.569915369855054,
+      "nelec_grid": 1.9999999999999474,
+      "nelec_abs_error": 5.262457136723242e-14,
+      "T_s_grid_rel_error": 2.0370742638868986e-14,
+      "min_v_P_exact": 0.0,
+      "elapsed_s": 0.36
+    },
+    "Be": {
+      "split": "train",
+      "file": "train/gate1_Be.npz",
+      "symbol": "Be",
+      "Z": 4,
+      "xc": "lda,vwn",
+      "basis": "def2-qzvp",
+      "n_radial": 401,
+      "T_s": 14.310024081908752,
+      "T_vw": 13.3649806346898,
+      "E_total": -14.44717031094924,
+      "mu": -0.20570920805184345,
+      "nelec_grid": 3.9999999999997833,
+      "nelec_abs_error": 2.1671553440683056e-13,
+      "T_s_grid_rel_error": 2.0109666226673198e-14,
+      "min_v_P_exact": 0.0,
+      "elapsed_s": 0.46
+    },
+    "Ne": {
+      "split": "train",
+      "file": "train/gate1_Ne.npz",
+      "symbol": "Ne",
+      "Z": 10,
+      "xc": "lda,vwn",
+      "basis": "def2-qzvp",
+      "n_radial": 401,
+      "T_s": 127.66857428105006,
+      "T_vw": 89.4935152490271,
+      "E_total": -128.23223076918512,
+      "mu": -0.496933464950362,
+      "nelec_grid": 9.999999999997257,
+      "nelec_abs_error": 2.7426949600339867e-12,
+      "T_s_grid_rel_error": 3.6621159338781995e-14,
+      "min_v_P_exact": 0.0,
+      "elapsed_s": 0.61
+    },
+    "Mg": {
+      "split": "blind",
+      "file": "blind/gate1_Mg.npz",
+      "symbol": "Mg",
+      "Z": 12,
+      "xc": "lda,vwn",
+      "basis": "def2-qzvp",
+      "n_radial": 401,
+      "T_s": 197.9598869334526,
+      "T_vw": 131.42728339865752,
+      "E_total": -199.13379397573632,
+      "mu": -0.17540277989748176,
+      "nelec_grid": 11.99999999999525,
+      "nelec_abs_error": 4.74997818855627e-12,
+      "T_s_grid_rel_error": 5.556277951029498e-14,
+      "min_v_P_exact": 3.213119222919708e-05,
+      "elapsed_s": 0.61
+    },
+    "Ar": {
+      "split": "blind",
+      "file": "blind/gate1_Ar.npz",
+      "symbol": "Ar",
+      "Z": 18,
+      "xc": "lda,vwn",
+      "basis": "def2-qzvp",
+      "n_radial": 401,
+      "T_s": 524.837505881097,
+      "T_vw": 306.11959481147676,
+      "E_total": -525.9447936477733,
+      "mu": -0.38193703219442254,
+      "nelec_grid": 17.9999999999837,
+      "nelec_abs_error": 1.6299850358336698e-11,
+      "T_s_grid_rel_error": 2.088153196667058e-13,
+      "min_v_P_exact": 0.0,
+      "elapsed_s": 0.7
+    }
+  },
+  "gate2": {
+    "Al_fcc_4atom": {
+      "file": "train/gate2_Al_fcc_4atom.npz",
+      "name": "Al_fcc_4atom",
+      "split": "train",
+      "N_elec": 12.0,
+      "cell_a_bohr": 7.6534,
+      "mesh": [
+        28,
+        28,
+        28
+      ],
+      "kmesh": [
+        2,
+        2,
+        2
+      ],
+      "T_s": 3.5572790648071777,
+      "T_s_grid": 3.5572790647792205,
+      "T_vw": 0.36324004815877187,
+      "E_total": -8.275694674398762,
+      "mu": 0.296598051550308,
+      "nelec_rel_error": 3.9968028886505635e-15,
+      "T_s_grid_rel_error": 7.859150661944556e-12,
+      "elapsed_s": 10.28
+    },
+    "H2_box": {
+      "file": "train/gate2_H2_box.npz",
+      "name": "H2_box",
+      "split": "train",
+      "N_elec": 2.0,
+      "cell_a_bohr": 10.0,
+      "mesh": [
+        28,
+        28,
+        28
+      ],
+      "kmesh": [
+        1,
+        1,
+        1
+      ],
+      "T_s": 1.1008536654386039,
+      "T_s_grid": 1.0978180853513184,
+      "T_vw": 1.1030232139268834,
+      "E_total": -1.1344921739058422,
+      "mu": -0.3568101423721758,
+      "nelec_rel_error": 6.974032814577313e-05,
+      "T_s_grid_rel_error": 0.0027574782939710687,
+      "elapsed_s": 0.46
+    },
+    "Li_bcc_2atom": {
+      "file": "blind/gate2_Li_bcc_2atom.npz",
+      "name": "Li_bcc_2atom",
+      "split": "blind",
+      "N_elec": 6.0,
+      "cell_a_bohr": 6.5951,
+      "mesh": [
+        28,
+        28,
+        28
+      ],
+      "kmesh": [
+        2,
+        2,
+        2
+      ],
+      "T_s": 13.079133412516988,
+      "T_s_grid": 13.07841699039237,
+      "T_vw": 12.12630252513939,
+      "E_total": -14.724780707992746,
+      "mu": -0.01580798644219238,
+      "nelec_rel_error": 1.5308877803950811e-06,
+      "T_s_grid_rel_error": 5.47759627509344e-05,
+      "elapsed_s": 10.32
+    },
+    "Si_diamond_8atom": {
+      "file": "blind/gate2_Si_diamond_8atom.npz",
+      "name": "Si_diamond_8atom",
+      "split": "blind",
+      "N_elec": 32.0,
+      "cell_a_bohr": 10.2612,
+      "mesh": [
+        28,
+        28,
+        28
+      ],
+      "kmesh": [
+        2,
+        2,
+        2
+      ],
+      "T_s": 12.605366229923327,
+      "T_s_grid": 12.605366229924961,
+      "T_vw": 3.7738389428311168,
+      "E_total": -31.653150853336832,
+      "mu": 0.2270252274525186,
+      "nelec_rel_error": 3.774758283725532e-15,
+      "T_s_grid_rel_error": 1.296470298791288e-13,
+      "elapsed_s": 9.57
+    }
+  },
+  "sha256": {
+    "train/gate1_He.npz": "75d270eb35b3833d4e0ab85258c5c897eb3c82cef65421e2ae1dee0c1c400052",
+    "train/gate1_Be.npz": "9a3ad72e6705524315ce54ee161b140b26d9615cb0b12bcfc2a13e75d7a160a5",
+    "train/gate1_Ne.npz": "2feca4f77675e7e6899a52cca4c13dcfef430eef76f31ec5e3bed5112b53cb33",
+    "blind/gate1_Mg.npz": "554c706b09b4c851b736b117410998bceeceb8182182bb6eba5cc29fcee0893c",
+    "blind/gate1_Ar.npz": "e3df5e8f06e01f6ee5793c23d4c00c11ac7c4da862e807f119da42e5833a098d",
+    "train/gate2_Al_fcc_4atom.npz": "1525a4711ca1aa290f072f35d9ef36fc0923cde794a806654d64053760ee7fea",
+    "train/gate2_H2_box.npz": "04823d7cea71c2a56fa61f7fcdd88c3b61a533ebf1973d4ee40c5264e295368b",
+    "blind/gate2_Li_bcc_2atom.npz": "3a6ce639e701555d37197c1e40357a5411cc3e4dae056b4c7da0a52b45ebc689",
+    "blind/gate2_Si_diamond_8atom.npz": "d630af440c5f8c86723c1e8e3764dc3ae74e795a90d11aad0da5a2ea06c164ce"
+  }
+}
