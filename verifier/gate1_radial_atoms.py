@@ -125,7 +125,7 @@ def solve_atom(module, Z: float, N: float) -> dict[str, Any]:
         expz = np.exp(shifted)
         # rho_j = N exp(z_j) / sum_k W_k exp(z_k)
         rho = N * expz / float(np.sum(W * expz))
-        t_s, v_s, v_p = call_1d_radial(module, r, rho)
+        t_s, v_s, v_p, v_tf_excess = call_1d_radial(module, r, rho)
         v_h = K @ rho
         e_h = 0.5 * float(np.sum(W * rho * v_h))
         rho_pos = np.maximum(rho, 0.0)
@@ -140,6 +140,7 @@ def solve_atom(module, Z: float, N: float) -> dict[str, Any]:
             "T_s": t_s,
             "v_s": v_s,
             "v_P": v_p,
+            "v_TF_excess": v_tf_excess,
             "E_total": total,
             "E_ext": e_ext,
             "E_H": e_h,
@@ -195,6 +196,7 @@ def solve_atom(module, Z: float, N: float) -> dict[str, Any]:
         and np.all(np.isfinite(rho))
         and np.all(np.isfinite(out["v_s"]))
         and np.all(np.isfinite(out["v_P"]))
+        and np.all(np.isfinite(out["v_TF_excess"]))
     )
     converged = bool(
         finite
@@ -231,6 +233,8 @@ def solve_atom(module, Z: float, N: float) -> dict[str, Any]:
             "max_density_radius": float(r[np.argmax(rho)]),
             "min_vP": float(np.min(out["v_P"])),
             "max_vP": float(np.max(out["v_P"])),
+            "min_vTF_excess": float(np.min(out["v_TF_excess"])),
+            "max_vTF_excess": float(np.max(out["v_TF_excess"])),
             "max_energy_increase": max_energy_increase,
             "energy_history_length": len(history),
             "monotone_energy": bool(max_energy_increase <= MAX_ENERGY_INCREASE_TOL),
@@ -274,7 +278,7 @@ def _radial_static_metrics(module, ref: dict[str, Any]) -> dict[str, Any]:
     r = ref["r"]
     rho = ref["rho_radial"]
     W = _radial_weights(r)
-    t_s, v_s, v_p = call_1d_radial(module, r, rho)
+    t_s, v_s, v_p, v_tf_excess = call_1d_radial(module, r, rho)
     out = {
         "T_s_static": float(t_s),
         "T_ref": float(ref["T_ref"]),
@@ -284,6 +288,8 @@ def _radial_static_metrics(module, ref: dict[str, Any]) -> dict[str, Any]:
         ),
         "min_vP": float(np.min(v_p)),
         "max_vP": float(np.max(v_p)),
+        "min_vTF_excess": float(np.min(v_tf_excess)),
+        "max_vTF_excess": float(np.max(v_tf_excess)),
     }
     if "v_s_ref" in ref:
         diff = v_s - ref["v_s_ref"]
@@ -390,13 +396,17 @@ def main() -> int:
             else:
                 # No frozen reference: perform a static evaluation on the
                 # converged density so Gate 1 still reports full train data.
-                t_s, v_s, v_p = call_1d_radial(module, solved["r"], solved["rho"])
+                t_s, v_s, v_p, v_tf_excess = call_1d_radial(
+                    module, solved["r"], solved["rho"]
+                )
                 entry["static_self"] = {
                     "mode": "SCF_DENSITY_SELF",
                     "reason": "SKIPPED_NO_REF_DATA",
                     "T_s": float(t_s),
                     "min_vP": float(np.min(v_p)),
                     "max_vP": float(np.max(v_p)),
+                    "min_vTF_excess": float(np.min(v_tf_excess)),
+                    "max_vTF_excess": float(np.max(v_tf_excess)),
                 }
                 atom_ok = bool(metrics["converged"])
             entry["status"] = "PASS" if atom_ok else "FAIL"

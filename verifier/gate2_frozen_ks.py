@@ -76,9 +76,9 @@ def _evaluate_reference(
         "periodic": ref["periodic"],
         "volume_element": dV,
     }
-    t_c, v_c, vp_c = call_3d_grid(module, rho, grid)
+    t_c, v_c, vp_c, v_excess_c = call_3d_grid(module, rho, grid)
     t_tf = _eval_tf_grid(rho, dV)
-    t_vw9, v_vw9, vp_vw9 = call_3d_grid(vw9_module, rho, grid)
+    t_vw9, v_vw9, vp_vw9, v_excess_vw9 = call_3d_grid(vw9_module, rho, grid)
     t_ref = float(ref["T_ref"])
 
     def rel(a, b):
@@ -91,11 +91,15 @@ def _evaluate_reference(
         and math.isfinite(t_ref)
         and np.all(np.isfinite(v_c))
         and np.all(np.isfinite(vp_c))
+        and np.all(np.isfinite(v_excess_c))
         and np.all(np.isfinite(v_vw9))
         and np.all(np.isfinite(vp_vw9))
+        and np.all(np.isfinite(v_excess_vw9))
     )
     min_vp = float(np.min(vp_c)) if finite_check else None
     max_vp = float(np.max(vp_c)) if finite_check else None
+    min_v_excess = float(np.min(v_excess_c)) if finite_check else None
+    max_v_excess = float(np.max(v_excess_c)) if finite_check else None
     t_rel = rel(t_c, t_ref)
     tf_t_rel = rel(t_tf, t_ref)
     vw9_t_rel = rel(t_vw9, t_ref)
@@ -110,8 +114,13 @@ def _evaluate_reference(
         "T_relative_error": float(t_rel),
         "min_vP": min_vp,
         "max_vP": max_vp,
+        "min_vTF_excess": min_v_excess,
+        "max_vTF_excess": max_v_excess,
         "finite_check": finite_check,
-        "vP_diagnostic_policy": "finite/regular diagnostics only; no local Euler residual",
+        "vP_diagnostic_policy": (
+            "finite/regular diagnostics only (v_P = v_s - v_vW physical Pauli; "
+            "v_TF_excess = v_s - v_TF schema); no local Euler residual"
+        ),
         "beats_tf_vw9_baseline": (
             None if is_baseline_control else beats_baseline
         ),
@@ -158,7 +167,11 @@ def main() -> int:
         "scoring": {
             "primary": "static T_s relative error vs frozen reference",
             "baseline_to_beat": "TF+(1/9)vW (verifier/controls/tf_vw9.py)",
-            "vP": "finite/regular diagnostics only (min_vP, max_vP, finite_check)",
+            "vP": (
+                "finite/regular diagnostics only: physical v_P = v_s - v_vW "
+                "(min_vP, max_vP) and schema v_TF_excess = v_s - v_TF "
+                "(min_vTF_excess, max_vTF_excess)"
+            ),
         },
         "status": "SKIPPED_NO_REF_DATA",
     }

@@ -20,12 +20,22 @@ Every candidate module must export:
 
 1. `METADATA`: dict containing `name`, `empirical_parameters` (an explicit list;
    use `[]` when there are none), `locality` (`local`, `semilocal`, or
-   `nonlocal`), and optionally `claims_vP_nonnegative` and
-   `is_baseline_control`.
+   `nonlocal`), and optionally `claims_vP_nonnegative` (physical Pauli
+   $v_P = v_s - v_{\mathrm{vW}} \ge 0$), `claims_vTF_excess_nonnegative`
+   (schema TF-excess $v_s - v_{\mathrm{TF}} \ge 0$), and `is_baseline_control`.
 2. `sympy_expression()`: canonical SymPy expression or structural signature.
    It is used for symbolic checks and SHA-256 structural deduplication.
-3. `eval_1d_radial(r, rho)` and `eval_3d_grid(rho, grid)`, each returning
-   `(T_s, v_s, v_P)`.
+3. `eval_1d_radial(r, rho)` and `eval_3d_grid(rho, grid)`, each returning a
+   4-tuple `(T_s, v_s, v_P, v_TF_excess)` (schema `2.0`):
+   - `T_s`: total kinetic energy (Ha).
+   - `v_s`: total kinetic potential $\delta T_s / \delta \rho$.
+   - `v_P`: **physical Pauli potential** $\delta T_P / \delta \rho = v_s - v_{\mathrm{vW}}$
+     where $T_P = T_s - T_{\mathrm{vW}}$ and $v_{\mathrm{vW}} = -\nabla^2\sqrt{\rho}/(2\sqrt{\rho})$
+     (on a uniform electron gas $v_{\mathrm{vW}} = 0$, so $v_P = v_{\mathrm{TF}} > 0$).
+   - `v_TF_excess`: **Thomas–Fermi excess (schema) potential** $v_s - v_{\mathrm{TF}}$
+     (on a uniform electron gas $v_{\mathrm{TF\_excess}} = 0$).
+   Legacy 3-tuple returns are rejected so physical Pauli and TF-excess schema
+   checks are never conflated.
 4. **Standardized numerical operators (mandatory for Round 4+ candidates):**
    Every Round 4+ candidate MUST import its radial and 3D differential,
    integration, and Helmholtz operators from `verifier.operators` rather than
@@ -90,11 +100,21 @@ Gate 3 additionally enforces a maximum of 200 optimizer iterations per cell.
 3. Functional derivative exactness: centered 4th-order directional finite
    difference matches the integral of `v_s` against the variation, including
    nonzero-mean variations, to relative error `< 1e-10`.
-4. Exact 3D Thomas–Fermi / uniform-electron-gas limit on periodic grids.
-5. Adversarial `v_P` positivity scan on sharp-curvature, heavy-tail, and the
-   Round-1 adversary.  The sampled infimum is logged as an exact float.  A
-   candidate that claims global `v_P >= 0` while the infimum is below
-   `-1e-10` fails.
+4. Potential decomposition consistency: on both a smooth inhomogeneous
+   periodic 3D density and a smooth 1D radial interior, the physical Pauli
+   slot matches `v_P = v_s - v_vW` (`< 1e-3` relative to `v_vW`) and the
+   schema slot matches `v_TF_excess = v_s - v_TF` (`< 1e-10`).  Conflating
+   `v_P` with `v_s - v_TF` fails immediately.
+5. Exact 3D Thomas–Fermi / uniform-electron-gas limit on periodic grids with
+   $N \ge 100$ particles: `T_s = T_TF`, `v_s = v_TF`, physical `v_P = v_TF`
+   (since $v_{\mathrm{vW}} = 0$ on a uniform density), and schema
+   `v_TF_excess = 0`, each to `< 1e-10`.
+6. Adversarial positivity scan on sharp-curvature, heavy-tail, Round-1
+   adversary, and narrow sharp-peak densities.  The sampled infima of physical
+   `v_P = v_s - v_vW` and schema `v_TF_excess = v_s - v_TF` are logged
+   separately as exact floats.  A candidate that sets `claims_vP_nonnegative`
+   while $\inf v_P < -10^{-10}$, or sets `claims_vTF_excess_nonnegative` while
+   $\inf v_{\mathrm{TF\_excess}} < -10^{-10}$, fails.
 
 ### Gate 1 requirements
 

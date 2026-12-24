@@ -6,8 +6,12 @@ by the protocol:
   1. coordinate scaling
   2. size consistency
   3. functional derivative exactness (centered 4th-order directional FD)
-  4. exact 3D Thomas-Fermi / uniform electron gas limit
-  5. adversarial v_P infimum and positivity claim
+  4. potential decomposition consistency (physical v_P = v_s - v_vW and
+     schema v_TF_excess = v_s - v_TF on 3D periodic and 1D radial grids)
+  5. exact 3D Thomas-Fermi / uniform electron gas limit (v_s = v_TF,
+     physical v_P = v_TF, schema v_TF_excess = 0)
+  6. adversarial positivity scan (physical v_P = v_s - v_vW and schema
+     v_TF_excess = v_s - v_TF reported and enforced separately)
 """
 from __future__ import annotations
 
@@ -26,11 +30,16 @@ from schema import (
     call_1d_radial,
     call_3d_grid,
     load_and_validate,
+    tf_potential,
+    vw_potential_3d,
+    vw_potential_radial,
 )
 
 TOL_SCALING = 1.0e-10
 TOL_SIZE_CONSISTENCY = 1.0e-10
 TOL_DERIVATIVE = 1.0e-10
+TOL_VTF_EXCESS = 1.0e-10
+TOL_VP_DECOMPOSITION = 1.0e-3
 TOL_UEG = 1.0e-10
 TOL_POSITIVITY = 1.0e-10
 # The UEG/TF limit is a thermodynamic-limit statement: every uniform box must
@@ -90,13 +99,13 @@ def check_coordinate_scaling(module) -> dict[str, Any]:
     )
     if float(np.min(rho)) <= 0.0:
         raise RuntimeError("internal scaling density is not positive")
-    ts0, _, _ = call_3d_grid(module, rho, grid0)
+    ts0, _, _, _ = call_3d_grid(module, rho, grid0)
     trials = []
     worst = 0.0
     for lam in (0.55, 1.37, 2.0):
         grid_l = _grid((n, n, n), tuple(L / lam for L in cell), periodic=True)
         rho_l = (lam**3) * rho
-        ts_l, _, _ = call_3d_grid(module, rho_l, grid_l)
+        ts_l, _, _, _ = call_3d_grid(module, rho_l, grid_l)
         expected = lam**2 * ts0
         rel = abs(ts_l - expected) / max(abs(expected), 1.0e-30)
         worst = max(worst, rel)
@@ -156,9 +165,9 @@ def check_size_consistency(module) -> dict[str, Any]:
     rho_a = bump_a * (1.2 / mass_a_shape)
     rho_b = bump_b * (1.2 / mass_b_shape)
     rho_ab = rho_a + rho_b
-    ts_a, _, _ = call_3d_grid(module, rho_a, grid)
-    ts_b, _, _ = call_3d_grid(module, rho_b, grid)
-    ts_ab, _, _ = call_3d_grid(module, rho_ab, grid)
+    ts_a, _, _, _ = call_3d_grid(module, rho_a, grid)
+    ts_b, _, _, _ = call_3d_grid(module, rho_b, grid)
+    ts_ab, _, _, _ = call_3d_grid(module, rho_ab, grid)
     addition_error = abs(ts_ab - (ts_a + ts_b))
     rel = addition_error / max(abs(ts_a) + abs(ts_b), 1.0, 1.0e-30)
     gap = abs(center_b[0] - center_a[0]) - 2.0 * radius
@@ -217,10 +226,10 @@ def check_functional_derivative(module) -> dict[str, Any]:
     eps = 2.0e-4
 
     def energy(scale):
-        value, _, _ = call_3d_grid(module, rho + scale * eta, grid)
+        value, _, _, _ = call_3d_grid(module, rho + scale * eta, grid)
         return value
 
-    _, v_s, _ = call_3d_grid(module, rho, grid)
+    _, v_s, _, _ = call_3d_grid(module, rho, grid)
     integral = float(np.sum(v_s * eta)) * dV
     # Standard centered five-point stencil, O(eps^4):
     fd = (
@@ -248,8 +257,118 @@ def check_functional_derivative(module) -> dict[str, Any]:
     }
 
 
+def check_potential_decomposition(module) -> dict[str, Any]:
+    """Verify physical v_P = v_s - v_vW and schema v_TF_excess = v_s - v_TF.
+
+    Tests both a smooth inhomogeneous periodic 3D density and the interior of a
+    smooth radial density so physical Pauli and TF-excess schema slots can
+    never be conflated, swapped, or omitted.
+    """
+    # 1. Smooth inhomogeneous periodic 3D density.
+    n = 16
+    cell = (2.0 * math.pi, 2.0 * math.pi, 2.0 * math.pi)
+    grid = _grid((n, n, n), cell, periodic=True)
+    x, y, z = (np.arange(n) * (2.0 * math.pi / n) for _ in range(3))
+    X, Y, Z = np.meshgrid(x, y, z, indexing="ij")
+    rho3 = (
+        1.0
+        + 0.16 * np.cos(X) * np.cos(Y)
+        + 0.10 * np.sin(Y) * np.cos(Z)
+        + 0.06 * np.cos(2.0 * Z)
+    )
+    _, vs3, vp3, vex3 = call_3d_grid(module, rho3, grid)
+    vtf3 = tf_potential(rho3)
+    vvw3 = vw_potential_3d(rho3, grid)
+    exp_vp3 = vs3 - vvw3
+    exp_vex3 = vs3 - vtf3
+
+    ex3_scale = max(float(np.max(np.abs(vs3))), float(np.max(np.abs(vtf3))), 1.0)
+    ex3_abs = float(np.max(np.abs(vex3 - exp_vex3)))
+    ex3_rel = ex3_abs / ex3_scale
+
+    vp3_scale = max(
+        float(np.max(np.abs(vvw3))),
+        1.0e-12 * float(np.max(np.abs(vs3))),
+        1.0e-30,
+    )
+    vp3_abs = float(np.max(np.abs(vp3 - exp_vp3)))
+    vp3_rel = vp3_abs / vp3_scale
+    vp3_matches_excess = float(np.max(np.abs(vp3 - exp_vex3))) < 1.0e-6 * ex3_scale
+
+    # 2. Smooth radial density on Gate-1 log grid (interior excludes 8 boundary
+    #    points where exact discrete W-adjoint boundary fluxes live).
+    r = np.geomspace(0.01, 25.0, 300)
+    rho_r = 1.0 + 0.5 * np.exp(-0.5 * r * r)
+    _, vs_r, vp_r, vex_r = call_1d_radial(module, r, rho_r)
+    vtf_r = tf_potential(rho_r)
+    vvw_r = vw_potential_radial(r, rho_r)
+    exp_vex_r = vs_r - vtf_r
+
+    exr_scale = max(float(np.max(np.abs(vs_r))), float(np.max(np.abs(vtf_r))), 1.0)
+    exr_abs = float(np.max(np.abs(vex_r - exp_vex_r)))
+    exr_rel = exr_abs / exr_scale
+
+    sl = slice(8, -8)
+    exp_vp_r = vs_r[sl] - vvw_r[sl]
+    vpr_scale = max(
+        float(np.max(np.abs(vvw_r[sl]))),
+        1.0e-12 * float(np.max(np.abs(vs_r[sl]))),
+        1.0e-30,
+    )
+    vpr_abs = float(np.max(np.abs(vp_r[sl] - exp_vp_r)))
+    vpr_rel = vpr_abs / vpr_scale
+    vpr_matches_excess = (
+        float(np.max(np.abs(vp_r[sl] - exp_vex_r[sl]))) < 1.0e-6 * exr_scale
+    )
+
+    vp_ok = (vp3_rel < TOL_VP_DECOMPOSITION) and (vpr_rel < TOL_VP_DECOMPOSITION)
+    excess_ok = (ex3_rel < TOL_VTF_EXCESS) and (exr_rel < TOL_VTF_EXCESS)
+    passed = vp_ok and excess_ok
+
+    if passed:
+        reason = None
+    elif (not vp_ok) and (vp3_matches_excess or vpr_matches_excess):
+        reason = "v_P_conflated_with_v_TF_excess"
+    elif not vp_ok:
+        reason = "physical_vP_definition_mismatch"
+    else:
+        reason = "v_TF_excess_definition_mismatch"
+
+    return {
+        "status": "PASS" if passed else "FAIL",
+        "reason": reason,
+        "vP_definition": "physical_pauli: v_s - v_vW",
+        "vTF_excess_definition": "schema_tf_excess: v_s - v_TF",
+        "tolerance_vP_relative_to_vW": TOL_VP_DECOMPOSITION,
+        "tolerance_vTF_excess_relative": TOL_VTF_EXCESS,
+        "grid_3d": {
+            "vP_max_abs_error": vp3_abs,
+            "vP_relative_error_vs_vW": vp3_rel,
+            "vTF_excess_max_abs_error": ex3_abs,
+            "vTF_excess_relative_error": ex3_rel,
+            "vP_looks_like_vTF_excess": vp3_matches_excess,
+        },
+        "radial_1d": {
+            "interior_slice": [8, -8],
+            "vP_interior_max_abs_error": vpr_abs,
+            "vP_interior_relative_error_vs_vW": vpr_rel,
+            "vTF_excess_max_abs_error": exr_abs,
+            "vTF_excess_relative_error": exr_rel,
+            "vP_looks_like_vTF_excess": vpr_matches_excess,
+        },
+    }
+
+
 def check_ueg_tf(module) -> dict[str, Any]:
-    """Exact 3D Thomas-Fermi limit on uniform periodic grids with N >> 2."""
+    """Exact 3D Thomas-Fermi limit on uniform periodic grids with N >> 2.
+
+    On a uniform electron gas rho(r) = rho0 > 0, v_vW[rho0] = 0 identically, so
+    exact UEG/TF requires:
+      T_s = T_TF(rho0),
+      v_s = v_TF(rho0),
+      v_P = v_s - v_vW = v_TF(rho0) > 0  (physical Pauli potential),
+      v_TF_excess = v_s - v_TF = 0       (schema TF-excess potential).
+    """
     n = 10
     cell = (16.0, 16.0, 16.0)
     grid = _grid((n, n, n), cell, periodic=True)
@@ -257,50 +376,55 @@ def check_ueg_tf(module) -> dict[str, Any]:
     trials = []
     worst_energy = 0.0
     worst_potential = 0.0
-    worst_vp = 0.0
+    worst_vp_ueg = 0.0
+    worst_v_tf_excess = 0.0
     min_particles = math.inf
     for rho0 in (0.05, 1.0, 7.0):
         particles = rho0 * volume
         min_particles = min(min_particles, particles)
         rho = np.full(grid["shape"], rho0, dtype=float)
-        ts, vs, vp = call_3d_grid(module, rho, grid)
+        ts, vs, vp, v_tf_excess = call_3d_grid(module, rho, grid)
         expected_t = TF_C3 * rho0 ** (5.0 / 3.0) * volume
         expected_v = (5.0 / 3.0) * TF_C3 * rho0 ** (2.0 / 3.0)
         e_rel = abs(ts - expected_t) / max(abs(expected_t), 1.0e-30)
         v_rel = float(np.max(np.abs(vs - expected_v))) / max(abs(expected_v), 1.0e-30)
-        vp_max = float(np.max(np.abs(vp)))
+        vp_ueg_rel = float(np.max(np.abs(vp - expected_v))) / max(abs(expected_v), 1.0e-30)
+        v_excess_max = float(np.max(np.abs(v_tf_excess)))
         worst_energy = max(worst_energy, e_rel)
         worst_potential = max(worst_potential, v_rel)
-        worst_vp = max(worst_vp, vp_max)
+        worst_vp_ueg = max(worst_vp_ueg, vp_ueg_rel)
+        worst_v_tf_excess = max(worst_v_tf_excess, v_excess_max)
         trials.append(
             {
                 "rho0": rho0,
                 "n_particles": particles,
                 "T_candidate": ts,
                 "T_TF_exact": expected_t,
+                "v_TF_exact": expected_v,
                 "energy_relative_error": e_rel,
                 "potential_relative_error": v_rel,
-                "max_abs_vP": vp_max,
+                "vP_ueg_relative_error": vp_ueg_rel,
+                "max_abs_vTF_excess": v_excess_max,
             }
         )
     geometry_ok = min_particles >= MIN_UEG_PARTICLES
-    passed = (
-        geometry_ok
-        and worst_energy < TOL_UEG
-        and worst_potential < TOL_UEG
-        and worst_vp < 1.0e-10
-    )
+    energy_pot_ok = worst_energy < TOL_UEG and worst_potential < TOL_UEG
+    vp_ok = worst_vp_ueg < TOL_UEG
+    excess_ok = worst_v_tf_excess < TOL_UEG
+    passed = geometry_ok and energy_pot_ok and vp_ok and excess_ok
+    if passed:
+        reason = None
+    elif not geometry_ok:
+        reason = "ueg_box_particle_count_too_small"
+    elif not energy_pot_ok:
+        reason = "ueg_thomas_fermi_limit_mismatch"
+    elif not vp_ok:
+        reason = "ueg_physical_vP_not_equal_to_vTF"
+    else:
+        reason = "ueg_vTF_excess_nonzero"
     return {
         "status": "PASS" if passed else "FAIL",
-        "reason": (
-            None
-            if passed
-            else (
-                "ueg_box_particle_count_too_small"
-                if not geometry_ok
-                else "ueg_thomas_fermi_limit_mismatch"
-            )
-        ),
+        "reason": reason,
         "tolerance": TOL_UEG,
         "box_cell_Bohr": list(cell),
         "box_volume_Bohr3": volume,
@@ -308,35 +432,70 @@ def check_ueg_tf(module) -> dict[str, Any]:
         "required_minimum_particles": MIN_UEG_PARTICLES,
         "max_energy_relative_error": worst_energy,
         "max_potential_relative_error": worst_potential,
-        "max_abs_vP": worst_vp,
+        "max_vP_ueg_relative_error": worst_vp_ueg,
+        "max_abs_vTF_excess": worst_v_tf_excess,
         "trials": trials,
     }
 
 
 def _adversarial_eval(module, rho, grid, interior_margin=3):
-    _, _, vp = call_3d_grid(module, rho, grid)
-    # Exclude the outermost stencil layers from the reported sampled minimum.
+    _, _, vp, v_tf_excess = call_3d_grid(module, rho, grid)
+    # Exclude the outermost stencil layers from the reported sampled minima.
     margin = interior_margin
     if margin > 0:
-        core = vp[
-            margin:-margin,
-            margin:-margin,
-            margin:-margin,
-        ]
+        core_vp = vp[margin:-margin, margin:-margin, margin:-margin]
+        core_ex = v_tf_excess[margin:-margin, margin:-margin, margin:-margin]
     else:
-        core = vp
-    idx = np.unravel_index(int(np.argmin(core)), core.shape)
-    minimum = float(core[idx])
-    return minimum, tuple(int(v + margin) for v in idx), vp
+        core_vp = vp
+        core_ex = v_tf_excess
+    idx_vp = np.unravel_index(int(np.argmin(core_vp)), core_vp.shape)
+    min_vp = float(core_vp[idx_vp])
+    idx_ex = np.unravel_index(int(np.argmin(core_ex)), core_ex.shape)
+    min_ex = float(core_ex[idx_ex])
+    return (
+        min_vp,
+        tuple(int(v + margin) for v in idx_vp),
+        min_ex,
+        tuple(int(v + margin) for v in idx_ex),
+    )
+
+
+def _adversarial_case_record(
+    name: str,
+    formula: str,
+    grid_shape: list[int],
+    min_vp: float,
+    idx_vp: tuple[int, ...],
+    min_ex: float,
+    idx_ex: tuple[int, ...],
+) -> dict[str, Any]:
+    return {
+        "name": name,
+        "formula": formula,
+        "grid_shape": grid_shape,
+        "finite_difference": "4th_order_central_nonperiodic",
+        "inf_vP_sampled": min_vp,
+        "abs_inf_vP": abs(min_vp),
+        "log10_abs_inf_vP": math.log10(max(abs(min_vp), 1.0e-300)),
+        "argmin_index": idx_vp,
+        "argmin_index_vP": idx_vp,
+        "at_min_nonnegative": bool(min_vp >= -TOL_POSITIVITY),
+        "at_min_vP_nonnegative": bool(min_vp >= -TOL_POSITIVITY),
+        "inf_vTF_excess_sampled": min_ex,
+        "abs_inf_vTF_excess": abs(min_ex),
+        "log10_abs_inf_vTF_excess": math.log10(max(abs(min_ex), 1.0e-300)),
+        "argmin_index_vTF_excess": idx_ex,
+        "at_min_vTF_excess_nonnegative": bool(min_ex >= -TOL_POSITIVITY),
+    }
 
 
 def check_adversarial_positivity(module, metadata: dict[str, Any]) -> dict[str, Any]:
-    """Evaluate v_P infima on sharp, heavy-tail, and Round-1 adversaries."""
+    """Evaluate physical v_P and schema v_TF_excess infima on adversarial grids."""
     cases = []
 
     # 1. Exact Round-1 adversary in the x-direction, smooth 3D extension
-    #    rho(x,y,z) = A exp(x + 99*x^2/2 - x^4).  It is positive and integrable
-    #    in x on the chosen local window; y,z are constant and interior.
+    #    rho(x,y,z) = exp(x + 99*x^2/2 - x^4).  Positive curvature at origin
+    #    drives v_vW << 0 (schema v_TF_excess negative for TF+a*vW).
     nx, ny, nz = 321, 5, 5
     Lx = 0.8
     grid_r1 = _grid((nx, ny, nz), (Lx, 0.4, 0.4), periodic=False)
@@ -347,19 +506,19 @@ def check_adversarial_positivity(module, metadata: dict[str, Any]) -> dict[str, 
     phi = X + 0.5 * 99.0 * X * X - X**4
     rho_r1 = np.exp(phi)
     rho_r1 = np.broadcast_to(rho_r1, (nx, ny, nz)).copy()
-    min_r1, idx_r1, _ = _adversarial_eval(module, rho_r1, grid_r1, interior_margin=2)
+    min_vp, idx_vp, min_ex, idx_ex = _adversarial_eval(
+        module, rho_r1, grid_r1, interior_margin=2
+    )
     cases.append(
-        {
-            "name": "round1_adversary",
-            "formula": "rho(x,y,z)=exp(x+99*x^2/2-x^4), constant in y,z",
-            "grid_shape": [nx, ny, nz],
-            "finite_difference": "4th_order_central_nonperiodic",
-            "inf_vP_sampled": min_r1,
-            "abs_inf_vP": abs(min_r1),
-            "log10_abs_inf_vP": math.log10(max(abs(min_r1), 1.0e-300)),
-            "argmin_index": idx_r1,
-            "at_min_nonnegative": bool(min_r1 >= -TOL_POSITIVITY),
-        }
+        _adversarial_case_record(
+            "round1_adversary",
+            "rho(x,y,z)=exp(x+99*x^2/2-x^4), constant in y,z",
+            [nx, ny, nz],
+            min_vp,
+            idx_vp,
+            min_ex,
+            idx_ex,
+        )
     )
 
     # 2. Sharp-curvature localized density with positive curvature at origin.
@@ -370,22 +529,20 @@ def check_adversarial_positivity(module, metadata: dict[str, Any]) -> dict[str, 
     X, Y, Z = np.meshgrid(ax, ax, ax, indexing="ij")
     r2 = X * X + Y * Y + Z * Z
     rho_sharp = np.exp(2.0 * r2 - 0.25 * r2 * r2)
-    min_sharp, idx_sharp, _ = _adversarial_eval(module, rho_sharp, grid_sharp)
+    min_vp, idx_vp, min_ex, idx_ex = _adversarial_eval(module, rho_sharp, grid_sharp)
     cases.append(
-        {
-            "name": "sharp_curvature",
-            "formula": "rho=exp(2*r^2 - 0.25*r^4)",
-            "grid_shape": [n, n, n],
-            "finite_difference": "4th_order_central_nonperiodic",
-            "inf_vP_sampled": min_sharp,
-            "abs_inf_vP": abs(min_sharp),
-            "log10_abs_inf_vP": math.log10(max(abs(min_sharp), 1.0e-300)),
-            "argmin_index": idx_sharp,
-            "at_min_nonnegative": bool(min_sharp >= -TOL_POSITIVITY),
-        }
+        _adversarial_case_record(
+            "sharp_curvature",
+            "rho=exp(2*r^2 - 0.25*r^4)",
+            [n, n, n],
+            min_vp,
+            idx_vp,
+            min_ex,
+            idx_ex,
+        )
     )
 
-    # 3. Heavy Gaussian tail: v_W becomes negative once r is large.
+    # 3. Heavy Gaussian tail: v_vW becomes negative once r > sqrt(3).
     n = 41
     h = 0.25
     L = n * h
@@ -394,38 +551,74 @@ def check_adversarial_positivity(module, metadata: dict[str, Any]) -> dict[str, 
     X, Y, Z = np.meshgrid(ax, ax, ax, indexing="ij")
     r2 = X * X + Y * Y + Z * Z
     rho_tail = np.exp(-r2)
-    min_tail, idx_tail, _ = _adversarial_eval(module, rho_tail, grid_tail)
+    min_vp, idx_vp, min_ex, idx_ex = _adversarial_eval(module, rho_tail, grid_tail)
     cases.append(
-        {
-            "name": "heavy_tail",
-            "formula": "rho=exp(-r^2)",
-            "grid_shape": [n, n, n],
-            "finite_difference": "4th_order_central_nonperiodic",
-            "inf_vP_sampled": min_tail,
-            "abs_inf_vP": abs(min_tail),
-            "log10_abs_inf_vP": math.log10(max(abs(min_tail), 1.0e-300)),
-            "argmin_index": idx_tail,
-            "at_min_nonnegative": bool(min_tail >= -TOL_POSITIVITY),
-        }
+        _adversarial_case_record(
+            "heavy_tail",
+            "rho=exp(-r^2)",
+            [n, n, n],
+            min_vp,
+            idx_vp,
+            min_ex,
+            idx_ex,
+        )
     )
 
-    global_min = min(case["inf_vP_sampled"] for case in cases)
-    claimed = bool(metadata.get("claims_vP_nonnegative", False))
-    violated = global_min < -TOL_POSITIVITY
-    passed = (not claimed) or (not violated)
+    # 4. Narrow sharp Gaussian peak: v_vW(0) = 3/(4*sigma^2) = 18.75 >> v_TF(1),
+    #    which drives physical v_P = v_s - v_vW negative for TF, TF+(1/9)vW, and
+    #    smooth GEA2 GGAs (Round-3 Theorem D2a sharp-maximum obstruction).
+    n = 33
+    L = 1.0
+    sigma = 0.20
+    grid_peak = _grid((n, n, n), (L, L, L), periodic=False)
+    ax = (np.arange(n) - n // 2) * grid_peak["spacing"][0]
+    X, Y, Z = np.meshgrid(ax, ax, ax, indexing="ij")
+    r2 = X * X + Y * Y + Z * Z
+    rho_peak = np.exp(-r2 / (2.0 * sigma * sigma))
+    min_vp, idx_vp, min_ex, idx_ex = _adversarial_eval(module, rho_peak, grid_peak)
+    cases.append(
+        _adversarial_case_record(
+            "sharp_peak",
+            "rho=exp(-r^2/(2*0.20^2))",
+            [n, n, n],
+            min_vp,
+            idx_vp,
+            min_ex,
+            idx_ex,
+        )
+    )
+
+    global_min_vp = min(case["inf_vP_sampled"] for case in cases)
+    global_min_ex = min(case["inf_vTF_excess_sampled"] for case in cases)
+    claimed_vp = bool(metadata.get("claims_vP_nonnegative", False))
+    claimed_ex = bool(metadata.get("claims_vTF_excess_nonnegative", False))
+    violated_vp = global_min_vp < -TOL_POSITIVITY
+    violated_ex = global_min_ex < -TOL_POSITIVITY
+    vp_ok = (not claimed_vp) or (not violated_vp)
+    ex_ok = (not claimed_ex) or (not violated_ex)
+    passed = vp_ok and ex_ok
     if passed:
         reason = None
-    else:
+    elif not vp_ok:
         reason = "claimed_global_vP_nonnegative_but_inf_vP_negative"
+    else:
+        reason = "claimed_global_vTF_excess_nonnegative_but_inf_vTF_excess_negative"
     return {
         "status": "PASS" if passed else "FAIL",
         "reason": reason,
         "positivity_tolerance": TOL_POSITIVITY,
-        "global_positivity_claimed": claimed,
-        "global_inf_vP_sampled": global_min,
-        "global_inf_vP_abs": abs(global_min),
-        "global_inf_vP_log10_abs": math.log10(max(abs(global_min), 1.0e-300)),
-        "violates_global_positivity": violated,
+        "vP_definition": "physical_pauli: v_s - v_vW",
+        "vTF_excess_definition": "schema_tf_excess: v_s - v_TF",
+        "global_positivity_claimed": claimed_vp,
+        "global_inf_vP_sampled": global_min_vp,
+        "global_inf_vP_abs": abs(global_min_vp),
+        "global_inf_vP_log10_abs": math.log10(max(abs(global_min_vp), 1.0e-300)),
+        "violates_global_positivity": violated_vp,
+        "global_vTF_excess_positivity_claimed": claimed_ex,
+        "global_inf_vTF_excess_sampled": global_min_ex,
+        "global_inf_vTF_excess_abs": abs(global_min_ex),
+        "global_inf_vTF_excess_log10_abs": math.log10(max(abs(global_min_ex), 1.0e-300)),
+        "violates_global_vTF_excess_positivity": violated_ex,
         "cases": cases,
     }
 
@@ -453,6 +646,7 @@ def main() -> int:
             ("coordinate_scaling", lambda: check_coordinate_scaling(module)),
             ("size_consistency", lambda: check_size_consistency(module)),
             ("functional_derivative", lambda: check_functional_derivative(module)),
+            ("potential_decomposition", lambda: check_potential_decomposition(module)),
             ("ueg_thomas_fermi_limit", lambda: check_ueg_tf(module)),
             (
                 "adversarial_positivity",

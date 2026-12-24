@@ -10,25 +10,41 @@ candidate is a Python file that exports:
           empirical_parameters : list (use [] when there are no fitted constants)
           locality             : "local" | "semilocal" | "nonlocal"
         Optional keys
-          claims_vP_nonnegative : bool (default False)
-          is_baseline_control   : bool (default False)
+          claims_vP_nonnegative        : bool (default False)
+                                         global positivity claim for the physical
+                                         Pauli potential v_P = v_s - v_vW >= 0
+          claims_vTF_excess_nonnegative: bool (default False)
+                                         global positivity claim for the Thomas-Fermi
+                                         excess (schema) potential v_s - v_TF >= 0
+          is_baseline_control          : bool (default False)
 
     sympy_expression() -> sympy.Expr | str
         Canonical symbolic expression (or structural signature).  The exact
         S-expression and a numeric-constant-insensitive structural digest are
         recorded and used for SHA-256 deduplication.
 
-    eval_1d_radial(r, rho) -> (T_s, v_s, v_P)
+    eval_1d_radial(r, rho) -> (T_s, v_s, v_P, v_TF_excess)
         Evaluate a 3D spherically symmetric density rho(r) on radial grid r.
         T_s is the total kinetic energy (including 4*pi*r**2 dr).
-        v_s and v_P are pointwise functional derivatives with respect to rho(r),
-        hence arrays of shape (len(r),).  v_P = v_s - v_TF, with
-        v_TF = (5/3) * C3 * rho**(2/3).
+        v_s, v_P, and v_TF_excess are pointwise functional derivatives with
+        respect to rho(r), hence arrays of shape (len(r),):
+          v_s         = delta T_s / delta rho
+          v_P         = delta T_P / delta rho = v_s - v_vW  (physical Pauli
+                        potential, with T_P = T_s - T_vW and
+                        v_vW = -lap(sqrt(rho)) / (2 sqrt(rho)); on a uniform
+                        electron gas v_vW = 0 so v_P = v_TF > 0)
+          v_TF_excess = v_s - v_TF                          (Thomas-Fermi
+                        excess / schema potential, with
+                        v_TF = (5/3) * C3 * rho**(2/3); on a uniform electron
+                        gas v_TF_excess = 0)
 
-    eval_3d_grid(rho, grid) -> (T_s, v_s, v_P)
+    eval_3d_grid(rho, grid) -> (T_s, v_s, v_P, v_TF_excess)
         Evaluate a density sampled on a uniform 3D grid.
         rho has shape grid["shape"]; T_s is the total kinetic energy including
-        dV = prod(grid["spacing"]); v_s and v_P have the shape of rho.
+        dV = prod(grid["spacing"]); v_s, v_P, and v_TF_excess have the shape
+        of rho with the same definitions as eval_1d_radial:
+          v_P         = v_s - v_vW   (physical Pauli potential)
+          v_TF_excess = v_s - v_TF   (Thomas-Fermi excess / schema potential)
         grid keys:
           shape          : (nx, ny, nz)
           spacing        : (hx, hy, hz) in Bohr
@@ -63,6 +79,11 @@ from typing import Any, Mapping
 import numpy as np
 import sympy as sp
 
+try:
+    from . import operators as _ops
+except ImportError:
+    import operators as _ops
+
 VERIFIER_DIR = Path(__file__).resolve().parent
 REPO_ROOT = VERIFIER_DIR.parent
 CONTROLS_DIR = (VERIFIER_DIR / "controls").resolve()
@@ -71,7 +92,8 @@ TF_C3 = (3.0 / 10.0) * (3.0 * math.pi**2) ** (2.0 / 3.0)
 TF_V_PREFACTOR = (5.0 / 3.0) * TF_C3
 REQUIRED_METADATA_KEYS = ("name", "empirical_parameters", "locality")
 ALLOWED_LOCALITIES = frozenset({"local", "semilocal", "nonlocal"})
-SCHEMA_VERSION = "1.0"
+SCHEMA_VERSION = "2.0"
+POTENTIAL_SLOTS = ("T_s", "v_s", "v_P", "v_TF_excess")
 
 
 class CandidateContractError(RuntimeError):
@@ -81,6 +103,63 @@ class CandidateContractError(RuntimeError):
 def tf_potential(rho: np.ndarray | float) -> np.ndarray:
     """Exact spin-unpolarized 3D Thomas-Fermi potential."""
     return TF_V_PREFACTOR * np.maximum(np.asarray(rho, dtype=float), 0.0) ** (2.0 / 3.0)
+
+
+def vw_potential_radial(r: np.ndarray, rho: np.ndarray) -> np.ndarray:
+    """Standardized 3D spherical von Weizsacker potential on a radial grid.
+
+    Computes v_vW = delta T_vW / delta rho = -lap(sqrt(rho)) / (2 sqrt(rho))
+    = -|grad u|^2 / 8 - lap(u) / 4 (with u = ln rho) using `verifier.operators`.
+    Strictly positive densities use the logarithmic form so exponential tails
+    remain accurate without 0/0 amplification; compactly supported densities
+    with zeros use the masked sqrt(rho) Laplacian.
+    """
+    r_arr = np.asarray(r, dtype=float)
+    rho_pos = np.maximum(np.asarray(rho, dtype=float), 0.0)
+    rho_max = float(np.max(rho_pos)) if rho_pos.size else 0.0
+    if rho_max == 0.0:
+        return np.zeros_like(rho_pos)
+    if np.all(rho_pos > 1.0e-300):
+        u = np.log(rho_pos)
+        ur = _ops.radial_grad(u, r_arr)
+        ulap = _ops.radial_laplacian(u, r_arr)
+        return -0.125 * ur * ur - 0.25 * ulap
+    active = rho_pos > 1.0e-12 * rho_max
+    psi = np.sqrt(rho_pos)
+    psi_safe = np.where(active, psi, 1.0)
+    return np.where(active, -0.5 * _ops.radial_laplacian(psi, r_arr) / psi_safe, 0.0)
+
+
+def vw_potential_3d(rho: np.ndarray, grid: Mapping[str, Any]) -> np.ndarray:
+    """Standardized 3D von Weizsacker potential on a uniform 3D grid.
+
+    On periodic grids this returns -lap(sqrt(rho)) / (2 sqrt(rho)) via
+    `verifier.operators.grid3d_laplacian`, matching the exact discrete
+    functional derivative of T_vW = (1/2) integral |grad sqrt(rho)|^2 dV.
+    On non-periodic strictly positive grids (e.g. adversarial tails) it uses
+    the algebraically identical logarithmic form -|grad u|^2 / 8 - lap(u) / 4
+    to avoid 0/0 amplification in small tails; compactly supported non-periodic
+    densities use the masked sqrt(rho) Laplacian.
+    """
+    rho_pos = np.maximum(np.asarray(rho, dtype=float), 0.0)
+    rho_max = float(np.max(rho_pos)) if rho_pos.size else 0.0
+    if rho_max == 0.0:
+        return np.zeros_like(rho_pos)
+    periodic = bool(grid.get("periodic", True))
+    if periodic:
+        active = rho_pos > 0.0
+        psi = np.sqrt(rho_pos)
+        psi_safe = np.where(active, psi, 1.0)
+        return np.where(active, -0.5 * _ops.grid3d_laplacian(psi, grid) / psi_safe, 0.0)
+    if np.all(rho_pos > 1.0e-300):
+        u = np.log(rho_pos)
+        gux, guy, guz = _ops.grid3d_grad(u, grid)
+        ulap = _ops.grid3d_laplacian(u, grid)
+        return -0.125 * (gux * gux + guy * guy + guz * guz) - 0.25 * ulap
+    active = rho_pos > 1.0e-12 * rho_max
+    psi = np.sqrt(rho_pos)
+    psi_safe = np.where(active, psi, 1.0)
+    return np.where(active, -0.5 * _ops.grid3d_laplacian(psi, grid) / psi_safe, 0.0)
 
 
 def _shape_sort_key(shape: Any) -> str:
@@ -351,6 +430,12 @@ def validate_candidate_module(module: ModuleType) -> dict[str, Any]:
         metadata["claims_vP_nonnegative"], bool
     ):
         errors.append("METADATA['claims_vP_nonnegative'] must be bool when present")
+    if "claims_vTF_excess_nonnegative" in metadata and not isinstance(
+        metadata["claims_vTF_excess_nonnegative"], bool
+    ):
+        errors.append(
+            "METADATA['claims_vTF_excess_nonnegative'] must be bool when present"
+        )
     if "is_baseline_control" in metadata and not isinstance(
         metadata["is_baseline_control"], bool
     ):
@@ -370,6 +455,9 @@ def validate_candidate_module(module: ModuleType) -> dict[str, Any]:
         "n_empirical_parameters": len(metadata["empirical_parameters"]),
         "locality": str(metadata["locality"]),
         "claims_vP_nonnegative": bool(metadata.get("claims_vP_nonnegative", False)),
+        "claims_vTF_excess_nonnegative": bool(
+            metadata.get("claims_vTF_excess_nonnegative", False)
+        ),
         "is_baseline_control": bool(metadata.get("is_baseline_control", False)),
     }
     extras = {
@@ -381,6 +469,7 @@ def validate_candidate_module(module: ModuleType) -> dict[str, Any]:
             "empirical_parameters",
             "locality",
             "claims_vP_nonnegative",
+            "claims_vTF_excess_nonnegative",
             "is_baseline_control",
         }
     }
@@ -401,15 +490,25 @@ def load_and_validate(path: str | Path) -> tuple[ModuleType, dict[str, Any]]:
 
 
 def _coerce_evaluation(result: Any, expected_shape: tuple[int, ...], label: str):
-    if not isinstance(result, (tuple, list)) or len(result) != 3:
-        raise CandidateContractError(f"{label} must return (T_s, v_s, v_P)")
-    ts_raw, vs_raw, vp_raw = result
+    if not isinstance(result, (tuple, list)) or len(result) != 4:
+        got = len(result) if isinstance(result, (tuple, list)) else type(result).__name__
+        if isinstance(result, (tuple, list)) and len(result) == 3:
+            raise CandidateContractError(
+                f"{label} must return 4-tuple (T_s, v_s, v_P, v_TF_excess) under "
+                f"schema {SCHEMA_VERSION} where v_P = v_s - v_vW (physical Pauli) "
+                f"and v_TF_excess = v_s - v_TF (schema); got legacy 3-tuple"
+            )
+        raise CandidateContractError(
+            f"{label} must return (T_s, v_s, v_P, v_TF_excess); got {got}"
+        )
+    ts_raw, vs_raw, vp_raw, v_excess_raw = result
     try:
         ts = float(np.asarray(ts_raw).reshape(()))
     except Exception as exc:
         raise CandidateContractError(f"{label}: T_s must be a scalar") from exc
     vs = np.asarray(vs_raw, dtype=float)
     vp = np.asarray(vp_raw, dtype=float)
+    v_tf_excess = np.asarray(v_excess_raw, dtype=float)
     if vs.shape != expected_shape:
         raise CandidateContractError(
             f"{label}: v_s shape {vs.shape} does not match density shape {expected_shape}"
@@ -418,11 +517,21 @@ def _coerce_evaluation(result: Any, expected_shape: tuple[int, ...], label: str)
         raise CandidateContractError(
             f"{label}: v_P shape {vp.shape} does not match density shape {expected_shape}"
         )
+    if v_tf_excess.shape != expected_shape:
+        raise CandidateContractError(
+            f"{label}: v_TF_excess shape {v_tf_excess.shape} does not match density shape {expected_shape}"
+        )
     if not np.isfinite(ts):
         raise CandidateContractError(f"{label}: T_s is not finite")
-    if not (np.all(np.isfinite(vs)) and np.all(np.isfinite(vp))):
-        raise CandidateContractError(f"{label}: v_s or v_P contains NaN/Inf")
-    return ts, vs, vp
+    if not (
+        np.all(np.isfinite(vs))
+        and np.all(np.isfinite(vp))
+        and np.all(np.isfinite(v_tf_excess))
+    ):
+        raise CandidateContractError(
+            f"{label}: v_s, v_P, or v_TF_excess contains NaN/Inf"
+        )
+    return ts, vs, vp, v_tf_excess
 
 
 def call_1d_radial(module: ModuleType, r: np.ndarray, rho: np.ndarray):
@@ -445,6 +554,7 @@ def sha256_text(text: str) -> str:
 __all__ = [
     "ALLOWED_LOCALITIES",
     "CandidateContractError",
+    "POTENTIAL_SLOTS",
     "REQUIRED_METADATA_KEYS",
     "SCHEMA_VERSION",
     "TF_C3",
@@ -456,4 +566,6 @@ __all__ = [
     "load_and_validate",
     "tf_potential",
     "validate_candidate_module",
+    "vw_potential_3d",
+    "vw_potential_radial",
 ]

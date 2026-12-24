@@ -28,6 +28,7 @@ METADATA = {
     "empirical_parameters": [],
     "locality": "nonlocal",
     "claims_vP_nonnegative": False,
+    "claims_vTF_excess_nonnegative": False,
     "description": "Round-2 NTF form T_vW + a(N) T_TF with global particle-number gating",
 }
 
@@ -92,8 +93,9 @@ def eval_1d_radial(r, rho):
     t_s = t_vw + a * t_tf
     v_tf = TF_V * rho_pos ** (2.0 / 3.0)
     v_s = v_vw + a * v_tf + ap * t_tf
-    v_p = v_s - v_tf
-    return float(t_s), np.asarray(v_s, float), np.asarray(v_p, float)
+    v_p = v_s - v_vw
+    v_tf_excess = v_s - v_tf
+    return float(t_s), np.asarray(v_s, float), np.asarray(v_p, float), np.asarray(v_tf_excess, float)
 
 
 def _axis_derivative_fft(values: np.ndarray, spacing: tuple[float, float, float]):
@@ -181,5 +183,6 @@ def eval_3d_grid(rho, grid: dict[str, Any]):
     t_s = t_vw + a * t_tf
     v_tf = TF_V * rho_pos ** (2.0 / 3.0)
     v_s = v_vw + a * v_tf + ap * t_tf
-    v_p = v_s - v_tf
-    return float(t_s), v_s, v_p
+    v_p = v_s - v_vw
+    v_tf_excess = v_s - v_tf
+    return float(t_s), v_s, v_p, v_tf_excess

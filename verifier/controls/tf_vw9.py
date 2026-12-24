@@ -22,6 +22,7 @@ METADATA = {
     "empirical_parameters": [],
     "locality": "semilocal",
     "claims_vP_nonnegative": False,
+    "claims_vTF_excess_nonnegative": False,
     "is_baseline_control": True,
     "description": "3D Thomas-Fermi plus one-ninth von Weizsacker (GEA2 baseline)",
 }
@@ -72,9 +73,10 @@ def eval_1d_radial(r, rho):
     t_s = t_tf + t_vw / 9.0
 
     v_tf = TF_V * rho_pos ** (2.0 / 3.0)
-    v_p = v_vw / 9.0
-    v_s = v_tf + v_p
-    return float(t_s), vs_array(v_s), vs_array(v_p)
+    v_tf_excess = v_vw / 9.0
+    v_s = v_tf + v_tf_excess
+    v_p = v_s - v_vw
+    return float(t_s), vs_array(v_s), vs_array(v_p), vs_array(v_tf_excess)
 
 
 def vs_array(a: np.ndarray) -> np.ndarray:
@@ -174,6 +176,7 @@ def eval_3d_grid(rho, grid: dict[str, Any]):
     t_vw = 0.125 * float(np.sum(np.where(active, q / safe, 0.0))) * dV
     t_s = t_tf + t_vw / 9.0
     v_tf = TF_V * rho_pos ** (2.0 / 3.0)
-    v_p = v_vw / 9.0
-    v_s = v_tf + v_p
-    return float(t_s), v_s, v_p
+    v_tf_excess = v_vw / 9.0
+    v_s = v_tf + v_tf_excess
+    v_p = v_s - v_vw
+    return float(t_s), v_s, v_p, v_tf_excess

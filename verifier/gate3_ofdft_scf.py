@@ -19,7 +19,7 @@ from typing import Any
 
 import numpy as np
 
-from schema import load_and_validate
+from schema import call_3d_grid, load_and_validate
 
 MAX_OPTIMIZER_ITERATIONS = 200
 
@@ -93,7 +93,7 @@ def run_cell(module, metadata: dict[str, Any], cell_name: str) -> dict[str, Any]
                 "periodic": True,
                 "volume_element": dV,
             }
-            t_s, v_s, v_p = module.eval_3d_grid(arr.copy(), grid_dict)
+            t_s, v_s, v_p, v_tf_excess = call_3d_grid(module, arr, grid_dict)
             # Always supply energy so TotalFunctional can sum terms even when
             # DFTpy asks for a potential-only evaluation.
             out = FunctionalOutput(name=self.name, energy=float(t_s))

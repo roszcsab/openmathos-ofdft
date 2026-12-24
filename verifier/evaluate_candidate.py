@@ -35,9 +35,8 @@ for _p in (str(VERIFIER_DIR), str(REPO_ROOT)):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-from verifier.schema import check_operator_imports  # noqa: E402
+from verifier.schema import SCHEMA_VERSION, check_operator_imports  # noqa: E402
 RUNS_ROOT = REPO_ROOT / "runs"
-SCHEMA_VERSION = "1.0"
 
 GATE_SPECS = {
     "gate0": {"script": "gate0_exact_laws.py", "timeout_s": 15, "ram_gb": 2},
@@ -443,6 +442,7 @@ def _print_summary(report: dict[str, Any], report_rel: str) -> None:
                 f"abs_err={entry.get('T_abs_error'):.6g} "
                 f"rel_err={entry.get('T_relative_error'):.6g} "
                 f"min_vP={entry.get('min_vP')} "
+                f"min_vTF_excess={entry.get('min_vTF_excess')} "
                 f"finite_check={entry.get('finite_check')} "
                 f"passes_T_gate={entry.get('passes_T_gate')} "
                 f"baseline_control={entry.get('baseline_control')}"
