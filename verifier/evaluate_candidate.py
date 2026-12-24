@@ -37,6 +37,7 @@ for _p in (str(VERIFIER_DIR), str(REPO_ROOT)):
 
 from verifier.schema import SCHEMA_VERSION, check_operator_imports  # noqa: E402
 RUNS_ROOT = REPO_ROOT / "runs"
+VERIFIER_VERSION = "2.1"
 
 GATE_SPECS = {
     "gate0": {"script": "gate0_exact_laws.py", "timeout_s": 15, "ram_gb": 2},
@@ -383,6 +384,12 @@ def _gate_passed(gate_name: str, payload: dict[str, Any]) -> bool:
     return False
 
 
+def _fmt_num(val: Any, spec: str = ".6g") -> str:
+    if isinstance(val, (int, float)) and not isinstance(val, bool):
+        return format(val, spec)
+    return str(val)
+
+
 def _print_summary(report: dict[str, Any], report_rel: str) -> None:
     print("KEDF VERIFIER")
     print(f"candidate: {report['candidate']['path']}")
@@ -411,20 +418,46 @@ def _print_summary(report: dict[str, Any], report_rel: str) -> None:
             reason = payload.get("reason")
             suffix = f" ({reason})" if reason and status != "PASS" else ""
             print(f"{name}: {status}{suffix}")
+    gate0 = report["gates"].get("gate0", {})
+    if isinstance(gate0.get("checks"), list):
+        for chk in gate0["checks"]:
+            if isinstance(chk, dict) and chk.get("name") == "ueg_lindhard_response" and chk.get("status") != "NOT_RUN":
+                print(
+                    f"  gate0 lindhard: {chk.get('status')} "
+                    f"rel_L2={_fmt_num(chk.get('lindhard_rel_L2_error'))} "
+                    f"low_q={_fmt_num(chk.get('lindhard_low_q_rel_error'))} "
+                    f"crossover={_fmt_num(chk.get('lindhard_crossover_rel_error'))} "
+                    f"high_q={_fmt_num(chk.get('lindhard_high_q_rel_error'))} "
+                    f"min_Ks_over_TF={_fmt_num(chk.get('min_Ks_over_TF'))}"
+                )
     gate1 = report["gates"].get("gate1", {})
-    if gate1.get("status") == "PASS" and isinstance(gate1.get("train"), dict):
+    if isinstance(gate1.get("train"), dict):
         for symbol, entry in gate1["train"].get("systems", {}).items():
             static = entry.get("static_reference", {})
             if static:
                 print(
                     f"  gate1 train {symbol}: {entry.get('status')} "
-                    f"T_static={static.get('T_s_static'):.12g} "
-                    f"T_ref={static.get('T_ref'):.12g} "
-                    f"abs_err={static.get('abs_T_error'):.6g} "
-                    f"rel_err={static.get('relative_T_error'):.6g} "
-                    f"euler_rel_L2={static.get('euler_potential_relative_L2'):.6g} "
-                    f"density_L2={static.get('scf_density_L2_error'):.6g}"
+                    f"T_static={_fmt_num(static.get('T_s_static'), '.12g')} "
+                    f"T_ref={_fmt_num(static.get('T_ref'), '.12g')} "
+                    f"abs_err={_fmt_num(static.get('abs_T_error'))} "
+                    f"rel_err={_fmt_num(static.get('relative_T_error'))} "
+                    f"T_P={_fmt_num(static.get('T_P'))} "
+                    f"vP_TV={_fmt_num(static.get('vP_total_variation'))} "
+                    f"euler_rel_L2={_fmt_num(static.get('euler_potential_relative_L2'))} "
+                    f"density_L2={_fmt_num(static.get('scf_density_L2_error'))}"
                 )
+        vw1 = gate1.get("vw_lower_bound", {})
+        train_mean_norm = gate1["train"].get("mean_normalized_scf_density_error")
+        if vw1:
+            norm_part = (
+                f" mean_norm_train_density={_fmt_num(train_mean_norm)}"
+                if train_mean_norm is not None
+                else ""
+            )
+            print(
+                f"  gate1 checks: min_T_P_over_systems={_fmt_num(vw1.get('min_T_P_over_systems'))} "
+                f"vw_violated={vw1.get('violated')}{norm_part}"
+            )
         blind = gate1.get("blind", {})
         print(
             f"  gate1 blind: aggregate={blind.get('aggregate_status')} "
@@ -437,15 +470,23 @@ def _print_summary(report: dict[str, Any], report_rel: str) -> None:
         for system, entry in gate2["train"].get("systems", {}).items():
             print(
                 f"  gate2 train {system}: {entry.get('status')} "
-                f"T={entry.get('T_candidate'):.12g} "
-                f"T_ref={entry.get('T_ref'):.12g} "
-                f"abs_err={entry.get('T_abs_error'):.6g} "
-                f"rel_err={entry.get('T_relative_error'):.6g} "
+                f"T={_fmt_num(entry.get('T_candidate'), '.12g')} "
+                f"T_ref={_fmt_num(entry.get('T_ref'), '.12g')} "
+                f"abs_err={_fmt_num(entry.get('T_abs_error'))} "
+                f"rel_err={_fmt_num(entry.get('T_relative_error'))} "
+                f"T_P={_fmt_num(entry.get('T_P'))} "
+                f"vP_grad_L2={_fmt_num(entry.get('vP_grad_L2'))} "
                 f"min_vP={entry.get('min_vP')} "
                 f"min_vTF_excess={entry.get('min_vTF_excess')} "
                 f"finite_check={entry.get('finite_check')} "
                 f"passes_T_gate={entry.get('passes_T_gate')} "
                 f"baseline_control={entry.get('baseline_control')}"
+            )
+        vw2 = gate2.get("vw_lower_bound", {})
+        if vw2:
+            print(
+                f"  gate2 checks: min_T_P_over_systems={_fmt_num(vw2.get('min_T_P_over_systems'))} "
+                f"vw_violated={vw2.get('violated')}"
             )
         blind = gate2.get("blind", {})
         print(
@@ -496,6 +537,7 @@ def main() -> int:
         candidate_display = str(args.candidate)
 
     report: dict[str, Any] = {
+        "verifier_version": VERIFIER_VERSION,
         "schema_version": SCHEMA_VERSION,
         "round": round_id,
         "candidate": {

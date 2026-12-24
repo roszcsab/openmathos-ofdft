@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gate 0: exact laws, symbolic identity, and adversarial v_P positivity.
+"""Gate 0: exact laws, symbolic identity, Lindhard response, and v_P positivity.
 
 All checks are binary blockers.  The checks run in the numbered order required
 by the protocol:
@@ -10,7 +10,9 @@ by the protocol:
      schema v_TF_excess = v_s - v_TF on 3D periodic and 1D radial grids)
   5. exact 3D Thomas-Fermi / uniform electron gas limit (v_s = v_TF,
      physical v_P = v_TF, schema v_TF_excess = 0)
-  6. adversarial positivity scan (physical v_P = v_s - v_vW and schema
+  6. UEG Lindhard static linear-response stability and accuracy diagnostics
+     across eta = q/(2 k_F) in [0.1, 3.0]
+  7. adversarial positivity scan (physical v_P = v_s - v_vW and schema
      v_TF_excess = v_s - v_TF reported and enforced separately)
 """
 from __future__ import annotations
@@ -438,6 +440,126 @@ def check_ueg_tf(module) -> dict[str, Any]:
     }
 
 
+LINDHARD_RHO0 = 1.0
+LINDHARD_EPS = 1.0e-4
+LINDHARD_GRID_N = 12
+LINDHARD_ETAS = (0.1, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 2.5, 3.0)
+
+
+def _lindhard_F(eta: float) -> float:
+    """Exact 3D spin-unpolarized Lindhard function F_Lind(eta)."""
+    if eta < 1.0e-8:
+        return 1.0 - (eta * eta) / 3.0 - (eta**4) / 15.0
+    if abs(eta - 1.0) < 1.0e-12:
+        return 0.5
+    return 0.5 + ((1.0 - eta * eta) / (4.0 * eta)) * math.log(
+        abs((1.0 + eta) / (1.0 - eta))
+    )
+
+
+def check_ueg_lindhard_response(module) -> dict[str, Any]:
+    """Static UEG linear-response kernel K_s(q) vs exact 3D Lindhard response.
+
+    Extracts K_s^cand(q) at 10 wavevectors spanning eta = q/(2 k_F) in [0.1, 3.0]
+    on a periodic cubic box at rho0 = 1.0 via centered potential perturbation:
+        K_s^cand(q) = (1 / (eps V)) integral (v_s[rho0 + eps cos(q.r)]
+                                            - v_s[rho0 - eps cos(q.r)]) cos(q.r) d^3r.
+    Hard stability blocker: FAIL if min_eta K_s^cand(eta) <= 0 (or non-finite).
+    """
+    rho0 = LINDHARD_RHO0
+    eps = LINDHARD_EPS
+    n = LINDHARD_GRID_N
+    k_f = (3.0 * math.pi**2 * rho0) ** (1.0 / 3.0)
+    ks_tf = (math.pi**2) / k_f
+
+    etas_list: list[float] = []
+    ks_cand_list: list[float] = []
+    ks_exact_list: list[float] = []
+    wavevectors: list[dict[str, Any]] = []
+
+    for eta in LINDHARD_ETAS:
+        q = 2.0 * k_f * eta
+        L = 2.0 * math.pi / q
+        grid = _grid((n, n, n), (L, L, L), periodic=True)
+        h = grid["spacing"][0]
+        V = L * L * L
+        x = np.arange(n, dtype=float) * h
+        cos_qr = np.broadcast_to(np.cos(q * x)[:, None, None], (n, n, n))
+        _, vs_plus, _, _ = call_3d_grid(module, rho0 + eps * cos_qr, grid)
+        _, vs_minus, _, _ = call_3d_grid(module, rho0 - eps * cos_qr, grid)
+        ks_cand = (
+            float(np.sum((vs_plus - vs_minus) * cos_qr) * grid["volume_element"])
+            / (eps * V)
+        )
+        f_lind = _lindhard_F(eta)
+        ks_exact = ks_tf / f_lind
+        rel_err = abs(ks_cand - ks_exact) / max(abs(ks_exact), 1.0e-30)
+
+        etas_list.append(float(eta))
+        ks_cand_list.append(ks_cand)
+        ks_exact_list.append(ks_exact)
+        wavevectors.append(
+            {
+                "eta": float(eta),
+                "q_Bohr_inv": float(q),
+                "box_L_Bohr": float(L),
+                "F_Lind": float(f_lind),
+                "Ks_cand": float(ks_cand),
+                "Ks_exact": float(ks_exact),
+                "Ks_cand_over_TF": float(ks_cand / ks_tf),
+                "Ks_exact_over_TF": float(ks_exact / ks_tf),
+                "relative_error": float(rel_err),
+            }
+        )
+
+    etas_arr = np.asarray(etas_list, dtype=float)
+    cand_arr = np.asarray(ks_cand_list, dtype=float)
+    exact_arr = np.asarray(ks_exact_list, dtype=float)
+    all_finite = bool(np.all(np.isfinite(cand_arr)))
+    min_ks = float(np.min(cand_arr)) if all_finite else float("nan")
+    min_ks_over_tf = float(min_ks / ks_tf) if all_finite else float("nan")
+
+    def _regime_rel_l2(mask: np.ndarray) -> float | None:
+        if not all_finite or not np.any(mask):
+            return None
+        diff_norm = float(np.linalg.norm(cand_arr[mask] - exact_arr[mask]))
+        ref_norm = float(np.linalg.norm(exact_arr[mask]))
+        return diff_norm / max(ref_norm, 1.0e-30)
+
+    rel_l2_all = _regime_rel_l2(np.ones(etas_arr.size, dtype=bool))
+    rel_l2_low = _regime_rel_l2(etas_arr <= 0.5)
+    rel_l2_cross = _regime_rel_l2((etas_arr >= 0.5) & (etas_arr <= 1.5))
+    rel_l2_high = _regime_rel_l2(etas_arr > 1.5)
+
+    stable = bool(all_finite and min_ks > 0.0)
+    if stable:
+        reason = None
+    elif not all_finite:
+        reason = "ueg_lindhard_nonfinite"
+    else:
+        reason = "ueg_lindhard_linearly_unstable"
+
+    return {
+        "status": "PASS" if stable else "FAIL",
+        "reason": reason,
+        "rho0": rho0,
+        "k_F": float(k_f),
+        "Ks_TF": float(ks_tf),
+        "epsilon": eps,
+        "grid_shape": [n, n, n],
+        "n_wavevectors": len(LINDHARD_ETAS),
+        "eta_range": [float(LINDHARD_ETAS[0]), float(LINDHARD_ETAS[-1])],
+        "linearly_stable": stable,
+        "min_Ks_cand": min_ks if all_finite else None,
+        "min_Ks_over_TF": min_ks_over_tf if all_finite else None,
+        "lindhard_rel_L2_error": rel_l2_all,
+        "lindhard_low_q_rel_error": rel_l2_low,
+        "lindhard_crossover_rel_error": rel_l2_cross,
+        "lindhard_high_q_rel_error": rel_l2_high,
+        "wavevectors": wavevectors,
+    }
+
+
 def _adversarial_eval(module, rho, grid, interior_margin=3):
     _, _, vp, v_tf_excess = call_3d_grid(module, rho, grid)
     # Exclude the outermost stencil layers from the reported sampled minima.
@@ -648,6 +770,7 @@ def main() -> int:
             ("functional_derivative", lambda: check_functional_derivative(module)),
             ("potential_decomposition", lambda: check_potential_decomposition(module)),
             ("ueg_thomas_fermi_limit", lambda: check_ueg_tf(module)),
+            ("ueg_lindhard_response", lambda: check_ueg_lindhard_response(module)),
             (
                 "adversarial_positivity",
                 lambda: check_adversarial_positivity(module, info["metadata"]),

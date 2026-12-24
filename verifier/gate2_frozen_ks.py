@@ -25,7 +25,10 @@ from typing import Any
 
 import numpy as np
 
+from operators import grid3d_grad, grid3d_integrate
 from schema import TF_C3, call_3d_grid, load_and_validate
+
+TOL_VW_LOWER_BOUND = 1.0e-10
 
 
 def _json_default(obj):
@@ -61,6 +64,19 @@ def _eval_tf_grid(rho: np.ndarray, dV: float) -> float:
     return float(TF_C3 * float(np.sum(rho_pos ** (5.0 / 3.0))) * dV)
 
 
+def _eval_vw_grid(rho: np.ndarray, grid: dict[str, Any]) -> float:
+    psi = np.sqrt(np.maximum(np.asarray(rho, dtype=float), 0.0))
+    gx, gy, gz = grid3d_grad(psi, grid)
+    return float(grid3d_integrate(0.5 * (gx * gx + gy * gy + gz * gz), grid))
+
+
+def _vp_grad_l2(v_p: np.ndarray, grid: dict[str, Any]) -> float:
+    gvx, gvy, gvz = grid3d_grad(np.asarray(v_p, dtype=float), grid)
+    return math.sqrt(
+        max(float(grid3d_integrate(gvx * gvx + gvy * gvy + gvz * gvz, grid)), 0.0)
+    )
+
+
 def _evaluate_reference(
     module,
     vw9_module,
@@ -78,6 +94,7 @@ def _evaluate_reference(
     }
     t_c, v_c, vp_c, v_excess_c = call_3d_grid(module, rho, grid)
     t_tf = _eval_tf_grid(rho, dV)
+    t_vw = _eval_vw_grid(rho, grid)
     t_vw9, v_vw9, vp_vw9, v_excess_vw9 = call_3d_grid(vw9_module, rho, grid)
     t_ref = float(ref["T_ref"])
 
@@ -87,6 +104,7 @@ def _evaluate_reference(
     finite_check = bool(
         math.isfinite(t_c)
         and math.isfinite(t_tf)
+        and math.isfinite(t_vw)
         and math.isfinite(t_vw9)
         and math.isfinite(t_ref)
         and np.all(np.isfinite(v_c))
@@ -100,31 +118,49 @@ def _evaluate_reference(
     max_vp = float(np.max(vp_c)) if finite_check else None
     min_v_excess = float(np.min(v_excess_c)) if finite_check else None
     max_v_excess = float(np.max(v_excess_c)) if finite_check else None
+    vp_grad_l2 = _vp_grad_l2(vp_c, grid) if finite_check else None
+    t_p = float(t_c - t_vw) if finite_check else float("-inf")
+    satisfies_vw_lower_bound = bool(finite_check and t_p >= -TOL_VW_LOWER_BOUND)
     t_rel = rel(t_c, t_ref)
     tf_t_rel = rel(t_tf, t_ref)
     vw9_t_rel = rel(t_vw9, t_ref)
     beats_baseline = bool(t_rel < vw9_t_rel)
     passes_t_gate = bool(is_baseline_control or beats_baseline)
-    passed = bool(finite_check and passes_t_gate)
+    passes_vw_gate = bool(is_baseline_control or satisfies_vw_lower_bound)
+    passed = bool(finite_check and passes_t_gate and passes_vw_gate)
+
+    if passed:
+        reason = None
+    elif not finite_check:
+        reason = "vP_or_candidate_not_finite"
+    elif not passes_vw_gate:
+        reason = "vw_lower_bound_violated"
+    else:
+        reason = "does_not_beat_tf_vw9_baseline"
 
     return {
         "T_candidate": float(t_c),
         "T_ref": t_ref,
+        "T_vW": float(t_vw),
+        "T_P": t_p if finite_check else None,
+        "satisfies_vw_lower_bound": satisfies_vw_lower_bound,
         "T_abs_error": float(abs(t_c - t_ref)),
         "T_relative_error": float(t_rel),
         "min_vP": min_vp,
         "max_vP": max_vp,
+        "vP_grad_L2": vp_grad_l2,
         "min_vTF_excess": min_v_excess,
         "max_vTF_excess": max_v_excess,
         "finite_check": finite_check,
         "vP_diagnostic_policy": (
-            "finite/regular diagnostics only (v_P = v_s - v_vW physical Pauli; "
-            "v_TF_excess = v_s - v_TF schema); no local Euler residual"
+            "finite/regular and smoothness diagnostics (v_P = v_s - v_vW physical "
+            "Pauli with vP_grad_L2; v_TF_excess = v_s - v_TF schema); no local Euler residual"
         ),
         "beats_tf_vw9_baseline": (
             None if is_baseline_control else beats_baseline
         ),
         "passes_T_gate": passes_t_gate,
+        "passes_vw_lower_bound": passes_vw_gate,
         "baseline_control": bool(is_baseline_control),
         "baselines": {
             "TF": {
@@ -139,15 +175,7 @@ def _evaluate_reference(
             },
         },
         "status": "PASS" if passed else "FAIL",
-        "reason": (
-            None
-            if passed
-            else (
-                "vP_or_candidate_not_finite"
-                if not finite_check
-                else "does_not_beat_tf_vw9_baseline"
-            )
-        ),
+        "reason": reason,
     }
 
 
@@ -167,9 +195,10 @@ def main() -> int:
         "scoring": {
             "primary": "static T_s relative error vs frozen reference",
             "baseline_to_beat": "TF+(1/9)vW (verifier/controls/tf_vw9.py)",
+            "vw_lower_bound": "T_P = T_s - T_vW >= -1e-10 on all reference densities (exempt for baseline_control)",
             "vP": (
-                "finite/regular diagnostics only: physical v_P = v_s - v_vW "
-                "(min_vP, max_vP) and schema v_TF_excess = v_s - v_TF "
+                "finite/regular and smoothness diagnostics: physical v_P = v_s - v_vW "
+                "(min_vP, max_vP, vP_grad_L2) and schema v_TF_excess = v_s - v_TF "
                 "(min_vTF_excess, max_vTF_excess)"
             ),
         },
@@ -199,39 +228,73 @@ def main() -> int:
         vw9_module, _ = load_and_validate(baseline_path)
         train_out = {}
         train_ok = True
+        all_tps: list[float] = []
+        train_vw_violations: list[str] = []
         for ref in train_refs:
             key = str(ref["system"])
             metrics = _evaluate_reference(module, vw9_module, ref, is_baseline)
             train_out[key] = metrics
             train_ok = train_ok and metrics["status"] == "PASS"
+            if metrics.get("T_P") is not None:
+                all_tps.append(float(metrics["T_P"]))
+            if not metrics.get("satisfies_vw_lower_bound", False):
+                train_vw_violations.append(key)
         payload["train"] = {
             "status": "PASS" if train_ok else "FAIL",
             "systems": train_out,
         }
 
-        # Blind split: aggregate only.  Never store per-system residuals or
-        # pointwise values in the report.
+        # Blind split: aggregate only.  Never store per-system residuals,
+        # blind system names, or pointwise values in the report.
         blind_ok = True
+        blind_vw_ok = True
         blind_summary_rel = 0.0
         for ref in blind_refs:
             metrics = _evaluate_reference(module, vw9_module, ref, is_baseline)
             blind_ok = blind_ok and metrics["status"] == "PASS"
+            blind_vw_ok = blind_vw_ok and bool(metrics.get("satisfies_vw_lower_bound", False))
+            if metrics.get("T_P") is not None:
+                all_tps.append(float(metrics["T_P"]))
             blind_summary_rel = max(blind_summary_rel, float(metrics["T_relative_error"]))
         if blind_refs:
             payload["blind"] = {
                 "aggregate_status": "PASS" if blind_ok else "FAIL",
                 "systems_evaluated": len(blind_refs),
                 "summary_relative_error": float(blind_summary_rel),
+                "satisfies_vw_lower_bound": bool(blind_vw_ok),
             }
         else:
             payload["blind"] = {
                 "aggregate_status": "SKIPPED_NO_REF_DATA",
                 "systems_evaluated": 0,
                 "summary_relative_error": None,
+                "satisfies_vw_lower_bound": None,
             }
-        overall_ok = train_ok if train_refs else blind_ok
+        min_tp_all = float(min(all_tps)) if all_tps else None
+        all_vw_ok = bool((not train_vw_violations) and blind_vw_ok)
+        payload["min_T_P_over_systems"] = min_tp_all
+        payload["vw_lower_bound"] = {
+            "tolerance": TOL_VW_LOWER_BOUND,
+            "min_T_P_over_systems": min_tp_all,
+            "all_systems_satisfy": all_vw_ok,
+            "violated": not all_vw_ok,
+            "n_systems_checked": len(all_tps),
+            "train_violations": train_vw_violations,
+            "blind_violated": not blind_vw_ok,
+            "baseline_control_exempt": is_baseline,
+        }
+        overall_ok = (
+            bool(train_ok and (is_baseline or blind_vw_ok))
+            if train_refs
+            else blind_ok
+        )
         payload["status"] = "PASS" if overall_ok else "FAIL"
-        payload["reason"] = None if overall_ok else "static_reference_evaluation_failed"
+        if overall_ok:
+            payload["reason"] = None
+        elif (not is_baseline) and (not all_vw_ok):
+            payload["reason"] = "vw_lower_bound_violated"
+        else:
+            payload["reason"] = "static_reference_evaluation_failed"
     except Exception as exc:
         payload["status"] = "FAIL"
         payload["reason"] = f"gate2_exception:{type(exc).__name__}"

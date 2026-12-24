@@ -23,6 +23,7 @@ from typing import Any
 import numpy as np
 from scipy.optimize import minimize
 
+from operators import radial_grad, radial_integrate
 from schema import call_1d_radial, load_and_validate
 
 TRAIN_SYSTEMS = (
@@ -44,6 +45,9 @@ GTOL = 1.0e-8
 MAX_ENERGY_INCREASE_TOL = 1.0e-8
 NORM_TOL = 1.0e-8
 GRADIENT_SCALED_TOL = 0.15
+STATIC_T_REL_ERROR_CEILING = 0.03
+TOL_VW_LOWER_BOUND = 1.0e-10
+VP_TV_INTERIOR_MARGIN = 8
 
 TF_C3 = (3.0 / 10.0) * (3.0 * math.pi**2) ** (2.0 / 3.0)
 CX = (3.0 / math.pi) ** (1.0 / 3.0)
@@ -99,6 +103,25 @@ def _radial_weights(r: np.ndarray) -> np.ndarray:
     w[-1] = 0.5 * (r[-1] - r[-2])
     w[1:-1] = 0.5 * (r[2:] - r[:-2])
     return 4.0 * math.pi * r * r * w
+
+
+def _eval_vw_radial(r: np.ndarray, rho: np.ndarray) -> float:
+    """Standardized radial von Weizsacker energy using verifier.operators."""
+    psi = np.sqrt(np.maximum(np.asarray(rho, dtype=float), 0.0))
+    g_psi = radial_grad(psi, r)
+    return float(radial_integrate(0.5 * g_psi * g_psi, r))
+
+
+def _vp_total_variation(v_p: np.ndarray) -> float:
+    """Radial total variation sum_i |v_P[i+1] - v_P[i]| on the interior grid."""
+    arr = np.asarray(v_p, dtype=float)
+    if arr.size > 2 * VP_TV_INTERIOR_MARGIN + 1:
+        interior = arr[VP_TV_INTERIOR_MARGIN:-VP_TV_INTERIOR_MARGIN]
+    else:
+        interior = arr
+    if interior.size < 2:
+        return 0.0
+    return float(np.sum(np.abs(np.diff(interior))))
 
 
 def _make_environment(r: np.ndarray, Z: float, N: float):
@@ -209,6 +232,9 @@ def solve_atom(module, Z: float, N: float) -> dict[str, Any]:
     euler_l2 = float(np.sqrt(np.sum(W * residual * residual))) if finite else float("inf")
     euler_weighted_l2 = weighted_residual
     euler_max_active = float(np.max(np.abs(residual[active]))) if np.any(active) else 0.0
+    t_vw_scf = _eval_vw_radial(r, rho) if finite else float("nan")
+    t_p_scf = float(out["T_s"] - t_vw_scf) if finite else float("-inf")
+    vp_tv_scf = _vp_total_variation(out["v_P"]) if finite else float("nan")
     return {
         "r": r,
         "W": W,
@@ -223,6 +249,9 @@ def solve_atom(module, Z: float, N: float) -> dict[str, Any]:
             "optimizer_success": bool(result.success),
             "optimizer_message": str(result.message),
             "T_s": float(out["T_s"]),
+            "T_vW": t_vw_scf if finite else None,
+            "T_P": t_p_scf if finite else None,
+            "satisfies_vw_lower_bound": bool(finite and t_p_scf >= -TOL_VW_LOWER_BOUND),
             "E_total": float(out["E_total"]),
             "E_ext": float(out["E_ext"]),
             "E_H": float(out["E_H"]),
@@ -233,6 +262,7 @@ def solve_atom(module, Z: float, N: float) -> dict[str, Any]:
             "max_density_radius": float(r[np.argmax(rho)]),
             "min_vP": float(np.min(out["v_P"])),
             "max_vP": float(np.max(out["v_P"])),
+            "vP_total_variation": vp_tv_scf if finite else None,
             "min_vTF_excess": float(np.min(out["v_TF_excess"])),
             "max_vTF_excess": float(np.max(out["v_TF_excess"])),
             "max_energy_increase": max_energy_increase,
@@ -279,15 +309,21 @@ def _radial_static_metrics(module, ref: dict[str, Any]) -> dict[str, Any]:
     rho = ref["rho_radial"]
     W = _radial_weights(r)
     t_s, v_s, v_p, v_tf_excess = call_1d_radial(module, r, rho)
+    t_vw = _eval_vw_radial(r, rho)
+    t_p = float(t_s - t_vw)
     out = {
         "T_s_static": float(t_s),
         "T_ref": float(ref["T_ref"]),
+        "T_vW": float(t_vw),
+        "T_P": t_p,
+        "satisfies_vw_lower_bound": bool(t_p >= -TOL_VW_LOWER_BOUND),
         "abs_T_error": float(abs(t_s - ref["T_ref"])),
         "relative_T_error": float(
             abs(t_s - ref["T_ref"]) / max(abs(ref["T_ref"]), 1.0e-30)
         ),
         "min_vP": float(np.min(v_p)),
         "max_vP": float(np.max(v_p)),
+        "vP_total_variation": _vp_total_variation(v_p),
         "min_vTF_excess": float(np.min(v_tf_excess)),
         "max_vTF_excess": float(np.max(v_tf_excess)),
     }
@@ -315,6 +351,7 @@ def _compare_to_baseline(candidate_result: dict[str, Any], baseline_result: dict
         "beats_baseline_kinetic": bool(cand_t_err < base_t_err),
         "density_L2_error": float(cand_l2),
         "baseline_density_L2_error": float(base_l2),
+        "normalized_density_L2_ratio": float(cand_l2 / max(base_l2, 1.0e-30)),
         "beats_baseline_density": bool(cand_l2 < base_l2),
     }
 
@@ -371,11 +408,28 @@ def main() -> int:
             baseline_module, _ = load_and_validate(baseline_path)
 
         train_payload: dict[str, Any] = {}
-        train_ok = True
+        train_atoms_ok = True
+        train_converged_all = True
+        train_static_t_ok_all = True
+        train_vw_ok_all = True
+        train_norm_density_ratios: list[float] = []
+        train_ref_vw_violations: list[str] = []
+        train_scf_vw_violations: list[str] = []
+        train_vw_violations: list[str] = []
+        all_ref_tps: list[float] = []
+        all_scf_tps: list[float] = []
+
         for sym, Z, N in TRAIN_SYSTEMS:
             solved = solve_atom(module, Z, N)
             metrics = dict(solved["metrics"])
             entry: dict[str, Any] = {"scf": metrics}
+            train_converged_all = train_converged_all and bool(metrics["converged"])
+            if metrics.get("T_P") is not None:
+                all_scf_tps.append(float(metrics["T_P"]))
+            scf_vw_ok = bool(metrics.get("satisfies_vw_lower_bound", False))
+            if not scf_vw_ok:
+                train_scf_vw_violations.append(sym)
+
             if sym in train_refs:
                 ref = train_refs[sym]
                 static = _radial_static_metrics(module, ref)
@@ -384,46 +438,90 @@ def main() -> int:
                 entry["static_reference"]["scf_density_L2_error"] = _density_l2(
                     ref["r"], cand_rho_ref, ref["rho_radial"]
                 )
+                all_ref_tps.append(float(static["T_P"]))
+                ref_vw_ok = bool(static["satisfies_vw_lower_bound"])
+                if not ref_vw_ok:
+                    train_ref_vw_violations.append(sym)
+                atom_vw_ok = bool(ref_vw_ok and scf_vw_ok)
+                if not atom_vw_ok:
+                    train_vw_violations.append(sym)
+                train_vw_ok_all = train_vw_ok_all and atom_vw_ok
+                atom_t_ok = bool(static["relative_T_error"] < STATIC_T_REL_ERROR_CEILING)
+                train_static_t_ok_all = train_static_t_ok_all and atom_t_ok
+
                 if baseline_module is not None:
                     base_solved = solve_atom(baseline_module, Z, N)
-                    entry["baseline_comparison"] = _compare_to_baseline(
-                        solved, base_solved, ref
+                    comp = _compare_to_baseline(solved, base_solved, ref)
+                    entry["baseline_comparison"] = comp
+                    train_norm_density_ratios.append(
+                        float(comp["normalized_density_L2_ratio"])
                     )
-                atom_ok = bool(metrics["converged"] and static["relative_T_error"] < 0.25)
-                if baseline_module is not None:
-                    comp = entry["baseline_comparison"]
-                    atom_ok = atom_ok and comp["beats_baseline_kinetic"] and comp["beats_baseline_density"]
+                if is_baseline:
+                    atom_ok = bool(metrics["converged"])
+                else:
+                    atom_ok = bool(metrics["converged"] and atom_t_ok and atom_vw_ok)
             else:
                 # No frozen reference: perform a static evaluation on the
                 # converged density so Gate 1 still reports full train data.
                 t_s, v_s, v_p, v_tf_excess = call_1d_radial(
                     module, solved["r"], solved["rho"]
                 )
+                t_vw_self = _eval_vw_radial(solved["r"], solved["rho"])
+                t_p_self = float(t_s - t_vw_self)
                 entry["static_self"] = {
                     "mode": "SCF_DENSITY_SELF",
                     "reason": "SKIPPED_NO_REF_DATA",
                     "T_s": float(t_s),
+                    "T_vW": float(t_vw_self),
+                    "T_P": t_p_self,
+                    "satisfies_vw_lower_bound": bool(t_p_self >= -TOL_VW_LOWER_BOUND),
                     "min_vP": float(np.min(v_p)),
                     "max_vP": float(np.max(v_p)),
+                    "vP_total_variation": _vp_total_variation(v_p),
                     "min_vTF_excess": float(np.min(v_tf_excess)),
                     "max_vTF_excess": float(np.max(v_tf_excess)),
                 }
-                atom_ok = bool(metrics["converged"])
+                if not scf_vw_ok:
+                    train_vw_violations.append(sym)
+                train_vw_ok_all = train_vw_ok_all and scf_vw_ok
+                atom_ok = bool(metrics["converged"] and (is_baseline or scf_vw_ok))
             entry["status"] = "PASS" if atom_ok else "FAIL"
             train_payload[sym] = entry
-            train_ok = train_ok and atom_ok
+            train_atoms_ok = train_atoms_ok and atom_ok
+
+        mean_norm_train_density = (
+            float(np.mean(train_norm_density_ratios))
+            if train_norm_density_ratios
+            else None
+        )
+        train_density_ok = (
+            True
+            if (is_baseline or mean_norm_train_density is None)
+            else bool(mean_norm_train_density < 1.0)
+        )
+        train_ok = bool(train_atoms_ok and train_density_ok)
 
         # Blind systems are evaluated internally, but only aggregate outcomes
-        # are placed in the report/logs.
-        blind_internal_ok = True
+        # are placed in the report/logs.  Never store per-atom blind metrics,
+        # blind atom names, or pointwise blind densities.
+        blind_converged_all = True
+        blind_vw_ok = True
         blind_t_rel_errors: list[float] = []
         blind_density_rel_l2: list[float] = []
+        base_blind_density_rel_l2: list[float] = []
         for sym, Z, N in BLIND_SYSTEMS:
             solved = solve_atom(module, Z, N)
-            blind_internal_ok = blind_internal_ok and bool(solved["metrics"]["converged"])
+            blind_converged_all = blind_converged_all and bool(solved["metrics"]["converged"])
+            if solved["metrics"].get("T_P") is not None:
+                all_scf_tps.append(float(solved["metrics"]["T_P"]))
+            blind_vw_ok = blind_vw_ok and bool(
+                solved["metrics"].get("satisfies_vw_lower_bound", False)
+            )
             if sym in blind_refs:
                 ref = blind_refs[sym]
                 static = _radial_static_metrics(module, ref)
+                all_ref_tps.append(float(static["T_P"]))
+                blind_vw_ok = blind_vw_ok and bool(static["satisfies_vw_lower_bound"])
                 cand_rho_ref = _log_interp_rho(solved["r"], solved["rho"], ref["r"])
                 blind_t_rel_errors.append(float(static["relative_T_error"]))
                 blind_density_rel_l2.append(
@@ -431,13 +529,47 @@ def main() -> int:
                 )
                 if baseline_module is not None:
                     base_solved = solve_atom(baseline_module, Z, N)
-                    comp = _compare_to_baseline(solved, base_solved, ref)
-                    blind_internal_ok = blind_internal_ok and bool(
-                        comp["beats_baseline_kinetic"]
-                        and comp["beats_baseline_density"]
+                    base_rho_ref = _log_interp_rho(
+                        base_solved["r"], base_solved["rho"], ref["r"]
+                    )
+                    base_blind_density_rel_l2.append(
+                        _density_relative_l2(ref["r"], base_rho_ref, ref["rho_radial"])
                     )
             # No per-atom metrics or densities are stored for blind systems.
 
+        blind_mean_t_rel = (
+            float(np.mean(blind_t_rel_errors)) if blind_t_rel_errors else None
+        )
+        blind_mean_density_rel_l2 = (
+            float(np.mean(blind_density_rel_l2)) if blind_density_rel_l2 else None
+        )
+        base_blind_mean_density_rel_l2 = (
+            float(np.mean(base_blind_density_rel_l2))
+            if base_blind_density_rel_l2
+            else None
+        )
+        blind_t_ok = (
+            True
+            if (is_baseline or blind_mean_t_rel is None)
+            else bool(blind_mean_t_rel < STATIC_T_REL_ERROR_CEILING)
+        )
+        blind_density_ok = (
+            True
+            if (
+                is_baseline
+                or blind_mean_density_rel_l2 is None
+                or base_blind_mean_density_rel_l2 is None
+            )
+            else bool(blind_mean_density_rel_l2 < base_blind_mean_density_rel_l2)
+        )
+        blind_vw_pass = True if is_baseline else bool(blind_vw_ok)
+        blind_internal_ok = bool(
+            blind_converged_all and blind_t_ok and blind_density_ok and blind_vw_pass
+        )
+
+        all_vw_ok = bool(train_vw_ok_all and blind_vw_ok)
+        min_tp_ref = float(min(all_ref_tps)) if all_ref_tps else None
+        min_tp_scf = float(min(all_scf_tps)) if all_scf_tps else None
         global_ok = bool(train_ok and blind_internal_ok)
         ref_status = "LOADED" if has_any_ref else "SKIPPED_NO_REF_DATA"
         payload["reference_comparison"] = {
@@ -445,21 +577,51 @@ def main() -> int:
             "train_radial_files": len(train_refs),
             "blind_radial_files": len(blind_refs),
             "frozen_format_required": "reference_data/<split>/radial_<symbol>.npz",
-            "improvement_criterion": "beat TF+(1/9)vW baseline in T_s and radial density L2 when references are present",
+            "improvement_criterion": (
+                "v2.1: (a) SCF converged on all train+blind atoms; "
+                "(b) static T_s rel error < 0.03 on each train atom and blind mean < 0.03; "
+                "(c) mean normalized train SCF density error < 1.0 vs tf_vw9 and blind "
+                "mean_scf_density_rel_L2 < tf_vw9 baseline; "
+                "(d) physical lower bound T_s >= T_vW (T_P >= -1e-10) on all evaluated atoms "
+                "(tf_vw9 exempt via baseline_control=true)"
+            ),
+        }
+        payload["min_T_P_over_systems"] = min_tp_ref
+        payload["vw_lower_bound"] = {
+            "tolerance": TOL_VW_LOWER_BOUND,
+            "min_T_P_over_systems": min_tp_ref,
+            "min_T_P_over_scf": min_tp_scf,
+            "all_systems_satisfy": all_vw_ok,
+            "violated": not all_vw_ok,
+            "n_reference_systems_checked": len(all_ref_tps),
+            "train_ref_violations": train_ref_vw_violations,
+            "train_scf_violations": train_scf_vw_violations,
+            "train_violations": train_vw_violations,
+            "blind_violated": not blind_vw_ok,
+            "baseline_control_exempt": is_baseline,
         }
         payload["train"] = {
             "status": "PASS" if train_ok else "FAIL",
+            "scf_converged_all": train_converged_all,
+            "passes_static_T_ceiling": train_static_t_ok_all,
+            "static_T_rel_error_ceiling": STATIC_T_REL_ERROR_CEILING,
+            "mean_normalized_scf_density_error": mean_norm_train_density,
+            "beats_baseline_mean_density": (
+                None if is_baseline else train_density_ok
+            ),
+            "satisfies_vw_lower_bound": train_vw_ok_all,
             "systems": train_payload,
         }
         payload["blind"] = {
             "aggregate_status": "PASS" if blind_internal_ok else "FAIL",
             "systems_evaluated": len(BLIND_SYSTEMS),
-            "mean_static_T_rel_error": (
-                float(np.mean(blind_t_rel_errors)) if blind_t_rel_errors else None
-            ),
-            "mean_scf_density_rel_L2": (
-                float(np.mean(blind_density_rel_l2)) if blind_density_rel_l2 else None
-            ),
+            "scf_converged_all": blind_converged_all,
+            "mean_static_T_rel_error": blind_mean_t_rel,
+            "passes_static_T_ceiling": (None if is_baseline else blind_t_ok),
+            "mean_scf_density_rel_L2": blind_mean_density_rel_l2,
+            "baseline_mean_scf_density_rel_L2": base_blind_mean_density_rel_l2,
+            "beats_baseline_density": (None if is_baseline else blind_density_ok),
+            "satisfies_vw_lower_bound": blind_vw_ok,
         }
         payload["baseline_control"] = is_baseline
         payload["verification_level"] = (
@@ -468,7 +630,16 @@ def main() -> int:
         payload["status"] = "PASS" if global_ok else "FAIL"
         payload["reason"] = None
         if not global_ok:
-            payload["reason"] = "radial_scf_or_baseline_comparison_failed"
+            reasons: list[str] = []
+            if not (train_converged_all and blind_converged_all):
+                reasons.append("radial_scf_not_converged")
+            if (not is_baseline) and (not (train_static_t_ok_all and blind_t_ok)):
+                reasons.append("static_T_relative_error_exceeds_3pct_ceiling")
+            if (not is_baseline) and (not (train_density_ok and blind_density_ok)):
+                reasons.append("does_not_beat_tf_vw9_scf_density")
+            if (not is_baseline) and (not all_vw_ok):
+                reasons.append("vw_lower_bound_violated")
+            payload["reason"] = ";".join(reasons) if reasons else "radial_scf_or_baseline_comparison_failed"
 
         if is_baseline:
             baseline_record = {

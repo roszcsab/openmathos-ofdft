@@ -82,7 +82,7 @@ Gates run sequentially in isolated subprocesses and write
 
 | Gate | Scope | Timeout | RAM cap |
 |---|---|---:|---:|
-| 0 | Exact laws, symbolic contract, UEG/TF, adversarial `v_P` | 15 s | 2 GB |
+| 0 | Exact laws, symbolic contract, UEG/TF, UEG Lindhard response, adversarial `v_P` | 15 s | 2 GB |
 | 1 | 3D spherical atoms on 300-point log radial grid (`train`: He, Be, Ne; `blind`: Mg, Ar) | 20 s | 2 GB |
 | 2 | Static frozen-3D post-KS evaluation (no SCF; clean `SKIPPED_NO_REF_DATA` when absent) | 30 s | 4 GB |
 | 3 | Periodic 3D OFDFT SCF via DFTpy, only with `--allow-gate3` | 60 s per cell | 4 GB |
@@ -109,21 +109,59 @@ Gate 3 additionally enforces a maximum of 200 optimizer iterations per cell.
    $N \ge 100$ particles: `T_s = T_TF`, `v_s = v_TF`, physical `v_P = v_TF`
    (since $v_{\mathrm{vW}} = 0$ on a uniform density), and schema
    `v_TF_excess = 0`, each to `< 1e-10`.
-6. Adversarial positivity scan on sharp-curvature, heavy-tail, Round-1
+6. UEG Lindhard static linear-response check (verifier `v2.1`): on periodic
+   cubic boxes at $\rho_0 = 1.0$ ($k_F = (3\pi^2)^{1/3}$), extracts
+   $\widehat{K}_s^{\mathrm{cand}}(q)$ at 10 wavevectors spanning
+   $\eta = q/(2k_F) \in [0.1, 3.0]$ via centered potential perturbation
+   ($\varepsilon = 10^{-4}$) and compares against exact 3D Lindhard
+   $\widehat{K}_s^{\mathrm{exact}}(\eta) = (\pi^2/k_F)/F_{\mathrm{Lind}}(\eta)$.
+   **Hard stability blocker:** fails immediately if
+   $\min_\eta \widehat{K}_s^{\mathrm{cand}}(\eta) \le 0$ (linearly unstable
+   UEG). Logs `lindhard_rel_L2_error`, `lindhard_low_q_rel_error`
+   ($\eta \le 0.5$), `lindhard_crossover_rel_error` ($\eta \in [0.5, 1.5]$),
+   `lindhard_high_q_rel_error` ($\eta > 1.5$), and `min_Ks_over_TF`.
+7. Adversarial positivity scan on sharp-curvature, heavy-tail, Round-1
    adversary, and narrow sharp-peak densities.  The sampled infima of physical
    `v_P = v_s - v_vW` and schema `v_TF_excess = v_s - v_TF` are logged
    separately as exact floats.  A candidate that sets `claims_vP_nonnegative`
    while $\inf v_P < -10^{-10}$, or sets `claims_vTF_excess_nonnegative` while
    $\inf v_{\mathrm{TF\_excess}} < -10^{-10}$, fails.
 
-### Gate 1 requirements
+### Gate 1 requirements (verifier `v2.1`)
 
-- Closed-shell atoms on a 300-point logarithmic radial grid.
-- Radial SCF must converge with finite densities and no energy oscillation.
-- Once frozen radial Kohn–Sham references are populated, the candidate must
-  beat the `TF + (1/9)vW` baseline on kinetic-energy error and radial-density
-  L2 error.  Until references exist, Gate 1 records
-  `SCF_ONLY_NO_REFERENCE_DATA`; that is not sufficient for final acceptance.
+- Closed-shell atoms on a 300-point logarithmic radial grid (`train`: He, Be,
+  Ne; `blind`: Mg, Ar).
+- `tf_vw9.py` passes as `baseline_control: true` (its exact-bound violations
+  and smoothness diagnostics are still logged).
+- When frozen radial Kohn–Sham references are populated, every non-baseline
+  candidate must satisfy **all four** conditions to PASS Gate 1:
+  1. Monotone, finite SCF convergence (`converged == True`, no NaN/blowup) on
+     all 3 train atoms (`He, Be, Ne`) and both blind atoms (`Mg, Ar`).
+  2. Static $T_s$ relative error `< 0.03` (3% physical ceiling) on each train
+     atom **and** blind aggregate `mean_static_T_rel_error < 0.03`.
+  3. **Strictly beats `tf_vw9` on SCF density accuracy:** mean normalized train
+     SCF density error
+     $\frac{1}{3}\sum_{a\in\{\mathrm{He,Be,Ne}\}}\|\rho_a^{\mathrm{cand}}-\rho_a^{\mathrm{ref}}\|_2 / \|\rho_a^{\mathrm{base}}-\rho_a^{\mathrm{ref}}\|_2 < 1.0$
+     **and** blind aggregate `mean_scf_density_rel_L2` strictly less than
+     `tf_vw9`'s baseline (`0.230410`).
+  4. Physical energy lower bound $T_s \ge T_{\mathrm{vW}}$ ($T_P = T_s - T_{\mathrm{vW}} \ge -10^{-10}$,
+     evaluated with standardized $\sqrt{\rho}$ `verifier.operators`) holds on
+     all evaluated atoms; `min_T_P_over_systems` is logged and violations are
+     flagged.
+- Smoothness diagnostic: `vP_total_variation` (interior `[8:-8]` radial total
+  variation of physical $v_P$) is logged on Gate 1 train atoms.  Until
+  references exist, Gate 1 records `SCF_ONLY_NO_REFERENCE_DATA`; that is not
+  sufficient for final acceptance.
+
+### Gate 2 requirements (verifier `v2.1`)
+
+- Static evaluation on frozen 3D grids (`train`: `Al_fcc_4atom`, `H2_box`;
+  `blind`: aggregate-only).  Non-baseline candidates must strictly beat
+  `tf_vw9` on static $T_s$ relative error **and** satisfy the physical lower
+  bound $T_P = T_s - T_{\mathrm{vW}} \ge -10^{-10}$ across all reference
+  densities (`min_T_P_over_systems` logged and violations flagged).
+- Smoothness diagnostic: `vP_grad_L2` ($\|\nabla v_P\|_{L^2}$ via standardized
+  `grid3d_grad` / `grid3d_integrate`) is logged on Gate 2 train grids.
 
 ### Gate 3 budget and deduplication
 
