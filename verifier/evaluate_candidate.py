@@ -5,8 +5,11 @@ Usage:
     python3 verifier/evaluate_candidate.py <candidate.py> --round <id> [--allow-gate3]
 
 Each gate runs in its own subprocess with a hard wall-clock timeout and address
-space cap.  Any failed gate immediately halts the funnel and writes a structured
-JSON verdict to runs/<round>/<candidate>_report.json.
+space cap.  Gate 0 failure immediately halts the funnel before Gate 1 and Gate 2.
+Whenever Gate 0 passes, Gate 2 still runs diagnostically even if Gate 1 fails
+(marked `PASS (diagnostic_after_gate1_fail)` or `FAIL (diagnostic_after_gate1_fail)`),
+while `overall` remains `FAIL` if either Gate 1 or Gate 2 fails and Gate 3
+strictly requires Gate 0 PASS, Gate 1 PASS, and Gate 2 PASS.
 """
 from __future__ import annotations
 
@@ -28,6 +31,11 @@ from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 VERIFIER_DIR = Path(__file__).resolve().parent
+for _p in (str(VERIFIER_DIR), str(REPO_ROOT)):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+from verifier.schema import check_operator_imports  # noqa: E402
 RUNS_ROOT = REPO_ROOT / "runs"
 SCHEMA_VERSION = "1.0"
 
@@ -285,6 +293,10 @@ def _run_gate_subprocess(script_name: str, extra_args: list[str], timeout_s: int
         str(result_path),
     ]
     env = os.environ.copy()
+    existing_py_path = env.get("PYTHONPATH", "")
+    py_path_parts = [str(REPO_ROOT), str(VERIFIER_DIR)]
+    if existing_py_path:
+        py_path_parts.append(existing_py_path)
     env.update(
         {
             "OPENBLAS_NUM_THREADS": "1",
@@ -293,6 +305,7 @@ def _run_gate_subprocess(script_name: str, extra_args: list[str], timeout_s: int
             "NUMEXPR_NUM_THREADS": "1",
             "VECLIB_MAXIMUM_THREADS": "1",
             "PYTHONHASHSEED": "0",
+            "PYTHONPATH": os.pathsep.join(py_path_parts),
         }
     )
     start = time.monotonic()
@@ -384,12 +397,21 @@ def _print_summary(report: dict[str, Any], report_rel: str) -> None:
             )
         else:
             print(f"reference_integrity: FAIL ({';'.join(integrity.get('errors', []))})")
+    op_check = report.get("operator_import_check")
+    if isinstance(op_check, dict):
+        op_status = op_check.get("status", "UNKNOWN")
+        op_detail = op_check.get("exempt_reason") or op_check.get("warning")
+        op_suffix = f" ({op_detail})" if op_detail else ""
+        print(f"operator_import_check: {op_status}{op_suffix}")
     for name in ("gate0", "gate1", "gate2", "gate3"):
         payload = report["gates"][name]
         status = payload.get("status", "NOT_RUN")
-        reason = payload.get("reason")
-        suffix = f" ({reason})" if reason and status != "PASS" else ""
-        print(f"{name}: {status}{suffix}")
+        if payload.get("diagnostic"):
+            print(f"{name}: {status}")
+        else:
+            reason = payload.get("reason")
+            suffix = f" ({reason})" if reason and status != "PASS" else ""
+            print(f"{name}: {status}{suffix}")
     gate1 = report["gates"].get("gate1", {})
     if gate1.get("status") == "PASS" and isinstance(gate1.get("train"), dict):
         for symbol, entry in gate1["train"].get("systems", {}).items():
@@ -412,7 +434,7 @@ def _print_summary(report: dict[str, Any], report_rel: str) -> None:
             f"mean_scf_density_rel_L2={blind.get('mean_scf_density_rel_L2')}"
         )
     gate2 = report["gates"].get("gate2", {})
-    if gate2.get("status") == "PASS" and isinstance(gate2.get("train"), dict):
+    if isinstance(gate2.get("train"), dict):
         for system, entry in gate2["train"].get("systems", {}).items():
             print(
                 f"  gate2 train {system}: {entry.get('status')} "
@@ -505,9 +527,27 @@ def main() -> int:
         report["failed_gate"] = "reference_integrity"
         report["reason"] = "reference_data_integrity_failure"
 
+    # Lightweight static AST check verifying standardized operator imports
+    # from `verifier.operators` (exempting legacy `verifier/controls/`).
+    operator_check = check_operator_imports(candidate_abs)
+    report["operator_import_check"] = operator_check
+
+    gate0_passed = False
+    gate1_passed = False
+    gate2_passed = False
+
     for gate_name in gate_order:
-        if failed_at is not None:
-            report["gates"][gate_name] = {"status": "NOT_RUN", "reason": "halted_by_failed_gate"}
+        # Diagnostic Gate 2 rule: whenever Gate 0 passes, Gate 2 still runs
+        # diagnostically even if Gate 1 failed.  Gate 0 failure (or reference
+        # integrity failure) halts immediately before Gate 1 and Gate 2.
+        diagnostic_gate2 = (
+            gate_name == "gate2" and gate0_passed and failed_at == "gate1"
+        )
+        if failed_at is not None and not diagnostic_gate2:
+            report["gates"][gate_name] = {
+                "status": "NOT_RUN",
+                "reason": "halted_by_failed_gate",
+            }
             continue
         spec = GATE_SPECS[gate_name]
         tmp_path = round_dir / f".result_{gate_name}_{candidate_stem}.json"
@@ -517,8 +557,26 @@ def main() -> int:
         payload = _run_gate_subprocess(
             spec["script"], extra, spec["timeout_s"], spec["ram_gb"], tmp_path
         )
+        passed = _gate_passed(gate_name, payload)
+        if gate_name == "gate0":
+            gate0_passed = passed
+        elif gate_name == "gate1":
+            gate1_passed = passed
+        elif gate_name == "gate2":
+            gate2_passed = passed and not diagnostic_gate2
+
+        if diagnostic_gate2:
+            raw_status = str(payload.get("status", "FAIL"))
+            payload["raw_status"] = raw_status
+            payload["diagnostic"] = True
+            payload["diagnostic_mode"] = "diagnostic_after_gate1_fail"
+            if raw_status in ("PASS", "FAIL", "SKIPPED_NO_REF_DATA"):
+                payload["status"] = f"{raw_status} (diagnostic_after_gate1_fail)"
+            else:
+                payload["status"] = "FAIL (diagnostic_after_gate1_fail)"
+
         report["gates"][gate_name] = payload
-        if not _gate_passed(gate_name, payload):
+        if not passed and failed_at is None:
             failed_at = gate_name
             report["failed_gate"] = gate_name
             report["reason"] = payload.get("reason") or f"{gate_name}_failed"
@@ -526,19 +584,24 @@ def main() -> int:
     meta = {}
     symbolic = {}
     if isinstance(report["gates"].get("gate0"), dict):
-        meta = report["gates"]["gate0"].get("metadata", {}) or {}
+        meta = dict(report["gates"]["gate0"].get("metadata", {}) or {})
         symbolic = report["gates"]["gate0"].get("symbolic", {}) or {}
+    meta["operator_import_check"] = operator_check
     report["metadata"] = meta
     report["symbolic"] = symbolic
 
-    if failed_at is None and not args.allow_gate3:
+    gates_012_passed = bool(
+        gate0_passed and gate1_passed and gate2_passed and failed_at is None
+    )
+
+    if gates_012_passed and not args.allow_gate3:
         report["gates"]["gate3"] = {
             "status": "SKIPPED_DISABLED",
             "reason": "allow_gate3_not_passed",
             "budget_used": _budget_used(round_dir),
             "budget_max": GATE3_MAX_UNIQUE,
         }
-    elif failed_at is not None:
+    elif not gates_012_passed:
         report["gates"]["gate3"] = {"status": "NOT_RUN", "reason": "halted_by_failed_gate"}
     else:
         # Gates 0-2 passed; Gate 3 requires explicit coordinator approval,

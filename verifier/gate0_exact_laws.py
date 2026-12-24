@@ -33,6 +33,9 @@ TOL_SIZE_CONSISTENCY = 1.0e-10
 TOL_DERIVATIVE = 1.0e-10
 TOL_UEG = 1.0e-10
 TOL_POSITIVITY = 1.0e-10
+# The UEG/TF limit is a thermodynamic-limit statement: every uniform box must
+# hold N >> 2 particles, comfortably above particle-number gating thresholds.
+MIN_UEG_PARTICLES = 100.0
 
 
 def _json_default(obj):
@@ -246,16 +249,19 @@ def check_functional_derivative(module) -> dict[str, Any]:
 
 
 def check_ueg_tf(module) -> dict[str, Any]:
-    """Exact 3D Thomas-Fermi limit on uniform periodic grids."""
+    """Exact 3D Thomas-Fermi limit on uniform periodic grids with N >> 2."""
     n = 10
-    cell = (4.0, 4.0, 4.0)
+    cell = (16.0, 16.0, 16.0)
     grid = _grid((n, n, n), cell, periodic=True)
     volume = float(np.prod(cell))
     trials = []
     worst_energy = 0.0
     worst_potential = 0.0
     worst_vp = 0.0
+    min_particles = math.inf
     for rho0 in (0.05, 1.0, 7.0):
+        particles = rho0 * volume
+        min_particles = min(min_particles, particles)
         rho = np.full(grid["shape"], rho0, dtype=float)
         ts, vs, vp = call_3d_grid(module, rho, grid)
         expected_t = TF_C3 * rho0 ** (5.0 / 3.0) * volume
@@ -269,6 +275,7 @@ def check_ueg_tf(module) -> dict[str, Any]:
         trials.append(
             {
                 "rho0": rho0,
+                "n_particles": particles,
                 "T_candidate": ts,
                 "T_TF_exact": expected_t,
                 "energy_relative_error": e_rel,
@@ -276,15 +283,29 @@ def check_ueg_tf(module) -> dict[str, Any]:
                 "max_abs_vP": vp_max,
             }
         )
+    geometry_ok = min_particles >= MIN_UEG_PARTICLES
     passed = (
-        worst_energy < TOL_UEG
+        geometry_ok
+        and worst_energy < TOL_UEG
         and worst_potential < TOL_UEG
         and worst_vp < 1.0e-10
     )
     return {
         "status": "PASS" if passed else "FAIL",
-        "reason": None if passed else "ueg_thomas_fermi_limit_mismatch",
+        "reason": (
+            None
+            if passed
+            else (
+                "ueg_box_particle_count_too_small"
+                if not geometry_ok
+                else "ueg_thomas_fermi_limit_mismatch"
+            )
+        ),
         "tolerance": TOL_UEG,
+        "box_cell_Bohr": list(cell),
+        "box_volume_Bohr3": volume,
+        "min_particles": min_particles,
+        "required_minimum_particles": MIN_UEG_PARTICLES,
         "max_energy_relative_error": worst_energy,
         "max_potential_relative_error": worst_potential,
         "max_abs_vP": worst_vp,

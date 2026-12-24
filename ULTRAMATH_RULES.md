@@ -26,9 +26,30 @@ Every candidate module must export:
    It is used for symbolic checks and SHA-256 structural deduplication.
 3. `eval_1d_radial(r, rho)` and `eval_3d_grid(rho, grid)`, each returning
    `(T_s, v_s, v_P)`.
+4. **Standardized numerical operators (mandatory for Round 4+ candidates):**
+   Every Round 4+ candidate MUST import its radial and 3D differential,
+   integration, and Helmholtz operators from `verifier.operators` rather than
+   implementing custom finite-difference, spline, or quadrature stencils for
+   $\nabla\rho$ and $\nabla^2\rho$:
+   - Radial log-grid operators (matching Gate 1's exact grid convention):
+     `radial_grad(f, r)`, `radial_laplacian(f, r)`, `radial_integrate(f, r)`
+     (plus exact discrete $W$-adjoint and Helmholtz helpers `radial_weights`,
+     `radial_grad_adjoint`, `radial_divergence`, `radial_laplacian_adjoint`,
+     `radial_helmholtz_solve`, `radial_helmholtz_grad_dot`).
+   - 3D grid operators (matching Gate 2/3's periodic FFT convention, with
+     automatic standardized 4th-order non-periodic handling for Gate 0 box
+     checks): `grid3d_grad(f, grid)`, `grid3d_laplacian(f, grid)`,
+     `grid3d_helmholtz_solve(rhs, ell2, grid)`, `grid3d_integrate(f, grid)`
+     (plus `grid3d_div`, `grid3d_helmholtz_grad_dot`).
+   - Custom spline derivatives (`scipy.interpolate.CubicSpline`, etc.), custom
+     finite-difference matrices, or trapezoidal-in-$r$ radial integrals designed
+     to shift discretization error are strictly prohibited (legacy controls in
+     `verifier/controls/` are exempt).  `evaluate_candidate.py` statically
+     audits candidate imports and records `operator_import_check` in report
+     metadata.
 
-See `verifier/schema.py` for the exact radial/grid conventions and units
-(atomic units: Hartree and Bohr).
+See `verifier/schema.py` and `verifier/operators.py` for the exact radial/grid
+conventions and units (atomic units: Hartree and Bohr).
 
 ## 2. Four-gate funnel and hard caps
 
@@ -38,8 +59,16 @@ Run only through the single entry point:
 python3 verifier/evaluate_candidate.py <candidate.py> --round <round-id> [--allow-gate3]
 ```
 
-Gates run strictly sequentially in isolated subprocesses.  The first failure
-halts the funnel and writes `runs/<round>/<candidate>_report.json`.
+Gates run sequentially in isolated subprocesses and write
+`runs/<round>/<candidate>_report.json`:
+- **Gate 0 failure** halts immediately before Gate 1 and Gate 2.
+- **Diagnostic Gate 2 on Gate 0 pass:** whenever Gate 0 passes, Gate 1 runs and
+  Gate 2 **also** runs even if Gate 1 fails (marked
+  `PASS (diagnostic_after_gate1_fail)` or `FAIL (diagnostic_after_gate1_fail)`
+  so 3D periodic/molecular static performance is always recorded).
+- `overall` remains `FAIL` if either Gate 1 or Gate 2 fails, and **Gate 3
+  (`--allow-gate3`) strictly requires Gate 0 PASS AND Gate 1 PASS AND Gate 2
+  PASS**.
 
 | Gate | Scope | Timeout | RAM cap |
 |---|---|---:|---:|
@@ -109,10 +138,11 @@ Gate 3 additionally enforces a maximum of 200 optimizer iterations per cell.
    Gate 0 size consistency.  Round-2 NTF (`a(N)` gating) is a permanent negative
    control and must never be accepted.
 3. **Exploration separated from heavy validation.**  Workers may freely run
-   Gates 0–1 during exploration.  Only the coordinator approves
-   `--allow-gate3` for the top 2–3 structurally distinct candidates per round,
-   and the 3-slot per-round budget remains binding regardless of who invokes
-   the CLI.
+   Gates 0–2 during exploration (Gate 2 runs automatically whenever Gate 0
+   passes, including diagnostically after a Gate 1 failure).  Only the
+   coordinator approves `--allow-gate3` for the top 2–3 structurally distinct
+   candidates per round, and the 3-slot per-round budget remains binding
+   regardless of who invokes the CLI.
 4. **Blind discipline.**  Workers do not inspect, request, or reconstruct
    pointwise blind reference data.  Coordinator reports blind results only as
    aggregates.
@@ -122,6 +152,11 @@ Gate 3 additionally enforces a maximum of 200 optimizer iterations per cell.
 6. **Strict fail-fast.**  Do not re-run a failed candidate hoping for a
    different result, and do not bypass a gate by calling a later gate script
    directly.  The only supported entry point is `evaluate_candidate.py`.
+7. **No stencil gaming (Round 4+).**  Every Round 4+ candidate must import
+   differential, integration, and Helmholtz operators from `verifier.operators`
+   (`operator_import_check.status == "OK"` in the machine report).  Reject any
+   submission that modifies finite-difference/spline/quadrature stencils on an
+   existing continuum functional to shift Gate 1 or Gate 2 errors.
 
 ## 5. Required artifacts for a worker solution
 

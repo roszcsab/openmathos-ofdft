@@ -36,10 +36,20 @@ candidate is a Python file that exports:
           periodic       : bool
           volume_element : hx * hy * hz
 
+Standardized numerical operators (Round 4+ mandatory rule):
+    All Round 4+ candidate modules MUST import radial and 3D differential,
+    integration, and Helmholtz operators from `verifier.operators`
+    (`radial_grad`, `radial_laplacian`, `radial_integrate`, `grid3d_grad`,
+    `grid3d_laplacian`, `grid3d_helmholtz_solve`, `grid3d_integrate`, and their
+    exact discrete adjoint companions) rather than implementing custom
+    finite-difference, spline, or quadrature stencils for grad(rho) or lap(rho).
+    Legacy controls under `verifier/controls/` are exempt.
+
 The harness uses atomic units (Hartree, Bohr) throughout.
 """
 from __future__ import annotations
 
+import ast
 import hashlib
 import importlib.util
 import json
@@ -52,6 +62,10 @@ from typing import Any, Mapping
 
 import numpy as np
 import sympy as sp
+
+VERIFIER_DIR = Path(__file__).resolve().parent
+REPO_ROOT = VERIFIER_DIR.parent
+CONTROLS_DIR = (VERIFIER_DIR / "controls").resolve()
 
 TF_C3 = (3.0 / 10.0) * (3.0 * math.pi**2) ** (2.0 / 3.0)
 TF_V_PREFACTOR = (5.0 / 3.0) * TF_C3
@@ -156,10 +170,137 @@ def canonical_symbolic_signature(raw: Any) -> dict[str, Any]:
     }
 
 
+_SPLINE_STENCIL_NAMES = frozenset(
+    {
+        "CubicSpline",
+        "UnivariateSpline",
+        "InterpolatedUnivariateSpline",
+        "PchipInterpolator",
+        "Akima1DInterpolator",
+        "make_interp_spline",
+    }
+)
+
+
+def check_operator_imports(path: str | Path) -> dict[str, Any]:
+    """Statically verify whether a candidate imports `verifier.operators`.
+
+    Legacy controls under `verifier/controls/` are exempted.  For all other
+    candidates, AST imports are inspected for `verifier.operators` and for
+    custom finite-difference / spline / quadrature primitives.
+    """
+    candidate_path = Path(path).resolve()
+    try:
+        is_control = candidate_path.is_relative_to(CONTROLS_DIR)
+    except AttributeError:
+        is_control = str(candidate_path).startswith(str(CONTROLS_DIR) + "/")
+
+    if is_control:
+        return {
+            "status": "EXEMPT",
+            "compliant": True,
+            "exempt": True,
+            "exempt_reason": "legacy_verifier_control",
+            "imports_verifier_operators": False,
+            "imported_operators": [],
+            "custom_stencil_indicators": [],
+            "warning": None,
+        }
+
+    try:
+        source = candidate_path.read_text(encoding="utf-8")
+        tree = ast.parse(source, filename=str(candidate_path))
+    except Exception as exc:
+        return {
+            "status": "FAIL_AST_PARSE",
+            "compliant": False,
+            "exempt": False,
+            "exempt_reason": None,
+            "imports_verifier_operators": False,
+            "imported_operators": [],
+            "custom_stencil_indicators": [],
+            "warning": f"unable to parse candidate AST: {type(exc).__name__}: {exc}",
+        }
+
+    imports_ops = False
+    imported_ops: set[str] = set()
+    stencil_indicators: set[str] = set()
+
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                if alias.name == "verifier.operators":
+                    imports_ops = True
+                    imported_ops.add(alias.asname or "verifier.operators")
+        elif isinstance(node, ast.ImportFrom):
+            mod = node.module or ""
+            if mod == "verifier.operators":
+                imports_ops = True
+                for alias in node.names:
+                    imported_ops.add(alias.name)
+            elif mod == "verifier":
+                for alias in node.names:
+                    if alias.name == "operators":
+                        imports_ops = True
+                        imported_ops.add("operators")
+            elif mod.startswith("scipy.interpolate"):
+                for alias in node.names:
+                    if alias.name in _SPLINE_STENCIL_NAMES or alias.name == "*":
+                        stencil_indicators.add(f"{mod}.{alias.name}")
+            elif mod.startswith("scipy.ndimage"):
+                for alias in node.names:
+                    if alias.name == "correlate1d":
+                        stencil_indicators.add(f"{mod}.correlate1d")
+        elif isinstance(node, ast.Attribute):
+            if node.attr in ("gradient", "trapezoid", "trapz"):
+                if isinstance(node.value, ast.Name) and node.value.id in ("np", "numpy"):
+                    stencil_indicators.add(f"numpy.{node.attr}")
+            elif node.attr in _SPLINE_STENCIL_NAMES:
+                stencil_indicators.add(f"interpolate.{node.attr}")
+
+    indicators_sorted = sorted(stencil_indicators)
+    imported_sorted = sorted(imported_ops)
+
+    if not imports_ops:
+        status = "WARNING_MISSING_VERIFIER_OPERATORS"
+        compliant = False
+        warning = (
+            "candidate does not import verifier.operators "
+            "(mandatory for Round 4+ candidates)"
+        )
+    elif indicators_sorted:
+        status = "WARNING_CUSTOM_STENCIL_DETECTED"
+        compliant = False
+        warning = (
+            "imports verifier.operators but also references custom stencil/quadrature "
+            "primitives: " + ", ".join(indicators_sorted)
+        )
+    else:
+        status = "OK"
+        compliant = True
+        warning = None
+
+    return {
+        "status": status,
+        "compliant": compliant,
+        "exempt": False,
+        "exempt_reason": None,
+        "imports_verifier_operators": imports_ops,
+        "imported_operators": imported_sorted,
+        "custom_stencil_indicators": indicators_sorted,
+        "warning": warning,
+    }
+
+
 def _import_candidate(path: str | Path) -> tuple[ModuleType, Path]:
     candidate_path = Path(path).resolve()
     if not candidate_path.is_file():
         raise CandidateContractError(f"candidate file not found: {candidate_path}")
+    # Ensure REPO_ROOT and VERIFIER_DIR are importable so `import verifier.operators`
+    # works identically regardless of how a gate script or CLI was launched.
+    for root_entry in (str(VERIFIER_DIR), str(REPO_ROOT)):
+        if root_entry not in sys.path:
+            sys.path.insert(0, root_entry)
     # Allow a candidate to import helpers shipped beside it.
     parent = str(candidate_path.parent)
     inserted = parent not in sys.path
@@ -311,6 +452,7 @@ __all__ = [
     "call_1d_radial",
     "call_3d_grid",
     "canonical_symbolic_signature",
+    "check_operator_imports",
     "load_and_validate",
     "tf_potential",
     "validate_candidate_module",
