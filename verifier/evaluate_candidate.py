@@ -48,7 +48,7 @@ from verifier.lpp_common import (  # noqa: E402
 from verifier.schema import SCHEMA_VERSION, check_operator_imports  # noqa: E402
 
 RUNS_ROOT = REPO_ROOT / "runs"
-VERIFIER_VERSION = "3.0"
+VERIFIER_VERSION = "3.1"
 ALLOWED_SUITES = ("legacy_atoms", "solids_v3")
 
 GATE_SPECS = {
@@ -432,12 +432,14 @@ def _print_solids_v3_summary(report: dict[str, Any]) -> None:
     gate2 = report["gates"].get("gate2", {})
     if isinstance(gate2.get("train"), dict):
         for sysname, entry in gate2["train"].get("systems", {}).items():
+            t_sys = (entry.get("process") or {}).get("elapsed_seconds")
             print(
                 f"  gate2 train {sysname}: {entry.get('status')} "
                 f"dE={_fmt_num(entry.get('dE_total_meV_per_atom'))} meV/at "
                 f"D0={_fmt_num(entry.get('D0_percent'))}% "
                 f"iters={entry.get('iterations')} "
-                f"mono={entry.get('monotone')}"
+                f"mono={entry.get('monotone')} "
+                f"t={_fmt_num(t_sys, '.2f')}s"
             )
         al_ph = gate2["train"].get("Al_phase_ordering")
         if isinstance(al_ph, dict):
@@ -452,7 +454,8 @@ def _print_solids_v3_summary(report: dict[str, Any]) -> None:
             f"train_mean_|dE|={_fmt_num(tr.get('mean_abs_dE_meV_per_atom'))} meV/at | "
             f"blind_mean_D0={_fmt_num(bl.get('mean_D0_percent'))}% "
             f"blind_mean_|dE|={_fmt_num(bl.get('mean_abs_dE_meV_per_atom'))} meV/at "
-            f"blind_conv={bl.get('all_converged')}"
+            f"blind_conv={bl.get('all_converged')} "
+            f"blind_max_t={_fmt_num(bl.get('max_elapsed_seconds'), '.2f')}s"
         )
 
     gate3 = report["gates"].get("gate3", {})
@@ -513,10 +516,13 @@ def _print_summary(report: dict[str, Any], report_rel: str) -> None:
                 print(
                     f"  gate0 lindhard: {chk.get('status')} "
                     f"rel_L2={_fmt_num(chk.get('lindhard_rel_L2_error'))} "
+                    f"pt_rms={_fmt_num(chk.get('lindhard_pointwise_rms_rel_error'))} "
+                    f"max_eta<=1={_fmt_num(chk.get('lindhard_max_rel_error_eta_le_1'))} "
                     f"low_q={_fmt_num(chk.get('lindhard_low_q_rel_error'))} "
                     f"crossover={_fmt_num(chk.get('lindhard_crossover_rel_error'))} "
                     f"high_q={_fmt_num(chk.get('lindhard_high_q_rel_error'))} "
-                    f"min_Ks_over_TF={_fmt_num(chk.get('min_Ks_over_TF'))}"
+                    f"min_Ks_over_TF={_fmt_num(chk.get('min_Ks_over_TF'))} "
+                    f"min_highq_nyq={_fmt_num(chk.get('min_Ks_over_TF_highq_nyquist'))}"
                 )
     if report.get("suite") == "solids_v3":
         _print_solids_v3_summary(report)
@@ -652,15 +658,30 @@ def _summarize_solids_v3_gate2_metrics(
     blind_mean_d0 = (sum(blind_d0s) / len(blind_d0s)) if len(blind_d0s) == len(blind_raw) else None
     blind_mean_de = (sum(blind_des) / len(blind_des)) if len(blind_des) == len(blind_raw) else None
 
+    train_ts = [
+        float((v.get("process") or {})["elapsed_seconds"])
+        for v in train_out.values()
+        if isinstance(v.get("process"), dict) and v["process"].get("elapsed_seconds") is not None
+    ]
+    blind_ts = [
+        float((v.get("process") or {})["elapsed_seconds"])
+        for v in blind_raw
+        if isinstance(v.get("process"), dict) and v["process"].get("elapsed_seconds") is not None
+    ]
+
     return {
         "train_all_converged": train_conv,
         "train_all_monotone": train_mono,
         "train_mean_D0_percent": train_mean_d0,
         "train_mean_abs_dE_meV_per_atom": train_mean_de,
+        "train_total_elapsed_seconds": round(sum(train_ts), 6) if train_ts else None,
+        "train_max_elapsed_seconds": round(max(train_ts), 6) if train_ts else None,
         "blind_all_converged": blind_conv,
         "blind_all_monotone": blind_mono,
         "blind_mean_D0_percent": blind_mean_d0,
         "blind_mean_abs_dE_meV_per_atom": blind_mean_de,
+        "blind_total_elapsed_seconds": round(sum(blind_ts), 6) if blind_ts else None,
+        "blind_max_elapsed_seconds": round(max(blind_ts), 6) if blind_ts else None,
     }
 
 
@@ -792,6 +813,8 @@ def _run_solids_v3_gate2(
             "all_monotone": summary["train_all_monotone"],
             "mean_D0_percent": summary["train_mean_D0_percent"],
             "mean_abs_dE_meV_per_atom": summary["train_mean_abs_dE_meV_per_atom"],
+            "total_elapsed_seconds": summary["train_total_elapsed_seconds"],
+            "max_elapsed_seconds": summary["train_max_elapsed_seconds"],
             "Al_phase_ordering": al_phase,
             "systems": train_out,
         },
@@ -802,6 +825,8 @@ def _run_solids_v3_gate2(
             "all_monotone": summary["blind_all_monotone"],
             "mean_D0_percent": summary["blind_mean_D0_percent"],
             "mean_abs_dE_meV_per_atom": summary["blind_mean_abs_dE_meV_per_atom"],
+            "total_elapsed_seconds": summary["blind_total_elapsed_seconds"],
+            "max_elapsed_seconds": summary["blind_max_elapsed_seconds"],
         },
         "baseline_comparison": baseline_cmp if not is_baseline else None,
         "status": "PASS" if passed else "FAIL",

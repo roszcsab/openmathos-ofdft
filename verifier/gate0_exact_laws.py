@@ -444,6 +444,9 @@ LINDHARD_RHO0 = 1.0
 LINDHARD_EPS = 1.0e-4
 LINDHARD_GRID_N = 12
 LINDHARD_ETAS = (0.1, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 2.5, 3.0)
+LINDHARD_HIGHQ_SPACING = 0.35
+LINDHARD_HIGHQ_ODD_N = 11
+LINDHARD_HIGHQ_EVEN_N = 12
 
 
 def _lindhard_F(eta: float) -> float:
@@ -457,6 +460,27 @@ def _lindhard_F(eta: float) -> float:
     )
 
 
+def _probe_ueg_mode_ks(
+    module,
+    rho0: float,
+    eps: float,
+    mode: np.ndarray,
+    grid: dict[str, Any],
+) -> float:
+    """Centered linear-response kernel K_s on an arbitrary zero-mean real mode m(r).
+
+    Uses the exact linear-response identity
+        K_s[m] = <v_s[rho0 + eps m] - v_s[rho0 - eps m], m> / (2 eps <m, m>),
+    which reduces identically to (1/(eps V)) int (v_s^+ - v_s^-) cos(q.r) d^3r
+    for non-Nyquist plane waves (<cos^2> = V/2) and remains exact for even-grid
+    Nyquist checkerboard modes where m(r)^2 == 1 (<m, m> = V).
+    """
+    _, vs_plus, _, _ = call_3d_grid(module, rho0 + eps * mode, grid)
+    _, vs_minus, _, _ = call_3d_grid(module, rho0 - eps * mode, grid)
+    denom = 2.0 * eps * float(np.sum(mode * mode))
+    return float(np.sum((vs_plus - vs_minus) * mode)) / denom
+
+
 def check_ueg_lindhard_response(module) -> dict[str, Any]:
     """Static UEG linear-response kernel K_s(q) vs exact 3D Lindhard response.
 
@@ -464,7 +488,15 @@ def check_ueg_lindhard_response(module) -> dict[str, Any]:
     on a periodic cubic box at rho0 = 1.0 via centered potential perturbation:
         K_s^cand(q) = (1 / (eps V)) integral (v_s[rho0 + eps cos(q.r)]
                                             - v_s[rho0 - eps cos(q.r)]) cos(q.r) d^3r.
-    Hard stability blocker: FAIL if min_eta K_s^cand(eta) <= 0 (or non-finite).
+    Also runs a High-q / Grid-Nyquist Stability Check at h = 0.35 Bohr (rho0 = 1.0)
+    on both an odd 11^3 periodic box (highest active axial & corner wavevectors)
+    and an even 12^3 periodic box (exact axial & corner Nyquist checkerboard modes,
+    where even-n spectral gradient operators zero k_Nyq while finite-volume kernels
+    attain their maximum eigenvalue).
+
+    Hard stability blockers:
+      - FAIL (`ueg_lindhard_linearly_unstable`) if min_eta K_s^cand(eta) <= 0.
+      - FAIL (`ueg_highq_nyquist_instability`) if min K_s^cand(q_hi) / K_TF <= 0.
     """
     rho0 = LINDHARD_RHO0
     eps = LINDHARD_EPS
@@ -515,12 +547,12 @@ def check_ueg_lindhard_response(module) -> dict[str, Any]:
     etas_arr = np.asarray(etas_list, dtype=float)
     cand_arr = np.asarray(ks_cand_list, dtype=float)
     exact_arr = np.asarray(ks_exact_list, dtype=float)
-    all_finite = bool(np.all(np.isfinite(cand_arr)))
-    min_ks = float(np.min(cand_arr)) if all_finite else float("nan")
-    min_ks_over_tf = float(min_ks / ks_tf) if all_finite else float("nan")
+    scan_finite = bool(np.all(np.isfinite(cand_arr)))
+    min_ks = float(np.min(cand_arr)) if scan_finite else float("nan")
+    min_ks_over_tf = float(min_ks / ks_tf) if scan_finite else float("nan")
 
     def _regime_rel_l2(mask: np.ndarray) -> float | None:
-        if not all_finite or not np.any(mask):
+        if not scan_finite or not np.any(mask):
             return None
         diff_norm = float(np.linalg.norm(cand_arr[mask] - exact_arr[mask]))
         ref_norm = float(np.linalg.norm(exact_arr[mask]))
@@ -531,13 +563,93 @@ def check_ueg_lindhard_response(module) -> dict[str, Any]:
     rel_l2_cross = _regime_rel_l2((etas_arr >= 0.5) & (etas_arr <= 1.5))
     rel_l2_high = _regime_rel_l2(etas_arr > 1.5)
 
-    stable = bool(all_finite and min_ks > 0.0)
+    if scan_finite:
+        pt_rel = np.abs(cand_arr - exact_arr) / np.maximum(np.abs(exact_arr), 1.0e-30)
+        pointwise_rms_rel = float(math.sqrt(float(np.mean(pt_rel * pt_rel))))
+        le1_mask = etas_arr <= 1.0 + 1.0e-12
+        max_rel_eta_le_1 = float(np.max(pt_rel[le1_mask])) if np.any(le1_mask) else None
+    else:
+        pointwise_rms_rel = None
+        max_rel_eta_le_1 = None
+
+    # High-q / Grid-Nyquist stability probes at representative solids_v3 spacing h = 0.35 Bohr.
+    h_hi = LINDHARD_HIGHQ_SPACING
+    n_odd = LINDHARD_HIGHQ_ODD_N
+    L_odd = n_odd * h_hi
+    grid_odd = _grid((n_odd, n_odd, n_odd), (L_odd, L_odd, L_odd), periodic=True)
+    k_max_odd = ((n_odd - 1) // 2) * (2.0 * math.pi / L_odd)
+    c_odd = np.arange(n_odd, dtype=float) * h_hi
+    Xo, Yo, Zo = np.meshgrid(c_odd, c_odd, c_odd, indexing="ij")
+
+    n_even = LINDHARD_HIGHQ_EVEN_N
+    L_even = n_even * h_hi
+    grid_even = _grid((n_even, n_even, n_even), (L_even, L_even, L_even), periodic=True)
+    k_nyq_even = math.pi / h_hi
+    idx_e = np.arange(n_even, dtype=int)
+    Ie, Je, Ke = np.meshgrid(idx_e, idx_e, idx_e, indexing="ij")
+
+    probe_specs = [
+        (
+            "odd11_axial",
+            grid_odd,
+            k_max_odd,
+            np.cos(k_max_odd * Xo),
+        ),
+        (
+            "odd11_corner",
+            grid_odd,
+            math.sqrt(3.0) * k_max_odd,
+            np.cos(k_max_odd * (Xo + Yo + Zo)),
+        ),
+        (
+            "even12_nyquist_axial",
+            grid_even,
+            k_nyq_even,
+            np.where((Ie & 1) == 0, 1.0, -1.0),
+        ),
+        (
+            "even12_nyquist_corner",
+            grid_even,
+            math.sqrt(3.0) * k_nyq_even,
+            np.where(((Ie + Je + Ke) & 1) == 0, 1.0, -1.0),
+        ),
+    ]
+
+    highq_probes: list[dict[str, Any]] = []
+    highq_ratios: list[float] = []
+    for pname, pgrid, q_mag, mode in probe_specs:
+        ks_hi = _probe_ueg_mode_ks(module, rho0, eps, mode, pgrid)
+        ratio_hi = ks_hi / ks_tf
+        highq_ratios.append(ratio_hi)
+        highq_probes.append(
+            {
+                "name": pname,
+                "grid_shape": list(pgrid["shape"]),
+                "spacing_Bohr": float(h_hi),
+                "q_Bohr_inv": float(q_mag),
+                "eta": float(q_mag / (2.0 * k_f)),
+                "Ks_cand": float(ks_hi),
+                "Ks_cand_over_TF": float(ratio_hi),
+            }
+        )
+
+    highq_arr = np.asarray(highq_ratios, dtype=float)
+    highq_finite = bool(np.all(np.isfinite(highq_arr)))
+    min_highq_over_tf = float(np.min(highq_arr)) if highq_finite else float("nan")
+
+    all_finite = bool(scan_finite and highq_finite)
+    scan_stable = bool(scan_finite and min_ks > 0.0)
+    highq_stable = bool(highq_finite and min_highq_over_tf > 0.0)
+    stable = bool(all_finite and scan_stable and highq_stable)
+
     if stable:
         reason = None
     elif not all_finite:
         reason = "ueg_lindhard_nonfinite"
-    else:
+    elif not scan_stable:
         reason = "ueg_lindhard_linearly_unstable"
+    else:
+        reason = "ueg_highq_nyquist_instability"
 
     return {
         "status": "PASS" if stable else "FAIL",
@@ -550,12 +662,17 @@ def check_ueg_lindhard_response(module) -> dict[str, Any]:
         "n_wavevectors": len(LINDHARD_ETAS),
         "eta_range": [float(LINDHARD_ETAS[0]), float(LINDHARD_ETAS[-1])],
         "linearly_stable": stable,
-        "min_Ks_cand": min_ks if all_finite else None,
-        "min_Ks_over_TF": min_ks_over_tf if all_finite else None,
+        "min_Ks_cand": min_ks if scan_finite else None,
+        "min_Ks_over_TF": min_ks_over_tf if scan_finite else None,
         "lindhard_rel_L2_error": rel_l2_all,
+        "lindhard_pointwise_rms_rel_error": pointwise_rms_rel,
+        "lindhard_max_rel_error_eta_le_1": max_rel_eta_le_1,
         "lindhard_low_q_rel_error": rel_l2_low,
         "lindhard_crossover_rel_error": rel_l2_cross,
         "lindhard_high_q_rel_error": rel_l2_high,
+        "highq_nyquist_stable": highq_stable,
+        "min_Ks_over_TF_highq_nyquist": min_highq_over_tf if highq_finite else None,
+        "highq_nyquist_probes": highq_probes,
         "wavevectors": wavevectors,
     }
 

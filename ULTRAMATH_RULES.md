@@ -55,11 +55,18 @@ Every candidate module must export:
      (plus exact discrete $W$-adjoint and Helmholtz helpers `radial_weights`,
      `radial_grad_adjoint`, `radial_divergence`, `radial_laplacian_adjoint`,
      `radial_helmholtz_solve`, `radial_helmholtz_grad_dot`).
-   - 3D grid operators (matching Gate 2/3's periodic FFT convention, with
-     automatic standardized 4th-order non-periodic handling for Gate 0 box
-     checks): `grid3d_grad(f, grid)`, `grid3d_laplacian(f, grid)`,
+   - 3D grid operators (matching Gate 2/3's periodic zero-Nyquist rFFTN
+     convention, with automatic standardized 4th-order non-periodic handling
+     for Gate 0 box checks): `grid3d_grad(f, grid)`, `grid3d_laplacian(f, grid)`,
      `grid3d_helmholtz_solve(rhs, ell2, grid)`, `grid3d_integrate(f, grid)`
-     (plus `grid3d_div`, `grid3d_helmholtz_grad_dot`).
+     (plus `grid3d_div`, `grid3d_helmholtz_grad_dot`). As of verifier `v3.1`,
+     periodic spectral operators use real-to-complex `rfftn`/`irfftn` (sharing
+     one forward `rfftn` across all 3 gradient components), and spatially
+     varying `grid3d_helmholtz_solve` uses strictly stateless, deterministic,
+     SPD-preconditioned finite-volume Multigrid-PCG (geometric-scaled $2^3$
+     aggregation V-cycle with symmetric Chebyshev-2 smoother and exact coarsest
+     Cholesky via `verifier/_helmholtz_mg.so`, with pure-Python fallback)
+     preserving the exact 7-point finite-volume operator to `< 1e-11`.
    - Custom spline derivatives (`scipy.interpolate.CubicSpline`, etc.), custom
      finite-difference matrices, or trapezoidal-in-$r$ radial integrals designed
      to shift discretization error are strictly prohibited (legacy controls in
@@ -78,7 +85,7 @@ Run only through the single entry point:
 python3 verifier/evaluate_candidate.py <candidate.py> --round <round-id> [--suite legacy_atoms|solids_v3] [--allow-gate3]
 ```
 
-Two suites are supported (verifier `v3.0`, schema `2.0`):
+Two suites are supported (verifier `v3.1`, schema `2.0`):
 - `--suite legacy_atoms` (default): Rounds 1–7 all-electron radial atoms +
   frozen-3D static benchmark against `reference_data/`.
 - `--suite solids_v3`: Local-pseudopotential periodic solids and finite vacuum
@@ -139,17 +146,28 @@ Both suites enforce a maximum of **200 optimizer iterations** per SCF system/cel
    $N \ge 100$ particles: `T_s = T_TF`, `v_s = v_TF`, physical `v_P = v_TF`
    (since $v_{\mathrm{vW}} = 0$ on a uniform density), and schema
    `v_TF_excess = 0`, each to `< 1e-10`.
-6. UEG Lindhard static linear-response check (verifier `v2.1`): on periodic
-   cubic boxes at $\rho_0 = 1.0$ ($k_F = (3\pi^2)^{1/3}$), extracts
-   $\widehat{K}_s^{\mathrm{cand}}(q)$ at 10 wavevectors spanning
-   $\eta = q/(2k_F) \in [0.1, 3.0]$ via centered potential perturbation
-   ($\varepsilon = 10^{-4}$) and compares against exact 3D Lindhard
+6. UEG Lindhard static linear-response & High-$q$ / Grid-Nyquist check (verifier
+   `v2.1` / `v3.1`): on periodic cubic boxes at $\rho_0 = 1.0$
+   ($k_F = (3\pi^2)^{1/3}$), extracts $\widehat{K}_s^{\mathrm{cand}}(q)$ at 10
+   wavevectors spanning $\eta = q/(2k_F) \in [0.1, 3.0]$ via centered potential
+   perturbation ($\varepsilon = 10^{-4}$) and compares against exact 3D Lindhard
    $\widehat{K}_s^{\mathrm{exact}}(\eta) = (\pi^2/k_F)/F_{\mathrm{Lind}}(\eta)$.
-   **Hard stability blocker:** fails immediately if
-   $\min_\eta \widehat{K}_s^{\mathrm{cand}}(\eta) \le 0$ (linearly unstable
-   UEG). Logs `lindhard_rel_L2_error`, `lindhard_low_q_rel_error`
-   ($\eta \le 0.5$), `lindhard_crossover_rel_error` ($\eta \in [0.5, 1.5]$),
-   `lindhard_high_q_rel_error` ($\eta > 1.5$), and `min_Ks_over_TF`.
+   Also probes the highest active discrete wavevectors at representative grid
+   spacing $h = 0.35$ Bohr ($\rho_0 = 1.0$) on both an odd $11^3$ periodic box
+   (axial $(k_{\max},0,0)$ and corner $(k_{\max},k_{\max},k_{\max})$) and an
+   even $12^3$ periodic box (exact axial $(-1)^i$ and corner $(-1)^{i+j+k}$
+   Nyquist checkerboard modes, catching signed multi-pole Pauli instabilities
+   masked by $+K_{\mathrm{vW}}$ on odd grids).
+   **Hard stability blockers:** fails immediately if
+   $\min_\eta \widehat{K}_s^{\mathrm{cand}}(\eta) \le 0$
+   (`ueg_lindhard_linearly_unstable`) **or** if
+   $\min_{\mathbf{q}_{\mathrm{hi}}} \widehat{K}_s^{\mathrm{cand}}(\mathbf{q}_{\mathrm{hi}})/K_{\mathrm{TF}} \le 0$
+   (`ueg_highq_nyquist_instability`). Logs legacy `lindhard_rel_L2_error`,
+   pointwise-relative `lindhard_pointwise_rms_rel_error`,
+   `lindhard_max_rel_error_eta_le_1` ($\eta \le 1.0$),
+   `lindhard_low_q_rel_error` ($\eta \le 0.5$), `lindhard_crossover_rel_error`
+   ($\eta \in [0.5, 1.5]$), `lindhard_high_q_rel_error` ($\eta > 1.5$),
+   `min_Ks_over_TF`, and `min_Ks_over_TF_highq_nyquist`.
 7. Adversarial positivity scan on sharp-curvature, heavy-tail, Round-1
    adversary, and narrow sharp-peak densities.  The sampled infima of physical
    `v_P = v_s - v_vW` and schema `v_TF_excess = v_s - v_TF` are logged
@@ -220,7 +238,8 @@ All `solids_v3` controls implement Schema `2.0` and use `verifier/operators.py`:
   21-Bohr $\rho_0$-free size consistency `< 1e-10`, FD4 directional derivative
   `< 1e-10`, Schema `2.0` 4-tuple decomposition, exact 3D UEG/TF at
   $N \ge 204.8$, strictly positive UEG Lindhard response over
-  $\eta \in [0.1, 3.0]$, adversarial positivity) **plus** hard enforcement of
+  $\eta \in [0.1, 3.0]$ and at high-$q$/grid-Nyquist $h = 0.35$ Bohr,
+  adversarial positivity) **plus** hard enforcement of
   `operator_import_check.compliant == True` (`status == "OK"` for non-controls;
   candidates without `verifier.operators` imports fail Gate 0 with
   `operator_import_check_failed`).
