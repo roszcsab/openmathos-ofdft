@@ -1,0 +1,227 @@
+{
+  "generator": "generate_lpp_ks_references.py",
+  "xc": "lda,pz",
+  "units": "atomic_units_bohr_hartree",
+  "solver": {
+    "backend": "self-contained periodic plane-wave KS-DFT (NumPy/SciPy)",
+    "grid": "uniform orthogonal FFT grid; full-grid plane-wave basis",
+    "kpoints": "Monkhorst-Pack, symmetry-reduced with time reversal",
+    "metals_smearing_Ha": 0.01,
+    "diamond_Si_kmesh": [
+      4,
+      4,
+      4
+    ],
+    "metal_kmesh": [
+      6,
+      6,
+      6
+    ],
+    "clusters_kmesh": [
+      1,
+      1,
+      1
+    ],
+    "clusters_box_bohr": 18.0,
+    "clusters_grid": [
+      48,
+      48,
+      48
+    ]
+  },
+  "pseudopotentials": {
+    "Al": {
+      "source": "Fiolhais1995-universal(Al: alpha=3.633, R=0.334 bohr)",
+      "kind": "fiolhais_ec_universal",
+      "Z": 3.0,
+      "parameters": {
+        "alpha": 3.633,
+        "R_bohr": 0.334
+      }
+    },
+    "Li": {
+      "source": "Fiolhais1995-universal(Li: alpha=3.546, R=0.361 bohr)",
+      "kind": "fiolhais_ec_universal",
+      "Z": 1.0,
+      "parameters": {
+        "alpha": 3.546,
+        "R_bohr": 0.361
+      }
+    },
+    "Mg": {
+      "source": "Fiolhais1995-universal(Mg: alpha=3.493, R=0.383 bohr)",
+      "kind": "fiolhais_ec_universal",
+      "Z": 2.0,
+      "parameters": {
+        "alpha": 3.493,
+        "R_bohr": 0.383
+      }
+    },
+    "Si": {
+      "source": "GNH-form-Si(Z=4,Rc=4.661098,R=1.008695,A=0.175205; fitted to Huang-Carter BLPS form factor)",
+      "kind": "gnh_local",
+      "Z": 4.0,
+      "parameters": {
+        "Rc_invbohr": 4.661098,
+        "R_bohr": 1.008695,
+        "A_invbohr": 0.175205
+      }
+    }
+  },
+  "train": {
+    "Al_fcc": {
+      "split": "train",
+      "n_points": 8,
+      "eos_json": "train/Al_fcc_eos.json",
+      "eq_file": "train/Al_fcc_eq.npz",
+      "V0_bohr3": 656.3497671010566,
+      "V0_per_atom_bohr3": 164.08744177526415,
+      "B0_GPa": 38.54055520419352,
+      "E0_Ha": -7.9826679166792625,
+      "E0_per_atom_Ha": -1.9956669791698156,
+      "T_s_eq": 2.6401126329229014,
+      "mu_eq": 0.187507783820664,
+      "fit_rms_Ha": 4.0971038995707085e-07,
+      "equilibrium_T_s": 2.6401126329229014,
+      "equilibrium_E_total": -7.982667698629464,
+      "equilibrium_mu": 0.187507783820664
+    },
+    "Al_bcc": {
+      "split": "train",
+      "file": "train/Al_bcc.npz",
+      "volume_bohr3": 330.10267185100304,
+      "V0_bohr3": 330.10267185100304,
+      "E_total": -3.992679404246039,
+      "T_s": 1.3132800001412825,
+      "mu": 0.18530571081849515,
+      "coarse_V0_estimate": 335.07979887401916,
+      "scf_potential_residual_Ha": 9.691386582133532e-11,
+      "nelec_abs_error": 0.0,
+      "ts_grid_abs_error": 0.0,
+      "energy_decomposition_error": 0.0,
+      "E_total_per_atom": -1.9963397021230196,
+      "T_s_per_atom": 0.6566400000706413
+    },
+    "Si_diamond": {
+      "split": "train",
+      "n_points": 8,
+      "eos_json": "train/Si_diamond_eos.json",
+      "eq_file": "train/Si_diamond_eq.npz",
+      "V0_bohr3": 1059.5360768703292,
+      "V0_per_atom_bohr3": 132.44200960879115,
+      "B0_GPa": 85.21390316389832,
+      "E0_Ha": -32.477154013278366,
+      "E0_per_atom_Ha": -4.059644251659796,
+      "T_s_eq": 12.345969633463689,
+      "mu_eq": 0.23933767613806117,
+      "fit_rms_Ha": 2.13096182043558e-05,
+      "equilibrium_T_s": 12.345969633463689,
+      "equilibrium_E_total": -32.4771814221202
+    },
+    "Al4_cluster_box": {
+      "split": "train",
+      "file": "train/Al4_cluster_box.npz",
+      "n_atoms": 4,
+      "E_total": -7.689635466414122,
+      "T_s": 2.6371593457937212,
+      "mu": -0.09949889628253453,
+      "scf_potential_residual_Ha": 8.040595966818387e-11,
+      "nelec_abs_error": 0.0,
+      "ts_grid_abs_error": 0.0,
+      "energy_decomposition_error": 0.0
+    },
+    "Al_phase_ordering": {
+      "DeltaE_bcc_minus_fcc_Ha_per_atom": -0.0006727229532039747,
+      "DeltaE_bcc_minus_fcc_eV_per_atom": -0.018305724116175065,
+      "E_fcc_Ha_per_atom": -1.9956669791698156,
+      "E_bcc_Ha_per_atom": -1.9963397021230196
+    }
+  },
+  "blind": {
+    "Li_bcc": {
+      "split": "blind",
+      "n_points": 8,
+      "eos_json": "blind/Li_bcc_eos.json",
+      "eq_file": "blind/Li_bcc_eq.npz",
+      "status": "complete",
+      "all_sanity_checks_passed": true
+    },
+    "Mg_fcc": {
+      "split": "blind",
+      "n_points": 8,
+      "eos_json": "blind/Mg_fcc_eos.json",
+      "eq_file": "blind/Mg_fcc_eq.npz",
+      "status": "complete",
+      "all_sanity_checks_passed": true
+    },
+    "Si_betaSn": {
+      "split": "blind",
+      "file": "blind/Si_betaSn.npz",
+      "status": "complete",
+      "all_sanity_checks_passed": true
+    },
+    "Si2_dimer_box": {
+      "split": "blind",
+      "file": "blind/Si2_dimer_box.npz",
+      "status": "complete",
+      "all_sanity_checks_passed": true
+    }
+  },
+  "sha256": {
+    "blind/Li_bcc_eos.json": "2a7ed6f490a6f1f19339e88ab80029ae87b271c3cdfbe43ee9b4510b58c57aa3",
+    "blind/Li_bcc_eq.npz": "0958b12e62d4df4c019349a13c0db23f99a0fdea8ab27a21144051d57fd8282b",
+    "blind/Li_bcc_v0.850.npz": "e81d9ef9ce94a93541e6983be54a8743e557fe884cd26d9c13c2e26220464a13",
+    "blind/Li_bcc_v0.900.npz": "49bad713c5caa432b96027782b9271f587f693c23b7934e3b55431dc6bd8f187",
+    "blind/Li_bcc_v0.950.npz": "c1fc3164d22ac738ccbe80b1d12239776d4026ae960de13f5cbdd03d3fd7972a",
+    "blind/Li_bcc_v1.000.npz": "9867cff0e8b3f8a5613b2fc44bbc8a528b7b4930c47f6ed64fb02741ae15b15f",
+    "blind/Li_bcc_v1.050.npz": "e0205fd957fadabc206210d538b7db988aca3bd7f02d0ae0c98de6375803e7bf",
+    "blind/Li_bcc_v1.100.npz": "ceeba7734855d80f5eac1bb09886f94b316e601fe08071a5d32dd95fcaf80dd4",
+    "blind/Li_bcc_v1.150.npz": "3354974f568ffc49cba823d6bc78ab9ad76ffacd12f15702b4540311786f8290",
+    "blind/Mg_fcc_eos.json": "deedc03e4c78df07869d335c97ea5f03cd5201f1c326619557c4a9003898b178",
+    "blind/Mg_fcc_eq.npz": "6e5f37d0dc95e32140a83a6ed8161cc25cf0bb0c2b59d933fca4b0775bcd7574",
+    "blind/Mg_fcc_v0.850.npz": "535900359046f1ecd78df5af02c35eacb9be4a817d5a86d7d6ad9396d1108943",
+    "blind/Mg_fcc_v0.900.npz": "99cfd3e3d01958284582c058dda04ec82c0be6184012145adcdd62fc22475f37",
+    "blind/Mg_fcc_v0.950.npz": "2a5b6a739505e418bb23a64f70dc94b79a78db71afd935ed55c5f64bd3cdecb6",
+    "blind/Mg_fcc_v1.000.npz": "fbcc264593205a64daa9a2935be2c8ecc205763ffda531009d6e1e1ea9de1827",
+    "blind/Mg_fcc_v1.050.npz": "a574bbbbd5375f08c9e49bcb961b213c40b971849fa7bd71e9fd5278a88facbd",
+    "blind/Mg_fcc_v1.100.npz": "2eb5668ae6a05c7a1d2c17ec8a3c920c442c09766fe7d50eef63836cb0e7b253",
+    "blind/Mg_fcc_v1.150.npz": "43b0633f05b39365af3432477f41badb6eb21c9262e7293831474052a767877d",
+    "blind/Si2_dimer_box.npz": "4d1d83816c32d723ce99e64ffbc61995795ce40cfa0aad652aa79885f11e48d7",
+    "blind/Si_betaSn.npz": "60d8ff1082cdbadfeb773161250833be2ebf0cbe6ac6040060d1f0474251b0d1",
+    "train/Al4_cluster_box.npz": "09228b0bfb2d16d9420eb2fb3473cabf9b4f489ee5594ac81789287e795868ce",
+    "train/Al_bcc.npz": "cd2ca34e8dedc1b349c77a052bb6cdb0216d021bb40db11f4a35bde0e6899069",
+    "train/Al_fcc_eos.json": "1ff0fb1d9e3bee1b742800220ed9c6421d778469fdb84477208c58dafe0f7e9c",
+    "train/Al_fcc_eq.npz": "74be810f73c60e89853700aee6809941525dc4d9957bd0dab563d9b00ecc30f9",
+    "train/Al_fcc_v0.850.npz": "5df514674cc37ff7289cbf8ec62f85ba9874cec1c5df434c10baf76afb11b3a7",
+    "train/Al_fcc_v0.900.npz": "8dfb192d05adc5d45f438b079f1c16ff8cc6d6aaef3f0ab973a7ffb58a5940af",
+    "train/Al_fcc_v0.950.npz": "03becba261fd6917daab124e439fb1f2dce2482382a4745723a2193d2d1d5533",
+    "train/Al_fcc_v1.000.npz": "a59ea9e3b1cffbd25c5cfbf911228f8408f0cb21a1060a9e78bc0c0f4b20279a",
+    "train/Al_fcc_v1.050.npz": "12b7cdde02d51b9318ebe8aa6d0fc8a1c5ffe822db7a328eccfb9d5412072110",
+    "train/Al_fcc_v1.100.npz": "f727fc0908208957f7c46c03bc29a8b251d2c673a56b21f9759d40345542434f",
+    "train/Al_fcc_v1.150.npz": "1d777fa338462cfc1df6cda8dbcca2804aac8fe40a496d1e3f2f5c7bd886286c",
+    "train/Si_diamond_eos.json": "64301d30f1995d958e836339e594b041171de214d919ab142e1505e7207bac81",
+    "train/Si_diamond_eq.npz": "d11c6dabef99690eb267462174fd142eac3ae3bcbe57fd58f10444cbb5016790",
+    "train/Si_diamond_v0.850.npz": "e11b2e2439bbef85fa73e29bad8addddd17150ec28ce61328f6414ef1b5bbf41",
+    "train/Si_diamond_v0.900.npz": "21f4ac46bd0287e613c43182bd2053e8ad641c6074af36bd4505e9f3809f7552",
+    "train/Si_diamond_v0.950.npz": "5072f88f848107560816be7b29978b5f3cc0a1fe1bad1af7f2a43cab052d3702",
+    "train/Si_diamond_v1.000.npz": "199a6653b87a11b79124f0a7f841678d3ad14b7bbf088bf5ffece965223e47fb",
+    "train/Si_diamond_v1.050.npz": "2786835ff0c42af24104387c9a2517feea3490cf8100640dbc7afc643baecff3",
+    "train/Si_diamond_v1.100.npz": "5e414963d2d07bdc380969e71bac0aa960bd6d09b3c9fc4ddc7e0e77376a8e10",
+    "train/Si_diamond_v1.150.npz": "1817b939ec7e03edd847f45e0356245e5b084382d51d92e33512880283ff94b9"
+  },
+  "sanity_checks": {
+    "max_nelec_abs_error": 3.552713678800501e-15,
+    "max_ts_grid_abs_error": 0.0,
+    "max_energy_decomposition_error_Ha": 0.0,
+    "max_scf_potential_residual_Ha": 9.985443027993313e-11,
+    "max_davidson_residual": 9.997396040345069e-11,
+    "max_euler_weighted_rms": 0.0005083419316008026,
+    "max_tau_identity_max_abs": 1.3877787807814457e-17,
+    "thresholds": {
+      "nelec_abs_error": 1e-10,
+      "ts_grid_abs_error": 1e-06,
+      "energy_decomposition_error_Ha": 1e-08,
+      "scf_potential_residual_Ha": 1e-10
+    }
+  }
+}

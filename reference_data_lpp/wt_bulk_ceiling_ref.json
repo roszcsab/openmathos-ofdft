@@ -1,0 +1,358 @@
+{
+  "kind": "wt_bulk_reference_ceiling",
+  "suite": "solids_v3",
+  "verifier_version": "3.0",
+  "generated_at_utc": "2026-12-25T11:59:01+00:00",
+  "candidate": "verifier/controls/wt_bulk_ceiling.py",
+  "structural_sha256": "2212d2a139dd9c03d088f7a714a770b643b891ec6b23fb5a75fd892d582c1346",
+  "gate0_status": "FAIL (size_consistency_failure; global rho0=N/V dependence)",
+  "scope": "Bulk periodic solids only (vacuum clusters omitted because WT depends on cell-average rho0=N/V).",
+  "equilibrium_bulk": {
+    "train": {
+      "systems_evaluated": 3,
+      "all_converged": true,
+      "mean_D0_percent": 2.043344902528435,
+      "mean_abs_dE_meV_per_atom": 294.1319531483887,
+      "Al_phase_ordering": {
+        "DeltaE_bcc_minus_fcc_Ha_per_atom": 0.00036869789376092754,
+        "DeltaE_bcc_minus_fcc_meV_per_atom": 10.032780795210849,
+        "ref_DeltaE_bcc_minus_fcc_Ha_per_atom": -0.00067277746565364,
+        "ref_DeltaE_bcc_minus_fcc_meV_per_atom": -18.307207475498124,
+        "error_meV_per_atom": 28.339988270708975,
+        "abs_error_meV_per_atom": 28.339988270708975
+      },
+      "systems": {
+        "Al_fcc": {
+          "status": "PASS",
+          "reason": null,
+          "system_name": "Al_fcc_eq",
+          "kind": "periodic_solid",
+          "dftpy_version": "2.2.0",
+          "optimizer": "DFTpy Optimization LBFGS",
+          "optimizer_maxiter": 200,
+          "iterations": 33,
+          "dftpy_converged_flag": 0,
+          "converged": true,
+          "monotone": true,
+          "max_energy_increase_Ha": 0.0,
+          "finite": true,
+          "grid_shape": [
+            24,
+            24,
+            24
+          ],
+          "volume_bohr3": 656.3497671010565,
+          "N_target": 12.0,
+          "N_final": 11.999999999999975,
+          "normalization_error": 2.4868995751603507e-14,
+          "n_atoms": 4,
+          "E_total_Ha": -7.993150224153636,
+          "E_total_ref_Ha": -7.982667698629464,
+          "E_total_per_atom_Ha": -1.998287556038409,
+          "E_total_ref_per_atom_Ha": -1.995666924657366,
+          "dE_total_meV_per_atom": -71.31101271791994,
+          "abs_dE_total_meV_per_atom": 71.31101271791994,
+          "D0_fraction": 0.014243264628810199,
+          "D0_percent": 1.42432646288102,
+          "T_s_scf_Ha": 2.6330381133945555,
+          "T_vW_scf_Ha": 0.2827009461394632,
+          "T_P_scf_Ha": 2.350337167255092,
+          "mu_Ha": 0.18911387091903648,
+          "mu_ref_Ha": 0.187507783820664,
+          "euler_residual_L2": 0.0025595156109391075,
+          "elapsed_seconds": 0.4393
+        },
+        "Al_bcc": {
+          "status": "PASS",
+          "reason": null,
+          "system_name": "Al_bcc",
+          "kind": "periodic_solid",
+          "dftpy_version": "2.2.0",
+          "optimizer": "DFTpy Optimization LBFGS",
+          "optimizer_maxiter": 200,
+          "iterations": 39,
+          "dftpy_converged_flag": 0,
+          "converged": true,
+          "monotone": true,
+          "max_energy_increase_Ha": 0.0,
+          "finite": true,
+          "grid_shape": [
+            24,
+            24,
+            24
+          ],
+          "volume_bohr3": 330.10267185100304,
+          "N_target": 6.0,
+          "N_final": 5.999999999999997,
+          "normalization_error": 2.6645352591003757e-15,
+          "n_atoms": 2,
+          "E_total_Ha": -3.995837716289296,
+          "E_total_ref_Ha": -3.992679404246039,
+          "E_total_per_atom_Ha": -1.997918858144648,
+          "E_total_ref_per_atom_Ha": -1.9963397021230196,
+          "dE_total_meV_per_atom": -42.97102444721097,
+          "abs_dE_total_meV_per_atom": 42.97102444721097,
+          "D0_fraction": 0.01386221395843515,
+          "D0_percent": 1.386221395843515,
+          "T_s_scf_Ha": 1.3145396935949845,
+          "T_vW_scf_Ha": 0.14645091822015252,
+          "T_P_scf_Ha": 1.168088775374832,
+          "mu_Ha": 0.18686990304113715,
+          "mu_ref_Ha": 0.18530571081849515,
+          "euler_residual_L2": 0.0032032872418903857,
+          "elapsed_seconds": 0.2364
+        },
+        "Si_diamond": {
+          "status": "PASS",
+          "reason": null,
+          "system_name": "Si_diamond_eq",
+          "kind": "periodic_solid",
+          "dftpy_version": "2.2.0",
+          "optimizer": "DFTpy Optimization LBFGS",
+          "optimizer_maxiter": 200,
+          "iterations": 34,
+          "dftpy_converged_flag": 0,
+          "converged": true,
+          "monotone": true,
+          "max_energy_increase_Ha": 0.0,
+          "finite": true,
+          "grid_shape": [
+            24,
+            24,
+            24
+          ],
+          "volume_bohr3": 1059.5360768703288,
+          "N_target": 32.0,
+          "N_final": 32.0,
+          "normalization_error": 0.0,
+          "n_atoms": 8,
+          "E_total_Ha": -32.25136012353986,
+          "E_total_ref_Ha": -32.4771814221202,
+          "E_total_per_atom_Ha": -4.031420015442483,
+          "E_total_ref_per_atom_Ha": -4.059647677765025,
+          "dE_total_meV_per_atom": 768.1138222800352,
+          "abs_dE_total_meV_per_atom": 768.1138222800352,
+          "D0_fraction": 0.033194868488607705,
+          "D0_percent": 3.3194868488607705,
+          "T_s_scf_Ha": 12.226233640190145,
+          "T_vW_scf_Ha": 3.245428323148489,
+          "T_P_scf_Ha": 8.980805317041657,
+          "mu_Ha": 0.23203809791511873,
+          "mu_ref_Ha": 0.23933767613806117,
+          "euler_residual_L2": 0.003222207547457615,
+          "elapsed_seconds": 0.2304
+        }
+      }
+    },
+    "blind": {
+      "systems_evaluated": 3,
+      "all_converged": true,
+      "mean_D0_percent": 0.5376696605794301,
+      "mean_abs_dE_meV_per_atom": 47.39771310543748
+    }
+  },
+  "eos_bulk": {
+    "train": {
+      "systems_evaluated": 2,
+      "mean_V0_rel_error_percent": 56.815821569730645,
+      "mean_B0_rel_error_percent": 63.00528706875117,
+      "mean_E0_abs_error_meV_per_atom": 271.9272384631424,
+      "systems": {
+        "Al_fcc": {
+          "n_atoms": 4,
+          "all_points_converged": true,
+          "bm_fit_valid": true,
+          "metrics": {
+            "V0_bohr3": 671.7249300481849,
+            "V0_ref_bohr3": 656.3497671010566,
+            "V0_signed_error_percent": 2.3425258479235502,
+            "V0_rel_error_percent": 2.3425258479235502,
+            "B0_GPa": 28.19082718284596,
+            "B0_ref_GPa": 38.54055520419352,
+            "B0_signed_error_percent": -26.854122797435526,
+            "B0_rel_error_percent": 26.854122797435526,
+            "B_prime": 6.203915313949386,
+            "E0_Ha": -7.993311714764121,
+            "E0_ref_Ha": -7.9826679166792625,
+            "E0_signed_error_meV_per_atom": -72.4081252028487,
+            "E0_abs_error_meV_per_atom": 72.4081252028487,
+            "fit_rms_Ha": 1.2870651349258504e-05
+          },
+          "points": [
+            {
+              "system_name": "Al_fcc_v0.850",
+              "volume_bohr3": 560.9293498981787,
+              "E_total_Ha": -7.979851174880927,
+              "E_total_ref_Ha": -7.970721716739037,
+              "dE_meV_per_atom": -62.106302928883636,
+              "D0_percent": 0.973318117920049,
+              "iterations": 32,
+              "converged": true
+            },
+            {
+              "system_name": "Al_fcc_v0.900",
+              "volume_bohr3": 593.9251940098364,
+              "E_total_Ha": -7.987497519921464,
+              "E_total_ref_Ha": -7.978039792460224,
+              "dE_meV_per_atom": -64.33946873927202,
+              "D0_percent": 1.1391074408226,
+              "iterations": 30,
+              "converged": true
+            },
+            {
+              "system_name": "Al_fcc_v0.950",
+              "volume_bohr3": 626.9210381214939,
+              "E_total_Ha": -7.991630718175447,
+              "E_total_ref_Ha": -7.981730995674461,
+              "dE_meV_per_atom": -67.3462931756073,
+              "D0_percent": 1.2950866632195552,
+              "iterations": 31,
+              "converged": true
+            },
+            {
+              "system_name": "Al_fcc_v1.000",
+              "volume_bohr3": 659.9168822331518,
+              "E_total_Ha": -7.99322337437264,
+              "E_total_ref_Ha": -7.982655228619564,
+              "dE_meV_per_atom": -71.89347399771496,
+              "D0_percent": 1.4391604328603633,
+              "iterations": 31,
+              "converged": true
+            },
+            {
+              "system_name": "Al_fcc_v1.050",
+              "volume_bohr3": 692.9127263448089,
+              "E_total_Ha": -7.993011912526458,
+              "E_total_ref_Ha": -7.981454859537019,
+              "dE_meV_per_atom": -78.62085819024591,
+              "D0_percent": 1.5748733065740241,
+              "iterations": 29,
+              "converged": true
+            },
+            {
+              "system_name": "Al_fcc_v1.100",
+              "volume_bohr3": 725.9085704564668,
+              "E_total_Ha": -7.991555550477979,
+              "E_total_ref_Ha": -7.978618871877003,
+              "dE_meV_per_atom": -88.00623953784233,
+              "D0_percent": 1.7054794561629842,
+              "iterations": 31,
+              "converged": true
+            },
+            {
+              "system_name": "Al_fcc_v1.150",
+              "volume_bohr3": 758.9044145681241,
+              "E_total_Ha": -7.989282292074173,
+              "E_total_ref_Ha": -7.974525806113649,
+              "dE_meV_per_atom": -100.3861097763327,
+              "D0_percent": 1.8451588416751774,
+              "iterations": 32,
+              "converged": true
+            }
+          ]
+        },
+        "Si_diamond": {
+          "n_atoms": 8,
+          "all_points_converged": true,
+          "bm_fit_valid": true,
+          "metrics": {
+            "V0_bohr3": 2238.6844242047073,
+            "V0_ref_bohr3": 1059.5360768703292,
+            "V0_signed_error_percent": 111.28911729153774,
+            "V0_rel_error_percent": 111.28911729153774,
+            "B0_GPa": 0.718820738215825,
+            "B0_ref_GPa": 85.21390316389832,
+            "B0_signed_error_percent": -99.15645134006682,
+            "B0_rel_error_percent": 99.15645134006682,
+            "B_prime": 11.402295866986194,
+            "E0_Ha": -32.33855134233419,
+            "E0_ref_Ha": -32.477154013278366,
+            "E0_signed_error_meV_per_atom": 471.446351723436,
+            "E0_abs_error_meV_per_atom": 471.446351723436,
+            "fit_rms_Ha": 0.000579640897165286
+          },
+          "points": [
+            {
+              "system_name": "Si_diamond_v0.850",
+              "volume_bohr3": 919.2665510019333,
+              "E_total_Ha": -32.1766355755289,
+              "E_total_ref_Ha": -32.442438211419265,
+              "dE_meV_per_atom": 904.1072738018108,
+              "D0_percent": 3.0902779370642324,
+              "iterations": 34,
+              "converged": true
+            },
+            {
+              "system_name": "Si_diamond_v0.900",
+              "volume_bohr3": 973.3410540020466,
+              "E_total_Ha": -32.21209364344936,
+              "E_total_ref_Ha": -32.46529154098301,
+              "dE_meV_per_atom": 861.23322330754,
+              "D0_percent": 3.166566669996402,
+              "iterations": 35,
+              "converged": true
+            },
+            {
+              "system_name": "Si_diamond_v0.950",
+              "volume_bohr3": 1027.4155570021603,
+              "E_total_Ha": -32.23868027290704,
+              "E_total_ref_Ha": -32.475677675034774,
+              "dE_meV_per_atom": 806.1284810741897,
+              "D0_percent": 3.2589372305252446,
+              "iterations": 35,
+              "converged": true
+            },
+            {
+              "system_name": "Si_diamond_v1.000",
+              "volume_bohr3": 1081.490060002274,
+              "E_total_Ha": -32.258985941757985,
+              "E_total_ref_Ha": -32.47654476958219,
+              "dE_meV_per_atom": 740.0096618936088,
+              "D0_percent": 3.36001599100665,
+              "iterations": 33,
+              "converged": true
+            },
+            {
+              "system_name": "Si_diamond_v1.050",
+              "volume_bohr3": 1135.5645630023878,
+              "E_total_Ha": -32.275001738698556,
+              "E_total_ref_Ha": -32.470175839278305,
+              "dE_meV_per_atom": 663.8697295111066,
+              "D0_percent": 3.4936427850153877,
+              "iterations": 30,
+              "converged": true
+            },
+            {
+              "system_name": "Si_diamond_v1.100",
+              "volume_bohr3": 1189.6390660025017,
+              "E_total_Ha": -32.2882823604626,
+              "E_total_ref_Ha": -32.45834769122502,
+              "dE_meV_per_atom": 578.4641753034873,
+              "D0_percent": 3.6433930181666088,
+              "iterations": 28,
+              "converged": true
+            },
+            {
+              "system_name": "Si_diamond_v1.150",
+              "volume_bohr3": 1243.7135690026155,
+              "E_total_Ha": -32.30003530767073,
+              "E_total_ref_Ha": -32.44244435940415,
+              "dE_meV_per_atom": 484.39346395536023,
+              "D0_percent": 3.7917711399252068,
+              "iterations": 29,
+              "converged": true
+            }
+          ]
+        }
+      }
+    },
+    "blind": {
+      "systems_evaluated": 2,
+      "all_converged": true,
+      "all_fits_valid": true,
+      "mean_V0_rel_error_percent": 0.6022569015876937,
+      "mean_B0_rel_error_percent": 1.2946909086318472,
+      "mean_E0_abs_error_meV_per_atom": 61.634825440489735
+    }
+  }
+}

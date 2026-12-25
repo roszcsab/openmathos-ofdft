@@ -2,7 +2,7 @@
 """Single CLI entry point for strict sequential 4-gate KEDF evaluation.
 
 Usage:
-    python3 verifier/evaluate_candidate.py <candidate.py> --round <id> [--allow-gate3]
+    python3 verifier/evaluate_candidate.py <candidate.py> --round <id> [--suite legacy_atoms|solids_v3] [--allow-gate3]
 
 Each gate runs in its own subprocess with a hard wall-clock timeout and address
 space cap.  Gate 0 failure immediately halts the funnel before Gate 1 and Gate 2.
@@ -35,15 +35,33 @@ for _p in (str(VERIFIER_DIR), str(REPO_ROOT)):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
+from verifier.lpp_common import (  # noqa: E402
+    BLIND_EOS_SYSTEMS,
+    BLIND_EQ_SYSTEMS,
+    HA_TO_MEV,
+    MAX_OPTIMIZER_ITERATIONS,
+    TRAIN_EOS_SYSTEMS,
+    TRAIN_EQ_SYSTEMS,
+    load_baselines_solids_v3,
+    verify_lpp_reference_integrity,
+)
 from verifier.schema import SCHEMA_VERSION, check_operator_imports  # noqa: E402
+
 RUNS_ROOT = REPO_ROOT / "runs"
-VERIFIER_VERSION = "2.1"
+VERIFIER_VERSION = "3.0"
+ALLOWED_SUITES = ("legacy_atoms", "solids_v3")
 
 GATE_SPECS = {
     "gate0": {"script": "gate0_exact_laws.py", "timeout_s": 15, "ram_gb": 2},
     "gate1": {"script": "gate1_radial_atoms.py", "timeout_s": 20, "ram_gb": 2},
     "gate2": {"script": "gate2_frozen_ks.py", "timeout_s": 30, "ram_gb": 4},
     "gate3": {"script": "gate3_ofdft_scf.py", "timeout_s": 60, "ram_gb": 4},
+}
+SOLIDS_V3_GATE_SPECS = {
+    "gate0": {"script": "gate0_exact_laws.py", "timeout_s": 20, "ram_gb": 2},
+    "gate1": {"script": "gate1_lpp_static.py", "timeout_s": 30, "ram_gb": 4},
+    "gate2": {"script": "gate2_lpp_scf.py", "timeout_s": 60, "ram_gb": 4},
+    "gate3": {"script": "gate3_lpp_eos.py", "timeout_s": 180, "ram_gb": 4},
 }
 GATE3_MAX_UNIQUE = 3
 GATE3_CELLS = ("periodic_cosine", "jellium")
@@ -390,10 +408,80 @@ def _fmt_num(val: Any, spec: str = ".6g") -> str:
     return str(val)
 
 
+def _print_solids_v3_summary(report: dict[str, Any]) -> None:
+    gate1 = report["gates"].get("gate1", {})
+    if isinstance(gate1.get("train"), dict):
+        for sysname, entry in gate1["train"].get("systems", {}).items():
+            print(
+                f"  gate1 train {sysname}: "
+                f"T={_fmt_num(entry.get('T_candidate'), '.10g')} "
+                f"T_ref={_fmt_num(entry.get('T_ref'), '.10g')} "
+                f"rel_err={_fmt_num(entry.get('T_relative_error'))} "
+                f"T_P={_fmt_num(entry.get('T_P'))} "
+                f"euler_L2={_fmt_num(entry.get('euler_residual_L2'))} "
+                f"vP_grad_L2={_fmt_num(entry.get('vP_grad_L2'))}"
+            )
+        vw1 = gate1.get("vw_lower_bound", {})
+        print(
+            f"  gate1 summary: train_mean_T_rel={_fmt_num(gate1['train'].get('mean_static_T_rel_error'))} "
+            f"blind_mean_T_rel={_fmt_num(gate1.get('blind', {}).get('mean_static_T_rel_error'))} "
+            f"min_T_P={_fmt_num(vw1.get('min_T_P_over_systems'))} "
+            f"vw_violated={vw1.get('violated')}"
+        )
+
+    gate2 = report["gates"].get("gate2", {})
+    if isinstance(gate2.get("train"), dict):
+        for sysname, entry in gate2["train"].get("systems", {}).items():
+            print(
+                f"  gate2 train {sysname}: {entry.get('status')} "
+                f"dE={_fmt_num(entry.get('dE_total_meV_per_atom'))} meV/at "
+                f"D0={_fmt_num(entry.get('D0_percent'))}% "
+                f"iters={entry.get('iterations')} "
+                f"mono={entry.get('monotone')}"
+            )
+        al_ph = gate2["train"].get("Al_phase_ordering")
+        if isinstance(al_ph, dict):
+            print(
+                f"  gate2 Al_bcc-fcc: {_fmt_num(al_ph.get('DeltaE_bcc_minus_fcc_meV_per_atom'))} meV/at "
+                f"(ref={_fmt_num(al_ph.get('ref_DeltaE_bcc_minus_fcc_meV_per_atom'))} meV/at)"
+            )
+        tr = gate2["train"]
+        bl = gate2.get("blind", {})
+        print(
+            f"  gate2 summary: train_mean_D0={_fmt_num(tr.get('mean_D0_percent'))}% "
+            f"train_mean_|dE|={_fmt_num(tr.get('mean_abs_dE_meV_per_atom'))} meV/at | "
+            f"blind_mean_D0={_fmt_num(bl.get('mean_D0_percent'))}% "
+            f"blind_mean_|dE|={_fmt_num(bl.get('mean_abs_dE_meV_per_atom'))} meV/at "
+            f"blind_conv={bl.get('all_converged')}"
+        )
+
+    gate3 = report["gates"].get("gate3", {})
+    if isinstance(gate3.get("train"), dict):
+        for eos_name, entry in gate3["train"].get("systems", {}).items():
+            m = entry.get("metrics", {}) or {}
+            print(
+                f"  gate3 train {eos_name}: {entry.get('status')} "
+                f"V0_err={_fmt_num(m.get('V0_rel_error_percent'))}% "
+                f"B0={_fmt_num(m.get('B0_GPa'))} GPa (err={_fmt_num(m.get('B0_rel_error_percent'))}%) "
+                f"E0_err={_fmt_num(m.get('E0_abs_error_meV_per_atom'))} meV/at"
+            )
+        bl3 = gate3.get("blind", {})
+        if isinstance(bl3, dict) and bl3.get("systems_evaluated"):
+            print(
+                f"  gate3 blind: aggregate={bl3.get('aggregate_status')} "
+                f"systems={bl3.get('systems_evaluated')} "
+                f"mean_V0_err={_fmt_num(bl3.get('mean_V0_rel_error_percent'))}% "
+                f"mean_B0_err={_fmt_num(bl3.get('mean_B0_rel_error_percent'))}% "
+                f"mean_E0_err={_fmt_num(bl3.get('mean_E0_abs_error_meV_per_atom'))} meV/at"
+            )
+
+
 def _print_summary(report: dict[str, Any], report_rel: str) -> None:
     print("KEDF VERIFIER")
     print(f"candidate: {report['candidate']['path']}")
     print(f"round: {report['round']}")
+    if report.get("suite"):
+        print(f"suite: {report['suite']}")
     integrity = report.get("reference_integrity")
     if isinstance(integrity, dict):
         if integrity.get("ok"):
@@ -430,70 +518,73 @@ def _print_summary(report: dict[str, Any], report_rel: str) -> None:
                     f"high_q={_fmt_num(chk.get('lindhard_high_q_rel_error'))} "
                     f"min_Ks_over_TF={_fmt_num(chk.get('min_Ks_over_TF'))}"
                 )
-    gate1 = report["gates"].get("gate1", {})
-    if isinstance(gate1.get("train"), dict):
-        for symbol, entry in gate1["train"].get("systems", {}).items():
-            static = entry.get("static_reference", {})
-            if static:
-                print(
-                    f"  gate1 train {symbol}: {entry.get('status')} "
-                    f"T_static={_fmt_num(static.get('T_s_static'), '.12g')} "
-                    f"T_ref={_fmt_num(static.get('T_ref'), '.12g')} "
-                    f"abs_err={_fmt_num(static.get('abs_T_error'))} "
-                    f"rel_err={_fmt_num(static.get('relative_T_error'))} "
-                    f"T_P={_fmt_num(static.get('T_P'))} "
-                    f"vP_TV={_fmt_num(static.get('vP_total_variation'))} "
-                    f"euler_rel_L2={_fmt_num(static.get('euler_potential_relative_L2'))} "
-                    f"density_L2={_fmt_num(static.get('scf_density_L2_error'))}"
+    if report.get("suite") == "solids_v3":
+        _print_solids_v3_summary(report)
+    else:
+        gate1 = report["gates"].get("gate1", {})
+        if isinstance(gate1.get("train"), dict):
+            for symbol, entry in gate1["train"].get("systems", {}).items():
+                static = entry.get("static_reference", {})
+                if static:
+                    print(
+                        f"  gate1 train {symbol}: {entry.get('status')} "
+                        f"T_static={_fmt_num(static.get('T_s_static'), '.12g')} "
+                        f"T_ref={_fmt_num(static.get('T_ref'), '.12g')} "
+                        f"abs_err={_fmt_num(static.get('abs_T_error'))} "
+                        f"rel_err={_fmt_num(static.get('relative_T_error'))} "
+                        f"T_P={_fmt_num(static.get('T_P'))} "
+                        f"vP_TV={_fmt_num(static.get('vP_total_variation'))} "
+                        f"euler_rel_L2={_fmt_num(static.get('euler_potential_relative_L2'))} "
+                        f"density_L2={_fmt_num(static.get('scf_density_L2_error'))}"
+                    )
+            vw1 = gate1.get("vw_lower_bound", {})
+            train_mean_norm = gate1["train"].get("mean_normalized_scf_density_error")
+            if vw1:
+                norm_part = (
+                    f" mean_norm_train_density={_fmt_num(train_mean_norm)}"
+                    if train_mean_norm is not None
+                    else ""
                 )
-        vw1 = gate1.get("vw_lower_bound", {})
-        train_mean_norm = gate1["train"].get("mean_normalized_scf_density_error")
-        if vw1:
-            norm_part = (
-                f" mean_norm_train_density={_fmt_num(train_mean_norm)}"
-                if train_mean_norm is not None
-                else ""
-            )
+                print(
+                    f"  gate1 checks: min_T_P_over_systems={_fmt_num(vw1.get('min_T_P_over_systems'))} "
+                    f"vw_violated={vw1.get('violated')}{norm_part}"
+                )
+            blind = gate1.get("blind", {})
             print(
-                f"  gate1 checks: min_T_P_over_systems={_fmt_num(vw1.get('min_T_P_over_systems'))} "
-                f"vw_violated={vw1.get('violated')}{norm_part}"
+                f"  gate1 blind: aggregate={blind.get('aggregate_status')} "
+                f"systems={blind.get('systems_evaluated')} "
+                f"mean_static_T_rel_error={blind.get('mean_static_T_rel_error')} "
+                f"mean_scf_density_rel_L2={blind.get('mean_scf_density_rel_L2')}"
             )
-        blind = gate1.get("blind", {})
-        print(
-            f"  gate1 blind: aggregate={blind.get('aggregate_status')} "
-            f"systems={blind.get('systems_evaluated')} "
-            f"mean_static_T_rel_error={blind.get('mean_static_T_rel_error')} "
-            f"mean_scf_density_rel_L2={blind.get('mean_scf_density_rel_L2')}"
-        )
-    gate2 = report["gates"].get("gate2", {})
-    if isinstance(gate2.get("train"), dict):
-        for system, entry in gate2["train"].get("systems", {}).items():
+        gate2 = report["gates"].get("gate2", {})
+        if isinstance(gate2.get("train"), dict):
+            for system, entry in gate2["train"].get("systems", {}).items():
+                print(
+                    f"  gate2 train {system}: {entry.get('status')} "
+                    f"T={_fmt_num(entry.get('T_candidate'), '.12g')} "
+                    f"T_ref={_fmt_num(entry.get('T_ref'), '.12g')} "
+                    f"abs_err={_fmt_num(entry.get('T_abs_error'))} "
+                    f"rel_err={_fmt_num(entry.get('T_relative_error'))} "
+                    f"T_P={_fmt_num(entry.get('T_P'))} "
+                    f"vP_grad_L2={_fmt_num(entry.get('vP_grad_L2'))} "
+                    f"min_vP={entry.get('min_vP')} "
+                    f"min_vTF_excess={entry.get('min_vTF_excess')} "
+                    f"finite_check={entry.get('finite_check')} "
+                    f"passes_T_gate={entry.get('passes_T_gate')} "
+                    f"baseline_control={entry.get('baseline_control')}"
+                )
+            vw2 = gate2.get("vw_lower_bound", {})
+            if vw2:
+                print(
+                    f"  gate2 checks: min_T_P_over_systems={_fmt_num(vw2.get('min_T_P_over_systems'))} "
+                    f"vw_violated={vw2.get('violated')}"
+                )
+            blind = gate2.get("blind", {})
             print(
-                f"  gate2 train {system}: {entry.get('status')} "
-                f"T={_fmt_num(entry.get('T_candidate'), '.12g')} "
-                f"T_ref={_fmt_num(entry.get('T_ref'), '.12g')} "
-                f"abs_err={_fmt_num(entry.get('T_abs_error'))} "
-                f"rel_err={_fmt_num(entry.get('T_relative_error'))} "
-                f"T_P={_fmt_num(entry.get('T_P'))} "
-                f"vP_grad_L2={_fmt_num(entry.get('vP_grad_L2'))} "
-                f"min_vP={entry.get('min_vP')} "
-                f"min_vTF_excess={entry.get('min_vTF_excess')} "
-                f"finite_check={entry.get('finite_check')} "
-                f"passes_T_gate={entry.get('passes_T_gate')} "
-                f"baseline_control={entry.get('baseline_control')}"
+                f"  gate2 blind: aggregate={blind.get('aggregate_status')} "
+                f"systems={blind.get('systems_evaluated')} "
+                f"summary_relative_error={blind.get('summary_relative_error')}"
             )
-        vw2 = gate2.get("vw_lower_bound", {})
-        if vw2:
-            print(
-                f"  gate2 checks: min_T_P_over_systems={_fmt_num(vw2.get('min_T_P_over_systems'))} "
-                f"vw_violated={vw2.get('violated')}"
-            )
-        blind = gate2.get("blind", {})
-        print(
-            f"  gate2 blind: aggregate={blind.get('aggregate_status')} "
-            f"systems={blind.get('systems_evaluated')} "
-            f"summary_relative_error={blind.get('summary_relative_error')}"
-        )
     overall = report["status"]
     if report.get("failed_gate"):
         print(f"overall: {overall} (failed_gate={report['failed_gate']}, reason={report.get('reason')})")
@@ -502,16 +593,364 @@ def _print_summary(report: dict[str, Any], report_rel: str) -> None:
     print(f"report: {report_rel}")
 
 
+def _run_solids_v3_gate2_raw(
+    candidate_abs: Path,
+    candidate_stem: str,
+    round_id: str,
+    round_dir: Path,
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """Run solids_v3 Gate 2 DFTpy SCF per system in isolated 60s/4GB subprocesses."""
+    spec = SOLIDS_V3_GATE_SPECS["gate2"]
+    common = ["--candidate", str(candidate_abs), "--round", round_id]
+    train_out: dict[str, Any] = {}
+    for name, _ in TRAIN_EQ_SYSTEMS:
+        tmp = round_dir / f".result_gate2_{candidate_stem}_{name}.json"
+        train_out[name] = _run_gate_subprocess(
+            spec["script"],
+            list(common) + ["--system", name],
+            spec["timeout_s"],
+            spec["ram_gb"],
+            tmp,
+        )
+    blind_raw: list[dict[str, Any]] = []
+    for idx, (name, _) in enumerate(BLIND_EQ_SYSTEMS):
+        tmp = round_dir / f".result_gate2_{candidate_stem}_blind{idx}.json"
+        blind_raw.append(
+            _run_gate_subprocess(
+                spec["script"],
+                list(common) + ["--system", name],
+                spec["timeout_s"],
+                spec["ram_gb"],
+                tmp,
+            )
+        )
+    return train_out, blind_raw
+
+
+def _summarize_solids_v3_gate2_metrics(
+    train_out: dict[str, Any], blind_raw: list[dict[str, Any]]
+) -> dict[str, Any]:
+    train_conv = all(bool(v.get("converged", False)) for v in train_out.values())
+    train_mono = all(bool(v.get("monotone", False)) for v in train_out.values())
+    train_d0s = [float(v["D0_percent"]) for v in train_out.values() if v.get("D0_percent") is not None]
+    train_des = [
+        float(v["abs_dE_total_meV_per_atom"])
+        for v in train_out.values()
+        if v.get("abs_dE_total_meV_per_atom") is not None
+    ]
+    train_mean_d0 = (sum(train_d0s) / len(train_d0s)) if len(train_d0s) == len(train_out) else None
+    train_mean_de = (sum(train_des) / len(train_des)) if len(train_des) == len(train_out) else None
+
+    blind_conv = all(bool(v.get("converged", False)) for v in blind_raw)
+    blind_mono = all(bool(v.get("monotone", False)) for v in blind_raw)
+    blind_d0s = [float(v["D0_percent"]) for v in blind_raw if v.get("D0_percent") is not None]
+    blind_des = [
+        float(v["abs_dE_total_meV_per_atom"])
+        for v in blind_raw
+        if v.get("abs_dE_total_meV_per_atom") is not None
+    ]
+    blind_mean_d0 = (sum(blind_d0s) / len(blind_d0s)) if len(blind_d0s) == len(blind_raw) else None
+    blind_mean_de = (sum(blind_des) / len(blind_des)) if len(blind_des) == len(blind_raw) else None
+
+    return {
+        "train_all_converged": train_conv,
+        "train_all_monotone": train_mono,
+        "train_mean_D0_percent": train_mean_d0,
+        "train_mean_abs_dE_meV_per_atom": train_mean_de,
+        "blind_all_converged": blind_conv,
+        "blind_all_monotone": blind_mono,
+        "blind_mean_D0_percent": blind_mean_d0,
+        "blind_mean_abs_dE_meV_per_atom": blind_mean_de,
+    }
+
+
+def _get_solids_v3_gate2_baselines(round_id: str, round_dir: Path) -> dict[str, Any]:
+    """Load frozen Gate 2 baselines (`tf_vw9`, `lkt`) or evaluate live if absent."""
+    frozen = load_baselines_solids_v3()
+    if isinstance(frozen, dict):
+        g2b = frozen.get("gate2_baselines")
+        if isinstance(g2b, dict) and "tf_vw9" in g2b and "lkt" in g2b:
+            return g2b
+
+    out: dict[str, Any] = {}
+    for key, fname in (("tf_vw9", "tf_vw9.py"), ("lkt", "lkt.py")):
+        ctrl_path = (VERIFIER_DIR / "controls" / fname).resolve()
+        tr, bl = _run_solids_v3_gate2_raw(ctrl_path, f"_base_{key}", round_id, round_dir)
+        out[key] = _summarize_solids_v3_gate2_metrics(tr, bl)
+    return out
+
+
+def _run_solids_v3_gate2(
+    candidate_abs: Path,
+    candidate_stem: str,
+    round_id: str,
+    round_dir: Path,
+    is_baseline: bool,
+) -> dict[str, Any]:
+    spec = SOLIDS_V3_GATE_SPECS["gate2"]
+    train_out, blind_raw = _run_solids_v3_gate2_raw(
+        candidate_abs, candidate_stem, round_id, round_dir
+    )
+    summary = _summarize_solids_v3_gate2_metrics(train_out, blind_raw)
+
+    # Al bcc - fcc phase ordering from train systems
+    al_phase = None
+    al_fcc = train_out.get("Al_fcc", {})
+    al_bcc = train_out.get("Al_bcc", {})
+    if (
+        al_fcc.get("E_total_per_atom_Ha") is not None
+        and al_bcc.get("E_total_per_atom_Ha") is not None
+    ):
+        de_ha = float(al_bcc["E_total_per_atom_Ha"]) - float(al_fcc["E_total_per_atom_Ha"])
+        ref_ha = float(al_bcc["E_total_ref_per_atom_Ha"]) - float(al_fcc["E_total_ref_per_atom_Ha"])
+        al_phase = {
+            "DeltaE_bcc_minus_fcc_Ha_per_atom": de_ha,
+            "DeltaE_bcc_minus_fcc_meV_per_atom": de_ha * HA_TO_MEV,
+            "ref_DeltaE_bcc_minus_fcc_Ha_per_atom": ref_ha,
+            "ref_DeltaE_bcc_minus_fcc_meV_per_atom": ref_ha * HA_TO_MEV,
+            "error_meV_per_atom": (de_ha - ref_ha) * HA_TO_MEV,
+            "abs_error_meV_per_atom": abs(de_ha - ref_ha) * HA_TO_MEV,
+        }
+
+    all_conv = bool(summary["train_all_converged"] and summary["blind_all_converged"])
+    all_mono = bool(summary["train_all_monotone"] and summary["blind_all_monotone"])
+
+    baseline_cmp: dict[str, Any] = {}
+    beats_all = True
+    if not is_baseline:
+        baselines = _get_solids_v3_gate2_baselines(round_id, round_dir)
+        for bname in ("tf_vw9", "lkt"):
+            b = baselines[bname]
+            tr_d0_ok = (
+                summary["train_mean_D0_percent"] is not None
+                and b.get("train_mean_D0_percent") is not None
+                and float(summary["train_mean_D0_percent"]) < float(b["train_mean_D0_percent"])
+            )
+            bl_d0_ok = (
+                summary["blind_mean_D0_percent"] is not None
+                and b.get("blind_mean_D0_percent") is not None
+                and float(summary["blind_mean_D0_percent"]) < float(b["blind_mean_D0_percent"])
+            )
+            tr_de_ok = (
+                summary["train_mean_abs_dE_meV_per_atom"] is not None
+                and b.get("train_mean_abs_dE_meV_per_atom") is not None
+                and float(summary["train_mean_abs_dE_meV_per_atom"])
+                < float(b["train_mean_abs_dE_meV_per_atom"])
+            )
+            bl_de_ok = (
+                summary["blind_mean_abs_dE_meV_per_atom"] is not None
+                and b.get("blind_mean_abs_dE_meV_per_atom") is not None
+                and float(summary["blind_mean_abs_dE_meV_per_atom"])
+                < float(b["blind_mean_abs_dE_meV_per_atom"])
+            )
+            b_ok = bool(tr_d0_ok and bl_d0_ok and tr_de_ok and bl_de_ok)
+            beats_all = beats_all and b_ok
+            baseline_cmp[bname] = {
+                "baseline_train_mean_D0_percent": b.get("train_mean_D0_percent"),
+                "baseline_blind_mean_D0_percent": b.get("blind_mean_D0_percent"),
+                "baseline_train_mean_abs_dE_meV_per_atom": b.get("train_mean_abs_dE_meV_per_atom"),
+                "baseline_blind_mean_abs_dE_meV_per_atom": b.get("blind_mean_abs_dE_meV_per_atom"),
+                "beats_train_D0": tr_d0_ok,
+                "beats_blind_D0": bl_d0_ok,
+                "beats_train_dE": tr_de_ok,
+                "beats_blind_dE": bl_de_ok,
+                "beats_all": b_ok,
+            }
+
+    passed = bool(all_conv and all_mono and (is_baseline or beats_all))
+    reasons: list[str] = []
+    if not all_conv:
+        reasons.append("dftpy_scf_not_converged")
+    if not all_mono:
+        reasons.append("dftpy_scf_nonmonotone")
+    if (not is_baseline) and (not beats_all):
+        reasons.append("does_not_beat_tf_vw9_and_lkt_scf_baselines")
+
+    train_status = "PASS" if (summary["train_all_converged"] and summary["train_all_monotone"]) else "FAIL"
+    blind_status = "PASS" if (summary["blind_all_converged"] and summary["blind_all_monotone"]) else "FAIL"
+    if not is_baseline and baseline_cmp:
+        if not all(c["beats_train_D0"] and c["beats_train_dE"] for c in baseline_cmp.values()):
+            train_status = "FAIL"
+        if not all(c["beats_blind_D0"] and c["beats_blind_dE"] for c in baseline_cmp.values()):
+            blind_status = "FAIL"
+
+    return {
+        "gate": "gate2",
+        "suite": "solids_v3",
+        "title": "Full 3D DFTpy 2.2.0 Equilibrium SCF & Vacuum-Cluster Stability",
+        "round": round_id,
+        "baseline_control": is_baseline,
+        "limits": {
+            "timeout_seconds_per_system": spec["timeout_s"],
+            "ram_cap_gb": spec["ram_gb"],
+            "max_optimizer_iterations": MAX_OPTIMIZER_ITERATIONS,
+        },
+        "train": {
+            "status": train_status,
+            "systems_evaluated": len(TRAIN_EQ_SYSTEMS),
+            "all_converged": summary["train_all_converged"],
+            "all_monotone": summary["train_all_monotone"],
+            "mean_D0_percent": summary["train_mean_D0_percent"],
+            "mean_abs_dE_meV_per_atom": summary["train_mean_abs_dE_meV_per_atom"],
+            "Al_phase_ordering": al_phase,
+            "systems": train_out,
+        },
+        "blind": {
+            "aggregate_status": blind_status,
+            "systems_evaluated": len(BLIND_EQ_SYSTEMS),
+            "all_converged": summary["blind_all_converged"],
+            "all_monotone": summary["blind_all_monotone"],
+            "mean_D0_percent": summary["blind_mean_D0_percent"],
+            "mean_abs_dE_meV_per_atom": summary["blind_mean_abs_dE_meV_per_atom"],
+        },
+        "baseline_comparison": baseline_cmp if not is_baseline else None,
+        "status": "PASS" if passed else "FAIL",
+        "reason": None if passed else (";".join(reasons) or "gate2_lpp_scf_failed"),
+    }
+
+
+def _run_solids_v3_gate3(
+    candidate_abs: Path,
+    candidate_stem: str,
+    round_id: str,
+    round_dir: Path,
+    reservation: dict[str, Any],
+) -> dict[str, Any]:
+    spec = SOLIDS_V3_GATE_SPECS["gate3"]
+    common = ["--candidate", str(candidate_abs), "--round", round_id]
+    train_eos: dict[str, Any] = {}
+    train_ok = True
+    for eos_name, _ in TRAIN_EOS_SYSTEMS:
+        tmp = round_dir / f".result_gate3_{candidate_stem}_{eos_name}.json"
+        res = _run_gate_subprocess(
+            spec["script"],
+            list(common) + ["--eos", eos_name],
+            spec["timeout_s"],
+            spec["ram_gb"],
+            tmp,
+        )
+        train_eos[eos_name] = res
+        train_ok = train_ok and (res.get("status") == "PASS")
+
+    # Blind EOS: run per-EOS in isolated 180s subprocesses, store strictly aggregate scalars.
+    blind_v0_errs: list[float] = []
+    blind_b0_errs: list[float] = []
+    blind_e0_errs: list[float] = []
+    blind_all_conv = True
+    blind_all_fit = True
+    blind_ok = True
+    for idx, (eos_name, _) in enumerate(BLIND_EOS_SYSTEMS):
+        tmp = round_dir / f".result_gate3_{candidate_stem}_blind{idx}.json"
+        res = _run_gate_subprocess(
+            spec["script"],
+            list(common) + ["--eos", eos_name],
+            spec["timeout_s"],
+            spec["ram_gb"],
+            tmp,
+        )
+        blind_ok = blind_ok and (res.get("status") == "PASS")
+        blind_all_conv = blind_all_conv and bool(res.get("all_points_converged", False))
+        blind_all_fit = blind_all_fit and bool(res.get("bm_fit_valid", False))
+        m = res.get("metrics") or {}
+        if m.get("V0_rel_error_percent") is not None:
+            blind_v0_errs.append(float(m["V0_rel_error_percent"]))
+        if m.get("B0_rel_error_percent") is not None:
+            blind_b0_errs.append(float(m["B0_rel_error_percent"]))
+        if m.get("E0_abs_error_meV_per_atom") is not None:
+            blind_e0_errs.append(float(m["E0_abs_error_meV_per_atom"]))
+
+    train_v0_errs = [
+        float(v["metrics"]["V0_rel_error_percent"])
+        for v in train_eos.values()
+        if isinstance(v.get("metrics"), dict) and v["metrics"].get("V0_rel_error_percent") is not None
+    ]
+    train_b0_errs = [
+        float(v["metrics"]["B0_rel_error_percent"])
+        for v in train_eos.values()
+        if isinstance(v.get("metrics"), dict) and v["metrics"].get("B0_rel_error_percent") is not None
+    ]
+    train_e0_errs = [
+        float(v["metrics"]["E0_abs_error_meV_per_atom"])
+        for v in train_eos.values()
+        if isinstance(v.get("metrics"), dict) and v["metrics"].get("E0_abs_error_meV_per_atom") is not None
+    ]
+
+    passed = bool(train_ok and blind_ok)
+    return {
+        "gate": "gate3",
+        "suite": "solids_v3",
+        "title": "Full DFTpy 2.2.0 Birch-Murnaghan EOS Suite",
+        "round": round_id,
+        "status": "PASS" if passed else "FAIL",
+        "reason": None if passed else "eos_scf_or_bm_fit_failed",
+        "reservation": reservation,
+        "limits": {
+            "timeout_seconds_per_eos": spec["timeout_s"],
+            "ram_cap_gb": spec["ram_gb"],
+            "max_optimizer_iterations": MAX_OPTIMIZER_ITERATIONS,
+        },
+        "train": {
+            "status": "PASS" if train_ok else "FAIL",
+            "systems_evaluated": len(TRAIN_EOS_SYSTEMS),
+            "mean_V0_rel_error_percent": (
+                sum(train_v0_errs) / len(train_v0_errs)
+                if len(train_v0_errs) == len(TRAIN_EOS_SYSTEMS)
+                else None
+            ),
+            "mean_B0_rel_error_percent": (
+                sum(train_b0_errs) / len(train_b0_errs)
+                if len(train_b0_errs) == len(TRAIN_EOS_SYSTEMS)
+                else None
+            ),
+            "mean_E0_abs_error_meV_per_atom": (
+                sum(train_e0_errs) / len(train_e0_errs)
+                if len(train_e0_errs) == len(TRAIN_EOS_SYSTEMS)
+                else None
+            ),
+            "systems": train_eos,
+        },
+        "blind": {
+            "aggregate_status": "PASS" if blind_ok else "FAIL",
+            "systems_evaluated": len(BLIND_EOS_SYSTEMS),
+            "all_converged": blind_all_conv,
+            "all_fits_valid": blind_all_fit,
+            "mean_V0_rel_error_percent": (
+                sum(blind_v0_errs) / len(blind_v0_errs)
+                if len(blind_v0_errs) == len(BLIND_EOS_SYSTEMS)
+                else None
+            ),
+            "mean_B0_rel_error_percent": (
+                sum(blind_b0_errs) / len(blind_b0_errs)
+                if len(blind_b0_errs) == len(BLIND_EOS_SYSTEMS)
+                else None
+            ),
+            "mean_E0_abs_error_meV_per_atom": (
+                sum(blind_e0_errs) / len(blind_e0_errs)
+                if len(blind_e0_errs) == len(BLIND_EOS_SYSTEMS)
+                else None
+            ),
+        },
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Strict sequential 4-gate KEDF evaluator")
     parser.add_argument("candidate", help="path to candidate Python module")
     parser.add_argument("--round", required=True, help="Ultramath round identifier")
+    parser.add_argument(
+        "--suite",
+        choices=ALLOWED_SUITES,
+        default="legacy_atoms",
+        help="evaluation suite: legacy_atoms (Rounds 1-7 all-electron) or solids_v3 (LPP solids & clusters)",
+    )
     parser.add_argument(
         "--allow-gate3",
         action="store_true",
         help="allow Gate 3 after Gates 0-2 pass and budget reservation succeeds",
     )
     args = parser.parse_args()
+    suite = str(args.suite)
+    specs = SOLIDS_V3_GATE_SPECS if suite == "solids_v3" else GATE_SPECS
 
     run_started = _utc_now()
     t0 = time.monotonic()
@@ -539,6 +978,7 @@ def main() -> int:
     report: dict[str, Any] = {
         "verifier_version": VERIFIER_VERSION,
         "schema_version": SCHEMA_VERSION,
+        "suite": suite,
         "round": round_id,
         "candidate": {
             "path": candidate_display,
@@ -547,6 +987,7 @@ def main() -> int:
         },
         "cli": {
             "argv": sys.argv,
+            "suite": suite,
             "allow_gate3": bool(args.allow_gate3),
         },
         "run_started_at_utc": run_started,
@@ -562,7 +1003,11 @@ def main() -> int:
 
     # Hard integrity blocker: verify the frozen reference dataset before any
     # candidate code or gate subprocess is allowed to run.
-    integrity = _verify_reference_integrity()
+    integrity = (
+        verify_lpp_reference_integrity()
+        if suite == "solids_v3"
+        else _verify_reference_integrity()
+    )
     report["reference_integrity"] = integrity
     if not integrity["ok"]:
         failed_at = "reference_integrity"
@@ -577,6 +1022,7 @@ def main() -> int:
     gate0_passed = False
     gate1_passed = False
     gate2_passed = False
+    is_baseline_candidate = False
 
     for gate_name in gate_order:
         # Diagnostic Gate 2 rule: whenever Gate 0 passes, Gate 2 still runs
@@ -591,17 +1037,43 @@ def main() -> int:
                 "reason": "halted_by_failed_gate",
             }
             continue
-        spec = GATE_SPECS[gate_name]
-        tmp_path = round_dir / f".result_{gate_name}_{candidate_stem}.json"
-        extra = list(common_args)
-        if gate_name == "gate1":
-            extra += ["--round-dir", str(round_dir)]
-        payload = _run_gate_subprocess(
-            spec["script"], extra, spec["timeout_s"], spec["ram_gb"], tmp_path
-        )
+        spec = specs[gate_name]
+        if suite == "solids_v3" and gate_name == "gate2":
+            payload = _run_solids_v3_gate2(
+                candidate_abs, candidate_stem, round_id, round_dir, is_baseline_candidate
+            )
+        else:
+            tmp_path = round_dir / f".result_{gate_name}_{candidate_stem}.json"
+            extra = list(common_args)
+            if suite == "legacy_atoms" and gate_name == "gate1":
+                extra += ["--round-dir", str(round_dir)]
+            payload = _run_gate_subprocess(
+                spec["script"], extra, spec["timeout_s"], spec["ram_gb"], tmp_path
+            )
+            # Under solids_v3, operator_import_check compliance is a hard Gate 0 blocker.
+            if (
+                suite == "solids_v3"
+                and gate_name == "gate0"
+                and payload.get("status") == "PASS"
+                and not operator_check.get("compliant", False)
+            ):
+                payload["status"] = "FAIL"
+                payload["failed_check"] = "operator_import_check"
+                payload["reason"] = "operator_import_check_failed"
+                payload.setdefault("checks", []).append(
+                    {
+                        "name": "operator_import_check",
+                        "status": "FAIL",
+                        "reason": operator_check.get("status"),
+                        "warning": operator_check.get("warning"),
+                    }
+                )
+
         passed = _gate_passed(gate_name, payload)
         if gate_name == "gate0":
             gate0_passed = passed
+            g0_meta = payload.get("metadata") or {}
+            is_baseline_candidate = bool(g0_meta.get("is_baseline_control", False))
         elif gate_name == "gate1":
             gate1_passed = passed
         elif gate_name == "gate2":
@@ -688,53 +1160,74 @@ def main() -> int:
                     report["reason"] = reservation.get("reason")
                 else:
                     ledger_path = round_dir / "gate3_budget.json"
-                    gate3_payload: dict[str, Any] = {
-                        "gate": "gate3",
-                        "title": "3D Periodic OFDFT SCF via DFTpy",
-                        "round": round_id,
-                        "status": "PASS",
-                        "reason": None,
-                        "reservation": reservation,
-                        "cells": {},
-                        "limits": {
-                            "timeout_seconds_per_cell": GATE_SPECS["gate3"]["timeout_s"],
-                            "ram_cap_gb": GATE_SPECS["gate3"]["ram_gb"],
-                            "max_optimizer_iterations": 200,
-                        },
-                    }
-                    for cell in GATE3_CELLS:
-                        if gate3_payload["status"] != "PASS":
-                            gate3_payload["cells"][cell] = {
-                                "status": "NOT_RUN",
-                                "reason": "halted_by_failed_cell",
-                            }
-                            continue
-                        cell_tmp = round_dir / f".result_gate3_{candidate_stem}_{cell}.json"
-                        cell_out = _run_gate_subprocess(
-                            GATE_SPECS["gate3"]["script"],
-                            list(common_args) + ["--cell", cell],
-                            GATE_SPECS["gate3"]["timeout_s"],
-                            GATE_SPECS["gate3"]["ram_gb"],
-                            cell_tmp,
+                    if suite == "solids_v3":
+                        gate3_payload = _run_solids_v3_gate3(
+                            candidate_abs, candidate_stem, round_id, round_dir, reservation
                         )
-                        gate3_payload["cells"][cell] = cell_out
-                        if cell_out.get("status") != "PASS":
-                            gate3_payload["status"] = "FAIL"
-                            gate3_payload["reason"] = cell_out.get("reason") or "gate3_cell_failed"
-                    entry_updates = {
-                        "status": "evaluated" if gate3_payload["status"] == "PASS" else "failed",
-                        "completed_at": _utc_now(),
-                        "gate3_status": gate3_payload["status"],
-                        "cells": {
-                            name: {
-                                "status": cell.get("status"),
-                                "reason": cell.get("reason"),
-                                "total_energy_Ha": cell.get("total_energy_Ha"),
-                                "converged": cell.get("converged"),
-                            }
-                            for name, cell in gate3_payload["cells"].items()
-                        },
-                    }
+                        entry_updates = {
+                            "status": "evaluated" if gate3_payload["status"] == "PASS" else "failed",
+                            "completed_at": _utc_now(),
+                            "suite": "solids_v3",
+                            "gate3_status": gate3_payload["status"],
+                            "train_eos": {
+                                name: {
+                                    "status": e.get("status"),
+                                    "V0_rel_error_percent": (e.get("metrics") or {}).get("V0_rel_error_percent"),
+                                    "B0_rel_error_percent": (e.get("metrics") or {}).get("B0_rel_error_percent"),
+                                    "E0_abs_error_meV_per_atom": (e.get("metrics") or {}).get("E0_abs_error_meV_per_atom"),
+                                }
+                                for name, e in gate3_payload["train"]["systems"].items()
+                            },
+                            "blind_eos_aggregate": gate3_payload["blind"],
+                        }
+                    else:
+                        gate3_payload = {
+                            "gate": "gate3",
+                            "title": "3D Periodic OFDFT SCF via DFTpy",
+                            "round": round_id,
+                            "status": "PASS",
+                            "reason": None,
+                            "reservation": reservation,
+                            "cells": {},
+                            "limits": {
+                                "timeout_seconds_per_cell": GATE_SPECS["gate3"]["timeout_s"],
+                                "ram_cap_gb": GATE_SPECS["gate3"]["ram_gb"],
+                                "max_optimizer_iterations": 200,
+                            },
+                        }
+                        for cell in GATE3_CELLS:
+                            if gate3_payload["status"] != "PASS":
+                                gate3_payload["cells"][cell] = {
+                                    "status": "NOT_RUN",
+                                    "reason": "halted_by_failed_cell",
+                                }
+                                continue
+                            cell_tmp = round_dir / f".result_gate3_{candidate_stem}_{cell}.json"
+                            cell_out = _run_gate_subprocess(
+                                GATE_SPECS["gate3"]["script"],
+                                list(common_args) + ["--cell", cell],
+                                GATE_SPECS["gate3"]["timeout_s"],
+                                GATE_SPECS["gate3"]["ram_gb"],
+                                cell_tmp,
+                            )
+                            gate3_payload["cells"][cell] = cell_out
+                            if cell_out.get("status") != "PASS":
+                                gate3_payload["status"] = "FAIL"
+                                gate3_payload["reason"] = cell_out.get("reason") or "gate3_cell_failed"
+                        entry_updates = {
+                            "status": "evaluated" if gate3_payload["status"] == "PASS" else "failed",
+                            "completed_at": _utc_now(),
+                            "gate3_status": gate3_payload["status"],
+                            "cells": {
+                                name: {
+                                    "status": cell.get("status"),
+                                    "reason": cell.get("reason"),
+                                    "total_energy_Ha": cell.get("total_energy_Ha"),
+                                    "converged": cell.get("converged"),
+                                }
+                                for name, cell in gate3_payload["cells"].items()
+                            },
+                        }
                     _update_gate3_slot(round_dir, ledger_path, structural_sha, entry_updates)
                     report["gates"]["gate3"] = gate3_payload
                     if gate3_payload["status"] != "PASS":

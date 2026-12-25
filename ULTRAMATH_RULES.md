@@ -8,11 +8,20 @@ lives in `verifier/evaluate_candidate.py` and `verifier/gate*.py`.
 
 - **No runtime Kohn–Sham DFT.**  Never invoke Quantum ESPRESSO, PySCF, or any
   other orbital-diagonalizing Kohn–Sham solver inside an agent run.  Ground
-  truth is read-only frozen data under `reference_data/` produced offline.
-- **No student-managed pseudopotential or basis-set DFT.**  OFDFT through DFTpy
-  is the only SCF engine permitted, and only inside Gate 3 under the caps below.
-- Gate timeouts, RAM caps, and Gate-3 iteration ceilings are hard limits; do not
-  edit them to make a candidate pass.
+  truth is read-only frozen data produced offline:
+  - `reference_data/` (legacy all-electron suite `--suite legacy_atoms`, 9
+    SHA-256 verified files; never modified).
+  - `reference_data_lpp/` (local-pseudopotential solids & clusters suite
+    `--suite solids_v3`, 40 SHA-256 verified files locked read-only with
+    `chmod -R a-w`, plus read-only control baselines `baselines_solids_v3.json`
+    and `wt_bulk_ceiling_ref.json`).
+  Strict SHA-256 manifest verification runs before any gate executes.
+- **No student-managed pseudopotential or basis-set DFT.**  OFDFT through
+  DFTpy 2.2.0 is the only SCF engine permitted, and only inside the verifier
+  gates under the hard caps below (Gate 3 under `--suite legacy_atoms`;
+  Gates 2 and 3 under `--suite solids_v3`).
+- Gate timeouts, RAM caps, and optimizer iteration ceilings are hard limits; do
+  not edit them to make a candidate pass.
 
 ## 1. Mandatory candidate interface
 
@@ -66,19 +75,31 @@ conventions and units (atomic units: Hartree and Bohr).
 Run only through the single entry point:
 
 ```bash
-python3 verifier/evaluate_candidate.py <candidate.py> --round <round-id> [--allow-gate3]
+python3 verifier/evaluate_candidate.py <candidate.py> --round <round-id> [--suite legacy_atoms|solids_v3] [--allow-gate3]
 ```
+
+Two suites are supported (verifier `v3.0`, schema `2.0`):
+- `--suite legacy_atoms` (default): Rounds 1–7 all-electron radial atoms +
+  frozen-3D static benchmark against `reference_data/`.
+- `--suite solids_v3`: Local-pseudopotential periodic solids and finite vacuum
+  clusters against read-only `reference_data_lpp/`, with full 3D DFTpy 2.2.0
+  equilibrium SCF in Gate 2 and 7-point Birch–Murnaghan EOS curves in Gate 3.
 
 Gates run sequentially in isolated subprocesses and write
 `runs/<round>/<candidate>_report.json`:
+- **Reference integrity failure** halts before any candidate code runs.
 - **Gate 0 failure** halts immediately before Gate 1 and Gate 2.
 - **Diagnostic Gate 2 on Gate 0 pass:** whenever Gate 0 passes, Gate 1 runs and
   Gate 2 **also** runs even if Gate 1 fails (marked
   `PASS (diagnostic_after_gate1_fail)` or `FAIL (diagnostic_after_gate1_fail)`
-  so 3D periodic/molecular static performance is always recorded).
+  so 3D periodic/cluster performance is always recorded).
 - `overall` remains `FAIL` if either Gate 1 or Gate 2 fails, and **Gate 3
   (`--allow-gate3`) strictly requires Gate 0 PASS AND Gate 1 PASS AND Gate 2
   PASS**.
+
+### Hard caps by suite
+
+**`--suite legacy_atoms`** (all-electron, `reference_data/`):
 
 | Gate | Scope | Timeout | RAM cap |
 |---|---|---:|---:|
@@ -87,7 +108,16 @@ Gates run sequentially in isolated subprocesses and write
 | 2 | Static frozen-3D post-KS evaluation (no SCF; clean `SKIPPED_NO_REF_DATA` when absent) | 30 s | 4 GB |
 | 3 | Periodic 3D OFDFT SCF via DFTpy, only with `--allow-gate3` | 60 s per cell | 4 GB |
 
-Gate 3 additionally enforces a maximum of 200 optimizer iterations per cell.
+**`--suite solids_v3`** (local-PP periodic solids & vacuum clusters, `reference_data_lpp/`):
+
+| Gate | Scope | Timeout | RAM cap |
+|---|---|---:|---:|
+| 0 | Exact laws, $\rho_0$-free size consistency, UEG/TF, UEG Lindhard, adversarial `v_P`, hard `operator_import_check: OK` | 20 s | 2 GB |
+| 1 | Frozen local-PP KS static $T_s$, exact local Euler residual, $T_s \ge T_{\mathrm{vW}}$, `vP_grad_L2` (`4` train + `4` blind eq. grids) | 30 s | 4 GB |
+| 2 | Full 3D DFTpy 2.2.0 equilibrium SCF (frozen `v_loc`, LDA-PZ XC, `E_ewald`) on all `4` train + `4` blind grids incl. vacuum clusters | 60 s per system | 4 GB |
+| 3 | Full 3D DFTpy 2.2.0 7-point Birch–Murnaghan EOS (`2` train + `2` blind curves), only with `--allow-gate3` | 180 s per EOS | 4 GB |
+
+Both suites enforce a maximum of **200 optimizer iterations** per SCF system/cell.
 
 ### Gate 0 blockers (binary pass/fail, no weighted scoring)
 
@@ -163,10 +193,89 @@ Gate 3 additionally enforces a maximum of 200 optimizer iterations per cell.
 - Smoothness diagnostic: `vP_grad_L2` ($\|\nabla v_P\|_{L^2}$ via standardized
   `grid3d_grad` / `grid3d_integrate`) is logged on Gate 2 train grids.
 
+### Verifier `v3.0` (`--suite solids_v3`) controls and gate requirements
+
+#### Standard OF-DFT literature controls (`verifier/controls/`)
+
+All `solids_v3` controls implement Schema `2.0` and use `verifier/operators.py`:
+- `tf_vw9.py` — Thomas–Fermi plus $\frac{1}{9}$ von Weizsäcker (`GEA2`, zero
+  empirical parameters).  Baseline control (`PASS` Gates 0–3).
+- `lkt.py` — Luo–Karasiev–Trickey (2018):
+  $T_s = T_{\mathrm{vW}} + \int \tau_{\mathrm{TF}}\operatorname{sech}(1.3\,s)\,d^3r$
+  (standard semilocal OF-DFT baseline in DFTpy, 1 empirical parameter).
+  Baseline control (`PASS` Gates 0–3).
+- `wt_bulk_ceiling.py` — Wang–Teter (1992) reciprocal-space Lindhard kernel
+  evaluated at cell-average density $\rho_0 = N/V$.  Logged strictly as a
+  **non-size-consistent bulk reference ceiling**; **must FAIL Gate 0** on the
+  21-Bohr size-consistency check due to global $\rho_0$-dependence.  Its
+  bulk-only DFTpy equilibrium and EOS numbers are stored read-only in
+  `reference_data_lpp/wt_bulk_ceiling_ref.json` and summarized in
+  `reference_data_lpp/baselines_solids_v3.json` for honest comparison.
+- `ntf_r2_control.py` — Round-2 $a(N)$-gated negative control; **must FAIL fast
+  at Gate 0** (`size_consistency_failure`).
+
+#### Gate 0 (`--suite solids_v3`, 20 s, 2 GB)
+
+- Enforces all 7 mathematical blockers above (coordinate scaling `< 1e-10`,
+  21-Bohr $\rho_0$-free size consistency `< 1e-10`, FD4 directional derivative
+  `< 1e-10`, Schema `2.0` 4-tuple decomposition, exact 3D UEG/TF at
+  $N \ge 204.8$, strictly positive UEG Lindhard response over
+  $\eta \in [0.1, 3.0]$, adversarial positivity) **plus** hard enforcement of
+  `operator_import_check.compliant == True` (`status == "OK"` for non-controls;
+  candidates without `verifier.operators` imports fail Gate 0 with
+  `operator_import_check_failed`).
+
+#### Gate 1 (`--suite solids_v3`, 30 s, 4 GB)
+
+- Frozen local-pseudopotential KS static evaluation across all `train`
+  equilibrium grids (`Al_fcc`, `Al_bcc`, `Si_diamond`, `Al4_cluster_box`) and
+  `4` `blind` equilibrium grids (including a vacuum box; blind outputs are
+  strictly aggregate).
+- Logs static $T_s$ relative error, **exact local Euler potential residual**
+  $\|v_s + v_{\mathrm{loc}} + v_H + v_{xc} - \mu\|_{L^2}$ (shifted by mean
+  chemical potential, plus density-weighted RMS), physical lower bound
+  $T_P = T_s - T_{\mathrm{vW}} \ge -10^{-10}$ (`min_T_P_over_systems`), and
+  `vP_grad_L2`.
+- **Pass criteria (non-baseline):** $T_s \ge T_{\mathrm{vW}}$ on all evaluated
+  systems, finite potentials everywhere, **and** strictly beats `tf_vw9` on
+  both mean `train` static $T_s$ relative error (`< 0.064666`) and aggregate
+  `blind` static $T_s$ relative error (`< 0.065322`).
+
+#### Gate 2 (`--suite solids_v3`, 60 s per system, 4 GB, max 200 optimizer iters)
+
+- Full 3D self-consistent **DFTpy 2.2.0** density optimization (`LBFGS`) using
+  the frozen `v_loc` 3D grid, LDA-PZ exchange–correlation (`libxc=False`), and
+  `E_ewald` from `reference_data_lpp/` on all `4` `train` and `4` `blind`
+  equilibrium systems (including both vacuum clusters).
+- Computes converged OF-DFT total energy error $|\Delta E_{\mathrm{tot}}|$
+  (meV/atom), density error
+  $D_0 = \frac{100}{2N}\int |\rho_{\mathrm{OF}} - \rho_{\mathrm{KS}}|\,d^3r$
+  (%), `Al` phase difference $\Delta E_{\mathrm{bcc-fcc}}$ (meV/atom),
+  iteration count, and energy monotonicity.
+- Runs diagnostically whenever Gate 0 passes (even if Gate 1 fails).
+- **Pass criteria (non-baseline):** Monotone finite convergence on all `train`
+  and `blind` systems (including both vacuum clusters), **and** strictly beats
+  **both `tf_vw9` and `lkt`** on aggregate `train` and `blind` SCF density
+  error $D_0$ (`train < 4.3319%`, `blind < 3.3058%`) **and** total energy
+  error $|\Delta E_{\mathrm{tot}}|$ (`train < 1259.07 meV/atom`,
+  `blind < 1764.35 meV/atom`), loaded from
+  `reference_data_lpp/baselines_solids_v3.json`.
+
+#### Gate 3 (`--suite solids_v3`, `--allow-gate3`, 180 s per EOS, 4 GB, max 200 iters/point)
+
+- Strictly requires **Gate 0 PASS AND Gate 1 PASS AND Gate 2 PASS**, plus
+  coordinator `--allow-gate3` and a free slot in the 3-unique-SHA/round ledger.
+- Runs 7-point volume curves in DFTpy 2.2.0 on `Al_fcc` and `Si_diamond`
+  (`train`) and `2` `blind` periodic solids, fitting 3rd-order Birch–Murnaghan
+  $V_0$ (% error), $B_0$ (% error in GPa), and $E_0$ (meV/atom).  Blind EOS
+  results are reported strictly as aggregate means without per-system curves or
+  identifiers.
+
 ### Gate 3 budget and deduplication
 
 - Gate 3 is disabled unless the coordinator passes `--allow-gate3` **and**
-  Gates 0–2 have passed (Gate 2 `SKIPPED_NO_REF_DATA` is treated as cleared).
+  Gates 0–2 have passed (under `--suite legacy_atoms`, Gate 2
+  `SKIPPED_NO_REF_DATA` is treated as cleared).
 - The persistent ledger is `runs/<round>/gate3_budget.json`.  At most **3
   unique Gate 3 evaluations per Ultramath round** are permitted.
 - Candidates are deduplicated by `structural_sha256` of the canonical symbolic
@@ -176,12 +285,14 @@ Gate 3 additionally enforces a maximum of 200 optimizer iterations per cell.
 
 ## 3. Anti-goodharting and blind-split rules
 
-- Train systems (`reference_data/train/`): full error breakdowns, residuals,
-  and static diagnostics may appear in reports.
-- Blind systems (`reference_data/blind/`): reports and agent logs may contain
-  **only aggregate pass/fail and a summary relative error**.  Never dump
-  pointwise blind densities, per-atom blind errors, or per-atom blind residuals
-  into a report, transcript, or message.
+- Train systems (`reference_data/train/`, `reference_data_lpp/train/`): full
+  error breakdowns, residuals, and static/SCF/EOS diagnostics may appear in
+  reports.
+- Blind systems (`reference_data/blind/`, `reference_data_lpp/blind/`):
+  reports and agent logs may contain **only aggregate pass/fail and summary
+  errors**.  Never dump pointwise blind densities, per-system blind errors,
+  per-system blind EOS curves, or per-system blind residuals into a report,
+  transcript, or message.
 - Never fit candidate constants to benchmark densities.  Prefer zero empirical
   parameters; declare every parameter explicitly in
   `METADATA["empirical_parameters"]`.
@@ -193,8 +304,9 @@ Gate 3 additionally enforces a maximum of 200 optimizer iterations per cell.
    Self-reported prose numbers are rejected.
 2. **No benchmark fitting, no size-consistency failure.**  Never accept a
    candidate whose constants were fitted to benchmark densities or that fails
-   Gate 0 size consistency.  Round-2 NTF (`a(N)` gating) is a permanent negative
-   control and must never be accepted.
+   Gate 0 size consistency.  Both `ntf_r2_control.py` ($a(N)$ gating) and
+   `wt_bulk_ceiling.py` ($\rho_0 = N/V$ bulk ceiling) are non-size-consistent
+   controls that fail Gate 0 and must never be accepted as valid KEDFs.
 3. **Exploration separated from heavy validation.**  Workers may freely run
    Gates 0–2 during exploration (Gate 2 runs automatically whenever Gate 0
    passes, including diagnostically after a Gate 1 failure).  Only the
