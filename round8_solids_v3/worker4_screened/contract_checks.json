@@ -1,0 +1,317 @@
+{
+  "all_modules_pass": true,
+  "unique_structural_shas": true,
+  "modules": [
+    {
+      "stem": "w4_screened_ratio_mix",
+      "final": true,
+      "file_sha256": "bf9be61d96a8322cc953b6464e608298b360cb54621b518bf024eafc50b7a463",
+      "structural_sha256": "aeb506c98bd85b56ee1a425666a2914418ac44509d4e207c330514837e182c6f",
+      "operator_import_check": {
+        "status": "OK",
+        "compliant": true,
+        "exempt": false,
+        "exempt_reason": null,
+        "imports_verifier_operators": true,
+        "imported_operators": [
+          "grid3d_div",
+          "grid3d_grad",
+          "grid3d_helmholtz_grad_dot",
+          "grid3d_helmholtz_solve",
+          "grid3d_integrate",
+          "radial_grad",
+          "radial_grad_adjoint",
+          "radial_helmholtz_grad_dot",
+          "radial_helmholtz_solve",
+          "radial_integrate"
+        ],
+        "custom_stencil_indicators": [],
+        "warning": null
+      },
+      "checks": {
+        "file_exists": true,
+        "operator_status_OK": true,
+        "empirical_parameters_empty": true,
+        "both_positivity_claims_false": true,
+        "structural_sha_matches_report": true,
+        "not_baseline_structural_sha": true,
+        "reference_integrity_OK": true,
+        "gate3_not_run": true
+      },
+      "all_checks_pass": true
+    },
+    {
+      "stem": "w4_rational_ratio_mix",
+      "final": true,
+      "file_sha256": "5907bd18ab32e6dfe09a2bbb1ca64fb9b707a837498c45144ad98170e7f21a20",
+      "structural_sha256": "de5ed51895f618d4c99024e24d262726c47ecb2c0d704f9545f832c6404d3001",
+      "operator_import_check": {
+        "status": "OK",
+        "compliant": true,
+        "exempt": false,
+        "exempt_reason": null,
+        "imports_verifier_operators": true,
+        "imported_operators": [
+          "grid3d_div",
+          "grid3d_grad",
+          "grid3d_helmholtz_grad_dot",
+          "grid3d_helmholtz_solve",
+          "grid3d_integrate",
+          "radial_grad",
+          "radial_grad_adjoint",
+          "radial_helmholtz_grad_dot",
+          "radial_helmholtz_solve",
+          "radial_integrate"
+        ],
+        "custom_stencil_indicators": [],
+        "warning": null
+      },
+      "checks": {
+        "file_exists": true,
+        "operator_status_OK": true,
+        "empirical_parameters_empty": true,
+        "both_positivity_claims_false": true,
+        "structural_sha_matches_report": true,
+        "not_baseline_structural_sha": true,
+        "reference_integrity_OK": true,
+        "gate3_not_run": true
+      },
+      "all_checks_pass": true
+    },
+    {
+      "stem": "w4_curv4_udenom_mix",
+      "final": true,
+      "file_sha256": "f08c658571aaa5aa110ee0146df53ca71476c02e287e97ec2ad554610329104b",
+      "structural_sha256": "03f8f615d5c1cf8bef5e60a4bcb41f800967b93448e9d19150085f58892d6815",
+      "operator_import_check": {
+        "status": "OK",
+        "compliant": true,
+        "exempt": false,
+        "exempt_reason": null,
+        "imports_verifier_operators": true,
+        "imported_operators": [
+          "grid3d_div",
+          "grid3d_grad",
+          "grid3d_helmholtz_grad_dot",
+          "grid3d_helmholtz_solve",
+          "grid3d_integrate",
+          "radial_grad",
+          "radial_grad_adjoint",
+          "radial_helmholtz_grad_dot",
+          "radial_helmholtz_solve",
+          "radial_integrate"
+        ],
+        "custom_stencil_indicators": [],
+        "warning": null
+      },
+      "checks": {
+        "file_exists": true,
+        "operator_status_OK": true,
+        "empirical_parameters_empty": true,
+        "both_positivity_claims_false": true,
+        "structural_sha_matches_report": true,
+        "not_baseline_structural_sha": true,
+        "reference_integrity_OK": true,
+        "gate3_not_run": true
+      },
+      "all_checks_pass": true
+    },
+    {
+      "stem": "w4_relgap_udenom_mix",
+      "final": true,
+      "file_sha256": "a043c5108be0a24535a39ef64fbd3ba41409a5df8e53ca69138c79c289b30315",
+      "structural_sha256": "b0ccf18fbc9deca2f8cc617c1a21e7ef4232744122ad7472be03d02d8bedd15a",
+      "operator_import_check": {
+        "status": "OK",
+        "compliant": true,
+        "exempt": false,
+        "exempt_reason": null,
+        "imports_verifier_operators": true,
+        "imported_operators": [
+          "grid3d_div",
+          "grid3d_grad",
+          "grid3d_helmholtz_grad_dot",
+          "grid3d_helmholtz_solve",
+          "grid3d_integrate",
+          "radial_grad",
+          "radial_grad_adjoint",
+          "radial_helmholtz_grad_dot",
+          "radial_helmholtz_solve",
+          "radial_integrate"
+        ],
+        "custom_stencil_indicators": [],
+        "warning": null
+      },
+      "checks": {
+        "file_exists": true,
+        "operator_status_OK": true,
+        "empirical_parameters_empty": true,
+        "both_positivity_claims_false": true,
+        "structural_sha_matches_report": true,
+        "not_baseline_structural_sha": true,
+        "reference_integrity_OK": true,
+        "gate3_not_run": true
+      },
+      "all_checks_pass": true
+    },
+    {
+      "stem": "w4_screened_twopole",
+      "final": false,
+      "file_sha256": "4ff00eb81dcd74c8f9487c0180dc2f154d7d2b298c2206dc4e2a224ef36044d5",
+      "structural_sha256": "3180c0e58945d89b70f220222054fd5bc210153e988948cb53217dec548fe82e",
+      "operator_import_check": {
+        "status": "OK",
+        "compliant": true,
+        "exempt": false,
+        "exempt_reason": null,
+        "imports_verifier_operators": true,
+        "imported_operators": [
+          "grid3d_div",
+          "grid3d_grad",
+          "grid3d_helmholtz_grad_dot",
+          "grid3d_helmholtz_solve",
+          "grid3d_integrate",
+          "radial_grad",
+          "radial_grad_adjoint",
+          "radial_helmholtz_grad_dot",
+          "radial_helmholtz_solve",
+          "radial_integrate"
+        ],
+        "custom_stencil_indicators": [],
+        "warning": null
+      },
+      "checks": {
+        "file_exists": true,
+        "operator_status_OK": true,
+        "empirical_parameters_empty": true,
+        "both_positivity_claims_false": true,
+        "structural_sha_matches_report": true,
+        "not_baseline_structural_sha": true,
+        "reference_integrity_OK": true,
+        "gate3_not_run": true
+      },
+      "all_checks_pass": true
+    },
+    {
+      "stem": "w4_bulk_ablation",
+      "final": false,
+      "file_sha256": "8e94eb4a8c8f707e20100f8f4f0c4a21e749590eebf986bed2b3e27711e63864",
+      "structural_sha256": "c0f56da6decf13049378214eecd34a79069f5519a67d27b3044e6d44936154c9",
+      "operator_import_check": {
+        "status": "OK",
+        "compliant": true,
+        "exempt": false,
+        "exempt_reason": null,
+        "imports_verifier_operators": true,
+        "imported_operators": [
+          "grid3d_div",
+          "grid3d_grad",
+          "grid3d_helmholtz_grad_dot",
+          "grid3d_helmholtz_solve",
+          "grid3d_integrate",
+          "radial_grad",
+          "radial_grad_adjoint",
+          "radial_helmholtz_grad_dot",
+          "radial_helmholtz_solve",
+          "radial_integrate"
+        ],
+        "custom_stencil_indicators": [],
+        "warning": null
+      },
+      "checks": {
+        "file_exists": true,
+        "operator_status_OK": true,
+        "empirical_parameters_empty": true,
+        "both_positivity_claims_false": true,
+        "structural_sha_matches_report": true,
+        "not_baseline_structural_sha": true,
+        "reference_integrity_OK": true,
+        "gate3_not_run": true
+      },
+      "all_checks_pass": true
+    },
+    {
+      "stem": "w4_qscreen_mix",
+      "final": false,
+      "file_sha256": "6e2bbd2f2011fe196f21d25a8a00a156b51b388be033d5ca824098f6e841f213",
+      "structural_sha256": "313358b013d71454f92675fecaa24725852d75ae8db8aa13c0917ffccc4e4e3f",
+      "operator_import_check": {
+        "status": "OK",
+        "compliant": true,
+        "exempt": false,
+        "exempt_reason": null,
+        "imports_verifier_operators": true,
+        "imported_operators": [
+          "grid3d_div",
+          "grid3d_grad",
+          "grid3d_helmholtz_grad_dot",
+          "grid3d_helmholtz_solve",
+          "grid3d_integrate",
+          "radial_grad",
+          "radial_grad_adjoint",
+          "radial_helmholtz_grad_dot",
+          "radial_helmholtz_solve",
+          "radial_integrate"
+        ],
+        "custom_stencil_indicators": [],
+        "warning": null
+      },
+      "checks": {
+        "file_exists": true,
+        "operator_status_OK": true,
+        "empirical_parameters_empty": true,
+        "both_positivity_claims_false": true,
+        "structural_sha_matches_report": true,
+        "not_baseline_structural_sha": true,
+        "reference_integrity_OK": true,
+        "gate3_not_run": true
+      },
+      "all_checks_pass": true
+    },
+    {
+      "stem": "w4_sqrtgate_udenom_mix",
+      "final": false,
+      "file_sha256": "9cbd368473880380bb5e6df3e7bf8e7f63c14dc920be7e79de72d1f68180ee88",
+      "structural_sha256": "cc39721295180d8c6bb41f5d8a7eee3bfc0107aadd72a348a38f22d886c47027",
+      "operator_import_check": {
+        "status": "OK",
+        "compliant": true,
+        "exempt": false,
+        "exempt_reason": null,
+        "imports_verifier_operators": true,
+        "imported_operators": [
+          "grid3d_div",
+          "grid3d_grad",
+          "grid3d_helmholtz_grad_dot",
+          "grid3d_helmholtz_solve",
+          "grid3d_integrate",
+          "radial_grad",
+          "radial_grad_adjoint",
+          "radial_helmholtz_grad_dot",
+          "radial_helmholtz_solve",
+          "radial_integrate"
+        ],
+        "custom_stencil_indicators": [],
+        "warning": null
+      },
+      "checks": {
+        "file_exists": true,
+        "operator_status_OK": true,
+        "empirical_parameters_empty": true,
+        "both_positivity_claims_false": true,
+        "structural_sha_matches_report": true,
+        "not_baseline_structural_sha": true,
+        "reference_integrity_OK": true,
+        "gate3_not_run": true
+      },
+      "all_checks_pass": true
+    }
+  ],
+  "relative_l2_derivation": {
+    "definition": "B=sum(F*x*(1-F))/sum(F^2*x^2), x=eta^2",
+    "B": 1.6885144143956476,
+    "a": 1.207147963684261,
+    "target_B": 1.6885144143956479,
+    "absolute_difference": 2.220446049250313e-16
+  }
+}

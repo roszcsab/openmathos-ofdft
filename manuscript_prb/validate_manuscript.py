@@ -62,6 +62,10 @@ for key in bibkeys:
         row_ok = re.search(r'\| `' + re.escape(key) + r'` \|.*\| \*\*OK\*\* \|', checklist) is not None
         record(f'human DOI flag:{key}', row_ok, 'marked OK (manual inspection recorded)')
 
+record('public repository availability',
+       'public repository' in (OUT/'main.tex').read_text() and
+       'https://github.com/Whitehead22/openmathos-ofdft' in (OUT/'main.tex').read_text(),
+       'public repository URL present in Data availability')
 record('table fragments', len(list((OUT/'tables').glob('*.tex'))) == 12, '12 generated LaTeX table fragments')
 record('vector figures', len(list((OUT/'figs').glob('*.pdf'))) == 4, '4 single-page vector PDFs')
 for p in sorted((OUT/'figs').glob('*.pdf')):

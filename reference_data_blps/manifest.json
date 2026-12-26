@@ -1,0 +1,780 @@
+{
+  "generator": "generate_blps_ks_references.py",
+  "generator_sha256": "0d093d0817cee1fe5f02e5c5ab039e0aefdbcb9ede210c5412bf1fa11865800c",
+  "xc": "lda,pz",
+  "units": "atomic_units_bohr_hartree",
+  "pseudopotential_family": "Huang-Carter BLPS (LDA), tabulated recpot",
+  "solver": {
+    "backend": "self-contained periodic plane-wave KS-DFT (NumPy/SciPy spectral FFT solver)",
+    "basis": "uniform orthogonal FFT grid; full-grid plane-wave basis",
+    "kpoints": "Monkhorst-Pack, symmetry-reduced with time reversal; weights sum to 1",
+    "metals_smearing_Ha": 0.01,
+    "smearing_type": "Fermi-Dirac",
+    "metal_kmesh": [
+      8,
+      8,
+      8
+    ],
+    "diamond_Si_kmesh": [
+      6,
+      6,
+      6
+    ],
+    "clusters_kmesh": [
+      1,
+      1,
+      1
+    ],
+    "clusters_box_bohr": 18.0,
+    "clusters_grid": [
+      48,
+      48,
+      48
+    ],
+    "grids_bulk": {
+      "Al_fcc": 24,
+      "Al_bcc": 24,
+      "Li_bcc": 24,
+      "Mg_fcc": 24,
+      "Si_diamond": 28,
+      "Si_betaSn": 28
+    },
+    "scf_tolerance": {
+      "conv_thr_Ha_energy": 1e-11,
+      "residual_tol_Ha": 1e-08,
+      "davidson_tol": 1e-10,
+      "max_scf": 200
+    },
+    "ewald_alpha": 0.8,
+    "python": "3.12.14",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1"
+  },
+  "pseudopotentials": {
+    "Al": {
+      "kind": "HuangCarter_BLPS_recpot",
+      "element": "Al",
+      "Z": 3.0,
+      "file": "pseudopotentials/recpot/al.lda.recpot",
+      "sha256": "c2fd4300aa39aa2466149a315e1c7cd87aac6615032db5ded8f237e9c40df803",
+      "npts": 15003,
+      "qmax_bohr": 30.004000117016787,
+      "dq_bohr": 0.002000000007800079,
+      "vsr0_Ha_bohr3": 25.088526056783817,
+      "comment": "aluminum , q-spacing=0.002 bohr^-1, maxq = 30bohr^-1 this psp is obtained by using al_nov072007.locpsp this psp is bessel-fourier transformed by the vrTovgUnit.m script in /home/chenh/ABINIT/work/matlabscript the total energy for AL fcc caculated by CASTEP using this psp differs by 1.d-5 Ha (i.e. 2.d-4 eV) from the total energy computed by ABINIT using al_nov072007.locpsp  -Chen huang Dec-4-2007",
+      "raw_unit": "eV*Angstrom^3",
+      "q_unit": "bohr^-1",
+      "conversion_factor": 0.24799674450019327,
+      "dftpy_constants": {
+        "Ha_eV": 27.2113834279111,
+        "Bohr_Ang": 0.5291772106712
+      },
+      "q0_convention": "v(0)=v_sr(0); v(q>0)=v_sr(q)-4*pi*Z/q^2",
+      "source_url_princeton": "https://raw.githubusercontent.com/PrincetonUniversity/BLPSLibrary/b3406622cd129478002ef16e53044e175321ad71/LDA/reci/al.lda.recpot",
+      "source_url_dftpy": "https://raw.githubusercontent.com/Quantum-MultiScale/DFTpy/35e39032db3d839cd813dfdf84e18ae24e810a08/examples/DATA/al.lda.recpot"
+    },
+    "Li": {
+      "kind": "HuangCarter_BLPS_recpot",
+      "element": "Li",
+      "Z": 1.0,
+      "file": "pseudopotentials/recpot/li.lda.recpot",
+      "sha256": "0acfb560a8afbeefbc26faf694b5663c8baf6ebfb6c4262ed978394dfe7565f9",
+      "npts": 10002,
+      "qmax_bohr": 30.002997826837134,
+      "dq_bohr": 0.0029999997827054427,
+      "vsr0_Ha_bohr3": 11.56523457421369,
+      "comment": "BLPS: generated on 20140218 (Steven) Rho from GGA",
+      "raw_unit": "eV*Angstrom^3",
+      "q_unit": "bohr^-1",
+      "conversion_factor": 0.24799674450019327,
+      "dftpy_constants": {
+        "Ha_eV": 27.2113834279111,
+        "Bohr_Ang": 0.5291772106712
+      },
+      "q0_convention": "v(0)=v_sr(0); v(q>0)=v_sr(q)-4*pi*Z/q^2",
+      "source_url_princeton": "https://raw.githubusercontent.com/PrincetonUniversity/BLPSLibrary/b3406622cd129478002ef16e53044e175321ad71/LDA/reci/li.lda.recpot",
+      "source_url_dftpy": "https://raw.githubusercontent.com/Quantum-MultiScale/DFTpy/35e39032db3d839cd813dfdf84e18ae24e810a08/examples/DATA/li.lda.recpot"
+    },
+    "Mg": {
+      "kind": "HuangCarter_BLPS_recpot",
+      "element": "Mg",
+      "Z": 2.0,
+      "file": "pseudopotentials/recpot/mg.lda.recpot",
+      "sha256": "ba2828392892d0959d8e2570653e7eff68ffc79f13cc89d63ae2843538b3264a",
+      "npts": 15003,
+      "qmax_bohr": 30.004000117016787,
+      "dq_bohr": 0.002000000007800079,
+      "vsr0_Ha_bohr3": 25.338004704773073,
+      "comment": "q-grid spacing is 0.002 bohr^-1 qMax is 30 bohr^-1 Mg - Created by Chen Huang, ask Professor Carter if you have any questions about this psp",
+      "raw_unit": "eV*Angstrom^3",
+      "q_unit": "bohr^-1",
+      "conversion_factor": 0.24799674450019327,
+      "dftpy_constants": {
+        "Ha_eV": 27.2113834279111,
+        "Bohr_Ang": 0.5291772106712
+      },
+      "q0_convention": "v(0)=v_sr(0); v(q>0)=v_sr(q)-4*pi*Z/q^2",
+      "source_url_princeton": "https://raw.githubusercontent.com/PrincetonUniversity/BLPSLibrary/b3406622cd129478002ef16e53044e175321ad71/LDA/reci/mg.lda.recpot",
+      "source_url_dftpy": "https://raw.githubusercontent.com/Quantum-MultiScale/DFTpy/35e39032db3d839cd813dfdf84e18ae24e810a08/examples/DATA/mg.lda.recpot"
+    },
+    "Si": {
+      "kind": "HuangCarter_BLPS_recpot",
+      "element": "Si",
+      "Z": 4.0,
+      "file": "pseudopotentials/recpot/si.lda.recpot",
+      "sha256": "9ff34bdeb5fbce1c0a1231c2f7dd3fddefaace6499366501eea11ac7add98b50",
+      "npts": 3003,
+      "qmax_bohr": 30.020000117079185,
+      "dq_bohr": 0.010000000039000395,
+      "vsr0_Ha_bohr3": 24.64182771341425,
+      "comment": "",
+      "raw_unit": "eV*Angstrom^3",
+      "q_unit": "bohr^-1",
+      "conversion_factor": 0.24799674450019327,
+      "dftpy_constants": {
+        "Ha_eV": 27.2113834279111,
+        "Bohr_Ang": 0.5291772106712
+      },
+      "q0_convention": "v(0)=v_sr(0); v(q>0)=v_sr(q)-4*pi*Z/q^2",
+      "source_url_princeton": "https://raw.githubusercontent.com/PrincetonUniversity/BLPSLibrary/b3406622cd129478002ef16e53044e175321ad71/LDA/reci/si.lda.recpot",
+      "source_url_dftpy": "https://raw.githubusercontent.com/Quantum-MultiScale/DFTpy/35e39032db3d839cd813dfdf84e18ae24e810a08/examples/DATA/si.lda.recpot"
+    }
+  },
+  "systems": {
+    "Al_fcc": {
+      "split": "external",
+      "element": "Al",
+      "Zval": 3.0,
+      "n_atoms": 4,
+      "kind": "periodic_solid",
+      "grid": 24,
+      "kmesh": [
+        8,
+        8,
+        8
+      ],
+      "smearing": 0.01,
+      "fixed_occ": false,
+      "nbands": 9,
+      "n_required": 8,
+      "base_volume": 422.28,
+      "is_eos": true
+    },
+    "Al_bcc": {
+      "split": "external",
+      "element": "Al",
+      "Zval": 3.0,
+      "n_atoms": 2,
+      "kind": "periodic_solid",
+      "grid": 24,
+      "kmesh": [
+        8,
+        8,
+        8
+      ],
+      "smearing": 0.01,
+      "fixed_occ": false,
+      "nbands": 8,
+      "n_required": 5,
+      "base_volume": 217.12,
+      "is_eos": false
+    },
+    "Li_bcc": {
+      "split": "external",
+      "element": "Li",
+      "Zval": 1.0,
+      "n_atoms": 2,
+      "kind": "periodic_solid",
+      "grid": 24,
+      "kmesh": [
+        8,
+        8,
+        8
+      ],
+      "smearing": 0.01,
+      "fixed_occ": false,
+      "nbands": 6,
+      "n_required": 4,
+      "base_volume": 253.3,
+      "is_eos": true
+    },
+    "Mg_fcc": {
+      "split": "external",
+      "element": "Mg",
+      "Zval": 2.0,
+      "n_atoms": 4,
+      "kind": "periodic_solid",
+      "grid": 24,
+      "kmesh": [
+        8,
+        8,
+        8
+      ],
+      "smearing": 0.01,
+      "fixed_occ": false,
+      "nbands": 9,
+      "n_required": 8,
+      "base_volume": 576.64,
+      "is_eos": true
+    },
+    "Si_diamond": {
+      "split": "external",
+      "element": "Si",
+      "Zval": 4.0,
+      "n_atoms": 8,
+      "kind": "periodic_solid",
+      "grid": 28,
+      "kmesh": [
+        6,
+        6,
+        6
+      ],
+      "smearing": 0.0,
+      "fixed_occ": true,
+      "nbands": 17,
+      "n_required": 16,
+      "base_volume": 1067.68,
+      "is_eos": true
+    },
+    "Si_betaSn": {
+      "split": "external",
+      "element": "Si",
+      "Zval": 4.0,
+      "n_atoms": 4,
+      "kind": "periodic_solid",
+      "grid": 28,
+      "kmesh": [
+        8,
+        8,
+        8
+      ],
+      "smearing": 0.01,
+      "fixed_occ": false,
+      "nbands": 12,
+      "n_required": 10,
+      "base_volume": 394.8,
+      "c_over_a": 0.54,
+      "is_eos": false
+    },
+    "Al4_cluster_box": {
+      "split": "external",
+      "element": "Al",
+      "Zval": 3.0,
+      "n_atoms": 4,
+      "kind": "vacuum_cluster",
+      "grid": 48,
+      "kmesh": [
+        1,
+        1,
+        1
+      ],
+      "smearing": 0.01,
+      "fixed_occ": false,
+      "nbands": 11,
+      "n_required": 8,
+      "base_volume": 5832.0,
+      "box_bohr": 18.0,
+      "cluster_bond_bohr": 5.0
+    },
+    "Si2_dimer_box": {
+      "split": "external",
+      "element": "Si",
+      "Zval": 4.0,
+      "n_atoms": 2,
+      "kind": "vacuum_cluster",
+      "grid": 48,
+      "kmesh": [
+        1,
+        1,
+        1
+      ],
+      "smearing": 0.01,
+      "fixed_occ": false,
+      "nbands": 9,
+      "n_required": 6,
+      "base_volume": 5832.0,
+      "box_bohr": 18.0,
+      "cluster_bond_bohr": 4.2
+    }
+  },
+  "provenance_file": "pseudopotentials/PROVENANCE.json",
+  "external": {
+    "Al_fcc": {
+      "split": "external",
+      "n_points": 8,
+      "eos_json": "Al_fcc_eos.json",
+      "eq_file": "Al_fcc_eq.npz",
+      "V0_bohr3": 419.87256074473186,
+      "V0_per_atom_bohr3": 104.96814018618296,
+      "B0_GPa": 84.38549403330518,
+      "B0_prime": 4.876776145519523,
+      "E0_Ha": -8.512042167168211,
+      "E0_per_atom_Ha": -2.1280105417920527,
+      "fit_rms_Ha": 2.949609373792569e-06,
+      "equilibrium_T_s": 3.4469789273110867,
+      "equilibrium_E_total": -8.512045750923372,
+      "equilibrium_mu": 0.30509463637106476,
+      "actual_ratios": [
+        0.8520306872453711,
+        0.9021501394362751,
+        0.9522695916271792,
+        1.0023890438180834,
+        1.0525084960089877,
+        1.102627948199892,
+        1.1527474003907958
+      ],
+      "refinement": {
+        "volumes": [
+          401.16599999999994,
+          422.28,
+          443.394
+        ],
+        "energies": [
+          -8.510737809168377,
+          -8.51202589804694,
+          -8.510342531156434
+        ],
+        "V0_quad_bohr3": 420.87565469036207,
+        "B0_quad_GPa": 82.53532406661462
+      }
+    },
+    "Li_bcc": {
+      "split": "external",
+      "n_points": 8,
+      "eos_json": "Li_bcc_eos.json",
+      "eq_file": "Li_bcc_eq.npz",
+      "V0_bohr3": 250.8817031907975,
+      "V0_per_atom_bohr3": 125.44085159539875,
+      "B0_GPa": 17.59687575569851,
+      "B0_prime": 3.303751579628426,
+      "E0_Ha": -0.55560843773876,
+      "E0_per_atom_Ha": -0.27780421886938,
+      "fit_rms_Ha": 7.830255976600936e-07,
+      "equilibrium_T_s": 0.24816139046488775,
+      "equilibrium_E_total": -0.5556074821885467,
+      "equilibrium_mu": 0.028396609114918387,
+      "actual_ratios": [
+        0.8514516462696106,
+        0.9015370372266467,
+        0.9516224281836824,
+        1.0017078191407183,
+        1.051793210097754,
+        1.1018786010547903,
+        1.151963992011826
+      ],
+      "refinement": {
+        "volumes": [
+          240.635,
+          253.3,
+          265.96500000000003
+        ],
+        "energies": [
+          -0.5554748956169357,
+          -0.5556007277928696,
+          -0.555359581405821
+        ],
+        "V0_quad_bohr3": 251.31016376556286,
+        "B0_quad_GPa": 16.916019647811282
+      }
+    },
+    "Mg_fcc": {
+      "split": "external",
+      "n_points": 8,
+      "eos_json": "Mg_fcc_eos.json",
+      "eq_file": "Mg_fcc_eq.npz",
+      "V0_bohr3": 572.9561227663212,
+      "V0_per_atom_bohr3": 143.2390306915803,
+      "B0_GPa": 38.42596475887328,
+      "B0_prime": 3.901001508156087,
+      "E0_Ha": -3.617182852627142,
+      "E0_per_atom_Ha": -0.9042957131567855,
+      "fit_rms_Ha": 2.3715286265602533e-07,
+      "equilibrium_T_s": 1.4547678366132084,
+      "equilibrium_E_total": -3.617183034732464,
+      "equilibrium_mu": 0.141854096519373,
+      "actual_ratios": [
+        0.8517022141674075,
+        0.9018023444125494,
+        0.9519024746576906,
+        1.0020026049028323,
+        1.0521027351479737,
+        1.1022028653931157,
+        1.152302995638257
+      ],
+      "refinement": {
+        "volumes": [
+          547.808,
+          576.64,
+          605.472
+        ],
+        "energies": [
+          -3.616406998733604,
+          -3.617167788621108,
+          -3.6160821166839465
+        ],
+        "V0_quad_bohr3": 574.103527506881,
+        "B0_quad_GPa": 37.517926660734695
+      }
+    },
+    "Si_diamond": {
+      "split": "external",
+      "n_points": 8,
+      "eos_json": "Si_diamond_eos.json",
+      "eq_file": "Si_diamond_eq.npz",
+      "V0_bohr3": 1067.684817341867,
+      "V0_per_atom_bohr3": 133.46060216773338,
+      "B0_GPa": 97.02029217991935,
+      "B0_prime": 4.970047490421671,
+      "E0_Ha": -32.23028889688258,
+      "E0_per_atom_Ha": -4.028786112110322,
+      "fit_rms_Ha": 5.7125233864541074e-05,
+      "equilibrium_T_s": 11.996774312465986,
+      "equilibrium_E_total": -32.230358058952916,
+      "equilibrium_mu": 0.2413594911737303,
+      "actual_ratios": [
+        0.8519561938615797,
+        0.9020712640887315,
+        0.9521863343158834,
+        1.0023014045430352,
+        1.0524164747701867,
+        1.1025315449973387,
+        1.1526466152244905
+      ],
+      "refinement": {
+        "volumes": [
+          1014.296,
+          1067.68,
+          1121.064
+        ],
+        "energies": [
+          -32.22545310239214,
+          -32.23035806271304,
+          -32.22628152912764
+        ],
+        "V0_quad_bohr3": 1070.1419920310277,
+        "B0_quad_GPa": 99.22602232245339
+      }
+    },
+    "Al_bcc": {
+      "split": "external",
+      "file": "Al_bcc.npz",
+      "n_atoms": 2,
+      "V0_bohr3": 216.6434061188691,
+      "E_total": -4.249806141376109,
+      "E_total_per_atom": -2.1249030706880543,
+      "T_s": 1.6886815716782648,
+      "mu": 0.29194909476625275,
+      "refinement": {
+        "volumes": [
+          206.26399999999998,
+          217.12,
+          227.97600000000003
+        ],
+        "energies": [
+          -4.249148186961368,
+          -4.2498018439195056,
+          -4.249022352441182
+        ],
+        "V0_quad_bohr3": 216.6434061188691,
+        "B0_quad_GPa": 77.50947590021136
+      },
+      "B0_quad_GPa": 77.50947590021136,
+      "T_s_per_atom": 0.8443407858391324
+    },
+    "Si_betaSn": {
+      "split": "external",
+      "file": "Si_betaSn.npz",
+      "n_atoms": 4,
+      "V0_bohr3": 392.63639495865436,
+      "V0_per_atom_bohr3": 98.15909873966359,
+      "c_over_a": 0.521955212741511,
+      "E_total": -16.08612148978212,
+      "E_total_per_atom": -4.02153037244553,
+      "T_s": 6.173088398844003,
+      "mu": 0.37367419420780373,
+      "ca_optimization": {
+        "c_over_a_fit": 0.521955212741511,
+        "scans": [
+          {
+            "volume": 394.8,
+            "c_over_a": 0.52,
+            "E_total": -16.08594060817641,
+            "E_per_atom": -4.021485152044103
+          },
+          {
+            "volume": 394.8,
+            "c_over_a": 0.54,
+            "E_total": -16.085404462180993,
+            "E_per_atom": -4.021351115545248
+          },
+          {
+            "volume": 394.8,
+            "c_over_a": 0.56,
+            "E_total": -16.083535413330118,
+            "E_per_atom": -4.0208838533325295
+          }
+        ]
+      },
+      "volume_refinement": {
+        "V0_bohr3": 392.63639495865436,
+        "c_over_a": 0.521955212741511,
+        "refinement": {
+          "volumes": [
+            375.06,
+            394.8,
+            414.54
+          ],
+          "energies": [
+            -16.084461754857386,
+            -16.086072973270888,
+            -16.08355704122647
+          ],
+          "V0_quad_bohr3": 392.63639495865436,
+          "B0_quad_GPa": 122.3501141241853
+        },
+        "scans": [
+          {
+            "volume": 375.06,
+            "c_over_a": 0.521955212741511,
+            "E_total": -16.084461754857386,
+            "E_per_atom": -4.021115438714347
+          },
+          {
+            "volume": 394.8,
+            "c_over_a": 0.521955212741511,
+            "E_total": -16.086072973270888,
+            "E_per_atom": -4.021518243317722
+          },
+          {
+            "volume": 414.54,
+            "c_over_a": 0.521955212741511,
+            "E_total": -16.08355704122647,
+            "E_per_atom": -4.0208892603066175
+          }
+        ]
+      }
+    },
+    "Al4_cluster_box": {
+      "split": "external",
+      "file": "Al4_cluster_box.npz",
+      "n_atoms": 4,
+      "E_total": -8.154712289742832,
+      "T_s": 2.8184274209856586,
+      "mu": -0.11439493563248708,
+      "kind": "vacuum_cluster",
+      "box_bohr": 18.0,
+      "grid": [
+        48,
+        48,
+        48
+      ],
+      "periodic_fft_box": true,
+      "note": "Gamma-only; spin-unpolarized restricted KS; cluster in periodic 18-bohr FFT box (periodic images)."
+    },
+    "Si2_dimer_box": {
+      "split": "external",
+      "file": "Si2_dimer_box.npz",
+      "n_atoms": 2,
+      "E_total": -7.818775350481173,
+      "T_s": 2.632828042752175,
+      "mu": -0.16931931118351884,
+      "kind": "vacuum_cluster",
+      "box_bohr": 18.0,
+      "grid": [
+        48,
+        48,
+        48
+      ],
+      "periodic_fft_box": true,
+      "note": "Gamma-only; spin-unpolarized restricted KS; cluster in periodic 18-bohr FFT box (periodic images)."
+    }
+  },
+  "exactness_checks": {
+    "nelec": 7.105427357601002e-15,
+    "ts_grid": 7.016609515630989e-14,
+    "decomp": 1.7763568394002505e-15,
+    "v_ks": 0.0,
+    "vH_recompute": 0.0,
+    "vxc_recompute": 0.0,
+    "tau_vw_recompute": 0.0,
+    "E_loc_recompute": 0.0,
+    "E_H_recompute": 0.0,
+    "E_xc_recompute": 0.0,
+    "E_ewald_recompute": 0.0,
+    "band_identity": 2.0216354812419013e-08,
+    "T_s_orbital": 3.552713678800501e-15,
+    "occupation_recompute": 3.707785520117606e-18,
+    "max_residual": 9.90182185836751e-09
+  },
+  "physical_sanity": {
+    "phase_ordering": {
+      "Al_bcc_minus_fcc": {
+        "dE_eV_atom_fit": 0.08455859645914855,
+        "dE_eV_atom_eq": 0.0845829761956233,
+        "dF_eV_atom": 0.08054517001046313
+      },
+      "Si_betaSn_minus_diamond": {
+        "dE_eV_atom_fit": 0.19743873451899918,
+        "dE_eV_atom_eq": 0.19767398399519587,
+        "dF_eV_atom": 0.13040725190849303
+      }
+    },
+    "eos": {
+      "Al_fcc": {
+        "E0_Ha": -8.512042167168211,
+        "V0_bohr3": 419.87256074473186,
+        "B0_Ha_bohr3": 0.0028682036030932504,
+        "B0_GPa": 84.38549403330518,
+        "B0_prime": 4.876776145519523,
+        "fit_rms_Ha": 2.949609373792569e-06,
+        "V0_per_atom_bohr3": 104.96814018618296,
+        "ratio_min": 0.8520306872453711,
+        "ratio_max": 1.1527474003907958
+      },
+      "Li_bcc": {
+        "E0_Ha": -0.55560843773876,
+        "V0_bohr3": 250.8817031907975,
+        "B0_Ha_bohr3": 0.0005981054329759416,
+        "B0_GPa": 17.59687575569851,
+        "B0_prime": 3.303751579628426,
+        "fit_rms_Ha": 7.830255976600936e-07,
+        "V0_per_atom_bohr3": 125.44085159539875,
+        "ratio_min": 0.8514516462696106,
+        "ratio_max": 1.151963992011826
+      },
+      "Mg_fcc": {
+        "E0_Ha": -3.617182852627142,
+        "V0_bohr3": 572.9561227663212,
+        "B0_Ha_bohr3": 0.0013060715213711453,
+        "B0_GPa": 38.42596475887328,
+        "B0_prime": 3.901001508156087,
+        "fit_rms_Ha": 2.3715286265602533e-07,
+        "V0_per_atom_bohr3": 143.2390306915803,
+        "ratio_min": 0.8517022141674075,
+        "ratio_max": 1.152302995638257
+      },
+      "Si_diamond": {
+        "E0_Ha": -32.23028889688258,
+        "V0_bohr3": 1067.684817341867,
+        "B0_Ha_bohr3": 0.003297651507423488,
+        "B0_GPa": 97.02029217991935,
+        "B0_prime": 4.970047490421671,
+        "fit_rms_Ha": 5.7125233864541074e-05,
+        "V0_per_atom_bohr3": 133.46060216773338,
+        "ratio_min": 0.8519561938615797,
+        "ratio_max": 1.1526466152244905
+      }
+    }
+  },
+  "gates_passed": true,
+  "gate_thresholds": {
+    "Al_fcc": {
+      "B0_GPa": [
+        65,
+        95
+      ],
+      "V0_per_atom_bohr3": [
+        95,
+        118
+      ]
+    },
+    "Si_diamond": {
+      "B0_GPa": [
+        80,
+        110
+      ],
+      "V0_per_atom_bohr3": [
+        120,
+        145
+      ]
+    },
+    "Li_bcc": {
+      "B0_GPa": [
+        10,
+        18
+      ]
+    },
+    "Mg_fcc": {
+      "B0_GPa": [
+        30,
+        45
+      ]
+    },
+    "Al_phase_ordering_eV_per_atom": {
+      "bcc_minus_fcc": ">0.010"
+    },
+    "Si_phase_ordering_eV_per_atom": {
+      "betaSn_minus_diamond": ">0.100"
+    },
+    "exactness": {
+      "nelec_abs_error": 1e-08,
+      "ts_grid_abs_error": 0.0001,
+      "energy_decomposition_error_Ha": 1e-07,
+      "conv_thr_energy_Ha": 1e-11,
+      "potential_density_residual_Ha": 1e-08,
+      "davidson_residual": 1e-08
+    }
+  },
+  "sha256": {
+    "Al4_cluster_box.npz": "2f8b447923f27e0e9d178e523e4e3df1914e0c2723a970afbf4cf4a30ad48721",
+    "Al_bcc.npz": "71ed83b02842dacf5e23613860d4aaea7535cbb1c2a79da343f4bf22dd32c6e4",
+    "Al_fcc_eos.json": "ae250e5d471e2ad8b79ba7e9c60d308bdd02165ec8edfe176269be6bef692b9a",
+    "Al_fcc_eq.npz": "8ca06c19f6aa89e0886b32128e45b6290a931f589bfda90f5d6f5f623aa01db0",
+    "Al_fcc_v0.850.npz": "494952787ca18d42800a726d09b5e847f25073da5eba5aaf210cccd2ad185e69",
+    "Al_fcc_v0.900.npz": "11bf01ccc415cd9d1bcf2d2105cc0bc23f9809885bf388e30495d693fa902ffc",
+    "Al_fcc_v0.950.npz": "78070fa30deb64a6b3b497645a0200973888fb6053c3b5b8710dd46569143f8e",
+    "Al_fcc_v1.000.npz": "2e7958e8ad40dd6f2048ec3e74dcb703dd889db5c1202cd9f12e4807c716a238",
+    "Al_fcc_v1.050.npz": "5003ed3c12fe59dbbb1ad768d2d6c68aedb3d918046b39d789804c0f11643714",
+    "Al_fcc_v1.100.npz": "e5b554c2a70c7a6ccf31a6045baa2eed0a2c0cca7e117aac1b6b1df5673ec579",
+    "Al_fcc_v1.150.npz": "9a4167659a4526c3b0b13631c6339269064c63f9c833ae5b5dba677aac31363c",
+    "Li_bcc_eos.json": "bb6841b9a786d9d8323bc3e61afbbe637d4a0f5e8b1574b2103d3f59d4efc655",
+    "Li_bcc_eq.npz": "8f0611645ec7a83dd2fab6474326bc73bd7e089affbf4334c844448e438ff6fe",
+    "Li_bcc_v0.850.npz": "305f54aac16c294f6d56635cc029ef594231fca94df8fdc7645974c39b18b758",
+    "Li_bcc_v0.900.npz": "51b4282a3bae0c59c90196c4cce5f90d37b5600acc8e692207bf8b00f00331f0",
+    "Li_bcc_v0.950.npz": "7365fe3f3b5ed3c2084f0e47c784826fc091f67f54f04babf7678d2dd7f11131",
+    "Li_bcc_v1.000.npz": "5d5eb13f8dd1216e111f5a3aa901e9499af0cb5f2c7d7193f8c6a49ad0d538a4",
+    "Li_bcc_v1.050.npz": "8e9cccb6b58a11f757d76b8b5950e6e021327afd5669b6d058fe23214533441c",
+    "Li_bcc_v1.100.npz": "36a3f2c32c6a8ab4a1c23677b2659207c12196fc98e05364f1ac2d57e0745196",
+    "Li_bcc_v1.150.npz": "0f7c34b58df692808f3af1399e87f6dcf1003b9805c0ee601ba3ce26f0978729",
+    "Mg_fcc_eos.json": "3569f43157e02d2081d92d5eff9b08f7ae7ec12ad09d73167167fdb870862ed3",
+    "Mg_fcc_eq.npz": "b2a27e12d29d681e1e9d23d8f8ed31fe2c4e5315275e50181a44f7d0e4e60ea8",
+    "Mg_fcc_v0.850.npz": "3ab1cb24edda4f07fd69cde9b7f2913347e566a738420ccb1ef25a9f29f7b99a",
+    "Mg_fcc_v0.900.npz": "257433020b0dbb02929152f8800360ded9924a021cff93e210995eb306836216",
+    "Mg_fcc_v0.950.npz": "63a959df2d08afe5400d08ff3dfc425984f7c0d032c19801c2fa067ee818caf0",
+    "Mg_fcc_v1.000.npz": "70b94544c860800e59532843122ecf94e59056dcc23cdb6395578bbe9c14d475",
+    "Mg_fcc_v1.050.npz": "b1280d2d2b33e456cf0198e4d88473f67075497dad75b7192c911c50cf764205",
+    "Mg_fcc_v1.100.npz": "6ecb7a9c0065afbf0386a8cf42eb40d0aafd73308dfd1ddbfc85bc89d9ba22c4",
+    "Mg_fcc_v1.150.npz": "a448619f18cee4327e716ba489fbc48f381e71e3fb6ce118cf58388f77525679",
+    "README.md": "c7db83fc1322a90fba1cb502e15d6113376b238d8e2bc4536f9c5b0436998400",
+    "Si2_dimer_box.npz": "69e7c3abc50a253640549fe15a9859e9e7de3b1cf918a661f498e47b21857bf7",
+    "Si_betaSn.npz": "585f8123c89bc41d092bf879bbec7be7544bbcab52f22ab840e8df5a5334882d",
+    "Si_diamond_eos.json": "ad2a1e915085e40850ee9c5b12528c9fbe8993c8ed1fe5637cfe852a1a1bd99a",
+    "Si_diamond_eq.npz": "b23b86a30caf3bcb2dd41c9e095791d8a2cc70187e3b8061d7b63252e39caede",
+    "Si_diamond_v0.850.npz": "abad6085d82b8ca9515214413c866cdf72ce8b3535c93b65d87d8917fcca1ea3",
+    "Si_diamond_v0.900.npz": "083e250ee00710eb2b0bfc1904d87e5a8ea30a92c5f2fc0053b8e16c180cc190",
+    "Si_diamond_v0.950.npz": "3986e0909ff6e49b5ddcbde84da229a02f6c9f033325ddee15d5fe58601689b1",
+    "Si_diamond_v1.000.npz": "63211714e10b067b0a101798b9e5ee45d926c548c330ea9a5c26298b505c43be",
+    "Si_diamond_v1.050.npz": "5ef0c570cc6480323cdbd31467bbad636440c0582bcd4be99c4822282d75a5c4",
+    "Si_diamond_v1.100.npz": "8c457ce5d34199e55d317529e792b5b1848a8a4c327db67268b7a10c9d389f25",
+    "Si_diamond_v1.150.npz": "0b74a2360d993571b72eba1cd949b1a0d1b262e76ab72ec32c73d1a3c0532f21",
+    "pseudopotentials/BLPSLibrary_LICENSE.md": "a790095a4bdbfb776d620051c06a97a406680878a91e3c269a88e39b115c562f",
+    "pseudopotentials/BLPSLibrary_README.md": "40012f2503f917a1f78487c24815a551a28adf6d337d49822233b551bc0625d3",
+    "pseudopotentials/OFPP_EAC_README.md": "ab975dea10d20714a7c8e189269f9082293547da64515e02a262f78bf49ef33e",
+    "pseudopotentials/PROVENANCE.json": "3de97f6f8e79236aa6c14cacccd90968f0593227046c2018b544a5704bb866db",
+    "pseudopotentials/README.md": "42efdf710dab7ed35ce2f0111ecec3fdbe032e572e8ce613b9294649eb3be2d9",
+    "pseudopotentials/real_lps/al.lda.lps": "c56cb5db5b738ad3307a5beea9d2210ca7cd2f36dfbe255aaf747dc8e94adffb",
+    "pseudopotentials/real_lps/li.lda.lps": "7d52e07a79b24e01d4b1ffbb11a170a01501811d7fad2228487c62158387db3f",
+    "pseudopotentials/real_lps/mg.lda.lps": "4b964580cfbd798708299bb0e0baef2f437983d29e6d7040f63b7532038b4259",
+    "pseudopotentials/real_lps/si.lda.lps": "e26b53025cdc2a062c2b4a38040278b92352932dd9c946994a003d6d87fb7218",
+    "pseudopotentials/recpot/al.lda.recpot": "c2fd4300aa39aa2466149a315e1c7cd87aac6615032db5ded8f237e9c40df803",
+    "pseudopotentials/recpot/li.lda.recpot": "0acfb560a8afbeefbc26faf694b5663c8baf6ebfb6c4262ed978394dfe7565f9",
+    "pseudopotentials/recpot/mg.lda.recpot": "ba2828392892d0959d8e2570653e7eff68ffc79f13cc89d63ae2843538b3264a",
+    "pseudopotentials/recpot/si.lda.recpot": "9ff34bdeb5fbce1c0a1231c2f7dd3fddefaace6499366501eea11ac7add98b50",
+    "pseudopotentials/upf_ofpp/al.lda.upf": "131133eba0ac16f6a6194f5a4f8bde2f621fd0abc7a736cb8623d0fb2e0364bb",
+    "pseudopotentials/upf_ofpp/li.lda.upf": "161135bf724fdbda310b4d70f1281716b1655826e5dc5a34d46a0e2df42cf553",
+    "pseudopotentials/upf_ofpp/mg.lda.upf": "2ba74ef1971247c353feeb16963e387e1200c34c46ae1411ceeea4dcb2423fd7",
+    "pseudopotentials/upf_ofpp/si.lda.upf": "9932970a53595f95adedfe2b411715d56fb293dffeaeefce7c1ee7153fac1824"
+  },
+  "manifest_self_hash_note": "manifest.json cannot contain its own SHA-256; all .npz, *_eos.json, pseudopotentials and documentation files are hashed in sha256.",
+  "wall_time_s": 948.5694861412048
+}

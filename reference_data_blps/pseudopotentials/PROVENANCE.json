@@ -1,0 +1,131 @@
+{
+  "dataset": "reference_data_blps_bundle",
+  "pseudopotential_family": "Huang-Carter bulk-derived local pseudopotential (BLPS), LDA family",
+  "xc": "LDA Perdew-Zunger 1981 (spin-unpolarized)",
+  "primary_representation": "reciprocal-space .recpot (CASTEP/PROFESS/DFTpy format) evaluated directly on the FFT grid",
+  "pinned_sources": {
+    "PrincetonUniversity/BLPSLibrary": {
+      "repo": "https://github.com/PrincetonUniversity/BLPSLibrary",
+      "commit": "b3406622cd129478002ef16e53044e175321ad71",
+      "paths": {
+        "recpot/al.lda.recpot": "LDA/reci/al.lda.recpot",
+        "recpot/li.lda.recpot": "LDA/reci/li.lda.recpot",
+        "recpot/mg.lda.recpot": "LDA/reci/mg.lda.recpot",
+        "recpot/si.lda.recpot": "LDA/reci/si.lda.recpot",
+        "real_lps/al.lda.lps": "LDA/real/al.lda.lps",
+        "real_lps/li.lda.lps": "LDA/real/li.lda.lps",
+        "real_lps/mg.lda.lps": "LDA/real/mg.lda.lps",
+        "real_lps/si.lda.lps": "LDA/real/si.lda.lps",
+        "BLPSLibrary_README.md": "README.md",
+        "BLPSLibrary_LICENSE.md": "LICENSE.md"
+      },
+      "license": "Creative Commons Attribution-NoDerivatives 4.0",
+      "note": "Primary Carter-group BLPS library. The four .recpot files used here are byte-identical to the DFTpy mirror below."
+    },
+    "Quantum-MultiScale/DFTpy": {
+      "repo": "https://github.com/Quantum-MultiScale/DFTpy",
+      "commit": "35e39032db3d839cd813dfdf84e18ae24e810a08",
+      "paths": {
+        "recpot/al.lda.recpot": "examples/DATA/al.lda.recpot",
+        "recpot/li.lda.recpot": "examples/DATA/li.lda.recpot",
+        "recpot/mg.lda.recpot": "examples/DATA/mg.lda.recpot",
+        "recpot/si.lda.recpot": "examples/DATA/si.lda.recpot"
+      },
+      "note": "Official DFTpy examples/DATA mirror; identical SHA-256 to Princeton BLPSLibrary."
+    },
+    "Quantum-MultiScale/OFPP": {
+      "repo": "https://github.com/Quantum-MultiScale/OFPP",
+      "commit": "67ab39f74bef5acbc6a1e86e83ecb0eb0c2a74b8",
+      "paths": {
+        "upf_ofpp/al.lda.upf": "EAC/upf/blps/al.lda.upf",
+        "upf_ofpp/li.lda.upf": "EAC/upf/blps/li.lda.upf",
+        "upf_ofpp/mg.lda.upf": "EAC/upf/blps/mg.lda.upf",
+        "upf_ofpp/si.lda.upf": "EAC/upf/blps/si.lda.upf",
+        "OFPP_EAC_README.md": "EAC/README.md"
+      },
+      "note": "Supplementary LDA UPF representation of the same BLPSs (functional=LDA corrected; dummy zero nonlocal projector; no NLCC). Not used to build v_loc."
+    }
+  },
+  "conversion": {
+    "recpot_raw_unit": "eV*Angstrom^3",
+    "raw_to_Ha_bohr3_factor": 0.24799674450019327,
+    "DFTpy_Ha_eV": 27.2113834279111,
+    "DFTpy_Bohr_Ang": 0.5291772106712,
+    "q_grid": "q_i = i * qmax/(N-1), qmax = gmax_header * DFTpy_Bohr_Ang (bohr^-1)",
+    "v_form_factor": "v(q>0) = v_sr(q) - 4*pi*Z/q^2; v(0) = v_sr(0) = raw[0]*factor",
+    "G0_convention": "V_loc(G=0) = N_atoms * v_sr(0) / Omega",
+    "note": "Z inferred from -v(q1)*q1^2/(4*pi) agrees with 3,1,2,4 to <2e-4."
+  },
+  "files": {
+    "recpot/al.lda.recpot": {
+      "sha256": "c2fd4300aa39aa2466149a315e1c7cd87aac6615032db5ded8f237e9c40df803",
+      "bytes": 492756
+    },
+    "recpot/li.lda.recpot": {
+      "sha256": "0acfb560a8afbeefbc26faf694b5663c8baf6ebfb6c4262ed978394dfe7565f9",
+      "bytes": 233593
+    },
+    "recpot/mg.lda.recpot": {
+      "sha256": "ba2828392892d0959d8e2570653e7eff68ffc79f13cc89d63ae2843538b3264a",
+      "bytes": 492424
+    },
+    "recpot/si.lda.recpot": {
+      "sha256": "9ff34bdeb5fbce1c0a1231c2f7dd3fddefaace6499366501eea11ac7add98b50",
+      "bytes": 95514
+    },
+    "real_lps/al.lda.lps": {
+      "sha256": "c56cb5db5b738ad3307a5beea9d2210ca7cd2f36dfbe255aaf747dc8e94adffb",
+      "bytes": 69674
+    },
+    "real_lps/li.lda.lps": {
+      "sha256": "7d52e07a79b24e01d4b1ffbb11a170a01501811d7fad2228487c62158387db3f",
+      "bytes": 57492
+    },
+    "real_lps/mg.lda.lps": {
+      "sha256": "4b964580cfbd798708299bb0e0baef2f437983d29e6d7040f63b7532038b4259",
+      "bytes": 69617
+    },
+    "real_lps/si.lda.lps": {
+      "sha256": "e26b53025cdc2a062c2b4a38040278b92352932dd9c946994a003d6d87fb7218",
+      "bytes": 69631
+    },
+    "upf_ofpp/al.lda.upf": {
+      "sha256": "131133eba0ac16f6a6194f5a4f8bde2f621fd0abc7a736cb8623d0fb2e0364bb",
+      "bytes": 224896
+    },
+    "upf_ofpp/li.lda.upf": {
+      "sha256": "161135bf724fdbda310b4d70f1281716b1655826e5dc5a34d46a0e2df42cf553",
+      "bytes": 224879
+    },
+    "upf_ofpp/mg.lda.upf": {
+      "sha256": "2ba74ef1971247c353feeb16963e387e1200c34c46ae1411ceeea4dcb2423fd7",
+      "bytes": 224886
+    },
+    "upf_ofpp/si.lda.upf": {
+      "sha256": "9932970a53595f95adedfe2b411715d56fb293dffeaeefce7c1ee7153fac1824",
+      "bytes": 224861
+    },
+    "BLPSLibrary_README.md": {
+      "sha256": "40012f2503f917a1f78487c24815a551a28adf6d337d49822233b551bc0625d3",
+      "bytes": 968
+    },
+    "BLPSLibrary_LICENSE.md": {
+      "sha256": "a790095a4bdbfb776d620051c06a97a406680878a91e3c269a88e39b115c562f",
+      "bytes": 16324
+    },
+    "OFPP_EAC_README.md": {
+      "sha256": "ab975dea10d20714a7c8e189269f9082293547da64515e02a262f78bf49ef33e",
+      "bytes": 465
+    }
+  },
+  "cross_checks": {
+    "Al_recpot_vs_Al_psp_upf": "v_sr(0): recpot 25.088526 Ha*bohr^3 vs radial Fourier transform 25.088525965 (diff 1.5e-5 Ha*bohr^3 max q=0.1..15; rms rel 1.4e-6 q=1..10)",
+    "Si_recpot_vs_OFPP_si_upf": "v_sr(0): recpot 24.6418277 vs radial 24.6445178 (relative 1.1e-4); max abs diff q>=0.1 2.2e-3 Ha*bohr^3, rms rel q=1..10 3.2e-5",
+    "radial_LPS_vs_OFPP_UPF": "all four species agree to <=4.5e-16 Ha on identical 1601-point radial grid"
+  },
+  "citations": [
+    "C. Huang and E. A. Carter, Transferable local pseudopotentials for magnesium, aluminum and silicon, Phys. Chem. Chem. Phys. 10, 7109 (2008), doi:10.1039/B810407G",
+    "B. Zhou, Y. A. Wang and E. A. Carter, Transferable local pseudopotentials derived via inversion of the Kohn-Sham equations in a bulk environment, Phys. Rev. B 69, 125109 (2004), doi:10.1103/PhysRevB.69.125109",
+    "Princeton University BLPSLibrary, commit b3406622cd129478002ef16e53044e175321ad71, Creative Commons Attribution-NoDerivatives 4.0"
+  ]
+}

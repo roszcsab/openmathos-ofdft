@@ -1,0 +1,37 @@
+{
+  "kind": "independent_radial_adjoint_checks",
+  "systems": {
+    "w3_twofluid_port": {
+      "directional_derivative_FD4": 21.72615969365428,
+      "integral_vs_eta": 21.726159693399776,
+      "relative_error": 1.171425384867105e-11,
+      "finite_potentials": true,
+      "epsilon": 2e-05,
+      "variation_has_nonzero_mean": true
+    },
+    "w3_twofluid_s4": {
+      "directional_derivative_FD4": 22.128570965485036,
+      "integral_vs_eta": 22.12857096430604,
+      "relative_error": 5.3279376144908425e-11,
+      "finite_potentials": true,
+      "epsilon": 2e-05,
+      "variation_has_nonzero_mean": true
+    },
+    "w3_twofluid_qs4": {
+      "directional_derivative_FD4": 22.01560393716069,
+      "integral_vs_eta": 22.0156039366311,
+      "relative_error": 2.405531873980718e-11,
+      "finite_potentials": true,
+      "epsilon": 2e-05,
+      "variation_has_nonzero_mean": true
+    },
+    "w3_twofluid_kinetic": {
+      "directional_derivative_FD4": 23.273735282280935,
+      "integral_vs_eta": 23.273735280547218,
+      "relative_error": 7.449243315692531e-11,
+      "finite_potentials": true,
+      "epsilon": 2e-05,
+      "variation_has_nonzero_mean": true
+    }
+  }
+}

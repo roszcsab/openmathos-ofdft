@@ -1,6 +1,6 @@
 # Final manuscript validation
 
-**60/60 checks passed.**
+**61/61 checks passed.**
 
 - 28-page PDF; no undefined references/citations, LaTeX errors, overfull boxes, or `??` markers.
 - 12 generated table fragments and 4 vector figures.
@@ -9,4 +9,4 @@
 - w2 bound uses `max (40/27) S^3/(1+S^2)^2 = 5 sqrt(3)/18 < 1/2`.
 - Five page contact sheets and all four figure renders were visually inspected; strict audit CLEAN with 489 checks.
 
-Final PDF SHA-256: `527fee2931650338d1ccc5eafe522c4e384d1237de7a0d5ac26555be4030a7d0`
+Final PDF SHA-256: `555875d54c3ee6bc9a1e42d0ee1af07c6c492467d666862494c561b7d1d5c2a4`

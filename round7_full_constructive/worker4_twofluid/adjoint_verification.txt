@@ -1,0 +1,6 @@
+m4_twofluid_quadratic.py FD4 21.6185535074113 integral 21.61855350744118 rel 1.3822328465272002e-12 min_cw_check_done vP finite True
+fraction_stationarity_max 2.220446049250313e-16
+m4_twofluid_lindhard.py FD4 21.72615969365428 integral 21.34072273602463 rel 0.017740685103323987 min_cw_check_done vP finite True
+fraction_stationarity_max 2.220446049250313e-16
+m4_twofluid_curvature.py FD4 23.273735282280935 integral 22.888298323172073 rel 0.01656102703042721 min_cw_check_done vP finite True
+fraction_stationarity_max 2.220446049250313e-16

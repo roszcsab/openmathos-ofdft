@@ -1,0 +1,1031 @@
+{
+  "verifier_version": "3.0",
+  "schema_version": "2.0",
+  "suite": "solids_v3",
+  "round": "round8",
+  "candidate": {
+    "path": "round8_solids_v3/stage2_synthesis/proto_a_l2gap8.py",
+    "absolute_path": "/workspace/nucleus/work/projects/p-c81752497e19498ca2c83c8c9e58eecd/repo/round8_solids_v3/stage2_synthesis/proto_a_l2gap8.py",
+    "stem": "proto_a_l2gap8"
+  },
+  "cli": {
+    "argv": [
+      "verifier/evaluate_candidate.py",
+      "round8_solids_v3/stage2_synthesis/proto_a_l2gap8.py",
+      "--round",
+      "round8",
+      "--suite",
+      "solids_v3"
+    ],
+    "suite": "solids_v3",
+    "allow_gate3": false
+  },
+  "run_started_at_utc": "2026-12-25T15:48:17+00:00",
+  "status": "FAIL",
+  "failed_gate": "gate1",
+  "reason": "does_not_beat_tf_vw9_mean_static_T",
+  "gates": {
+    "gate0": {
+      "gate": "gate0",
+      "title": "Exact Laws & Symbolic Checks",
+      "candidate_path": "/workspace/nucleus/work/projects/p-c81752497e19498ca2c83c8c9e58eecd/repo/round8_solids_v3/stage2_synthesis/proto_a_l2gap8.py",
+      "round": "round8",
+      "checks": [
+        {
+          "status": "PASS",
+          "reason": null,
+          "tolerance": 1e-10,
+          "max_relative_error": 5.053023901263434e-16,
+          "T_base": 719.2319143490568,
+          "trials": [
+            {
+              "lambda": 0.55,
+              "T_scaled": 217.56765409058966,
+              "lambda2_T_base": 217.5676540905897,
+              "relative_error": 2.612677840297889e-16
+            },
+            {
+              "lambda": 1.37,
+              "T_scaled": 1349.9263800417455,
+              "lambda2_T_base": 1349.9263800417448,
+              "relative_error": 5.053023901263434e-16
+            },
+            {
+              "lambda": 2.0,
+              "T_scaled": 2876.9276573962275,
+              "lambda2_T_base": 2876.927657396227,
+              "relative_error": 1.5806700933802234e-16
+            }
+          ],
+          "name": "coordinate_scaling"
+        },
+        {
+          "status": "PASS",
+          "reason": null,
+          "tolerance_absolute": 1e-10,
+          "required_minimum_gap_Bohr": 20.0,
+          "T_A": 2.2421359482987264,
+          "T_B": 2.2421359482987264,
+          "T_AB": 4.484271896597453,
+          "T_A_plus_T_B": 4.484271896597453,
+          "absolute_error": 0.0,
+          "relative_error": 0.0,
+          "N_A": 1.2,
+          "N_B": 1.2,
+          "N_AB": 2.4,
+          "support_radius_Bohr": 2.0,
+          "center_separation_Bohr": 25.0,
+          "vacuum_gap_Bohr": 21.0,
+          "cutoff_stencil_radius_Bohr": 1.0,
+          "separated_beyond_cutoff": true,
+          "name": "size_consistency"
+        },
+        {
+          "status": "PASS",
+          "reason": null,
+          "tolerance_relative": 1e-10,
+          "epsilon": 0.0002,
+          "stencil": "centered_4th_order_5_point",
+          "directional_derivative_FD4": 416.94790910421864,
+          "integral_vs_eta": 416.9479091041075,
+          "absolute_error": 1.1112888387287967e-10,
+          "relative_error": 2.66529418774714e-13,
+          "eta_mean": 0.35,
+          "variation_is_nonzero_mean": true,
+          "density_min_perturbed": 0.77974,
+          "name": "functional_derivative"
+        },
+        {
+          "status": "PASS",
+          "reason": null,
+          "vP_definition": "physical_pauli: v_s - v_vW",
+          "vTF_excess_definition": "schema_tf_excess: v_s - v_TF",
+          "tolerance_vP_relative_to_vW": 0.001,
+          "tolerance_vTF_excess_relative": 1e-10,
+          "grid_3d": {
+            "vP_max_abs_error": 8.881784197001252e-16,
+            "vP_relative_error_vs_vW": 4.948542705748937e-15,
+            "vTF_excess_max_abs_error": 0.0,
+            "vTF_excess_relative_error": 0.0,
+            "vP_looks_like_vTF_excess": false
+          },
+          "radial_1d": {
+            "interior_slice": [
+              8,
+              -8
+            ],
+            "vP_interior_max_abs_error": 4.385912166782191e-07,
+            "vP_interior_relative_error_vs_vW": 1.7545280755089668e-06,
+            "vTF_excess_max_abs_error": 0.0,
+            "vTF_excess_relative_error": 0.0,
+            "vP_looks_like_vTF_excess": false
+          },
+          "name": "potential_decomposition"
+        },
+        {
+          "status": "PASS",
+          "reason": null,
+          "tolerance": 1e-10,
+          "box_cell_Bohr": [
+            16.0,
+            16.0,
+            16.0
+          ],
+          "box_volume_Bohr3": 4096.0,
+          "min_particles": 204.8,
+          "required_minimum_particles": 100.0,
+          "max_energy_relative_error": 3.561270687940098e-16,
+          "max_potential_relative_error": 1.7094099302112464e-16,
+          "max_vP_ueg_relative_error": 0.0,
+          "max_abs_vTF_excess": 1.1102230246251565e-16,
+          "trials": [
+            {
+              "rho0": 0.05,
+              "n_particles": 204.8,
+              "T_candidate": 79.8077762711254,
+              "T_TF_exact": 79.80777627112538,
+              "v_TF_exact": 0.6494773459564241,
+              "energy_relative_error": 3.561270687940098e-16,
+              "potential_relative_error": 1.7094099302112464e-16,
+              "vP_ueg_relative_error": 0.0,
+              "max_abs_vTF_excess": 1.1102230246251565e-16
+            },
+            {
+              "rho0": 1.0,
+              "n_particles": 4096.0,
+              "T_candidate": 11760.574464770832,
+              "T_TF_exact": 11760.57446477083,
+              "v_TF_exact": 4.785390000313652,
+              "energy_relative_error": 1.5466841428492258e-16,
+              "potential_relative_error": 0.0,
+              "vP_ueg_relative_error": 0.0,
+              "max_abs_vTF_excess": 0.0
+            },
+            {
+              "rho0": 7.0,
+              "n_particles": 28672.0,
+              "T_candidate": 301248.7610446039,
+              "T_TF_exact": 301248.76104460383,
+              "v_TF_exact": 17.511204952834575,
+              "energy_relative_error": 1.9322124582895462e-16,
+              "potential_relative_error": 0.0,
+              "vP_ueg_relative_error": 0.0,
+              "max_abs_vTF_excess": 0.0
+            }
+          ],
+          "name": "ueg_thomas_fermi_limit"
+        },
+        {
+          "status": "PASS",
+          "reason": null,
+          "rho0": 1.0,
+          "k_F": 3.0936677262801355,
+          "Ks_TF": 3.1902600002091024,
+          "epsilon": 0.0001,
+          "grid_shape": [
+            12,
+            12,
+            12
+          ],
+          "n_wavevectors": 10,
+          "eta_range": [
+            0.1,
+            3.0
+          ],
+          "linearly_stable": true,
+          "min_Ks_cand": 3.2770099775136283,
+          "min_Ks_over_TF": 1.0271921339636394,
+          "lindhard_rel_L2_error": 0.0849613885814633,
+          "lindhard_low_q_rel_error": 0.3339828447426657,
+          "lindhard_crossover_rel_error": 0.358709883820133,
+          "lindhard_high_q_rel_error": 0.03106261271922544,
+          "wavevectors": [
+            {
+              "eta": 0.1,
+              "q_Bohr_inv": 0.6187335452560272,
+              "box_L_Bohr": 10.154912975632593,
+              "F_Lind": 0.9966599712688242,
+              "Ks_cand": 3.2770099775136283,
+              "Ks_exact": 3.2009512694160454,
+              "Ks_cand_over_TF": 1.0271921339636394,
+              "Ks_exact_over_TF": 1.0033512219086351,
+              "relative_error": 0.02376128272376308
+            },
+            {
+              "eta": 0.25,
+              "q_Bohr_inv": 1.5468338631400678,
+              "box_L_Bohr": 4.061965190253037,
+              "F_Lind": 0.9788990222806163,
+              "Ks_cand": 3.732447347998245,
+              "Ks_exact": 3.259028692026383,
+              "Ks_cand_over_TF": 1.1699508340240625,
+              "Ks_exact_over_TF": 1.021555826739129,
+              "relative_error": 0.14526372754254638
+            },
+            {
+              "eta": 0.5,
+              "q_Bohr_inv": 3.0936677262801355,
+              "box_L_Bohr": 2.0309825951265186,
+              "F_Lind": 0.9119796082505411,
+              "Ks_cand": 5.359009371189904,
+              "Ks_exact": 3.498170322392413,
+              "Ks_cand_over_TF": 1.679803329772073,
+              "Ks_exact_over_TF": 1.0965157454762713,
+              "relative_error": 0.5319463826234897
+            },
+            {
+              "eta": 0.75,
+              "q_Bohr_inv": 4.640501589420204,
+              "box_L_Bohr": 1.3539883967510125,
+              "F_Lind": 0.7837785634038998,
+              "Ks_cand": 8.069946026967882,
+              "Ks_exact": 4.070358834967378,
+              "Ks_cand_over_TF": 2.5295574738231195,
+              "Ks_exact_over_TF": 1.275870566881881,
+              "relative_error": 0.9826129228806825
+            },
+            {
+              "eta": 1.0,
+              "q_Bohr_inv": 6.187335452560271,
+              "box_L_Bohr": 1.0154912975632593,
+              "F_Lind": 0.5,
+              "Ks_cand": 11.86525724102321,
+              "Ks_exact": 6.380520000418205,
+              "Ks_cand_over_TF": 3.7192132428847535,
+              "Ks_exact_over_TF": 2.0,
+              "relative_error": 0.8596066214423768
+            },
+            {
+              "eta": 1.25,
+              "q_Bohr_inv": 7.734169315700338,
+              "box_L_Bohr": 0.8123930380506076,
+              "F_Lind": 0.2528122350496753,
+              "Ks_cand": 16.744942909324152,
+              "Ks_exact": 12.619088627503512,
+              "Ks_cand_over_TF": 5.248770604347802,
+              "Ks_exact_over_TF": 3.955504763460159,
+              "relative_error": 0.326953427748203
+            },
+            {
+              "eta": 1.5,
+              "q_Bohr_inv": 9.281003178840407,
+              "box_L_Bohr": 0.6769941983755062,
+              "F_Lind": 0.16470043490956243,
+              "Ks_cand": 22.709002898103925,
+              "Ks_exact": 19.37007635687717,
+              "Ks_cand_over_TF": 7.118229516282525,
+              "Ks_exact_over_TF": 6.071629383062064,
+              "relative_error": 0.1723754971178159
+            },
+            {
+              "eta": 2.0,
+              "q_Bohr_inv": 12.374670905120542,
+              "box_L_Bohr": 0.5077456487816296,
+              "F_Lind": 0.08802039174945886,
+              "Ks_cand": 37.89024515348059,
+              "Ks_exact": 36.24455579895457,
+              "Ks_cand_over_TF": 11.876851777283706,
+              "Ks_exact_over_TF": 11.361003741569327,
+              "relative_error": 0.04540514618676849
+            },
+            {
+              "eta": 2.5,
+              "q_Bohr_inv": 15.468338631400677,
+              "box_L_Bohr": 0.4061965190253038,
+              "F_Lind": 0.05516862329671807,
+              "Ks_cand": 57.408982342607686,
+              "Ks_exact": 57.82743540745357,
+              "Ks_cand_over_TF": 17.995079504129716,
+              "Ks_exact_over_TF": 18.126245322846202,
+              "relative_error": 0.007236237642175444
+            },
+            {
+              "eta": 3.0,
+              "q_Bohr_inv": 18.562006357680815,
+              "box_L_Bohr": 0.3384970991877531,
+              "F_Lind": 0.03790187962670316,
+              "Ks_cand": 81.26521232536255,
+              "Ks_exact": 84.17155116395483,
+              "Ks_cand_over_TF": 25.472912025990393,
+              "Ks_exact_over_TF": 26.383915780669252,
+              "relative_error": 0.03452875464931281
+            }
+          ],
+          "name": "ueg_lindhard_response"
+        },
+        {
+          "status": "PASS",
+          "reason": null,
+          "positivity_tolerance": 1e-10,
+          "vP_definition": "physical_pauli: v_s - v_vW",
+          "vTF_excess_definition": "schema_tf_excess: v_s - v_TF",
+          "global_positivity_claimed": false,
+          "global_inf_vP_sampled": -4.573781370537811,
+          "global_inf_vP_abs": 4.573781370537811,
+          "global_inf_vP_log10_abs": 0.6602754012330609,
+          "violates_global_positivity": true,
+          "global_vTF_excess_positivity_claimed": false,
+          "global_inf_vTF_excess_sampled": -983.7071796061141,
+          "global_inf_vTF_excess_abs": 983.7071796061141,
+          "global_inf_vTF_excess_log10_abs": 2.992865841107376,
+          "violates_global_vTF_excess_positivity": true,
+          "cases": [
+            {
+              "name": "round1_adversary",
+              "formula": "rho(x,y,z)=exp(x+99*x^2/2-x^4), constant in y,z",
+              "grid_shape": [
+                321,
+                5,
+                5
+              ],
+              "finite_difference": "4th_order_central_nonperiodic",
+              "inf_vP_sampled": 1.4161757283724254,
+              "abs_inf_vP": 1.4161757283724254,
+              "log10_abs_inf_vP": 0.1511171468051993,
+              "argmin_index": [
+                137,
+                2,
+                2
+              ],
+              "argmin_index_vP": [
+                137,
+                2,
+                2
+              ],
+              "at_min_nonnegative": true,
+              "at_min_vP_nonnegative": true,
+              "inf_vTF_excess_sampled": -138.47752819857087,
+              "abs_inf_vTF_excess": 138.47752819857087,
+              "log10_abs_inf_vTF_excess": 2.1413793028504267,
+              "argmin_index_vTF_excess": [
+                286,
+                2,
+                2
+              ],
+              "at_min_vTF_excess_nonnegative": false
+            },
+            {
+              "name": "sharp_curvature",
+              "formula": "rho=exp(2*r^2 - 0.25*r^4)",
+              "grid_shape": [
+                33,
+                33,
+                33
+              ],
+              "finite_difference": "4th_order_central_nonperiodic",
+              "inf_vP_sampled": -0.6544624654793976,
+              "abs_inf_vP": 0.6544624654793976,
+              "log10_abs_inf_vP": -0.18411525591630476,
+              "argmin_index": [
+                3,
+                22,
+                13
+              ],
+              "argmin_index_vP": [
+                3,
+                22,
+                13
+              ],
+              "at_min_nonnegative": false,
+              "at_min_vP_nonnegative": false,
+              "inf_vTF_excess_sampled": -983.7071796061141,
+              "abs_inf_vTF_excess": 983.7071796061141,
+              "log10_abs_inf_vTF_excess": 2.992865841107376,
+              "argmin_index_vTF_excess": [
+                3,
+                3,
+                3
+              ],
+              "at_min_vTF_excess_nonnegative": false
+            },
+            {
+              "name": "heavy_tail",
+              "formula": "rho=exp(-r^2)",
+              "grid_shape": [
+                41,
+                41,
+                41
+              ],
+              "finite_difference": "4th_order_central_nonperiodic",
+              "inf_vP_sampled": -0.0021878579169862266,
+              "abs_inf_vP": 0.0021878579169862266,
+              "log10_abs_inf_vP": -2.659980885205357,
+              "argmin_index": [
+                9,
+                20,
+                20
+              ],
+              "argmin_index_vP": [
+                9,
+                20,
+                20
+              ],
+              "at_min_nonnegative": false,
+              "at_min_vP_nonnegative": false,
+              "inf_vTF_excess_sampled": -25.59375,
+              "abs_inf_vTF_excess": 25.59375,
+              "log10_abs_inf_vTF_excess": 1.4081339234405126,
+              "argmin_index_vTF_excess": [
+                3,
+                3,
+                3
+              ],
+              "at_min_vTF_excess_nonnegative": false
+            },
+            {
+              "name": "sharp_peak",
+              "formula": "rho=exp(-r^2/(2*0.20^2))",
+              "grid_shape": [
+                33,
+                33,
+                33
+              ],
+              "finite_difference": "4th_order_central_nonperiodic",
+              "inf_vP_sampled": -4.573781370537811,
+              "abs_inf_vP": 4.573781370537811,
+              "log10_abs_inf_vP": 0.6602754012330609,
+              "argmin_index": [
+                17,
+                18,
+                17
+              ],
+              "argmin_index_vP": [
+                17,
+                18,
+                17
+              ],
+              "at_min_nonnegative": false,
+              "at_min_vP_nonnegative": false,
+              "inf_vTF_excess_sampled": -17.7210691940357,
+              "abs_inf_vTF_excess": 17.7210691940357,
+              "log10_abs_inf_vTF_excess": 1.248489921335539,
+              "argmin_index_vTF_excess": [
+                3,
+                3,
+                3
+              ],
+              "at_min_vTF_excess_nonnegative": false
+            }
+          ],
+          "name": "adversarial_positivity"
+        }
+      ],
+      "status": "PASS",
+      "metadata": {
+        "name": "proto_a_global_l2_sech_inverse_vw",
+        "empirical_parameters": [],
+        "n_empirical_parameters": 0,
+        "locality": "semilocal",
+        "claims_vP_nonnegative": false,
+        "claims_vTF_excess_nonnegative": false,
+        "is_baseline_control": false,
+        "extra": {
+          "description": "T_vW + int tau_TF sech(sqrt(20)s/3)/(1+3pi^2s^4)^(1/8); global-relative-L2 response and smooth large-gap regulator"
+        }
+      },
+      "symbolic": {
+        "parsed_as_sympy": true,
+        "canonical_expr": "Add(Mul(Rational(1, 8), Symbol('grad_rho_sq', nonnegative=True), Pow(Symbol('rho', positive=True), Integer(-1))), Mul(Rational(3, 10), Pow(Integer(3), Rational(2, 3)), Pow(pi, Rational(4, 3)), Pow(Symbol('rho', positive=True), Rational(5, 3)), Pow(Add(Mul(Rational(1, 48), Pow(Integer(3), Rational(2, 3)), Pow(pi, Rational(-2, 3)), Pow(Symbol('grad_rho_sq', nonnegative=True), Integer(2)), Pow(Symbol('rho', positive=True), Rational(-16, 3))), Integer(1)), Rational(-1, 4)), sech(Mul(Float('0.093092724232472029', precision=53), Pow(Integer(3), Rational(2, 3)), Pow(pi, Rational(-2, 3)), Pow(Symbol('grad_rho_sq', nonnegative=True), Rational(1, 2)), Pow(Symbol('rho', positive=True), Rational(-4, 3))))))",
+        "structural_signature": "[\"Add\",[[\"Mul\",[[\"FUNC\",\"sech\",[[\"Mul\",[[\"Pow\",[[\"NUM\"],[\"NUM\"]]],[\"Pow\",[[\"Pi\",[]],[\"NUM\"]]],[\"Pow\",[[\"SYM\",\"grad_rho_sq\"],[\"NUM\"]]],[\"Pow\",[[\"SYM\",\"rho\"],[\"NUM\"]]],[\"NUM\"]]]]],[\"Pow\",[[\"Add\",[[\"Mul\",[[\"Pow\",[[\"NUM\"],[\"NUM\"]]],[\"Pow\",[[\"Pi\",[]],[\"NUM\"]]],[\"Pow\",[[\"SYM\",\"grad_rho_sq\"],[\"NUM\"]]],[\"Pow\",[[\"SYM\",\"rho\"],[\"NUM\"]]],[\"NUM\"]]],[\"NUM\"]]],[\"NUM\"]]],[\"Pow\",[[\"NUM\"],[\"NUM\"]]],[\"Pow\",[[\"Pi\",[]],[\"NUM\"]]],[\"Pow\",[[\"SYM\",\"rho\"],[\"NUM\"]]],[\"NUM\"]]],[\"Mul\",[[\"Pow\",[[\"SYM\",\"rho\"],[\"NUM\"]]],[\"SYM\",\"grad_rho_sq\"],[\"NUM\"]]]]]",
+        "exact_sha256": "9a5e2d0daf2b7e54799b9a0985889e01928f3090676a40b83c2b77c99bdce744",
+        "structural_sha256": "a1a1030dabbde470913991b0d0e189d6be26cf422fb7744005e436d06ed7f051",
+        "free_symbols": [
+          "grad_rho_sq",
+          "rho"
+        ]
+      },
+      "reason": null,
+      "process": {
+        "exit_code": 0,
+        "timed_out": false,
+        "elapsed_seconds": 0.366332,
+        "timeout_seconds": 20,
+        "ram_cap_gb": 2
+      }
+    },
+    "gate1": {
+      "gate": "gate1",
+      "suite": "solids_v3",
+      "title": "Frozen Local-PP KS Static & Exact Euler Residual",
+      "round": "round8",
+      "static_only": true,
+      "status": "FAIL",
+      "baseline_control": false,
+      "min_T_P_over_systems": 0.20610296316118426,
+      "vw_lower_bound": {
+        "tolerance": 1e-10,
+        "min_T_P_over_systems": 0.20610296316118426,
+        "all_systems_satisfy": true,
+        "violated": false,
+        "n_systems_checked": 8,
+        "train_violations": [],
+        "blind_violated": false,
+        "baseline_control_exempt": false
+      },
+      "train": {
+        "status": "FAIL",
+        "systems_evaluated": 4,
+        "mean_static_T_rel_error": 0.08198475515678089,
+        "tf_vw9_mean_static_T_rel_error": 0.06466561551777522,
+        "beats_tf_vw9_mean_static_T": false,
+        "mean_euler_residual_L2": 3.604524387627054,
+        "finite_all": true,
+        "satisfies_vw_lower_bound": true,
+        "systems": {
+          "Al_fcc": {
+            "kind": "periodic_solid",
+            "grid_shape": [
+              24,
+              24,
+              24
+            ],
+            "N_elec": 12.0,
+            "n_atoms": 4,
+            "T_candidate": 2.6803233188896636,
+            "T_ref": 2.6401126329229014,
+            "T_vW": 0.28197023070353167,
+            "T_P": 2.398353088186132,
+            "satisfies_vw_lower_bound": true,
+            "T_abs_error": 0.04021068596676214,
+            "T_relative_error": 0.015230670640837163,
+            "tf_vw9_T_relative_error": 0.05515993002987725,
+            "euler_residual_L2": 1.762065511498134,
+            "euler_residual_weighted_rms": 0.06327063604573113,
+            "mu_eff_mean_Ha": 0.18997364499726116,
+            "mu_rho_weighted_Ha": 0.19745299065888453,
+            "mu_ref_Ha": 0.187507783820664,
+            "vP_grad_L2": 10.846386376954374,
+            "min_vP": 0.03467247301110134,
+            "max_vP": 0.951632263935527,
+            "min_vTF_excess": -7.501868964492211,
+            "max_vTF_excess": 0.3121043753023251,
+            "finite_check": true
+          },
+          "Al_bcc": {
+            "kind": "periodic_solid",
+            "grid_shape": [
+              24,
+              24,
+              24
+            ],
+            "N_elec": 6.0,
+            "n_atoms": 2,
+            "T_candidate": 1.3361298977413036,
+            "T_ref": 1.3132800001412825,
+            "T_vW": 0.1425459221713196,
+            "T_P": 1.193583975569984,
+            "satisfies_vw_lower_bound": true,
+            "T_abs_error": 0.022849897600021096,
+            "T_relative_error": 0.0173991057486316,
+            "tf_vw9_T_relative_error": 0.0541198255323203,
+            "euler_residual_L2": 1.2360436443485319,
+            "euler_residual_weighted_rms": 0.06542449302325114,
+            "mu_eff_mean_Ha": 0.18826252015049116,
+            "mu_rho_weighted_Ha": 0.1955534897413422,
+            "mu_ref_Ha": 0.18530571081849515,
+            "vP_grad_L2": 7.908752305229008,
+            "min_vP": -0.17202580940541098,
+            "max_vP": 0.7635156120851433,
+            "min_vTF_excess": -8.905560564002919,
+            "max_vTF_excess": 0.40115218316384793,
+            "finite_check": true
+          },
+          "Si_diamond": {
+            "kind": "periodic_solid",
+            "grid_shape": [
+              24,
+              24,
+              24
+            ],
+            "N_elec": 32.0,
+            "n_atoms": 8,
+            "T_candidate": 13.862807054669233,
+            "T_ref": 12.345969633463689,
+            "T_vW": 3.6983478402151304,
+            "T_P": 10.164459214454101,
+            "satisfies_vw_lower_bound": true,
+            "T_abs_error": 1.516837421205544,
+            "T_relative_error": 0.12286093893299103,
+            "tf_vw9_T_relative_error": 0.04684777053335197,
+            "euler_residual_L2": 7.571460364083284,
+            "euler_residual_weighted_rms": 0.18984707532636896,
+            "mu_eff_mean_Ha": 0.173765302169906,
+            "mu_rho_weighted_Ha": 0.30213142164135876,
+            "mu_ref_Ha": 0.23933767613806117,
+            "vP_grad_L2": 15.537702767557926,
+            "min_vP": 0.10382723752207408,
+            "max_vP": 1.0463528484551552,
+            "min_vTF_excess": -4.959533898849556,
+            "max_vTF_excess": 0.5536111010723999,
+            "finite_check": true
+          },
+          "Al4_cluster_box": {
+            "kind": "vacuum_cluster",
+            "grid_shape": [
+              48,
+              48,
+              48
+            ],
+            "N_elec": 12.0,
+            "n_atoms": 4,
+            "T_candidate": 3.0919330057942043,
+            "T_ref": 2.6371593457937212,
+            "T_vW": 1.136674639135538,
+            "T_P": 1.9552583666586663,
+            "satisfies_vw_lower_bound": true,
+            "T_abs_error": 0.454773660000483,
+            "T_relative_error": 0.17244830530466376,
+            "tf_vw9_T_relative_error": 0.10253493597555136,
+            "euler_residual_L2": 3.8485280305782665,
+            "euler_residual_weighted_rms": 0.08475949579644257,
+            "mu_eff_mean_Ha": -0.15061976051146853,
+            "mu_rho_weighted_Ha": -0.06132403075943971,
+            "mu_ref_Ha": -0.09949889628253453,
+            "vP_grad_L2": 13.605940176580068,
+            "min_vP": -0.12705569229935995,
+            "max_vP": 0.8382410690490665,
+            "min_vTF_excess": -6.933954786831761,
+            "max_vTF_excess": 0.456798709610788,
+            "finite_check": true
+          }
+        }
+      },
+      "blind": {
+        "aggregate_status": "FAIL",
+        "systems_evaluated": 4,
+        "mean_static_T_rel_error": 0.07448668157107921,
+        "tf_vw9_mean_static_T_rel_error": 0.06532225017895985,
+        "beats_tf_vw9_mean_static_T": false,
+        "mean_euler_residual_L2": 7.209400748526653,
+        "finite_all": true,
+        "satisfies_vw_lower_bound": true
+      },
+      "reason": "does_not_beat_tf_vw9_mean_static_T",
+      "process": {
+        "exit_code": 2,
+        "timed_out": false,
+        "elapsed_seconds": 0.572929,
+        "timeout_seconds": 30,
+        "ram_cap_gb": 4
+      }
+    },
+    "gate2": {
+      "gate": "gate2",
+      "suite": "solids_v3",
+      "title": "Full 3D DFTpy 2.2.0 Equilibrium SCF & Vacuum-Cluster Stability",
+      "round": "round8",
+      "baseline_control": false,
+      "limits": {
+        "timeout_seconds_per_system": 60,
+        "ram_cap_gb": 4,
+        "max_optimizer_iterations": 200
+      },
+      "train": {
+        "status": "FAIL",
+        "systems_evaluated": 4,
+        "all_converged": true,
+        "all_monotone": true,
+        "mean_D0_percent": 4.950252885172476,
+        "mean_abs_dE_meV_per_atom": 1585.3953229083631,
+        "Al_phase_ordering": {
+          "DeltaE_bcc_minus_fcc_Ha_per_atom": 0.0007628773208749884,
+          "DeltaE_bcc_minus_fcc_meV_per_atom": 20.758949436633834,
+          "ref_DeltaE_bcc_minus_fcc_Ha_per_atom": -0.00067277746565364,
+          "ref_DeltaE_bcc_minus_fcc_meV_per_atom": -18.307207475498124,
+          "error_meV_per_atom": 39.06615691213196,
+          "abs_error_meV_per_atom": 39.06615691213196
+        },
+        "systems": {
+          "Al_fcc": {
+            "gate": "gate2",
+            "suite": "solids_v3",
+            "round": "round8",
+            "system": "Al_fcc",
+            "max_optimizer_iterations": 200,
+            "status": "PASS",
+            "reason": null,
+            "system_name": "Al_fcc_eq",
+            "kind": "periodic_solid",
+            "dftpy_version": "2.2.0",
+            "optimizer": "DFTpy Optimization LBFGS",
+            "optimizer_maxiter": 200,
+            "iterations": 27,
+            "dftpy_converged_flag": 0,
+            "converged": true,
+            "monotone": true,
+            "max_energy_increase_Ha": 0.0,
+            "finite": true,
+            "grid_shape": [
+              24,
+              24,
+              24
+            ],
+            "volume_bohr3": 656.3497671010565,
+            "N_target": 12.0,
+            "N_final": 12.000000000000002,
+            "normalization_error": 1.7763568394002505e-15,
+            "n_atoms": 4,
+            "E_total_Ha": -7.960549568438289,
+            "E_total_ref_Ha": -7.982667698629464,
+            "E_total_per_atom_Ha": -1.9901373921095722,
+            "E_total_ref_per_atom_Ha": -1.995666924657366,
+            "dE_total_meV_per_atom": 150.46624591777805,
+            "abs_dE_total_meV_per_atom": 150.46624591777805,
+            "D0_fraction": 0.029815926580340376,
+            "D0_percent": 2.9815926580340375,
+            "T_s_scf_Ha": 2.5906661646513047,
+            "T_vW_scf_Ha": 0.2043668236123805,
+            "T_P_scf_Ha": 2.3862993410389244,
+            "mu_Ha": 0.1925064958422018,
+            "mu_ref_Ha": 0.187507783820664,
+            "euler_residual_L2": 0.003280496077869337,
+            "elapsed_seconds": 0.4368,
+            "split": "train",
+            "process": {
+              "exit_code": 0,
+              "timed_out": false,
+              "elapsed_seconds": 0.830021,
+              "timeout_seconds": 60,
+              "ram_cap_gb": 4
+            }
+          },
+          "Al_bcc": {
+            "gate": "gate2",
+            "suite": "solids_v3",
+            "round": "round8",
+            "system": "Al_bcc",
+            "max_optimizer_iterations": 200,
+            "status": "PASS",
+            "reason": null,
+            "system_name": "Al_bcc",
+            "kind": "periodic_solid",
+            "dftpy_version": "2.2.0",
+            "optimizer": "DFTpy Optimization LBFGS",
+            "optimizer_maxiter": 200,
+            "iterations": 31,
+            "dftpy_converged_flag": 0,
+            "converged": true,
+            "monotone": true,
+            "max_energy_increase_Ha": 0.0,
+            "finite": true,
+            "grid_shape": [
+              24,
+              24,
+              24
+            ],
+            "volume_bohr3": 330.10267185100304,
+            "N_target": 6.0,
+            "N_final": 5.999999999999997,
+            "normalization_error": 2.6645352591003757e-15,
+            "n_atoms": 2,
+            "E_total_Ha": -3.9787490295773944,
+            "E_total_ref_Ha": -3.992679404246039,
+            "E_total_per_atom_Ha": -1.9893745147886972,
+            "E_total_ref_per_atom_Ha": -1.9963397021230196,
+            "dE_total_meV_per_atom": 189.53240282991,
+            "abs_dE_total_meV_per_atom": 189.53240282991,
+            "D0_fraction": 0.03000896704208732,
+            "D0_percent": 3.0008967042087322,
+            "T_s_scf_Ha": 1.2910947658769065,
+            "T_vW_scf_Ha": 0.1032361304806881,
+            "T_P_scf_Ha": 1.1878586353962184,
+            "mu_Ha": 0.19080715923458047,
+            "mu_ref_Ha": 0.18530571081849515,
+            "euler_residual_L2": 0.0020830240713195646,
+            "elapsed_seconds": 0.4406,
+            "split": "train",
+            "process": {
+              "exit_code": 0,
+              "timed_out": false,
+              "elapsed_seconds": 0.831804,
+              "timeout_seconds": 60,
+              "ram_cap_gb": 4
+            }
+          },
+          "Si_diamond": {
+            "gate": "gate2",
+            "suite": "solids_v3",
+            "round": "round8",
+            "system": "Si_diamond",
+            "max_optimizer_iterations": 200,
+            "status": "PASS",
+            "reason": null,
+            "system_name": "Si_diamond_eq",
+            "kind": "periodic_solid",
+            "dftpy_version": "2.2.0",
+            "optimizer": "DFTpy Optimization LBFGS",
+            "optimizer_maxiter": 200,
+            "iterations": 29,
+            "dftpy_converged_flag": 0,
+            "converged": true,
+            "monotone": true,
+            "max_energy_increase_Ha": 0.0,
+            "finite": true,
+            "grid_shape": [
+              24,
+              24,
+              24
+            ],
+            "volume_bohr3": 1059.5360768703288,
+            "N_target": 32.0,
+            "N_final": 32.00000000000004,
+            "normalization_error": 4.263256414560601e-14,
+            "n_atoms": 8,
+            "E_total_Ha": -31.483556142111134,
+            "E_total_ref_Ha": -32.4771814221202,
+            "E_total_per_atom_Ha": -3.9354445177638917,
+            "E_total_ref_per_atom_Ha": -4.059647677765025,
+            "dE_total_meV_per_atom": 3379.7401597630974,
+            "abs_dE_total_meV_per_atom": 3379.7401597630974,
+            "D0_fraction": 0.07182713366988236,
+            "D0_percent": 7.182713366988236,
+            "T_s_scf_Ha": 12.077333977021048,
+            "T_vW_scf_Ha": 2.4809238469645662,
+            "T_P_scf_Ha": 9.596410130056482,
+            "mu_Ha": 0.2466486826814193,
+            "mu_ref_Ha": 0.23933767613806117,
+            "euler_residual_L2": 0.003889552604522872,
+            "elapsed_seconds": 0.4297,
+            "split": "train",
+            "process": {
+              "exit_code": 0,
+              "timed_out": false,
+              "elapsed_seconds": 0.800478,
+              "timeout_seconds": 60,
+              "ram_cap_gb": 4
+            }
+          },
+          "Al4_cluster_box": {
+            "gate": "gate2",
+            "suite": "solids_v3",
+            "round": "round8",
+            "system": "Al4_cluster_box",
+            "max_optimizer_iterations": 200,
+            "status": "PASS",
+            "reason": null,
+            "system_name": "Al4_cluster_box",
+            "kind": "vacuum_cluster",
+            "dftpy_version": "2.2.0",
+            "optimizer": "DFTpy Optimization LBFGS",
+            "optimizer_maxiter": 200,
+            "iterations": 66,
+            "dftpy_converged_flag": 0,
+            "converged": true,
+            "monotone": true,
+            "max_energy_increase_Ha": 0.0,
+            "finite": true,
+            "grid_shape": [
+              48,
+              48,
+              48
+            ],
+            "volume_bohr3": 5832.0,
+            "N_target": 12.0,
+            "N_final": 11.999999999999977,
+            "normalization_error": 2.3092638912203256e-14,
+            "n_atoms": 4,
+            "E_total_Ha": -7.304231729989746,
+            "E_total_ref_Ha": -7.689635466414122,
+            "E_total_per_atom_Ha": -1.8260579324974364,
+            "E_total_ref_per_atom_Ha": -1.9224088666035306,
+            "dE_total_meV_per_atom": 2621.8424831226675,
+            "abs_dE_total_meV_per_atom": 2621.8424831226675,
+            "D0_fraction": 0.06635808811458896,
+            "D0_percent": 6.635808811458896,
+            "T_s_scf_Ha": 2.718950869904744,
+            "T_vW_scf_Ha": 0.9353367142322747,
+            "T_P_scf_Ha": 1.7836141556724696,
+            "mu_Ha": -0.11452515518437334,
+            "mu_ref_Ha": -0.09949889628253453,
+            "euler_residual_L2": 0.0033334685586582915,
+            "elapsed_seconds": 3.6078,
+            "split": "train",
+            "process": {
+              "exit_code": 0,
+              "timed_out": false,
+              "elapsed_seconds": 4.013042,
+              "timeout_seconds": 60,
+              "ram_cap_gb": 4
+            }
+          }
+        }
+      },
+      "blind": {
+        "aggregate_status": "FAIL",
+        "systems_evaluated": 4,
+        "all_converged": true,
+        "all_monotone": true,
+        "mean_D0_percent": 3.4966304258669827,
+        "mean_abs_dE_meV_per_atom": 2137.761641053438
+      },
+      "baseline_comparison": {
+        "tf_vw9": {
+          "baseline_train_mean_D0_percent": 9.984777459630777,
+          "baseline_blind_mean_D0_percent": 10.192622368708783,
+          "baseline_train_mean_abs_dE_meV_per_atom": 3242.9426038518745,
+          "baseline_blind_mean_abs_dE_meV_per_atom": 3912.5874271366943,
+          "beats_train_D0": true,
+          "beats_blind_D0": true,
+          "beats_train_dE": true,
+          "beats_blind_dE": true,
+          "beats_all": true
+        },
+        "lkt": {
+          "baseline_train_mean_D0_percent": 4.331921578007309,
+          "baseline_blind_mean_D0_percent": 3.305795311191788,
+          "baseline_train_mean_abs_dE_meV_per_atom": 1259.073947319971,
+          "baseline_blind_mean_abs_dE_meV_per_atom": 1764.3492192671451,
+          "beats_train_D0": false,
+          "beats_blind_D0": false,
+          "beats_train_dE": false,
+          "beats_blind_dE": false,
+          "beats_all": false
+        }
+      },
+      "status": "FAIL (diagnostic_after_gate1_fail)",
+      "reason": "does_not_beat_tf_vw9_and_lkt_scf_baselines",
+      "raw_status": "FAIL",
+      "diagnostic": true,
+      "diagnostic_mode": "diagnostic_after_gate1_fail"
+    },
+    "gate3": {
+      "status": "NOT_RUN",
+      "reason": "halted_by_failed_gate"
+    }
+  },
+  "reference_integrity": {
+    "ok": true,
+    "manifest": "reference_data_lpp/manifest.json",
+    "files_checked": 40,
+    "expected_files": 40,
+    "errors": [],
+    "manifest_sha256": "b97098f68bdcb84814640f0eb55a4d5e2781e7768d31d5ff45c82e216837f8f7"
+  },
+  "operator_import_check": {
+    "status": "OK",
+    "compliant": true,
+    "exempt": false,
+    "exempt_reason": null,
+    "imports_verifier_operators": true,
+    "imported_operators": [
+      "grid3d_div",
+      "grid3d_grad",
+      "grid3d_integrate",
+      "grid3d_laplacian",
+      "radial_grad",
+      "radial_grad_adjoint",
+      "radial_integrate"
+    ],
+    "custom_stencil_indicators": [],
+    "warning": null
+  },
+  "metadata": {
+    "name": "proto_a_global_l2_sech_inverse_vw",
+    "empirical_parameters": [],
+    "n_empirical_parameters": 0,
+    "locality": "semilocal",
+    "claims_vP_nonnegative": false,
+    "claims_vTF_excess_nonnegative": false,
+    "is_baseline_control": false,
+    "extra": {
+      "description": "T_vW + int tau_TF sech(sqrt(20)s/3)/(1+3pi^2s^4)^(1/8); global-relative-L2 response and smooth large-gap regulator"
+    },
+    "operator_import_check": {
+      "status": "OK",
+      "compliant": true,
+      "exempt": false,
+      "exempt_reason": null,
+      "imports_verifier_operators": true,
+      "imported_operators": [
+        "grid3d_div",
+        "grid3d_grad",
+        "grid3d_integrate",
+        "grid3d_laplacian",
+        "radial_grad",
+        "radial_grad_adjoint",
+        "radial_integrate"
+      ],
+      "custom_stencil_indicators": [],
+      "warning": null
+    }
+  },
+  "symbolic": {
+    "parsed_as_sympy": true,
+    "canonical_expr": "Add(Mul(Rational(1, 8), Symbol('grad_rho_sq', nonnegative=True), Pow(Symbol('rho', positive=True), Integer(-1))), Mul(Rational(3, 10), Pow(Integer(3), Rational(2, 3)), Pow(pi, Rational(4, 3)), Pow(Symbol('rho', positive=True), Rational(5, 3)), Pow(Add(Mul(Rational(1, 48), Pow(Integer(3), Rational(2, 3)), Pow(pi, Rational(-2, 3)), Pow(Symbol('grad_rho_sq', nonnegative=True), Integer(2)), Pow(Symbol('rho', positive=True), Rational(-16, 3))), Integer(1)), Rational(-1, 4)), sech(Mul(Float('0.093092724232472029', precision=53), Pow(Integer(3), Rational(2, 3)), Pow(pi, Rational(-2, 3)), Pow(Symbol('grad_rho_sq', nonnegative=True), Rational(1, 2)), Pow(Symbol('rho', positive=True), Rational(-4, 3))))))",
+    "structural_signature": "[\"Add\",[[\"Mul\",[[\"FUNC\",\"sech\",[[\"Mul\",[[\"Pow\",[[\"NUM\"],[\"NUM\"]]],[\"Pow\",[[\"Pi\",[]],[\"NUM\"]]],[\"Pow\",[[\"SYM\",\"grad_rho_sq\"],[\"NUM\"]]],[\"Pow\",[[\"SYM\",\"rho\"],[\"NUM\"]]],[\"NUM\"]]]]],[\"Pow\",[[\"Add\",[[\"Mul\",[[\"Pow\",[[\"NUM\"],[\"NUM\"]]],[\"Pow\",[[\"Pi\",[]],[\"NUM\"]]],[\"Pow\",[[\"SYM\",\"grad_rho_sq\"],[\"NUM\"]]],[\"Pow\",[[\"SYM\",\"rho\"],[\"NUM\"]]],[\"NUM\"]]],[\"NUM\"]]],[\"NUM\"]]],[\"Pow\",[[\"NUM\"],[\"NUM\"]]],[\"Pow\",[[\"Pi\",[]],[\"NUM\"]]],[\"Pow\",[[\"SYM\",\"rho\"],[\"NUM\"]]],[\"NUM\"]]],[\"Mul\",[[\"Pow\",[[\"SYM\",\"rho\"],[\"NUM\"]]],[\"SYM\",\"grad_rho_sq\"],[\"NUM\"]]]]]",
+    "exact_sha256": "9a5e2d0daf2b7e54799b9a0985889e01928f3090676a40b83c2b77c99bdce744",
+    "structural_sha256": "a1a1030dabbde470913991b0d0e189d6be26cf422fb7744005e436d06ed7f051",
+    "free_symbols": [
+      "grad_rho_sq",
+      "rho"
+    ]
+  },
+  "run_finished_at_utc": "2026-12-25T15:48:30+00:00",
+  "elapsed_seconds_total": 13.373274,
+  "gate3_budget": {
+    "ledger_path": "runs/round8/gate3_budget.json",
+    "max_unique_evaluations": 3,
+    "used_unique_evaluations": 0,
+    "entries": []
+  }
+}

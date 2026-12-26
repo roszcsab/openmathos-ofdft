@@ -1,0 +1,46 @@
+{
+  "candidate": "synth_b",
+  "structural_sha256": "b49f18f13f6073a93547f0fa11ee83aba31ae45d57b1a9901b384ad96dfe5cf4",
+  "operator_import_check": {
+    "status": "OK",
+    "compliant": true,
+    "exempt": false,
+    "exempt_reason": null,
+    "imports_verifier_operators": true,
+    "imported_operators": [
+      "grid3d_div",
+      "grid3d_grad",
+      "grid3d_helmholtz_grad_dot",
+      "grid3d_helmholtz_solve",
+      "grid3d_integrate",
+      "radial_grad",
+      "radial_grad_adjoint",
+      "radial_helmholtz_grad_dot",
+      "radial_helmholtz_solve",
+      "radial_integrate"
+    ],
+    "custom_stencil_indicators": [],
+    "warning": null
+  },
+  "radial_primary": {
+    "points": 120,
+    "r_max_Bohr": 8.0,
+    "epsilon": 0.0001,
+    "FD4": 10.240338483112527,
+    "integral_vs_eta": 10.240338482554291,
+    "relative_error": 5.4513444542255865e-11
+  },
+  "radial_stress": {
+    "points": 300,
+    "r_max_Bohr": 25.0,
+    "epsilon": 2e-05,
+    "FD4": -43.26725478816702,
+    "integral_vs_eta": -43.267254792607446,
+    "relative_error": 1.0262779928098665e-10
+  },
+  "periodic_3d": {
+    "FD4": 73.39995479118973,
+    "integral_vs_eta": 73.39995479099292,
+    "relative_error": 2.681284034993103e-12
+  }
+}

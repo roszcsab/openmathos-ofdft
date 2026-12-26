@@ -1,0 +1,180 @@
+{
+  "SCF_NTF": {
+    "2": {
+      "N": 2,
+      "T_scf": 0.5000000000013128,
+      "abs_T_error": 1.3128387266192476e-12,
+      "abs_total_energy_error": 1.5625022795617838e-06,
+      "chain_constant": 0.0,
+      "density_L2": 2.077742078385314e-06,
+      "final_gradient_L2": 7.554971941321206e-12,
+      "final_gradient_inf": 1.9067747381029676e-11,
+      "iterations": 3,
+      "max_energy_increase": 0.0,
+      "max_residual_increase": 0.0,
+      "min_density": 3.835875644156743e-65,
+      "mu_full": 0.4999992187488602,
+      "mu_sector": 0.4999992187488602,
+      "normalization_error": 0.0,
+      "total_energy": 0.9999984374977204
+    },
+    "4": {
+      "N": 4,
+      "T_scf": 1.9287555284156235,
+      "abs_T_error": 0.07124447158437652,
+      "abs_total_energy_error": 0.14249015840488033,
+      "chain_constant": 0.3288462489129524,
+      "density_L2": 0.27681335094802656,
+      "final_gradient_L2": 8.343850779881417e-12,
+      "final_gradient_inf": 1.3856693570346579e-11,
+      "iterations": 4,
+      "max_energy_increase": 0.0,
+      "max_residual_increase": 0.0,
+      "min_density": 2.7601462597553456e-62,
+      "mu_full": 1.9712955061045787,
+      "mu_sector": 1.6424492571916263,
+      "normalization_error": 0.0,
+      "total_energy": 3.8575098415951197
+    },
+    "6": {
+      "N": 6,
+      "T_scf": 4.401548204440585,
+      "abs_T_error": 0.09845179555941463,
+      "abs_total_energy_error": 0.1969049973318473,
+      "chain_constant": 0.2551875281605474,
+      "density_L2": 0.2867947148994147,
+      "final_gradient_L2": 1.4045515896909728e-11,
+      "final_gradient_inf": 2.1882495815361835e-11,
+      "iterations": 4,
+      "max_energy_increase": 0.0,
+      "max_residual_increase": 0.0,
+      "min_density": 5.72297026828808e-60,
+      "mu_full": 2.973871186429903,
+      "mu_sector": 2.7186836582693554,
+      "normalization_error": 0.0,
+      "total_energy": 8.803095002668153
+    }
+  },
+  "SR4_Round1": {
+    "2": {
+      "T": 0.9823817580566898,
+      "TV": 3.124165734716005,
+      "error": 0.4823817580566898,
+      "min_vp": 3.620453397896036e-33,
+      "residual": 1.305074809553613
+    },
+    "4": {
+      "T": 2.634361780888616,
+      "TV": 5.086459026493433,
+      "error": 0.6343617808886162,
+      "min_vp": 6.762340256483518e-33,
+      "residual": 1.5206651838208036
+    },
+    "6": {
+      "T": 5.235752210743588,
+      "TV": 6.735894176605906,
+      "error": 0.7357522107435877,
+      "min_vp": 1.593084224389514e-32,
+      "residual": 1.6781399419447298
+    }
+  },
+  "protocol": {
+    "SCF_algorithm": "full-step projected Newton-KKT, step=1, no line search/mixing/damping",
+    "SCF_density_norm": "sqrt(h*sum((rho-rho_exact)^2)) on [-12,12]",
+    "SCF_grid": "[-12,12], interior Dirichlet grid, h=0.005",
+    "SCF_initial_guess": "normalized Gaussian amplitude, sigma=1.5",
+    "SCF_tolerance": "amplitude KKT gradient L2 < 1e-10 and |int rho-N| < 1e-10",
+    "SR4_SCF": "not run",
+    "TF_SCF": "closed-form semiclassical TF density, not an iterative run",
+    "TV_grid": "[-4,4], h=0.002, TV=integral |d v_P/dx| dx",
+    "static_energy_grid": "[-14,14], h=0.005, Simpson",
+    "static_residual_grid": "[-6,6], h=0.002, L2=sqrt(integral residual^2 dx)"
+  },
+  "static_NTF": {
+    "10": {
+      "N": 10,
+      "TV_vP_core": 13.566685942186197,
+      "T_TF": 12.723175865137682,
+      "T_static": 12.475438095605714,
+      "T_vW": 1.016257367002603,
+      "a": 0.900654117342039,
+      "abs_T_error": 0.02456190439428596,
+      "ap": 0.01490188239869415,
+      "chain_constant": 0.18959927048018543,
+      "min_vP_full_core": 0.18962004282574443,
+      "min_vP_full_domain": 0.18959927048018543,
+      "min_vP_sector_domain": 7.505341710650344e-153,
+      "residual_full_L2": 2.211941509773042,
+      "residual_sector_L2": 2.032971022471035
+    },
+    "2": {
+      "N": 2,
+      "TV_vP_core": 0.0,
+      "T_TF": 0.6045997880780727,
+      "T_static": 0.5000000000000001,
+      "T_vW": 0.5000000000000001,
+      "a": 0.0,
+      "abs_T_error": 1.1102230246251565e-16,
+      "ap": 0.0,
+      "chain_constant": 0.0,
+      "min_vP_full_core": 0.0,
+      "min_vP_full_domain": 0.0,
+      "min_vP_sector_domain": 0.0,
+      "residual_full_L2": 5.800879712675599e-15,
+      "residual_sector_L2": 5.800879712675599e-15
+    },
+    "4": {
+      "N": 4,
+      "TV_vP_core": 3.7071065626059965,
+      "T_TF": 2.1496881353887023,
+      "T_static": 1.9941484938453193,
+      "T_vW": 0.688640915162403,
+      "a": 0.6073009183012759,
+      "abs_T_error": 0.0058515061546806635,
+      "ap": 0.14726215563702155,
+      "chain_constant": 0.3165677087646697,
+      "min_vP_full_core": 0.31656770877782586,
+      "min_vP_full_domain": 0.3165677087646697,
+      "min_vP_sector_domain": 8.411472114978119e-166,
+      "residual_full_L2": 1.5425386081505752,
+      "residual_sector_L2": 1.0485035514927274
+    },
+    "6": {
+      "N": 6,
+      "TV_vP_core": 7.142495791972378,
+      "T_TF": 4.680050211419153,
+      "T_static": 4.500937414197293,
+      "T_vW": 0.8212868034122451,
+      "a": 0.7862416949730227,
+      "abs_T_error": 0.000937414197292874,
+      "ap": 0.05343957625674434,
+      "chain_constant": 0.2500999001585263,
+      "min_vP_full_core": 0.2500999042826665,
+      "min_vP_full_domain": 0.2500999001585263,
+      "min_vP_sector_domain": 4.162366103103853e-161,
+      "residual_full_L2": 1.7801880600014997,
+      "residual_sector_L2": 1.4917162055920037
+    },
+    "8": {
+      "N": 8,
+      "TV_vP_core": 10.395814928533063,
+      "T_TF": 8.203610963856475,
+      "T_static": 7.991588517902264,
+      "T_vW": 0.9269676535022539,
+      "a": 0.8611599081825511,
+      "abs_T_error": 0.008411482097735679,
+      "ap": 0.026032517215771673,
+      "chain_constant": 0.21356064364808694,
+      "min_vP_full_core": 0.21356107172082758,
+      "min_vP_full_domain": 0.21356064364808694,
+      "min_vP_sector_domain": 7.665829188330703e-157,
+      "residual_full_L2": 2.010771092585698,
+      "residual_sector_L2": 1.7963549654200286
+    }
+  },
+  "versions": {
+    "numpy": "2.5.3",
+    "python": "3.12.14",
+    "scipy": "1.18.1"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "periodic": {
+    "integral_vs_eta": 84.2930584753753,
+    "fd4": 84.29305847599265,
+    "relative_error": 7.323829051874196e-12
+  },
+  "radial": {
+    "integral_vs_eta": 884.8862160666814,
+    "fd4": 884.8862160723077,
+    "relative_error": 6.358159738297146e-12
+  },
+  "flux_bound": {
+    "J_max": 0.3790378082455178,
+    "J_min": -0.054963734171443804,
+    "min_flux_coefficient": 0.663077503781762,
+    "max_flux_coefficient": 1.048856652596839,
+    "energy_vW_fraction_min": 0.7777777777777778
+  }
+}

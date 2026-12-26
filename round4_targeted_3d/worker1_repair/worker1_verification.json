@@ -1,0 +1,1119 @@
+{
+  "adjoint_synthetic_nonzero_mean": {
+    "m1_logradial": {
+      "fd4": 147.0165116215012,
+      "adjoint_integral": 147.01651162143713,
+      "absolute_error": 6.406253305613063e-11,
+      "relative_error": 4.35750599368469e-13
+    },
+    "m1_softswitch": {
+      "fd4": 147.01691021409448,
+      "adjoint_integral": 147.01691021402453,
+      "absolute_error": 6.994582690822426e-11,
+      "relative_error": 4.7576722165066e-13
+    },
+    "m1_gea2_quartic": {
+      "fd4": 154.6941377250603,
+      "adjoint_integral": 154.69413772512192,
+      "absolute_error": 6.161826604511589e-11,
+      "relative_error": 3.9832321347953215e-13
+    }
+  },
+  "train_shells": {
+    "m1_logradial": {
+      "Be": {
+        "peaks": [
+          {
+            "r": 0.27033845642852444,
+            "n": 3.183234073966649,
+            "prominence": 0.0012019879469944428
+          },
+          {
+            "r": 0.2848633159939605,
+            "n": 3.1837280307146654,
+            "prominence": 3.094040128513109
+          },
+          {
+            "r": 7.90512429798492,
+            "n": 0.0028530530099328704,
+            "prominence": 0.0005118933917957419
+          }
+        ],
+        "scf": {
+          "Z": 4,
+          "N_target": 4,
+          "N_integrated": 4.000000000000001,
+          "normalization_error": 8.881784197001252e-16,
+          "iterations": 1414,
+          "function_evaluations": 1601,
+          "optimizer_success": false,
+          "optimizer_message": "STOP: TOTAL NO. OF F,G EVALUATIONS EXCEEDS LIMIT",
+          "T_s": 15.311328877164534,
+          "E_total": -15.463100501053857,
+          "E_ext": -36.87006774753888,
+          "E_H": 8.626321259863568,
+          "E_x": -2.530682890543076,
+          "mu": -0.09625996869170374,
+          "min_density": 1.4043837526110278e-20,
+          "max_density": 71.37136485460088,
+          "max_density_radius": 0.01,
+          "min_vP": -2.041888002524348,
+          "max_vP": 755.5252849095067,
+          "max_energy_increase": 0.0,
+          "energy_history_length": 1414,
+          "monotone_energy": true,
+          "gradient_inf": 0.0032479871513717896,
+          "gradient_scaled_inf": 0.0008119967878429474,
+          "euler_residual_L2_radial": 102.18445775032383,
+          "euler_residual_weighted_RMS": 0.8567708700283438,
+          "euler_residual_max_active": 443.0922567453057,
+          "finite": true,
+          "converged": true
+        }
+      },
+      "Ne": {
+        "peaks": [
+          {
+            "r": 0.16018464114624642,
+            "n": 8.312282119904138,
+            "prominence": 0.0012821220254384258
+          },
+          {
+            "r": 0.16879110967435296,
+            "n": 8.32552999704585,
+            "prominence": 0.006469061985107771
+          },
+          {
+            "r": 0.17785999020398008,
+            "n": 8.331855255851666,
+            "prominence": 6.7092784778970795
+          },
+          {
+            "r": 0.18741612740381522,
+            "n": 8.326148430178796,
+            "prominence": 0.00654975674434688
+          }
+        ],
+        "scf": {
+          "Z": 10,
+          "N_target": 10,
+          "N_integrated": 10.0,
+          "normalization_error": 0.0,
+          "iterations": 1413,
+          "function_evaluations": 1601,
+          "optimizer_success": false,
+          "optimizer_message": "STOP: TOTAL NO. OF F,G EVALUATIONS EXCEEDS LIMIT",
+          "T_s": 122.97247327789356,
+          "E_total": -132.28898833315623,
+          "E_ext": -304.2370785097021,
+          "E_H": 59.088785791721115,
+          "E_x": -10.11316889306881,
+          "mu": 0.08011514994591291,
+          "min_density": 7.012936044482472e-52,
+          "max_density": 1291.2055737879655,
+          "max_density_radius": 0.01,
+          "min_vP": -103.49298881187852,
+          "max_vP": 477.31507461816057,
+          "max_energy_increase": 0.0,
+          "energy_history_length": 1413,
+          "monotone_energy": true,
+          "gradient_inf": 0.008196100801693236,
+          "gradient_scaled_inf": 0.0008196100801693236,
+          "euler_residual_L2_radial": 9148.244312611983,
+          "euler_residual_weighted_RMS": 0.4151032141271571,
+          "euler_residual_max_active": 64.36809770247679,
+          "finite": true,
+          "converged": true
+        }
+      }
+    },
+    "m1_softswitch": {
+      "Be": {
+        "peaks": [
+          {
+            "r": 0.26335616046214916,
+            "n": 3.1823374989026787,
+            "prominence": 0.0028455350940737034
+          },
+          {
+            "r": 0.2775058722602429,
+            "n": 3.1858198928438024,
+            "prominence": 3.098424726678715
+          },
+          {
+            "r": 0.29241582579188025,
+            "n": 3.1830439521272087,
+            "prominence": 0.003170051858475631
+          },
+          {
+            "r": 0.3081268676482616,
+            "n": 3.174465077789453,
+            "prominence": 0.0006619135152923228
+          },
+          {
+            "r": 6.935646725336524,
+            "n": 0.0031596583801932875,
+            "prominence": 1.938381205696723e-06
+          }
+        ],
+        "scf": {
+          "Z": 4,
+          "N_target": 4,
+          "N_integrated": 4.0,
+          "normalization_error": 0.0,
+          "iterations": 1500,
+          "function_evaluations": 1600,
+          "optimizer_success": false,
+          "optimizer_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "T_s": 15.234148955760404,
+          "E_total": -15.41430866899961,
+          "E_ext": -36.7267801385822,
+          "E_H": 8.601445509982494,
+          "E_x": -2.523122996160307,
+          "mu": -0.10271096762939359,
+          "min_density": 1.3684827987520887e-20,
+          "max_density": 69.54686348755592,
+          "max_density_radius": 0.01,
+          "min_vP": -78.45602925637151,
+          "max_vP": 890.2272833914964,
+          "max_energy_increase": 0.0,
+          "energy_history_length": 1500,
+          "monotone_energy": true,
+          "gradient_inf": 0.009613722224212893,
+          "gradient_scaled_inf": 0.0024034305560532232,
+          "euler_residual_L2_radial": 124.95642389433928,
+          "euler_residual_weighted_RMS": 1.6730777577628324,
+          "euler_residual_max_active": 576.3907142188838,
+          "finite": true,
+          "converged": false
+        }
+      },
+      "Ne": {
+        "peaks": [
+          {
+            "r": 0.1732662261180734,
+            "n": 8.38268415751368,
+            "prominence": 6.822434511827777
+          },
+          {
+            "r": 0.18257554760731365,
+            "n": 8.37808697783404,
+            "prominence": 0.0021952689164539407
+          }
+        ],
+        "scf": {
+          "Z": 10,
+          "N_target": 10,
+          "N_integrated": 10.0,
+          "normalization_error": 0.0,
+          "iterations": 1500,
+          "function_evaluations": 1592,
+          "optimizer_success": false,
+          "optimizer_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "T_s": 123.1428376550273,
+          "E_total": -132.2387381375415,
+          "E_ext": -304.61029499936683,
+          "E_H": 59.37909846638576,
+          "E_x": -10.150379259587707,
+          "mu": 0.07949978637496281,
+          "min_density": 6.743552063166481e-52,
+          "max_density": 1241.6072178414483,
+          "max_density_radius": 0.01,
+          "min_vP": -46.60586208221675,
+          "max_vP": 417.2738791004442,
+          "max_energy_increase": 0.0,
+          "energy_history_length": 1500,
+          "monotone_energy": true,
+          "gradient_inf": 0.009684732804102699,
+          "gradient_scaled_inf": 0.00096847328041027,
+          "euler_residual_L2_radial": 419.6528562779859,
+          "euler_residual_weighted_RMS": 0.23095100538992383,
+          "euler_residual_max_active": 10.121696340979843,
+          "finite": true,
+          "converged": false
+        }
+      }
+    },
+    "m1_gea2_quartic": {
+      "Be": {
+        "peaks": [
+          {
+            "r": 0.2775058722602429,
+            "n": 3.448207757988263,
+            "prominence": 0.000884792560027492
+          },
+          {
+            "r": 0.29241582579188025,
+            "n": 3.4512284962990862,
+            "prominence": 3.3783133560222574
+          },
+          {
+            "r": 5.774794428370507,
+            "n": 0.0033715262731356804,
+            "prominence": 0.00015745565660936316
+          }
+        ],
+        "scf": {
+          "Z": 4,
+          "N_target": 4,
+          "N_integrated": 4.0,
+          "normalization_error": 0.0,
+          "iterations": 1500,
+          "function_evaluations": 1566,
+          "optimizer_success": false,
+          "optimizer_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "T_s": 15.427782181760392,
+          "E_total": -15.624197151677258,
+          "E_ext": -37.615379240516845,
+          "E_H": 9.225555429900457,
+          "E_x": -2.662155522821263,
+          "mu": -0.14658066934562092,
+          "min_density": 1.1417463873110376e-20,
+          "max_density": 58.02402500648143,
+          "max_density_radius": 0.01,
+          "min_vP": -2.6753971500220786,
+          "max_vP": 451.0134828734833,
+          "max_energy_increase": 0.0,
+          "energy_history_length": 1500,
+          "monotone_energy": true,
+          "gradient_inf": 0.005792170246781033,
+          "gradient_scaled_inf": 0.0014480425616952583,
+          "euler_residual_L2_radial": 113.79401766123867,
+          "euler_residual_weighted_RMS": 0.5829765503944233,
+          "euler_residual_max_active": 138.79693532109724,
+          "finite": true,
+          "converged": false
+        }
+      },
+      "Ne": {
+        "peaks": [
+          {
+            "r": 0.16018464114624642,
+            "n": 9.529032157650214,
+            "prominence": 8.288861378095138
+          },
+          {
+            "r": 0.16879110967435296,
+            "n": 9.528351765312888,
+            "prominence": 0.0008556647988271493
+          }
+        ],
+        "scf": {
+          "Z": 10,
+          "N_target": 10,
+          "N_integrated": 10.000000000000002,
+          "normalization_error": 1.7763568394002505e-15,
+          "iterations": 1488,
+          "function_evaluations": 1601,
+          "optimizer_success": false,
+          "optimizer_message": "STOP: TOTAL NO. OF F,G EVALUATIONS EXCEEDS LIMIT",
+          "T_s": 130.55808966667612,
+          "E_total": -139.03849041188414,
+          "E_ext": -324.51310387387,
+          "E_H": 66.04838995218383,
+          "E_x": -11.131866156874072,
+          "mu": 0.028832088931954065,
+          "min_density": 5.360139797032851e-52,
+          "max_density": 986.8965492215975,
+          "max_density_radius": 0.01,
+          "min_vP": -9.858883884409117,
+          "max_vP": 655.4966600358661,
+          "max_energy_increase": 0.0,
+          "energy_history_length": 1488,
+          "monotone_energy": true,
+          "gradient_inf": 0.062480083914865696,
+          "gradient_scaled_inf": 0.00624800839148657,
+          "euler_residual_L2_radial": 310.50715510197676,
+          "euler_residual_weighted_RMS": 1.6064130877197136,
+          "euler_residual_max_active": 178.10243642815166,
+          "finite": true,
+          "converged": true
+        }
+      }
+    }
+  },
+  "machine_summaries": {
+    "m1_logradial": {
+      "overall": "FAIL",
+      "operator_import": "OK",
+      "structural_sha256": "741c3fce2d05e95bc0cc52e58db6f31562ada7a000de7c771c39ae3fd017f794",
+      "empirical_parameters": [],
+      "gate0": {
+        "status": "PASS",
+        "scaling_max_rel": 3.3718981604840916e-16,
+        "size_abs": 0.0,
+        "derivative_rel": 6.85069927940426e-13,
+        "ueg_energy_max_rel": 3.561270687940098e-16,
+        "ueg_potential_max_rel": 1.7094099302112464e-16,
+        "adversarial_inf_vP": -1246109.8044209778
+      },
+      "gate1": {
+        "status": "FAIL",
+        "blind_aggregate": {
+          "aggregate_status": "FAIL",
+          "systems_evaluated": 2,
+          "mean_static_T_rel_error": 0.0021374799162123303,
+          "mean_scf_density_rel_L2": 0.2471990069979854
+        },
+        "train": {
+          "He": {
+            "scf": {
+              "Z": 2,
+              "N_target": 2,
+              "N_integrated": 1.9999999999999998,
+              "normalization_error": 2.220446049250313e-16,
+              "iterations": 1500,
+              "function_evaluations": 1551,
+              "optimizer_success": false,
+              "optimizer_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+              "T_s": 2.8642706992044005,
+              "E_total": -2.987419085923359,
+              "E_ext": -6.635937068609014,
+              "E_H": 1.5139532098530553,
+              "E_x": -0.7297059263718013,
+              "mu": -0.0804975841569332,
+              "min_density": 7.72572602336376e-12,
+              "max_density": 52.40542899688613,
+              "max_density_radius": 0.024343769490973565,
+              "min_vP": -21300.999074701725,
+              "max_vP": 670.2184219543038,
+              "max_energy_increase": 0.0,
+              "energy_history_length": 1500,
+              "monotone_energy": true,
+              "gradient_inf": 0.0007402369135605473,
+              "gradient_scaled_inf": 0.00037011845678027366,
+              "euler_residual_L2_radial": 40.43821020987105,
+              "euler_residual_weighted_RMS": 4.593611822734944,
+              "euler_residual_max_active": 21495.192907519406,
+              "finite": true,
+              "converged": false
+            },
+            "static_reference": {
+              "T_s_static": 2.7829293275474893,
+              "T_ref": 2.7686437677212403,
+              "abs_T_error": 0.014285559826249017,
+              "relative_T_error": 0.00515976811202652,
+              "min_vP": -209.66933155014948,
+              "max_vP": 952507294995.4496,
+              "euler_potential_L2": 57516935553886.89,
+              "euler_potential_relative_L2": 394548264963.7223,
+              "scf_density_L2_error": 0.4774796085225536
+            },
+            "baseline_comparison": {
+              "kinetic_abs_error": 0.09562693148316015,
+              "baseline_kinetic_abs_error": 0.08668996060614065,
+              "beats_baseline_kinetic": false,
+              "density_L2_error": 0.4774796085225536,
+              "baseline_density_L2_error": 0.4362515491670012,
+              "beats_baseline_density": false
+            },
+            "status": "FAIL"
+          },
+          "Be": {
+            "scf": {
+              "Z": 4,
+              "N_target": 4,
+              "N_integrated": 4.000000000000001,
+              "normalization_error": 8.881784197001252e-16,
+              "iterations": 1414,
+              "function_evaluations": 1601,
+              "optimizer_success": false,
+              "optimizer_message": "STOP: TOTAL NO. OF F,G EVALUATIONS EXCEEDS LIMIT",
+              "T_s": 15.311328877164534,
+              "E_total": -15.463100501053857,
+              "E_ext": -36.87006774753888,
+              "E_H": 8.626321259863568,
+              "E_x": -2.530682890543076,
+              "mu": -0.09625996869170374,
+              "min_density": 1.4043837526110278e-20,
+              "max_density": 71.37136485460088,
+              "max_density_radius": 0.01,
+              "min_vP": -2.041888002524348,
+              "max_vP": 755.5252849095067,
+              "max_energy_increase": 0.0,
+              "energy_history_length": 1414,
+              "monotone_energy": true,
+              "gradient_inf": 0.0032479871513717896,
+              "gradient_scaled_inf": 0.0008119967878429474,
+              "euler_residual_L2_radial": 102.18445775032383,
+              "euler_residual_weighted_RMS": 0.8567708700283438,
+              "euler_residual_max_active": 443.0922567453057,
+              "finite": true,
+              "converged": true
+            },
+            "static_reference": {
+              "T_s_static": 14.299084951380834,
+              "T_ref": 14.310024081908752,
+              "abs_T_error": 0.01093913052791784,
+              "relative_T_error": 0.0007644383031994671,
+              "min_vP": -327.5545779099507,
+              "max_vP": 2538.4049718253846,
+              "euler_potential_L2": 10528.320418136309,
+              "euler_potential_relative_L2": 199.35173338377464,
+              "scf_density_L2_error": 0.7866321961527074
+            },
+            "baseline_comparison": {
+              "kinetic_abs_error": 1.0013047952557823,
+              "baseline_kinetic_abs_error": 0.5777371802796001,
+              "beats_baseline_kinetic": false,
+              "density_L2_error": 0.7866321961527074,
+              "baseline_density_L2_error": 0.9166333147059612,
+              "beats_baseline_density": true
+            },
+            "status": "FAIL"
+          },
+          "Ne": {
+            "scf": {
+              "Z": 10,
+              "N_target": 10,
+              "N_integrated": 10.0,
+              "normalization_error": 0.0,
+              "iterations": 1413,
+              "function_evaluations": 1601,
+              "optimizer_success": false,
+              "optimizer_message": "STOP: TOTAL NO. OF F,G EVALUATIONS EXCEEDS LIMIT",
+              "T_s": 122.97247327789356,
+              "E_total": -132.28898833315623,
+              "E_ext": -304.2370785097021,
+              "E_H": 59.088785791721115,
+              "E_x": -10.11316889306881,
+              "mu": 0.08011514994591291,
+              "min_density": 7.012936044482472e-52,
+              "max_density": 1291.2055737879655,
+              "max_density_radius": 0.01,
+              "min_vP": -103.49298881187852,
+              "max_vP": 477.31507461816057,
+              "max_energy_increase": 0.0,
+              "energy_history_length": 1413,
+              "monotone_energy": true,
+              "gradient_inf": 0.008196100801693236,
+              "gradient_scaled_inf": 0.0008196100801693236,
+              "euler_residual_L2_radial": 9148.244312611983,
+              "euler_residual_weighted_RMS": 0.4151032141271571,
+              "euler_residual_max_active": 64.36809770247679,
+              "finite": true,
+              "converged": true
+            },
+            "static_reference": {
+              "T_s_static": 127.3306305518572,
+              "T_ref": 127.66857428105006,
+              "abs_T_error": 0.3379437291928582,
+              "relative_T_error": 0.002647039266287314,
+              "min_vP": -2340.932096013544,
+              "max_vP": 1907740427802.9607,
+              "euler_potential_L2": 115144049093086.08,
+              "euler_potential_relative_L2": 898831943691.2917,
+              "scf_density_L2_error": 4.826683161973748
+            },
+            "baseline_comparison": {
+              "kinetic_abs_error": 4.6961010031565,
+              "baseline_kinetic_abs_error": 13.337658716199385,
+              "beats_baseline_kinetic": true,
+              "density_L2_error": 4.826683161973748,
+              "baseline_density_L2_error": 2.658815125092665,
+              "beats_baseline_density": false
+            },
+            "status": "FAIL"
+          }
+        }
+      },
+      "gate2": {
+        "status": "PASS (diagnostic_after_gate1_fail)",
+        "train": {
+          "status": "PASS",
+          "systems": {
+            "Al_fcc_4atom": {
+              "T_candidate": 3.214616143289109,
+              "T_ref": 3.5572790648071777,
+              "T_abs_error": 0.34266292151806876,
+              "T_relative_error": 0.09632725329538991,
+              "min_vP": -31.248395750171955,
+              "max_vP": 0.053848238152074346,
+              "finite_check": true,
+              "vP_diagnostic_policy": "finite/regular diagnostics only; no local Euler residual",
+              "beats_tf_vw9_baseline": true,
+              "passes_T_gate": true,
+              "baseline_control": false,
+              "baselines": {
+                "TF": {
+                  "T_candidate": 3.1433287221849033,
+                  "T_abs_error": 0.41395034262227437,
+                  "T_relative_error": 0.11636712641343266
+                },
+                "TF_plus_vW_over_9": {
+                  "T_candidate": 3.183627052462708,
+                  "T_abs_error": 0.37365201234446976,
+                  "T_relative_error": 0.10503871232400025
+                }
+              },
+              "status": "PASS",
+              "reason": null
+            },
+            "H2_box": {
+              "T_candidate": 1.111699408314577,
+              "T_ref": 1.1008536654386039,
+              "T_abs_error": 0.010845742875973174,
+              "T_relative_error": 0.0098521204193402,
+              "min_vP": -1.3939588673808747,
+              "max_vP": 1.0663907842712221,
+              "finite_check": true,
+              "vP_diagnostic_policy": "finite/regular diagnostics only; no local Euler residual",
+              "beats_tf_vw9_baseline": true,
+              "passes_T_gate": true,
+              "baseline_control": false,
+              "baselines": {
+                "TF": {
+                  "T_candidate": 0.9860566766892896,
+                  "T_abs_error": 0.11479698874931421,
+                  "T_relative_error": 0.10427997140162731
+                },
+                "TF_plus_vW_over_9": {
+                  "T_candidate": 1.1246300881773479,
+                  "T_abs_error": 0.02377642273874403,
+                  "T_relative_error": 0.021598168299027273
+                }
+              },
+              "status": "PASS",
+              "reason": null
+            }
+          }
+        },
+        "blind": {
+          "aggregate_status": "PASS",
+          "systems_evaluated": 2,
+          "summary_relative_error": 0.06833168231387142
+        }
+      }
+    },
+    "m1_softswitch": {
+      "overall": "FAIL",
+      "operator_import": "OK",
+      "structural_sha256": "741c3fce2d05e95bc0cc52e58db6f31562ada7a000de7c771c39ae3fd017f794",
+      "empirical_parameters": [],
+      "gate0": {
+        "status": "PASS",
+        "scaling_max_rel": 3.3718979712074334e-16,
+        "size_abs": 0.0,
+        "derivative_rel": 6.085874940514653e-13,
+        "ueg_energy_max_rel": 3.561270687940098e-16,
+        "ueg_potential_max_rel": 1.7094099302112464e-16,
+        "adversarial_inf_vP": -1246136.5687553096
+      },
+      "gate1": {
+        "status": "FAIL",
+        "blind_aggregate": {
+          "aggregate_status": "FAIL",
+          "systems_evaluated": 2,
+          "mean_static_T_rel_error": 0.0021851221990264883,
+          "mean_scf_density_rel_L2": 0.24854961720475327
+        },
+        "train": {
+          "He": {
+            "scf": {
+              "Z": 2,
+              "N_target": 2,
+              "N_integrated": 2.0,
+              "normalization_error": 0.0,
+              "iterations": 1500,
+              "function_evaluations": 1534,
+              "optimizer_success": false,
+              "optimizer_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+              "T_s": 2.7701710749999546,
+              "E_total": -2.7048808822676405,
+              "E_ext": -6.591923188267589,
+              "E_H": 1.967830485629393,
+              "E_x": -0.8509592546293994,
+              "mu": -0.3948937004093154,
+              "min_density": 4.971255779160074e-11,
+              "max_density": 3.541771969408071,
+              "max_density_radius": 0.01,
+              "min_vP": -989.2222479775254,
+              "max_vP": 3325.6169175737264,
+              "max_energy_increase": 0.0,
+              "energy_history_length": 1500,
+              "monotone_energy": true,
+              "gradient_inf": 0.006007044101519883,
+              "gradient_scaled_inf": 0.0030035220507599416,
+              "euler_residual_L2_radial": 241.32676480458701,
+              "euler_residual_weighted_RMS": 2.507269255750121,
+              "euler_residual_max_active": 3138.9256813731263,
+              "finite": true,
+              "converged": false
+            },
+            "static_reference": {
+              "T_s_static": 2.789144133555614,
+              "T_ref": 2.7686437677212403,
+              "abs_T_error": 0.020500365834373646,
+              "relative_T_error": 0.0074044794326309,
+              "min_vP": -245.0529221508411,
+              "max_vP": 1848.825039728673,
+              "euler_potential_L2": 387.9535403038832,
+              "euler_potential_relative_L2": 2.6612404631680118,
+              "scf_density_L2_error": 0.022362062725570713
+            },
+            "baseline_comparison": {
+              "kinetic_abs_error": 0.0015273072787143072,
+              "baseline_kinetic_abs_error": 0.08668996060614065,
+              "beats_baseline_kinetic": true,
+              "density_L2_error": 0.022362062725570713,
+              "baseline_density_L2_error": 0.4362515491670012,
+              "beats_baseline_density": true
+            },
+            "status": "FAIL"
+          },
+          "Be": {
+            "scf": {
+              "Z": 4,
+              "N_target": 4,
+              "N_integrated": 4.0,
+              "normalization_error": 0.0,
+              "iterations": 1500,
+              "function_evaluations": 1600,
+              "optimizer_success": false,
+              "optimizer_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+              "T_s": 15.234148955760404,
+              "E_total": -15.41430866899961,
+              "E_ext": -36.7267801385822,
+              "E_H": 8.601445509982494,
+              "E_x": -2.523122996160307,
+              "mu": -0.10271096762939359,
+              "min_density": 1.3684827987520887e-20,
+              "max_density": 69.54686348755592,
+              "max_density_radius": 0.01,
+              "min_vP": -78.45602925637151,
+              "max_vP": 890.2272833914964,
+              "max_energy_increase": 0.0,
+              "energy_history_length": 1500,
+              "monotone_energy": true,
+              "gradient_inf": 0.009613722224212893,
+              "gradient_scaled_inf": 0.0024034305560532232,
+              "euler_residual_L2_radial": 124.95642389433928,
+              "euler_residual_weighted_RMS": 1.6730777577628324,
+              "euler_residual_max_active": 576.3907142188838,
+              "finite": true,
+              "converged": false
+            },
+            "static_reference": {
+              "T_s_static": 14.303497303068387,
+              "T_ref": 14.310024081908752,
+              "abs_T_error": 0.006526778840365566,
+              "relative_T_error": 0.00045609838271460035,
+              "min_vP": -353.5796692275236,
+              "max_vP": 2736.388473122184,
+              "euler_potential_L2": 3065.184294039432,
+              "euler_potential_relative_L2": 58.03867833513834,
+              "scf_density_L2_error": 0.7667072256005885
+            },
+            "baseline_comparison": {
+              "kinetic_abs_error": 0.9241248738516514,
+              "baseline_kinetic_abs_error": 0.5777371802796001,
+              "beats_baseline_kinetic": false,
+              "density_L2_error": 0.7667072256005885,
+              "baseline_density_L2_error": 0.9166333147059612,
+              "beats_baseline_density": true
+            },
+            "status": "FAIL"
+          },
+          "Ne": {
+            "scf": {
+              "Z": 10,
+              "N_target": 10,
+              "N_integrated": 10.0,
+              "normalization_error": 0.0,
+              "iterations": 1500,
+              "function_evaluations": 1592,
+              "optimizer_success": false,
+              "optimizer_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+              "T_s": 123.1428376550273,
+              "E_total": -132.2387381375415,
+              "E_ext": -304.61029499936683,
+              "E_H": 59.37909846638576,
+              "E_x": -10.150379259587707,
+              "mu": 0.07949978637496281,
+              "min_density": 6.743552063166481e-52,
+              "max_density": 1241.6072178414483,
+              "max_density_radius": 0.01,
+              "min_vP": -46.60586208221675,
+              "max_vP": 417.2738791004442,
+              "max_energy_increase": 0.0,
+              "energy_history_length": 1500,
+              "monotone_energy": true,
+              "gradient_inf": 0.009684732804102699,
+              "gradient_scaled_inf": 0.00096847328041027,
+              "euler_residual_L2_radial": 419.6528562779859,
+              "euler_residual_weighted_RMS": 0.23095100538992383,
+              "euler_residual_max_active": 10.121696340979843,
+              "finite": true,
+              "converged": false
+            },
+            "static_reference": {
+              "T_s_static": 127.33868136966606,
+              "T_ref": 127.66857428105006,
+              "abs_T_error": 0.32989291138399324,
+              "relative_T_error": 0.0025839789724428643,
+              "min_vP": -2349.020277632003,
+              "max_vP": 18148.126275957555,
+              "euler_potential_L2": 422.31029699367343,
+              "euler_potential_relative_L2": 3.296618349601384,
+              "scf_density_L2_error": 4.657519684953875
+            },
+            "baseline_comparison": {
+              "kinetic_abs_error": 4.525736626022763,
+              "baseline_kinetic_abs_error": 13.337658716199385,
+              "beats_baseline_kinetic": true,
+              "density_L2_error": 4.657519684953875,
+              "baseline_density_L2_error": 2.658815125092665,
+              "beats_baseline_density": false
+            },
+            "status": "FAIL"
+          }
+        }
+      },
+      "gate2": {
+        "status": "PASS (diagnostic_after_gate1_fail)",
+        "train": {
+          "status": "PASS",
+          "systems": {
+            "Al_fcc_4atom": {
+              "T_candidate": 3.2146314854791145,
+              "T_ref": 3.5572790648071777,
+              "T_abs_error": 0.3426475793280632,
+              "T_relative_error": 0.09632294039507312,
+              "min_vP": -31.257753312552747,
+              "max_vP": 0.0538634988378926,
+              "finite_check": true,
+              "vP_diagnostic_policy": "finite/regular diagnostics only; no local Euler residual",
+              "beats_tf_vw9_baseline": true,
+              "passes_T_gate": true,
+              "baseline_control": false,
+              "baselines": {
+                "TF": {
+                  "T_candidate": 3.1433287221849033,
+                  "T_abs_error": 0.41395034262227437,
+                  "T_relative_error": 0.11636712641343266
+                },
+                "TF_plus_vW_over_9": {
+                  "T_candidate": 3.183627052462708,
+                  "T_abs_error": 0.37365201234446976,
+                  "T_relative_error": 0.10503871232400025
+                }
+              },
+              "status": "PASS",
+              "reason": null
+            },
+            "H2_box": {
+              "T_candidate": 1.1139388138574347,
+              "T_ref": 1.1008536654386039,
+              "T_abs_error": 0.013085148418830794,
+              "T_relative_error": 0.011886364945351197,
+              "min_vP": -3.61419934514955,
+              "max_vP": 2.870265824358414,
+              "finite_check": true,
+              "vP_diagnostic_policy": "finite/regular diagnostics only; no local Euler residual",
+              "beats_tf_vw9_baseline": true,
+              "passes_T_gate": true,
+              "baseline_control": false,
+              "baselines": {
+                "TF": {
+                  "T_candidate": 0.9860566766892896,
+                  "T_abs_error": 0.11479698874931421,
+                  "T_relative_error": 0.10427997140162731
+                },
+                "TF_plus_vW_over_9": {
+                  "T_candidate": 1.1246300881773479,
+                  "T_abs_error": 0.02377642273874403,
+                  "T_relative_error": 0.021598168299027273
+                }
+              },
+              "status": "PASS",
+              "reason": null
+            }
+          }
+        },
+        "blind": {
+          "aggregate_status": "PASS",
+          "systems_evaluated": 2,
+          "summary_relative_error": 0.0683164448309552
+        }
+      }
+    },
+    "m1_gea2_quartic": {
+      "overall": "FAIL",
+      "operator_import": "OK",
+      "structural_sha256": "35cd23f98729a92faa689a8cae6cd91cc7264ac3026a9dd3e218d37b0b628369",
+      "empirical_parameters": [],
+      "gate0": {
+        "status": "PASS",
+        "scaling_max_rel": 5.059918655112682e-16,
+        "size_abs": 0.0,
+        "derivative_rel": 3.8556602620289325e-13,
+        "ueg_energy_max_rel": 3.561270687940098e-16,
+        "ueg_potential_max_rel": 0.0,
+        "adversarial_inf_vP": -196410.4664359078
+      },
+      "gate1": {
+        "status": "FAIL",
+        "blind_aggregate": {
+          "aggregate_status": "FAIL",
+          "systems_evaluated": 2,
+          "mean_static_T_rel_error": 0.049188666405168606,
+          "mean_scf_density_rel_L2": 0.26588426668989096
+        },
+        "train": {
+          "He": {
+            "scf": {
+              "Z": 2,
+              "N_target": 2,
+              "N_integrated": 2.0,
+              "normalization_error": 0.0,
+              "iterations": 1500,
+              "function_evaluations": 1540,
+              "optimizer_success": false,
+              "optimizer_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+              "T_s": 2.783791477451974,
+              "E_total": -2.7345129987572556,
+              "E_ext": -6.582744193846359,
+              "E_H": 1.8884933598034,
+              "E_x": -0.82405364216627,
+              "mu": -0.2796596744742094,
+              "min_density": 6.474534201306537e-11,
+              "max_density": 4.610714412141395,
+              "max_density_radius": 0.01,
+              "min_vP": -1768.8414042186614,
+              "max_vP": 5394.9096850394835,
+              "max_energy_increase": 0.0,
+              "energy_history_length": 1500,
+              "monotone_energy": true,
+              "gradient_inf": 0.0036771097082461527,
+              "gradient_scaled_inf": 0.0018385548541230764,
+              "euler_residual_L2_radial": 101.22119161801939,
+              "euler_residual_weighted_RMS": 4.362883092339405,
+              "euler_residual_max_active": 5210.098231982885,
+              "finite": true,
+              "converged": false
+            },
+            "static_reference": {
+              "T_s_static": 2.7954194737489297,
+              "T_ref": 2.7686437677212403,
+              "abs_T_error": 0.026775706027689417,
+              "relative_T_error": 0.009671054954725153,
+              "min_vP": -287.7376758748361,
+              "max_vP": 2166.825813418378,
+              "euler_potential_L2": 381.0144548701453,
+              "euler_potential_relative_L2": 2.613640498184632,
+              "scf_density_L2_error": 0.08226935597598034
+            },
+            "baseline_comparison": {
+              "kinetic_abs_error": 0.015147709730733538,
+              "baseline_kinetic_abs_error": 0.08668996060614065,
+              "beats_baseline_kinetic": true,
+              "density_L2_error": 0.08226935597598034,
+              "baseline_density_L2_error": 0.4362515491670012,
+              "beats_baseline_density": true
+            },
+            "status": "FAIL"
+          },
+          "Be": {
+            "scf": {
+              "Z": 4,
+              "N_target": 4,
+              "N_integrated": 4.0,
+              "normalization_error": 0.0,
+              "iterations": 1500,
+              "function_evaluations": 1566,
+              "optimizer_success": false,
+              "optimizer_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+              "T_s": 15.427782181760392,
+              "E_total": -15.624197151677258,
+              "E_ext": -37.615379240516845,
+              "E_H": 9.225555429900457,
+              "E_x": -2.662155522821263,
+              "mu": -0.14658066934562092,
+              "min_density": 1.1417463873110376e-20,
+              "max_density": 58.02402500648143,
+              "max_density_radius": 0.01,
+              "min_vP": -2.6753971500220786,
+              "max_vP": 451.0134828734833,
+              "max_energy_increase": 0.0,
+              "energy_history_length": 1500,
+              "monotone_energy": true,
+              "gradient_inf": 0.005792170246781033,
+              "gradient_scaled_inf": 0.0014480425616952583,
+              "euler_residual_L2_radial": 113.79401766123867,
+              "euler_residual_weighted_RMS": 0.5829765503944233,
+              "euler_residual_max_active": 138.79693532109724,
+              "finite": true,
+              "converged": false
+            },
+            "static_reference": {
+              "T_s_static": 13.942716454299868,
+              "T_ref": 14.310024081908752,
+              "abs_T_error": 0.36730762760888425,
+              "relative_T_error": 0.02566785530942941,
+              "min_vP": -2358.989478227355,
+              "max_vP": 17967.900446733733,
+              "euler_potential_L2": 3065.1938918790424,
+              "euler_potential_relative_L2": 58.0388600683956,
+              "scf_density_L2_error": 0.6361946571672777
+            },
+            "baseline_comparison": {
+              "kinetic_abs_error": 1.11775809985164,
+              "baseline_kinetic_abs_error": 0.5777371802796001,
+              "beats_baseline_kinetic": false,
+              "density_L2_error": 0.6361946571672777,
+              "baseline_density_L2_error": 0.9166333147059612,
+              "beats_baseline_density": true
+            },
+            "status": "FAIL"
+          },
+          "Ne": {
+            "scf": {
+              "Z": 10,
+              "N_target": 10,
+              "N_integrated": 10.000000000000002,
+              "normalization_error": 1.7763568394002505e-15,
+              "iterations": 1488,
+              "function_evaluations": 1601,
+              "optimizer_success": false,
+              "optimizer_message": "STOP: TOTAL NO. OF F,G EVALUATIONS EXCEEDS LIMIT",
+              "T_s": 130.55808966667612,
+              "E_total": -139.03849041188414,
+              "E_ext": -324.51310387387,
+              "E_H": 66.04838995218383,
+              "E_x": -11.131866156874072,
+              "mu": 0.028832088931954065,
+              "min_density": 5.360139797032851e-52,
+              "max_density": 986.8965492215975,
+              "max_density_radius": 0.01,
+              "min_vP": -9.858883884409117,
+              "max_vP": 655.4966600358661,
+              "max_energy_increase": 0.0,
+              "energy_history_length": 1488,
+              "monotone_energy": true,
+              "gradient_inf": 0.062480083914865696,
+              "gradient_scaled_inf": 0.00624800839148657,
+              "euler_residual_L2_radial": 310.50715510197676,
+              "euler_residual_weighted_RMS": 1.6064130877197136,
+              "euler_residual_max_active": 178.10243642815166,
+              "finite": true,
+              "converged": true
+            },
+            "static_reference": {
+              "T_s_static": 119.84706631068052,
+              "T_ref": 127.66857428105006,
+              "abs_T_error": 7.821507970369538,
+              "relative_T_error": 0.06126416006770188,
+              "min_vP": -786.1656378846654,
+              "max_vP": 6062.994207431762,
+              "euler_potential_L2": 398.31546705312326,
+              "euler_potential_relative_L2": 3.1093110610017707,
+              "scf_density_L2_error": 3.687923730006157
+            },
+            "baseline_comparison": {
+              "kinetic_abs_error": 2.889515385626069,
+              "baseline_kinetic_abs_error": 13.337658716199385,
+              "beats_baseline_kinetic": true,
+              "density_L2_error": 3.687923730006157,
+              "baseline_density_L2_error": 2.658815125092665,
+              "beats_baseline_density": false
+            },
+            "status": "FAIL"
+          }
+        }
+      },
+      "gate2": {
+        "status": "FAIL (diagnostic_after_gate1_fail)",
+        "train": {
+          "status": "FAIL",
+          "systems": {
+            "Al_fcc_4atom": {
+              "T_candidate": 3.183358648334939,
+              "T_ref": 3.5572790648071777,
+              "T_abs_error": 0.3739204164722385,
+              "T_relative_error": 0.10511416441051888,
+              "min_vP": -21.54247404243516,
+              "max_vP": 0.035808968510394,
+              "finite_check": true,
+              "vP_diagnostic_policy": "finite/regular diagnostics only; no local Euler residual",
+              "beats_tf_vw9_baseline": false,
+              "passes_T_gate": false,
+              "baseline_control": false,
+              "baselines": {
+                "TF": {
+                  "T_candidate": 3.1433287221849033,
+                  "T_abs_error": 0.41395034262227437,
+                  "T_relative_error": 0.11636712641343266
+                },
+                "TF_plus_vW_over_9": {
+                  "T_candidate": 3.183627052462708,
+                  "T_abs_error": 0.37365201234446976,
+                  "T_relative_error": 0.10503871232400025
+                }
+              },
+              "status": "FAIL",
+              "reason": "does_not_beat_tf_vw9_baseline"
+            },
+            "H2_box": {
+              "T_candidate": 1.1073327558368888,
+              "T_ref": 1.1008536654386039,
+              "T_abs_error": 0.006479090398284981,
+              "T_relative_error": 0.005885514670747426,
+              "min_vP": -7.938688516041655,
+              "max_vP": 6.3953176876237166,
+              "finite_check": true,
+              "vP_diagnostic_policy": "finite/regular diagnostics only; no local Euler residual",
+              "beats_tf_vw9_baseline": true,
+              "passes_T_gate": true,
+              "baseline_control": false,
+              "baselines": {
+                "TF": {
+                  "T_candidate": 0.9860566766892896,
+                  "T_abs_error": 0.11479698874931421,
+                  "T_relative_error": 0.10427997140162731
+                },
+                "TF_plus_vW_over_9": {
+                  "T_candidate": 1.1246300881773479,
+                  "T_abs_error": 0.02377642273874403,
+                  "T_relative_error": 0.021598168299027273
+                }
+              },
+              "status": "PASS",
+              "reason": null
+            }
+          }
+        },
+        "blind": {
+          "aggregate_status": "FAIL",
+          "systems_evaluated": 2,
+          "summary_relative_error": 0.08585024608037505
+        }
+      }
+    }
+  },
+  "train_reference_shells": {
+    "Be": [
+      {
+        "r": 0.2695091138021733,
+        "n": 3.922628434495,
+        "prominence": 3.9226283912164255
+      },
+      {
+        "r": 2.0431027445635337,
+        "n": 0.8005145666421817,
+        "prominence": 0.28822316065599984
+      }
+    ],
+    "Ne": [
+      {
+        "r": 0.10344448824745302,
+        "n": 10.827748795677072,
+        "prominence": 10.8277480336082
+      },
+      {
+        "r": 0.6523037219126191,
+        "n": 7.876086225059644,
+        "prominence": 2.613868608222491
+      }
+    ]
+  }
+}

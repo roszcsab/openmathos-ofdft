@@ -1,0 +1,23 @@
+{
+  "He": {
+    "min_Cw": 0.7936082450201439,
+    "max_Cw": 1.0077131529940557,
+    "strictly_positive": true,
+    "converged": false,
+    "iterations": 1500
+  },
+  "Be": {
+    "min_Cw": 0.40418889520665313,
+    "max_Cw": 1.0396038811926598,
+    "strictly_positive": true,
+    "converged": false,
+    "iterations": 1500
+  },
+  "Ne": {
+    "min_Cw": 0.15896451108722248,
+    "max_Cw": 1.0170652868727708,
+    "strictly_positive": true,
+    "converged": false,
+    "iterations": 1500
+  }
+}

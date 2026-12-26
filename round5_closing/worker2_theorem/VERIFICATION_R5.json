@@ -1,0 +1,198 @@
+{
+  "all_checks_pass": true,
+  "blind_data_used": false,
+  "candidate": null,
+  "check_count": 47,
+  "checks": {
+    "Lp_absolute_bound_limit_zero": true,
+    "abstract_bound_without_lsc_is_valid": true,
+    "all_exact_packet_mass_bounds_below_one": true,
+    "all_sampled_packet_masses_below_one": true,
+    "analytic_shell_bounds_strictly_decrease": true,
+    "any_gap_dilation_choice": true,
+    "any_gap_energy_factors_cancel": true,
+    "base_gap_formula": true,
+    "core_side_formula": true,
+    "dilated_gap_is_exactly_21": true,
+    "flat_cores_have_exact_uniform_target": true,
+    "flat_exponential_limit_order_0": true,
+    "flat_exponential_limit_order_1": true,
+    "flat_exponential_limit_order_2": true,
+    "flat_exponential_limit_order_3": true,
+    "flat_exponential_limit_order_4": true,
+    "flat_exponential_limit_order_5": true,
+    "flat_exponential_limit_order_6": true,
+    "flat_exponential_limit_order_7": true,
+    "flat_exponential_limit_order_8": true,
+    "gaussian_majorant_H1_moment_finite": true,
+    "gaussian_majorant_normalized": true,
+    "nonperiodic_outer_boundary_is_zero": true,
+    "one_electron_per_pitch_at_normalization": true,
+    "packet_mass_limit_is_one": true,
+    "pointwise_target_le_majorant": true,
+    "profile_range_zero_one": true,
+    "sampled_Lp_errors_below_analytic_bounds": true,
+    "shell_volume_expansion": true,
+    "shell_volume_leading_order": true,
+    "shell_volume_limit_zero": true,
+    "smooth_flat_top_target_le_majorant": true,
+    "smooth_sampled_Lp_errors_below_analytic_bounds": true,
+    "smooth_targets_increase_with_lambda": true,
+    "smoothstep_curvature_integral_positive": true,
+    "smoothstep_derivative_identity": true,
+    "smoothstep_derivative_positive": true,
+    "smoothstep_left_value": true,
+    "smoothstep_right_value": true,
+    "smoothstep_symmetry": true,
+    "support_side_formula": true,
+    "targets_increase_with_lambda": true,
+    "uniform_cube_electron_count": true,
+    "vw_asymptotic_ratio_increases_to_one_from_below": true,
+    "vw_last_asymptotic_ratio_close": true,
+    "vw_lower_bound_asymptotic": true,
+    "vw_lower_bound_diverges": true
+  },
+  "empirical_parameters": [],
+  "ks_solver_used": false,
+  "numerical_data": {
+    "I_S": 1.6382705813946994,
+    "I_S_quad_error_estimate": 2.4309971815614257e-13,
+    "abstract_counterexample_scope": "Only shows that a pointwise upper bound does not imply lsc; not scaling- or size-consistent and not a KEDF.",
+    "packet_records": [
+      {
+        "analytic_L5over3_absolute_bound": 3.182288043278139,
+        "base_gap_Bohr": 0.875,
+        "core_side": 0.11888401168260854,
+        "dilated_gap_Bohr": 21.0,
+        "exact_packet_mass_upper_bound": 0.006615233820084256,
+        "grid_shape": [
+          64,
+          64,
+          64
+        ],
+        "lambda": 24.0,
+        "periodic": false,
+        "sampled_L1_trench_error_per_volume": 0.7981915812526743,
+        "sampled_L5over3_trench_error": 3.1801753190090194,
+        "sampled_flat_core_points": 512,
+        "sampled_packet_mass": 0.003032887639689552,
+        "sampled_smooth_L5over3_trench_error": 2.6397716132423663,
+        "smooth_target_minus_majorant_max": 0.0,
+        "support_side": 0.2022173450159419,
+        "target_minus_majorant_max": 0.0
+      },
+      {
+        "analytic_L5over3_absolute_bound": 3.113911853568264,
+        "base_gap_Bohr": 0.65625,
+        "core_side": 0.3584673450159419,
+        "dilated_gap_Bohr": 21.0,
+        "exact_packet_mass_upper_bound": 0.059680879152539494,
+        "grid_shape": [
+          64,
+          64,
+          64
+        ],
+        "lambda": 32.0,
+        "periodic": false,
+        "sampled_L1_trench_error_per_volume": 0.7585236301104217,
+        "sampled_L5over3_trench_error": 3.0832119928002233,
+        "sampled_flat_core_points": 8000,
+        "sampled_packet_mass": 0.05228482702499309,
+        "sampled_smooth_L5over3_trench_error": 2.52956853312843,
+        "smooth_target_minus_majorant_max": 0.0,
+        "support_side": 0.4209673450159419,
+        "target_minus_majorant_max": 0.0
+      },
+      {
+        "analytic_L5over3_absolute_bound": 2.8456703564876804,
+        "base_gap_Bohr": 0.4375,
+        "core_side": 0.5980506783492752,
+        "dilated_gap_Bohr": 21.0,
+        "exact_packet_mass_upper_bound": 0.20943746154334386,
+        "grid_shape": [
+          64,
+          64,
+          64
+        ],
+        "lambda": 48.0,
+        "periodic": false,
+        "sampled_L1_trench_error_per_volume": 0.6576171875000001,
+        "sampled_L5over3_trench_error": 2.8315216592896633,
+        "sampled_flat_core_points": 46656,
+        "sampled_packet_mass": 0.177978515625,
+        "sampled_smooth_L5over3_trench_error": 2.2389906816032377,
+        "smooth_target_minus_majorant_max": 0.0,
+        "support_side": 0.6397173450159419,
+        "target_minus_majorant_max": 0.0
+      },
+      {
+        "analytic_L5over3_absolute_bound": 2.580254019187851,
+        "base_gap_Bohr": 0.328125,
+        "core_side": 0.7178423450159419,
+        "dilated_gap_Bohr": 21.0,
+        "exact_packet_mass_upper_bound": 0.33627614808093953,
+        "grid_shape": [
+          64,
+          64,
+          64
+        ],
+        "lambda": 64.0,
+        "periodic": false,
+        "sampled_L1_trench_error_per_volume": 0.5400390625,
+        "sampled_L5over3_trench_error": 2.515886817735305,
+        "sampled_flat_core_points": 85184,
+        "sampled_packet_mass": 0.3249511718750001,
+        "sampled_smooth_L5over3_trench_error": 1.8622120756373528,
+        "smooth_target_minus_majorant_max": 0.0,
+        "support_side": 0.7490923450159419,
+        "target_minus_majorant_max": 0.0
+      }
+    ],
+    "vw_records": [
+      {
+        "bound_over_asymptotic": 0.4440700378856305,
+        "lambda": 64.0,
+        "vw_lower_bound": 345.7830713983527
+      },
+      {
+        "bound_over_asymptotic": 0.6942104107634485,
+        "lambda": 128.0,
+        "vw_lower_bound": 1081.1186864731494
+      },
+      {
+        "bound_over_asymptotic": 0.8401490533368826,
+        "lambda": 256.0,
+        "vw_lower_bound": 2616.7883019395777
+      },
+      {
+        "bound_over_asymptotic": 0.918335488657231,
+        "lambda": 512.0,
+        "vw_lower_bound": 5720.626725530851
+      },
+      {
+        "bound_over_asymptotic": 0.9587329848258128,
+        "lambda": 1024.0,
+        "vw_lower_bound": 11944.553169042605
+      }
+    ]
+  },
+  "operator_import": "verifier.operators.grid3d_integrate",
+  "reference_data_used": false,
+  "scope": {
+    "candidate_or_gate_claim": null,
+    "density_bound_alone_implies_convergence": false,
+    "main_topology": "packetwise sequential lower semicontinuity (weaker than L^(5/3) continuity)",
+    "semilocal_fixed_law_needs_limit_topology": false
+  },
+  "symbolic_data": {
+    "core_side": "a - 23/lambda",
+    "gaussian_H1_second_moment": "3/2",
+    "mass_bound": "rho0*(a - 21/lambda)**3",
+    "shell_volume": "69*a**2/lambda - 1587*a/lambda**2 + 12167/lambda**3",
+    "smoothstep_derivative": "(1 - exp(-1/t)/(exp(-1/(1 - t)) + exp(-1/t)))*((1 - t)**(-2) + t**(-2))*exp(-1/t)/(exp(-1/(1 - t)) + exp(-1/t))",
+    "support_gap": "21/lambda",
+    "support_side": "a - 21/lambda",
+    "vw_asymptotic_coefficient": "I_S*M**3*a**2*rho0"
+  },
+  "title": "Round 5 hardened R^3 thermodynamic packet no-go certificate"
+}

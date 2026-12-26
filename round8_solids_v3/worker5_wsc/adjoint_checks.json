@@ -1,0 +1,93 @@
+{
+  "scope": "synthetic radial and train-only smooth directional checks",
+  "candidates": {
+    "w5_hc_positive2sq": {
+      "radial": {
+        "directional_derivative_FD4": 64640.54758967298,
+        "integral_vs_eta": 64640.547589978785,
+        "absolute_error": 3.058084985241294e-07,
+        "relative_error": 4.7309082290561975e-12
+      },
+      "train_grids": {
+        "Al_fcc": {
+          "directional_derivative_FD4": 1.099688448486143,
+          "integral_vs_eta": 1.0996884484876268,
+          "absolute_error": 1.4837020501090592e-12,
+          "relative_error": 1.3492021782619944e-12
+        },
+        "Si_diamond": {
+          "directional_derivative_FD4": 3.138427481515678,
+          "integral_vs_eta": 3.1384274815225357,
+          "absolute_error": 6.857625578504667e-12,
+          "relative_error": 2.1850514688897153e-12
+        }
+      }
+    },
+    "w5_hc_purekf2sq": {
+      "radial": {
+        "directional_derivative_FD4": 64640.54763665141,
+        "integral_vs_eta": 64640.54763658498,
+        "absolute_error": 6.642949301749468e-08,
+        "relative_error": 1.0276752819437584e-12
+      },
+      "train_grids": {
+        "Al_fcc": {
+          "directional_derivative_FD4": 1.1000572696902762,
+          "integral_vs_eta": 1.100057269691339,
+          "absolute_error": 1.0629275237761249e-12,
+          "relative_error": 9.662474428030167e-13
+        },
+        "Si_diamond": {
+          "directional_derivative_FD4": 3.259233179754665,
+          "integral_vs_eta": 3.2592331797570027,
+          "absolute_error": 2.3376856006507296e-12,
+          "relative_error": 7.172501848502351e-13
+        }
+      }
+    },
+    "w5_hc_purekf2": {
+      "radial": {
+        "directional_derivative_FD4": 64640.54621241909,
+        "integral_vs_eta": 64640.54621253002,
+        "absolute_error": 1.1092924978584051e-07,
+        "relative_error": 1.7160939423549892e-12
+      },
+      "train_grids": {
+        "Al_fcc": {
+          "directional_derivative_FD4": 1.0994023431285895,
+          "integral_vs_eta": 1.0994023431292923,
+          "absolute_error": 7.027711745877241e-13,
+          "relative_error": 6.392301953690457e-13
+        },
+        "Si_diamond": {
+          "directional_derivative_FD4": 3.2152641716328327,
+          "integral_vs_eta": 3.215264171629683,
+          "absolute_error": 3.149924765466494e-12,
+          "relative_error": 9.796783708340965e-13
+        }
+      }
+    },
+    "w5_hc_floor2sq": {
+      "radial": {
+        "directional_derivative_FD4": 64640.54711063606,
+        "integral_vs_eta": 64640.54711075145,
+        "absolute_error": 1.1539668776094913e-07,
+        "relative_error": 1.7852059259838099e-12
+      },
+      "train_grids": {
+        "Al_fcc": {
+          "directional_derivative_FD4": 1.098973535781922,
+          "integral_vs_eta": 1.0989735357831152,
+          "absolute_error": 1.1932677068671182e-12,
+          "relative_error": 1.0858020398251084e-12
+        },
+        "Si_diamond": {
+          "directional_derivative_FD4": 3.2242335630165244,
+          "integral_vs_eta": 3.2242335630174312,
+          "absolute_error": 9.068301665138279e-13,
+          "relative_error": 2.812544900330241e-13
+        }
+      }
+    }
+  }
+}

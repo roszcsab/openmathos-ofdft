@@ -1,0 +1,28 @@
+{
+  "radial_FD4": [
+    {
+      "name": "smooth_positive_log_grid",
+      "epsilon": 0.0002,
+      "stencil": "centered_4th_order_5_point",
+      "directional_derivative_FD4": 5823.936454641322,
+      "integral_vs_eta": 5823.936454211979,
+      "absolute_error": 4.293424353818409e-07,
+      "relative_error": 7.372031592818655e-11,
+      "min_perturbed_density": 0.9999687769242067,
+      "min_base_to_max_density": 0.6666777776851837,
+      "tail_potential_guard_active": false
+    },
+    {
+      "name": "normalized_exponential_tail",
+      "epsilon": 0.0002,
+      "stencil": "centered_4th_order_5_point",
+      "directional_derivative_FD4": 0.18490932350412786,
+      "integral_vs_eta": 0.18490932350549466,
+      "absolute_error": 1.3667955656160302e-12,
+      "relative_error": 7.391707133553032e-12,
+      "min_perturbed_density": 1.104946612473997e-12,
+      "min_base_to_max_density": 1.4027520021262457e-11,
+      "tail_potential_guard_active": false
+    }
+  ]
+}

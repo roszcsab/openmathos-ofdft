@@ -1,0 +1,74 @@
+{
+  "split": "train",
+  "candidate": "m2_danskin_tf_collapse.py",
+  "systems": {
+    "Be": {
+      "KS_reference": {
+        "peaks_radius_height": [
+          [
+            0.2695091138021733,
+            3.922628434495
+          ],
+          [
+            2.0431027445635337,
+            0.8005145666421817
+          ]
+        ],
+        "integrated_density": 3.999999999999783
+      },
+      "candidate": {
+        "peaks_radius_height": [
+          [
+            0.23718438311450352,
+            2.7124001721801165
+          ],
+          [
+            3.421760209119363,
+            0.44758470056446004
+          ]
+        ],
+        "integrated_density": 3.9999999999999996
+      },
+      "scf": {
+        "converged": true,
+        "optimizer_success": true,
+        "monotone_energy": true,
+        "iterations": 752
+      }
+    },
+    "Ne": {
+      "KS_reference": {
+        "peaks_radius_height": [
+          [
+            0.10344448824745302,
+            10.827748795677072
+          ],
+          [
+            0.6523037219126191,
+            7.876086225059644
+          ]
+        ],
+        "integrated_density": 9.999999999997257
+      },
+      "candidate": {
+        "peaks_radius_height": [
+          [
+            0.16879110967435296,
+            8.769907478228495
+          ],
+          [
+            3.60560599695383,
+            0.7129395915551329
+          ]
+        ],
+        "integrated_density": 10.0
+      },
+      "scf": {
+        "converged": true,
+        "optimizer_success": true,
+        "monotone_energy": true,
+        "iterations": 1208
+      }
+    }
+  }
+}

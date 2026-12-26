@@ -1,0 +1,48 @@
+{
+  "candidate": "m3_lindhard_ratio10x93",
+  "source": "verifier.gate1_radial_atoms.solve_atom; train Be/Ne only",
+  "peak_definition": "scipy.find_peaks(y, prominence=1e-4*max(y))",
+  "shoulder_definition": "local maxima of dy/dr with dy/dr<0 on a descending limb, prominence=1e-3*max(abs(dy/dr))",
+  "systems": {
+    "Be": {
+      "scf_T_s": 11.830280526198806,
+      "scf_iterations": 336,
+      "converged": true,
+      "y_max": 3.4481189776833174,
+      "peak_count": 1,
+      "peak_positions_Bohr": [
+        0.3421266937288205
+      ],
+      "peak_heights": [
+        3.4481189776833174
+      ],
+      "shoulder_count": 0,
+      "shoulder_positions_Bohr": [],
+      "shoulder_slopes": []
+    },
+    "Ne": {
+      "scf_T_s": 109.54598857926796,
+      "scf_iterations": 1012,
+      "converged": true,
+      "y_max": 10.921708348670489,
+      "peak_count": 1,
+      "peak_positions_Bohr": [
+        0.15604739560402214
+      ],
+      "peak_heights": [
+        10.921708348670489
+      ],
+      "shoulder_count": 3,
+      "shoulder_positions_Bohr": [
+        0.9744529498631835,
+        1.1106637918950182,
+        1.2013668871782994
+      ],
+      "shoulder_slopes": [
+        -3.305220485835578,
+        -3.296980046397486,
+        -3.317822796625573
+      ]
+    }
+  }
+}

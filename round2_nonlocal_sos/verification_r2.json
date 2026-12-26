@@ -1,0 +1,77 @@
+{
+  "coefficient_scan": {
+    "count": 5001,
+    "min_a": 0.0,
+    "min_ap": 0.0
+  },
+  "directional_derivatives": [
+    {
+      "N": 1.8849555921538754,
+      "a": 0.0,
+      "a_prime": 0.0,
+      "adjoint": -0.00014107661870491555,
+      "centered_FD4": -0.00014107661870372924,
+      "epsilon": 0.003,
+      "relative_error": 8.408940210813398e-12
+    },
+    {
+      "N": 2.5132741228718345,
+      "a": 0.21201246962991158,
+      "a_prime": 0.46299290204315335,
+      "adjoint": 0.015143061293820639,
+      "centered_FD4": 0.01514306129380786,
+      "epsilon": 0.003,
+      "relative_error": 8.438805210175815e-13
+    },
+    {
+      "N": 5.026548245743669,
+      "a": 0.7212306068511295,
+      "a_prime": 0.08318911294194503,
+      "adjoint": 0.17305117770988646,
+      "centered_FD4": 0.1730511777098326,
+      "epsilon": 0.003,
+      "relative_error": 3.111955138024314e-13
+    }
+  ],
+  "functional": "T_vW + a(N) T_TF",
+  "round1_adversarial": {
+    "density": "exp(x+99*x^2/2-x^4)",
+    "full_vP_at_0_log10": 135.27038254868114,
+    "full_vP_infimum_log10": 135.27038254868114,
+    "global_minimum_is_nonnegative": true,
+    "log10_N": 267.44444757463106,
+    "log10_TTF": 803.208260353509,
+    "log_N": 615.8135981893731,
+    "log_TTF": 1849.4553668596702,
+    "sector_vP_at_0": 1.2337005501361697,
+    "x_of_largest_peak": 4.979980020503759
+  },
+  "sharp_maximum_checks": [
+    {
+      "A": 15.882555144507332,
+      "N": 4,
+      "density": "A*exp(-99*x^2/2-x^4), A chosen by N",
+      "full_vP_at_0": 224.2832636520246,
+      "full_vP_infimum": 35.28646843202119,
+      "nonnegative": true,
+      "sector_vP_at_0": 188.9967952200034
+    },
+    {
+      "A": 23.823832716761,
+      "N": 6,
+      "density": "A*exp(-99*x^2/2-x^4), A chosen by N",
+      "full_vP_at_0": 593.7571910081773,
+      "full_vP_infimum": 43.21692124163917,
+      "nonnegative": true,
+      "sector_vP_at_0": 550.5402697665381
+    }
+  ],
+  "symbolic_checks": {
+    "bridge_C1_and_a2_zero": true,
+    "bridge_monotonicity_ingredient_k_gt_9/4": true,
+    "full_Pauli_derivative": "a*pi^2*rho^2/8 + a_prime*T_TF",
+    "homogeneous_a_limit": 1,
+    "uniform_scaling_degree": 2,
+    "vW_Euler_Lagrange": true
+  }
+}

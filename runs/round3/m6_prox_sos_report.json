@@ -1,0 +1,563 @@
+{
+  "schema_version": "1.0",
+  "round": "round3",
+  "candidate": {
+    "path": "round3_size_consistent_3d/candidates/m6_prox_sos.py",
+    "absolute_path": "/workspace/nucleus/work/projects/p-c81752497e19498ca2c83c8c9e58eecd/repo/round3_size_consistent_3d/candidates/m6_prox_sos.py",
+    "stem": "m6_prox_sos"
+  },
+  "cli": {
+    "argv": [
+      "verifier/evaluate_candidate.py",
+      "round3_size_consistent_3d/candidates/m6_prox_sos.py",
+      "--round",
+      "round3"
+    ],
+    "allow_gate3": false
+  },
+  "run_started_at_utc": "2026-12-24T00:16:04+00:00",
+  "status": "FAIL",
+  "failed_gate": "gate1",
+  "reason": "radial_scf_or_baseline_comparison_failed",
+  "gates": {
+    "gate0": {
+      "gate": "gate0",
+      "title": "Exact Laws & Symbolic Checks",
+      "candidate_path": "/workspace/nucleus/work/projects/p-c81752497e19498ca2c83c8c9e58eecd/repo/round3_size_consistent_3d/candidates/m6_prox_sos.py",
+      "round": "round3",
+      "checks": [
+        {
+          "status": "PASS",
+          "reason": null,
+          "tolerance": 1e-10,
+          "max_relative_error": 5.059941877912978e-16,
+          "T_base": 718.2485770481298,
+          "trials": [
+            {
+              "lambda": 0.55,
+              "T_scaled": 217.27019455705928,
+              "lambda2_T_base": 217.2701945570593,
+              "relative_error": 1.3081273981618276e-16
+            },
+            {
+              "lambda": 1.37,
+              "T_scaled": 1348.0807542616358,
+              "lambda2_T_base": 1348.080754261635,
+              "relative_error": 5.059941877912978e-16
+            },
+            {
+              "lambda": 2.0,
+              "T_scaled": 2872.9943081925194,
+              "lambda2_T_base": 2872.9943081925194,
+              "relative_error": 0.0
+            }
+          ],
+          "name": "coordinate_scaling"
+        },
+        {
+          "status": "PASS",
+          "reason": null,
+          "tolerance_absolute": 1e-10,
+          "required_minimum_gap_Bohr": 20.0,
+          "T_A": 2.12300997007138,
+          "T_B": 2.12300997007138,
+          "T_AB": 4.24601994014276,
+          "T_A_plus_T_B": 4.24601994014276,
+          "absolute_error": 0.0,
+          "relative_error": 0.0,
+          "N_A": 1.2,
+          "N_B": 1.2,
+          "N_AB": 2.4,
+          "support_radius_Bohr": 2.0,
+          "center_separation_Bohr": 25.0,
+          "vacuum_gap_Bohr": 21.0,
+          "cutoff_stencil_radius_Bohr": 1.0,
+          "separated_beyond_cutoff": true,
+          "name": "size_consistency"
+        },
+        {
+          "status": "PASS",
+          "reason": null,
+          "tolerance_relative": 1e-10,
+          "epsilon": 0.0002,
+          "stencil": "centered_4th_order_5_point",
+          "directional_derivative_FD4": 416.928262471193,
+          "integral_vs_eta": 416.9282624716193,
+          "absolute_error": 4.262687980371993e-10,
+          "relative_error": 1.0224032199453398e-12,
+          "eta_mean": 0.35,
+          "variation_is_nonzero_mean": true,
+          "density_min_perturbed": 0.77974,
+          "name": "functional_derivative"
+        },
+        {
+          "status": "PASS",
+          "reason": null,
+          "tolerance": 1e-10,
+          "max_energy_relative_error": 3.0933682856984517e-16,
+          "max_potential_relative_error": 6.837639720844985e-16,
+          "max_abs_vP": 7.105427357601002e-15,
+          "trials": [
+            {
+              "rho0": 0.05,
+              "T_candidate": 1.246996504236334,
+              "T_TF_exact": 1.246996504236334,
+              "energy_relative_error": 0.0,
+              "potential_relative_error": 6.837639720844985e-16,
+              "max_abs_vP": 4.440892098500626e-16
+            },
+            {
+              "rho0": 1.0,
+              "T_candidate": 183.7589760120443,
+              "T_TF_exact": 183.75897601204423,
+              "energy_relative_error": 3.0933682856984517e-16,
+              "potential_relative_error": 1.8560209714190708e-16,
+              "max_abs_vP": 8.881784197001252e-16
+            },
+            {
+              "rho0": 7.0,
+              "T_candidate": 4707.011891321935,
+              "T_TF_exact": 4707.011891321935,
+              "energy_relative_error": 0.0,
+              "potential_relative_error": 4.057646162408048e-16,
+              "max_abs_vP": 7.105427357601002e-15
+            }
+          ],
+          "name": "ueg_thomas_fermi_limit"
+        },
+        {
+          "status": "PASS",
+          "reason": null,
+          "positivity_tolerance": 1e-10,
+          "global_positivity_claimed": false,
+          "global_inf_vP_sampled": -1768157.58975568,
+          "global_inf_vP_abs": 1768157.58975568,
+          "global_inf_vP_log10_abs": 6.247520969563524,
+          "violates_global_positivity": true,
+          "cases": [
+            {
+              "name": "round1_adversary",
+              "formula": "rho(x,y,z)=exp(x+99*x^2/2-x^4), constant in y,z",
+              "grid_shape": [
+                321,
+                5,
+                5
+              ],
+              "finite_difference": "4th_order_central_nonperiodic",
+              "inf_vP_sampled": -12456.114617911182,
+              "abs_inf_vP": 12456.114617911182,
+              "log10_abs_inf_vP": 4.095382595842765,
+              "argmin_index": [
+                318,
+                2,
+                2
+              ],
+              "at_min_nonnegative": false
+            },
+            {
+              "name": "sharp_curvature",
+              "formula": "rho=exp(2*r^2 - 0.25*r^4)",
+              "grid_shape": [
+                33,
+                33,
+                33
+              ],
+              "finite_difference": "4th_order_central_nonperiodic",
+              "inf_vP_sampled": -1768157.58975568,
+              "abs_inf_vP": 1768157.58975568,
+              "log10_abs_inf_vP": 6.247520969563524,
+              "argmin_index": [
+                3,
+                3,
+                3
+              ],
+              "at_min_nonnegative": false
+            },
+            {
+              "name": "heavy_tail",
+              "formula": "rho=exp(-r^2)",
+              "grid_shape": [
+                41,
+                41,
+                41
+              ],
+              "finite_difference": "4th_order_central_nonperiodic",
+              "inf_vP_sampled": -24.88178902512847,
+              "abs_inf_vP": 24.88178902512847,
+              "log10_abs_inf_vP": 1.3958816033422692,
+              "argmin_index": [
+                3,
+                3,
+                3
+              ],
+              "at_min_nonnegative": false
+            }
+          ],
+          "name": "adversarial_positivity"
+        }
+      ],
+      "status": "PASS",
+      "metadata": {
+        "name": "m6_prox_sos",
+        "empirical_parameters": [],
+        "n_empirical_parameters": 0,
+        "locality": "semilocal",
+        "claims_vP_nonnegative": false,
+        "is_baseline_control": false,
+        "extra": {
+          "description": "3D size-consistent Moreau-envelope Prox-SOS KEDF; exact UEG/TF, GEA2 40/27 coefficient, lambda^2 scaling, local vacuum decoupling z=a*s*exp(2*a*s), a=40/27, c=25/18; no fitted parameters"
+        }
+      },
+      "symbolic": {
+        "parsed_as_sympy": false,
+        "canonical_expr": "ProxSOS[TF]: T_s = (1/8) int |grad rho|^2/rho + C_TF int rho^(5/3) G(W(s)) d^3r; G(W)=min_{0<=y<=1}[y^(5/3)+(W/2)(1-y)^2]; W = (25/18)/z, z=(40/27)*s*exp((80/27)*s); s=|grad rho|^2/(4*(3*pi^2)^(2/3)*rho^(8/3))",
+        "structural_signature": "ProxSOS[TF]: T_s = (NUM/NUM) int |grad rho|^NUM/rho + C_TF int rho^(NUM/NUM) G(W(s)) d^NUMr; G(W)=min_{NUM<=y<=NUM}[y^(NUM/NUM)+(W/NUM)(NUM-y)^NUM]; W = (NUM/NUM)/z, z=(NUM/NUM)*s*exp((NUM/NUM)*s); s=|grad rho|^NUM/(NUM*(NUM*pi^NUM)^(NUM/NUM)*rho^(NUM/NUM))",
+        "exact_sha256": "93a30921fa97fa6287aa8a5e006b695fde42eab73791678b5b1c5ef0068671c4",
+        "structural_sha256": "306e05c9874d32931e2d732ad9a2361c1eb86a6e3852602c743f924b4909b028",
+        "free_symbols": [
+          "C_TF",
+          "G",
+          "ProxSOS",
+          "TF",
+          "T_s",
+          "W",
+          "d",
+          "exp",
+          "grad",
+          "int",
+          "min_",
+          "pi",
+          "r",
+          "rho",
+          "s",
+          "y",
+          "z"
+        ]
+      },
+      "reason": null,
+      "process": {
+        "exit_code": 0,
+        "timed_out": false,
+        "elapsed_seconds": 0.473234,
+        "timeout_seconds": 15,
+        "ram_cap_gb": 2
+      }
+    },
+    "gate1": {
+      "gate": "gate1",
+      "title": "3D Spherical Atoms on 1D Radial Grid",
+      "round": "round3",
+      "protocol": {
+        "grid": "300-point logarithmic radial grid",
+        "r_min_Bohr": 0.01,
+        "r_max_Bohr": 25.0,
+        "scf_optimizer": "L-BFGS-B in fixed-N log-density coordinates",
+        "scf_maxiter": 1500,
+        "radial_quadrature": "4*pi*r^2*dr (log-grid dr weights; matches frozen w_4pi_r2)",
+        "environment": "nuclear Coulomb + Hartree + Dirac LDA exchange (no fitted XC parameters)",
+        "train_systems": [
+          "He",
+          "Be",
+          "Ne"
+        ],
+        "blind_systems_aggregate_only": 2
+      },
+      "status": "FAIL",
+      "reference_comparison": {
+        "status": "LOADED",
+        "train_radial_files": 3,
+        "blind_radial_files": 2,
+        "frozen_format_required": "reference_data/<split>/radial_<symbol>.npz",
+        "improvement_criterion": "beat TF+(1/9)vW baseline in T_s and radial density L2 when references are present"
+      },
+      "train": {
+        "status": "FAIL",
+        "systems": {
+          "He": {
+            "scf": {
+              "Z": 2,
+              "N_target": 2,
+              "N_integrated": 2.0,
+              "normalization_error": 0.0,
+              "iterations": 1500,
+              "function_evaluations": 1579,
+              "optimizer_success": false,
+              "optimizer_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+              "T_s": 2.4424910237514394,
+              "E_total": -2.409720770974091,
+              "E_ext": -5.7602418993807065,
+              "E_H": 1.6160391831712508,
+              "E_x": -0.7080090785160744,
+              "mu": -0.2939101593592899,
+              "min_density": 5.5050728506385605e-11,
+              "max_density": 4.006518202984955,
+              "max_density_radius": 0.014051947615730535,
+              "min_vP": -11781.865793259793,
+              "max_vP": 3853.2310397715432,
+              "max_energy_increase": 0.0,
+              "energy_history_length": 1500,
+              "monotone_energy": true,
+              "gradient_inf": 0.006053488135284009,
+              "gradient_scaled_inf": 0.0030267440676420045,
+              "euler_residual_L2_radial": 133.24805399956435,
+              "euler_residual_weighted_RMS": 8.337617687873808,
+              "euler_residual_max_active": 11968.340629761666,
+              "finite": true,
+              "converged": false
+            },
+            "static_reference": {
+              "T_s_static": 3.354596258145877,
+              "T_ref": 2.7686437677212403,
+              "abs_T_error": 0.5859524904246367,
+              "relative_T_error": 0.2116388165411799,
+              "min_vP": -197358348.67960703,
+              "max_vP": 63432782221.78528,
+              "euler_potential_L2": 3814305383062.7314,
+              "euler_potential_relative_L2": 26164947009.724453,
+              "scf_density_L2_error": 0.18994904658702852
+            },
+            "baseline_comparison": {
+              "kinetic_abs_error": 0.3261527439698009,
+              "baseline_kinetic_abs_error": 0.08668996060614065,
+              "beats_baseline_kinetic": false,
+              "density_L2_error": 0.18994904658702852,
+              "baseline_density_L2_error": 0.4362515491670012,
+              "beats_baseline_density": true
+            },
+            "status": "FAIL"
+          },
+          "Be": {
+            "scf": {
+              "Z": 4,
+              "N_target": 4,
+              "N_integrated": 4.0,
+              "normalization_error": 0.0,
+              "iterations": 1493,
+              "function_evaluations": 1601,
+              "optimizer_success": false,
+              "optimizer_message": "STOP: TOTAL NO. OF F,G EVALUATIONS EXCEEDS LIMIT",
+              "T_s": 14.530041189599684,
+              "E_total": -14.60102881023238,
+              "E_ext": -35.636708668908696,
+              "E_H": 9.110134144674877,
+              "E_x": -2.604495475598247,
+              "mu": -0.44117399909656624,
+              "min_density": 8.822250875359803e-21,
+              "max_density": 45.7140434272937,
+              "max_density_radius": 0.012991026795364919,
+              "min_vP": -1092.1904933975652,
+              "max_vP": 4105.597207652191,
+              "max_energy_increase": 0.0,
+              "energy_history_length": 1493,
+              "monotone_energy": true,
+              "gradient_inf": 0.02262124374489453,
+              "gradient_scaled_inf": 0.005655310936223633,
+              "euler_residual_L2_radial": 178.01461680133474,
+              "euler_residual_weighted_RMS": 6.806911653779238,
+              "euler_residual_max_active": 3771.843481964147,
+              "finite": true,
+              "converged": true
+            },
+            "static_reference": {
+              "T_s_static": 16.88211888307173,
+              "T_ref": 14.310024081908752,
+              "abs_T_error": 2.5720948011629776,
+              "relative_T_error": 0.17974077377093395,
+              "min_vP": -630.9193610462081,
+              "max_vP": 4846.3136015823,
+              "euler_potential_L2": 3065.292162318975,
+              "euler_potential_relative_L2": 58.0407208003797,
+              "scf_density_L2_error": 0.5791509736521686
+            },
+            "baseline_comparison": {
+              "kinetic_abs_error": 0.22001710769093208,
+              "baseline_kinetic_abs_error": 0.5777371802796001,
+              "beats_baseline_kinetic": true,
+              "density_L2_error": 0.5791509736521686,
+              "baseline_density_L2_error": 0.9166333147059612,
+              "beats_baseline_density": true
+            },
+            "status": "PASS"
+          },
+          "Ne": {
+            "scf": {
+              "Z": 10,
+              "N_target": 10,
+              "N_integrated": 10.0,
+              "normalization_error": 0.0,
+              "iterations": 1451,
+              "function_evaluations": 1601,
+              "optimizer_success": false,
+              "optimizer_message": "STOP: TOTAL NO. OF F,G EVALUATIONS EXCEEDS LIMIT",
+              "T_s": 154.40683258611944,
+              "E_total": -165.64442782601844,
+              "E_ext": -412.1555598563762,
+              "E_H": 112.64980637732768,
+              "E_x": -20.54550693308934,
+              "mu": -3.476021641697519,
+              "min_density": 2.1936935054900538e-52,
+              "max_density": 496.9338785988859,
+              "max_density_radius": 0.02310250810947215,
+              "min_vP": -10567.254493880062,
+              "max_vP": 4372.4753248569,
+              "max_energy_increase": 0.0,
+              "energy_history_length": 1451,
+              "monotone_energy": true,
+              "gradient_inf": 0.5828859846397824,
+              "gradient_scaled_inf": 0.058288598463978235,
+              "euler_residual_L2_radial": 3915.0004682524336,
+              "euler_residual_weighted_RMS": 37.205909569660875,
+              "euler_residual_max_active": 11268.366182916552,
+              "finite": true,
+              "converged": true
+            },
+            "static_reference": {
+              "T_s_static": 129.2044373934005,
+              "T_ref": 127.66857428105006,
+              "abs_T_error": 1.535863112350441,
+              "relative_T_error": 0.012030079610424616,
+              "min_vP": -336387125.93092966,
+              "max_vP": 117586202721.73232,
+              "euler_potential_L2": 7070619621683.115,
+              "euler_potential_relative_L2": 55194331167.92164,
+              "scf_density_L2_error": 7.359108085370919
+            },
+            "baseline_comparison": {
+              "kinetic_abs_error": 26.73825830506938,
+              "baseline_kinetic_abs_error": 13.337658716199385,
+              "beats_baseline_kinetic": false,
+              "density_L2_error": 7.359108085370919,
+              "baseline_density_L2_error": 2.658815125092665,
+              "beats_baseline_density": false
+            },
+            "status": "FAIL"
+          }
+        }
+      },
+      "blind": {
+        "aggregate_status": "FAIL",
+        "systems_evaluated": 2,
+        "mean_static_T_rel_error": 0.024079650638424058,
+        "mean_scf_density_rel_L2": 0.7131718243785468
+      },
+      "baseline_control": false,
+      "verification_level": "FROZEN_REFERENCE_COMPARISON",
+      "reason": "radial_scf_or_baseline_comparison_failed",
+      "process": {
+        "exit_code": 2,
+        "timed_out": false,
+        "elapsed_seconds": 7.74251,
+        "timeout_seconds": 20,
+        "ram_cap_gb": 2
+      }
+    },
+    "gate2": {
+      "status": "NOT_RUN",
+      "reason": "halted_by_failed_gate"
+    },
+    "gate3": {
+      "status": "NOT_RUN",
+      "reason": "halted_by_failed_gate"
+    }
+  },
+  "reference_integrity": {
+    "ok": true,
+    "manifest": "reference_data/manifest.json",
+    "files_checked": 9,
+    "errors": [],
+    "manifest_sha256": "3df32f4660ce673be4211f28c7243600f7421f1fa1bd7e3ed7b7659496c34db5",
+    "files": [
+      {
+        "path": "blind/gate1_Ar.npz",
+        "status": "OK",
+        "sha256": "e3df5e8f06e01f6ee5793c23d4c00c11ac7c4da862e807f119da42e5833a098d"
+      },
+      {
+        "path": "blind/gate1_Mg.npz",
+        "status": "OK",
+        "sha256": "554c706b09b4c851b736b117410998bceeceb8182182bb6eba5cc29fcee0893c"
+      },
+      {
+        "path": "blind/gate2_Li_bcc_2atom.npz",
+        "status": "OK",
+        "sha256": "3a6ce639e701555d37197c1e40357a5411cc3e4dae056b4c7da0a52b45ebc689"
+      },
+      {
+        "path": "blind/gate2_Si_diamond_8atom.npz",
+        "status": "OK",
+        "sha256": "d630af440c5f8c86723c1e8e3764dc3ae74e795a90d11aad0da5a2ea06c164ce"
+      },
+      {
+        "path": "train/gate1_Be.npz",
+        "status": "OK",
+        "sha256": "9a3ad72e6705524315ce54ee161b140b26d9615cb0b12bcfc2a13e75d7a160a5"
+      },
+      {
+        "path": "train/gate1_He.npz",
+        "status": "OK",
+        "sha256": "75d270eb35b3833d4e0ab85258c5c897eb3c82cef65421e2ae1dee0c1c400052"
+      },
+      {
+        "path": "train/gate1_Ne.npz",
+        "status": "OK",
+        "sha256": "2feca4f77675e7e6899a52cca4c13dcfef430eef76f31ec5e3bed5112b53cb33"
+      },
+      {
+        "path": "train/gate2_Al_fcc_4atom.npz",
+        "status": "OK",
+        "sha256": "1525a4711ca1aa290f072f35d9ef36fc0923cde794a806654d64053760ee7fea"
+      },
+      {
+        "path": "train/gate2_H2_box.npz",
+        "status": "OK",
+        "sha256": "04823d7cea71c2a56fa61f7fcdd88c3b61a533ebf1973d4ee40c5264e295368b"
+      }
+    ],
+    "expected_files": 9
+  },
+  "metadata": {
+    "name": "m6_prox_sos",
+    "empirical_parameters": [],
+    "n_empirical_parameters": 0,
+    "locality": "semilocal",
+    "claims_vP_nonnegative": false,
+    "is_baseline_control": false,
+    "extra": {
+      "description": "3D size-consistent Moreau-envelope Prox-SOS KEDF; exact UEG/TF, GEA2 40/27 coefficient, lambda^2 scaling, local vacuum decoupling z=a*s*exp(2*a*s), a=40/27, c=25/18; no fitted parameters"
+    }
+  },
+  "symbolic": {
+    "parsed_as_sympy": false,
+    "canonical_expr": "ProxSOS[TF]: T_s = (1/8) int |grad rho|^2/rho + C_TF int rho^(5/3) G(W(s)) d^3r; G(W)=min_{0<=y<=1}[y^(5/3)+(W/2)(1-y)^2]; W = (25/18)/z, z=(40/27)*s*exp((80/27)*s); s=|grad rho|^2/(4*(3*pi^2)^(2/3)*rho^(8/3))",
+    "structural_signature": "ProxSOS[TF]: T_s = (NUM/NUM) int |grad rho|^NUM/rho + C_TF int rho^(NUM/NUM) G(W(s)) d^NUMr; G(W)=min_{NUM<=y<=NUM}[y^(NUM/NUM)+(W/NUM)(NUM-y)^NUM]; W = (NUM/NUM)/z, z=(NUM/NUM)*s*exp((NUM/NUM)*s); s=|grad rho|^NUM/(NUM*(NUM*pi^NUM)^(NUM/NUM)*rho^(NUM/NUM))",
+    "exact_sha256": "93a30921fa97fa6287aa8a5e006b695fde42eab73791678b5b1c5ef0068671c4",
+    "structural_sha256": "306e05c9874d32931e2d732ad9a2361c1eb86a6e3852602c743f924b4909b028",
+    "free_symbols": [
+      "C_TF",
+      "G",
+      "ProxSOS",
+      "TF",
+      "T_s",
+      "W",
+      "d",
+      "exp",
+      "grad",
+      "int",
+      "min_",
+      "pi",
+      "r",
+      "rho",
+      "s",
+      "y",
+      "z"
+    ]
+  },
+  "run_finished_at_utc": "2026-12-24T00:16:12+00:00",
+  "elapsed_seconds_total": 8.218985,
+  "gate3_budget": {
+    "ledger_path": "runs/round3/gate3_budget.json",
+    "max_unique_evaluations": 3,
+    "used_unique_evaluations": 0,
+    "entries": []
+  }
+}

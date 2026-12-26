@@ -1,0 +1,84 @@
+{
+  "round": "solids_v3_setup",
+  "max_unique_evaluations": 3,
+  "max_optimizer_iterations_per_cell": 200,
+  "timeout_seconds_per_cell": 60,
+  "ram_cap_gb": 4,
+  "dedup_rule": "SHA-256 of canonical symbolic expression with numeric constants ignored",
+  "entries": [
+    {
+      "slot": 1,
+      "structural_sha256": "1f4dd8f2bc339d9c07a311d8d8010a45e3bdc562a3c01e7b2cdea388bf448f2b",
+      "exact_sha256": "b3f014be154c982a5a04d8969b458b3ec6d40ec8c20f537b6cd6f9155e96fd35",
+      "candidate": "tf_vw9",
+      "candidate_name": "tf_vw9_control",
+      "locality": "semilocal",
+      "reserved_at": "2026-12-25T11:57:40+00:00",
+      "status": "evaluated",
+      "cells": {},
+      "completed_at": "2026-12-25T11:57:46+00:00",
+      "suite": "solids_v3",
+      "gate3_status": "PASS",
+      "train_eos": {
+        "Al_fcc": {
+          "status": "PASS",
+          "V0_rel_error_percent": 20.227279846363707,
+          "B0_rel_error_percent": 50.15579479288612,
+          "E0_abs_error_meV_per_atom": 2247.0948732656893
+        },
+        "Si_diamond": {
+          "status": "PASS",
+          "V0_rel_error_percent": 47.457716432992804,
+          "B0_rel_error_percent": 68.26416909799707,
+          "E0_abs_error_meV_per_atom": 5971.027026746591
+        }
+      },
+      "blind_eos_aggregate": {
+        "aggregate_status": "PASS",
+        "systems_evaluated": 2,
+        "all_converged": true,
+        "all_fits_valid": true,
+        "mean_V0_rel_error_percent": 7.720997796178295,
+        "mean_B0_rel_error_percent": 35.80229604596862,
+        "mean_E0_abs_error_meV_per_atom": 547.8280362813452
+      }
+    },
+    {
+      "slot": 2,
+      "structural_sha256": "b8424b128f6bceb4873ca7ac2b2b576ec88dae3d650eea8011c6951ea513344f",
+      "exact_sha256": "bd313a60501b435c7de30323cd423e5602a4095f1741753aa8ee8d59476c9d95",
+      "candidate": "lkt",
+      "candidate_name": "lkt_control",
+      "locality": "semilocal",
+      "reserved_at": "2026-12-25T11:57:59+00:00",
+      "status": "evaluated",
+      "cells": {},
+      "completed_at": "2026-12-25T11:58:07+00:00",
+      "suite": "solids_v3",
+      "gate3_status": "PASS",
+      "train_eos": {
+        "Al_fcc": {
+          "status": "PASS",
+          "V0_rel_error_percent": 5.201776470991177,
+          "B0_rel_error_percent": 59.158956339469945,
+          "E0_abs_error_meV_per_atom": 137.214073771285
+        },
+        "Si_diamond": {
+          "status": "PASS",
+          "V0_rel_error_percent": 1.9003083916978205,
+          "B0_rel_error_percent": 8.10281293828782,
+          "E0_abs_error_meV_per_atom": 2533.2231135391753
+        }
+      },
+      "blind_eos_aggregate": {
+        "aggregate_status": "PASS",
+        "systems_evaluated": 2,
+        "all_converged": true,
+        "all_fits_valid": true,
+        "mean_V0_rel_error_percent": 0.457507764742807,
+        "mean_B0_rel_error_percent": 12.433537251051149,
+        "mean_E0_abs_error_meV_per_atom": 109.5336234486988
+      }
+    }
+  ]
+}

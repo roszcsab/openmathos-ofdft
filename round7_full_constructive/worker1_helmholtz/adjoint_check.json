@@ -1,0 +1,10 @@
+{
+  "density_source": "synthetic_only",
+  "epsilon": 0.0002,
+  "periodic_total_vs_FD4": 357.99842239536395,
+  "periodic_total_vs_integral": 357.9984223949237,
+  "periodic_total_relative_error": 1.229760388694549e-12,
+  "radial_Pauli_FD4": 8.115816183652905,
+  "radial_Pauli_integral": 8.115816183685883,
+  "radial_Pauli_relative_error": 4.063431696464115e-12
+}

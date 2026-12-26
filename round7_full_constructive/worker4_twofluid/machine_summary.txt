@@ -1,0 +1,30 @@
+
+ m4_twofluid_quadratic 732b062bcd061f2c232aaeef76f97be8c8252fdb32ede25cc57d13086be67a61
+G0 {'status': 'PASS', 'scaling': 6.746551007438585e-16, 'size_consistency': 0.0, 'FD4': 1.133384498601322e-12, 'lindhard_rel_L2': 0.8284008506616855, 'lindhard_low_q': 0.0073202976214782126, 'lindhard_crossover': 0.6498055869658761, 'lindhard_high_q': 0.837284846315139, 'min_Ks_over_TF': 1.0033333339089092, 'adversarial_inf_vP': -1767211.951914506}
+He static% 47.48268485958592 TV 6284.515968353169 SCF False 1500 densratio 0.8633864556898736
+Be static% 42.37514301246444 TV 1159.6981535225932 SCF False 1500 densratio 1.2951022418316889
+Ne static% 22.08430029296511 TV 15580.269497478788 SCF False 1500 densratio 1.6228498965655613
+blind G1 {'aggregate_status': 'FAIL', 'systems_evaluated': 2, 'scf_converged_all': False, 'mean_static_T_rel_error': 0.17217785348683046, 'passes_static_T_ceiling': False, 'mean_scf_density_rel_L2': 0.3214373190719724, 'baseline_mean_scf_density_rel_L2': 0.2304095577398117, 'beats_baseline_density': False, 'satisfies_vw_lower_bound': True}
+Al_fcc_4atom static% 8.135737358480606 grad 1267.2166814606744 minvP -5.606707196858061
+H2_box static% 52.95956552458685 grad 54.57470766189782 minvP -7.674109983512718
+blind G2 {'aggregate_status': 'FAIL', 'systems_evaluated': 2, 'summary_relative_error': 0.4753865886752511, 'satisfies_vw_lower_bound': True}
+
+ m4_twofluid_lindhard 9740febdca5ee472366aac55b388a445c2d858bcbc4817c0f596aaf48c8c732f
+G0 {'status': 'PASS', 'scaling': 5.05638145889437e-16, 'size_consistency': 0.0, 'FD4': 1.1819882483884426e-12, 'lindhard_rel_L2': 0.04188310300903339, 'lindhard_low_q': 0.14764869363757013, 'lindhard_crossover': 0.1850253963922093, 'lindhard_high_q': 0.009031352145105117, 'min_Ks_over_TF': 1.0186543388147211, 'adversarial_inf_vP': -0.806736635451557}
+He static% 78.12254066034544 TV 10.631371438369369 SCF True 490 densratio 1.245258715943145
+Be static% 72.74368636231654 TV 49.75265233040251 SCF True 39 densratio 2.1988741627127006
+Ne static% 52.05807977546463 TV 340.3574957193989 SCF True 1035 densratio 2.896939960063579
+blind G1 {'aggregate_status': 'FAIL', 'systems_evaluated': 2, 'scf_converged_all': False, 'mean_static_T_rel_error': 0.457663292765945, 'passes_static_T_ceiling': False, 'mean_scf_density_rel_L2': 0.5600719344921441, 'baseline_mean_scf_density_rel_L2': 0.2304095577398117, 'beats_baseline_density': False, 'satisfies_vw_lower_bound': True}
+Al_fcc_4atom static% 2.2834036423060993 grad 522.7932688951095 minvP -2.8776269325621655
+H2_box static% 80.74056605871195 grad 258.41623294365996 minvP -52.41031204042014
+blind G2 {'aggregate_status': 'FAIL', 'systems_evaluated': 2, 'summary_relative_error': 0.7778149694783584, 'satisfies_vw_lower_bound': True}
+
+ m4_twofluid_curvature 1b451a46512ea8203dc60b7e4c67d2b008e0c87eae38a39904e5ee553270fc43
+G0 {'status': 'PASS', 'scaling': 5.056442850956021e-16, 'size_consistency': 0.0, 'FD4': 1.4793174258731434e-12, 'lindhard_rel_L2': 0.041883077983419115, 'lindhard_low_q': 0.14764868585225127, 'lindhard_crossover': 0.1850253532321954, 'lindhard_high_q': 0.009031275393844448, 'min_Ks_over_TF': 1.018654338807794, 'adversarial_inf_vP': -8.860562412435662}
+He static% 36.656125634684145 TV 42.779870934939964 SCF True 50 densratio 1.3947661121186468
+Be static% 31.772542528307245 TV 438.5064183459019 SCF False 19 densratio 2.187695905295979
+Ne static% 16.150759592452413 TV 2655.696452576023 SCF False 5 densratio 3.073718902449679
+blind G1 {'aggregate_status': 'FAIL', 'systems_evaluated': 2, 'scf_converged_all': False, 'mean_static_T_rel_error': 0.1367112087001568, 'passes_static_T_ceiling': False, 'mean_scf_density_rel_L2': 0.584488840114451, 'baseline_mean_scf_density_rel_L2': 0.2304095577398117, 'beats_baseline_density': False, 'satisfies_vw_lower_bound': True}
+Al_fcc_4atom static% 3.7631206886140833 grad 1038.893410306744 minvP -4.227126987038748
+H2_box static% 44.78330063922913 grad 956.7838583888805 minvP -83.83288182515611
+blind G2 {'aggregate_status': 'FAIL', 'systems_evaluated': 2, 'summary_relative_error': 0.4002524540727491, 'satisfies_vw_lower_bound': True}

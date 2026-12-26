@@ -1,0 +1,121 @@
+{
+  "round": "round9",
+  "max_unique_evaluations": 3,
+  "max_optimizer_iterations_per_cell": 200,
+  "timeout_seconds_per_cell": 60,
+  "ram_cap_gb": 4,
+  "dedup_rule": "SHA-256 of canonical symbolic expression with numeric constants ignored",
+  "entries": [
+    {
+      "slot": 1,
+      "structural_sha256": "29913de212d091aa3747d2ac98969578b78d5eb1c87f42b118d517eb3b0a3eb6",
+      "exact_sha256": "eb3686d01f067ace98db6e69fc490badb0e38d9ef1234588a8c420941f99aca6",
+      "candidate": "synth_nl_a",
+      "candidate_name": "synth_nl_a",
+      "locality": "nonlocal",
+      "reserved_at": "2026-12-25T22:21:26+00:00",
+      "status": "evaluated",
+      "cells": {},
+      "completed_at": "2026-12-25T22:22:15+00:00",
+      "suite": "solids_v3",
+      "gate3_status": "PASS",
+      "train_eos": {
+        "Al_fcc": {
+          "status": "PASS",
+          "V0_rel_error_percent": 8.91099638157216,
+          "B0_rel_error_percent": 75.4248135087042,
+          "E0_abs_error_meV_per_atom": 159.27565311203708
+        },
+        "Si_diamond": {
+          "status": "PASS",
+          "V0_rel_error_percent": 6.99881804910134,
+          "B0_rel_error_percent": 0.9314146417077466,
+          "E0_abs_error_meV_per_atom": 2246.9778429462526
+        }
+      },
+      "blind_eos_aggregate": {
+        "aggregate_status": "PASS",
+        "systems_evaluated": 2,
+        "all_converged": true,
+        "all_fits_valid": true,
+        "mean_V0_rel_error_percent": 1.2337672071696357,
+        "mean_B0_rel_error_percent": 18.649206175199883,
+        "mean_E0_abs_error_meV_per_atom": 46.435346220077804
+      }
+    },
+    {
+      "slot": 2,
+      "structural_sha256": "7a9cc20f65220d5fe196ea79d50532e556c3d87d6390f8466e08dacb3397f822",
+      "exact_sha256": "6c86c20a7238c08cc22b30974c90679b74370a6b123780f78c01b2a0c42c8988",
+      "candidate": "w2_windowed_vw_reg",
+      "candidate_name": "w2_windowed_vw_reg",
+      "locality": "nonlocal",
+      "reserved_at": "2026-12-25T22:23:38+00:00",
+      "status": "evaluated",
+      "cells": {},
+      "completed_at": "2026-12-25T22:24:11+00:00",
+      "suite": "solids_v3",
+      "gate3_status": "PASS",
+      "train_eos": {
+        "Al_fcc": {
+          "status": "PASS",
+          "V0_rel_error_percent": 8.738011549751851,
+          "B0_rel_error_percent": 74.06221267724095,
+          "E0_abs_error_meV_per_atom": 116.03000227290939
+        },
+        "Si_diamond": {
+          "status": "PASS",
+          "V0_rel_error_percent": 16.250813913703887,
+          "B0_rel_error_percent": 48.02445665672821,
+          "E0_abs_error_meV_per_atom": 2692.502864347501
+        }
+      },
+      "blind_eos_aggregate": {
+        "aggregate_status": "PASS",
+        "systems_evaluated": 2,
+        "all_converged": true,
+        "all_fits_valid": true,
+        "mean_V0_rel_error_percent": 1.1564394222446397,
+        "mean_B0_rel_error_percent": 18.521571468258255,
+        "mean_E0_abs_error_meV_per_atom": 56.793443891553004
+      }
+    },
+    {
+      "slot": 3,
+      "structural_sha256": "2af7afb4fbd268b4b12d5a408b689d306355002c03dcff649225e87b324bf4ec",
+      "exact_sha256": "defd885b98a5afc1e7bdfb2e5589f15919002d2dd7a73d6992d34e33a4e460ea",
+      "candidate": "synth_nl_b",
+      "candidate_name": "synth_nl_b",
+      "locality": "nonlocal",
+      "reserved_at": "2026-12-25T22:26:13+00:00",
+      "status": "evaluated",
+      "cells": {},
+      "completed_at": "2026-12-25T22:26:58+00:00",
+      "suite": "solids_v3",
+      "gate3_status": "PASS",
+      "train_eos": {
+        "Al_fcc": {
+          "status": "PASS",
+          "V0_rel_error_percent": 8.926049200296744,
+          "B0_rel_error_percent": 76.24370816805154,
+          "E0_abs_error_meV_per_atom": 125.16177908402527
+        },
+        "Si_diamond": {
+          "status": "PASS",
+          "V0_rel_error_percent": 21.341530178157907,
+          "B0_rel_error_percent": 43.02485432734855,
+          "E0_abs_error_meV_per_atom": 2325.2757426794115
+        }
+      },
+      "blind_eos_aggregate": {
+        "aggregate_status": "PASS",
+        "systems_evaluated": 2,
+        "all_converged": true,
+        "all_fits_valid": true,
+        "mean_V0_rel_error_percent": 1.1856233337378281,
+        "mean_B0_rel_error_percent": 18.83330860011009,
+        "mean_E0_abs_error_meV_per_atom": 55.72165676146655
+      }
+    }
+  ]
+}

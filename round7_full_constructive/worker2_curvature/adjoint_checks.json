@@ -1,0 +1,57 @@
+{
+  "scope": "synthetic radial FD4; train-only static Cw",
+  "candidates": {
+    "m2_qcurv_filtered_tf": {
+      "FD4": {
+        "epsilon": 2e-05,
+        "directional_FD4": 10617.45078942901,
+        "integral_vs_eta": 10617.450789461058,
+        "absolute_error": 3.2048774301074445e-08,
+        "relative_error": 3.018499914582721e-12
+      },
+      "train_Cw": {
+        "He": {
+          "min_Cw": 0.2692535900875751,
+          "max_Cw": 1.0,
+          "strictly_positive": true
+        },
+        "Be": {
+          "min_Cw": 0.23468722712498558,
+          "max_Cw": 0.9999999999364556,
+          "strictly_positive": true
+        },
+        "Ne": {
+          "min_Cw": 0.20009582425717087,
+          "max_Cw": 1.0,
+          "strictly_positive": true
+        }
+      }
+    },
+    "m2_longscreen_quartic_filtered_tf": {
+      "FD4": {
+        "epsilon": 2e-05,
+        "directional_FD4": 10617.45081844189,
+        "integral_vs_eta": 10617.450818238907,
+        "absolute_error": 2.0298284653108567e-07,
+        "relative_error": 1.9117851356421293e-11
+      },
+      "train_Cw": {
+        "He": {
+          "min_Cw": 0.7161381197893921,
+          "max_Cw": 1.0,
+          "strictly_positive": true
+        },
+        "Be": {
+          "min_Cw": 0.540081389759439,
+          "max_Cw": 1.0260124264952286,
+          "strictly_positive": true
+        },
+        "Ne": {
+          "min_Cw": 0.09237712110283897,
+          "max_Cw": 1.0422126449020277,
+          "strictly_positive": true
+        }
+      }
+    }
+  }
+}

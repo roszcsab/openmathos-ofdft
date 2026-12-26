@@ -1,0 +1,9 @@
+{
+  "round": "verifier_v2_check",
+  "max_unique_evaluations": 3,
+  "max_optimizer_iterations_per_cell": 200,
+  "timeout_seconds_per_cell": 60,
+  "ram_cap_gb": 4,
+  "dedup_rule": "SHA-256 of canonical symbolic expression with numeric constants ignored",
+  "entries": []
+}

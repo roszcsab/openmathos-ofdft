@@ -1,0 +1,23 @@
+{
+  "He": {
+    "direct_vW_coefficient_min": 0.31827059588789863,
+    "direct_vW_coefficient_max": 1.0,
+    "interior_min": 0.31827059589953366,
+    "interior_max": 1.0,
+    "finite": true
+  },
+  "Be": {
+    "direct_vW_coefficient_min": 0.29594382773632266,
+    "direct_vW_coefficient_max": 1.0,
+    "interior_min": 0.29594382778862727,
+    "interior_max": 1.0,
+    "finite": true
+  },
+  "Ne": {
+    "direct_vW_coefficient_min": 0.2661528835809973,
+    "direct_vW_coefficient_max": 1.0,
+    "interior_min": 0.2661528838691196,
+    "interior_max": 1.0,
+    "finite": true
+  }
+}

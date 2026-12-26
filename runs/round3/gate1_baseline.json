@@ -1,0 +1,173 @@
+{
+  "kind": "gate1_baseline",
+  "round": "round3",
+  "candidate": "tf_vw9_control",
+  "protocol": {
+    "grid": "300-point logarithmic radial grid",
+    "r_min_Bohr": 0.01,
+    "r_max_Bohr": 25.0,
+    "scf_optimizer": "L-BFGS-B in fixed-N log-density coordinates",
+    "scf_maxiter": 1500,
+    "radial_quadrature": "4*pi*r^2*dr (log-grid dr weights; matches frozen w_4pi_r2)",
+    "environment": "nuclear Coulomb + Hartree + Dirac LDA exchange (no fitted XC parameters)",
+    "train_systems": [
+      "He",
+      "Be",
+      "Ne"
+    ],
+    "blind_systems_aggregate_only": 2
+  },
+  "train": {
+    "status": "PASS",
+    "systems": {
+      "He": {
+        "scf": {
+          "Z": 2,
+          "N_target": 2,
+          "N_integrated": 2.0,
+          "normalization_error": 0.0,
+          "iterations": 1056,
+          "function_evaluations": 1207,
+          "optimizer_success": true,
+          "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "T_s": 2.855333728327381,
+          "E_total": -3.0473498880752983,
+          "E_ext": -6.726418266604817,
+          "E_H": 1.5550052564510481,
+          "E_x": -0.73127060624891,
+          "mu": -0.0800423841269406,
+          "min_density": 9.099974203599017e-12,
+          "max_density": 10.20546478039411,
+          "max_density_radius": 0.03700133492807497,
+          "min_vP": -4365.348554621559,
+          "max_vP": 2705.174493467318,
+          "max_energy_increase": 0.0,
+          "energy_history_length": 1056,
+          "monotone_energy": true,
+          "gradient_inf": 0.004455932268705891,
+          "gradient_scaled_inf": 0.0022279661343529455,
+          "euler_residual_L2_radial": 17.47498914468645,
+          "euler_residual_weighted_RMS": 2.8117152860735004,
+          "euler_residual_max_active": 4559.171643222521,
+          "finite": true,
+          "converged": true
+        },
+        "static_reference": {
+          "T_s_static": 2.7653561390409753,
+          "T_ref": 2.7686437677212403,
+          "abs_T_error": 0.003287628680264998,
+          "relative_T_error": 0.0011874509529158073,
+          "min_vP": -3.6861270900539833,
+          "max_vP": 21.411391924453465,
+          "euler_potential_L2": 485.994292309749,
+          "euler_potential_relative_L2": 3.3337694883524716,
+          "scf_density_L2_error": 0.4362515491670012
+        },
+        "status": "PASS"
+      },
+      "Be": {
+        "scf": {
+          "Z": 4,
+          "N_target": 4,
+          "N_integrated": 3.999999999999999,
+          "normalization_error": 8.881784197001252e-16,
+          "iterations": 463,
+          "function_evaluations": 584,
+          "optimizer_success": true,
+          "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "T_s": 13.732286901629152,
+          "E_total": -15.048666063965156,
+          "E_ext": -33.91731542614348,
+          "E_H": 7.373142350707246,
+          "E_x": -2.236779890158072,
+          "mu": -0.09855553893207668,
+          "min_density": 1.2467901365106581e-21,
+          "max_density": 53.36649588817828,
+          "max_density_radius": 0.02848222508576205,
+          "min_vP": -1001.6630236927352,
+          "max_vP": 882.0291461671926,
+          "max_energy_increase": 0.0,
+          "energy_history_length": 463,
+          "monotone_energy": true,
+          "gradient_inf": 0.007106583256799564,
+          "gradient_scaled_inf": 0.001776645814199891,
+          "euler_residual_L2_radial": 12.535856308393566,
+          "euler_residual_weighted_RMS": 1.639968415281385,
+          "euler_residual_max_active": 1378.5214067015959,
+          "finite": true,
+          "converged": true
+        },
+        "static_reference": {
+          "T_s_static": 14.330331403451614,
+          "T_ref": 14.310024081908752,
+          "abs_T_error": 0.02030732154286241,
+          "relative_T_error": 0.0014190976497751432,
+          "min_vP": -0.3954657375357623,
+          "max_vP": 220.01625675508063,
+          "euler_potential_L2": 24.008057161195836,
+          "euler_potential_relative_L2": 0.4545879703676748,
+          "scf_density_L2_error": 0.9166333147059612
+        },
+        "status": "PASS"
+      },
+      "Ne": {
+        "scf": {
+          "Z": 10,
+          "N_target": 10,
+          "N_integrated": 10.0,
+          "normalization_error": 0.0,
+          "iterations": 618,
+          "function_evaluations": 667,
+          "optimizer_success": true,
+          "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "T_s": 114.33091556485067,
+          "E_total": -126.81086114675348,
+          "E_ext": -293.925640929412,
+          "E_H": 63.228298096009,
+          "E_x": -10.44443387820115,
+          "mu": 0.4230675086400827,
+          "min_density": 6.421348971185931e-53,
+          "max_density": 440.07704559836446,
+          "max_density_radius": 0.020806629792624563,
+          "min_vP": -385.7199129779389,
+          "max_vP": 1437.1390420196362,
+          "max_energy_increase": 0.0,
+          "energy_history_length": 618,
+          "monotone_energy": true,
+          "gradient_inf": 0.22454816364588367,
+          "gradient_scaled_inf": 0.02245481636458837,
+          "euler_residual_L2_radial": 193.8426392408449,
+          "euler_residual_weighted_RMS": 6.315768223700339,
+          "euler_residual_max_active": 1246.3094427730177,
+          "finite": true,
+          "converged": true
+        },
+        "static_reference": {
+          "T_s_static": 126.6941943278511,
+          "T_ref": 127.66857428105006,
+          "abs_T_error": 0.9743799531989623,
+          "relative_T_error": 0.007632104914510589,
+          "min_vP": -3.868320216214729,
+          "max_vP": 1278.2550789568095,
+          "euler_potential_L2": 530.3819393866787,
+          "euler_potential_relative_L2": 4.14024201191923,
+          "scf_density_L2_error": 2.658815125092665
+        },
+        "status": "PASS"
+      }
+    }
+  },
+  "blind_aggregate": {
+    "aggregate_status": "PASS",
+    "systems_evaluated": 2,
+    "mean_static_T_rel_error": 0.005316382652102716,
+    "mean_scf_density_rel_L2": 0.2304095577398117
+  },
+  "reference_comparison": {
+    "status": "LOADED",
+    "train_radial_files": 3,
+    "blind_radial_files": 2,
+    "frozen_format_required": "reference_data/<split>/radial_<symbol>.npz",
+    "improvement_criterion": "beat TF+(1/9)vW baseline in T_s and radial density L2 when references are present"
+  }
+}

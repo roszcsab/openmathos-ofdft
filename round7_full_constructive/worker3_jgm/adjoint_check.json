@@ -1,0 +1,38 @@
+{
+  "worker3_jgm_q4": {
+    "periodic_3d": {
+      "FD4": 73.40814515941929,
+      "integral_vs_eta": 73.4081451587774,
+      "relative_error": 8.744126353240187e-12
+    },
+    "log_radial": {
+      "FD4": 9.09695531943644,
+      "integral_vs_eta": 9.096955319289806,
+      "relative_error": 1.611890164049486e-11
+    }
+  },
+  "worker3_jgm_exp": {
+    "periodic_3d": {
+      "FD4": 73.40940519535857,
+      "integral_vs_eta": 73.40940519466318,
+      "relative_error": 9.472818404986371e-12
+    },
+    "log_radial": {
+      "FD4": 8.26116445781011,
+      "integral_vs_eta": 8.261164457754287,
+      "relative_error": 6.757375466870947e-12
+    }
+  },
+  "worker3_jgm_odds8": {
+    "periodic_3d": {
+      "FD4": 73.40777998270671,
+      "integral_vs_eta": 73.40777998008902,
+      "relative_error": 3.565965736296265e-11
+    },
+    "log_radial": {
+      "FD4": 9.403014153042122,
+      "integral_vs_eta": 9.403014153340212,
+      "relative_error": 3.170158380691855e-11
+    }
+  }
+}

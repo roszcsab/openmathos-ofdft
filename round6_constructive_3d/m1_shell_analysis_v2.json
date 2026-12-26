@@ -1,0 +1,87 @@
+{
+  "candidate": "m1_twopole_v2",
+  "grid": "300-point logarithmic radial SCF solution, r=0.01..25 Bohr",
+  "definition": "n(r)=4*pi*r^2*rho_SCF(r); prominence=1e-4*max(n); shoulder proxy=d2n/dr2 sign change",
+  "systems": {
+    "Be": {
+      "scf": {
+        "converged": true,
+        "iterations": 377,
+        "monotone_energy": true,
+        "peak_count": 1,
+        "peaks_radius_height": [
+          [
+            0.3700666971094045,
+            3.293931117112239
+          ]
+        ],
+        "shoulder_inflection_count_0p03_to_3_Bohr": 2,
+        "shoulder_inflection_positions_Bohr": [
+          0.06083310752455481,
+          0.6755538986694909
+        ]
+      },
+      "train_KS_reference": {
+        "peak_count": 2,
+        "peaks_radius_height": [
+          [
+            0.2695091138021733,
+            3.922628434495
+          ],
+          [
+            2.0431027445635337,
+            0.8005145666421817
+          ]
+        ],
+        "shoulder_inflection_count_0p03_to_3_Bohr": 3,
+        "shoulder_inflection_positions_Bohr": [
+          0.07157458774030895,
+          0.451337434873089,
+          1.3625324586380423
+        ]
+      }
+    },
+    "Ne": {
+      "scf": {
+        "converged": true,
+        "iterations": 198,
+        "monotone_energy": true,
+        "peak_count": 1,
+        "peaks_radius_height": [
+          [
+            0.17785999020398008,
+            11.789462458666122
+          ]
+        ],
+        "shoulder_inflection_count_0p03_to_3_Bohr": 6,
+        "shoulder_inflection_positions_Bohr": [
+          0.03700133492807497,
+          0.3162961581685094,
+          0.324682039043612,
+          0.33329025267943674,
+          1.6020773626647828,
+          1.732912073166183
+        ]
+      },
+      "train_KS_reference": {
+        "peak_count": 2,
+        "peaks_radius_height": [
+          [
+            0.10344448824745302,
+            10.827748795677072
+          ],
+          [
+            0.6523037219126191,
+            7.876086225059644
+          ]
+        ],
+        "shoulder_inflection_count_0p03_to_3_Bohr": 3,
+        "shoulder_inflection_positions_Bohr": [
+          0.16697075299372147,
+          0.4192872500118854,
+          0.9781224044092437
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+# Local skill installation metadata (not part of the reproduction archive)
+.skill/
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Scratch build/test files
+.scratch/
+
+# Duplicate frozen ZIP bundles; the unpacked reference_data* trees are canonical
+reference_data_bundle.zip
+reference_data_lpp_bundle.zip
+reference_data_blps_bundle.zip

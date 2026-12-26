@@ -1,0 +1,96 @@
+{
+  "candidate": "round7_full_constructive/candidates/m1_damped3_algebraic.py",
+  "structural_sha256": "f95e897ac511754512a92021547e395b69490970efb2c6e630a41feb5b55c8da",
+  "machine_report": "runs/round7/m1_damped3_algebraic_report.json",
+  "split": "train_only",
+  "systems": {
+    "Be": {
+      "scf_converged": true,
+      "iterations": 414,
+      "monotone_energy": true,
+      "candidate": {
+        "peak_count": 1,
+        "peak_r": [
+          0.33329025267943674
+        ],
+        "peak_heights": [
+          3.6335249453429674
+        ],
+        "peak_prominences": [
+          3.6282614274022307
+        ],
+        "inflection_r": [
+          0.08891196669012724,
+          0.6845092943843123
+        ]
+      },
+      "KS_reference": {
+        "peak_count": 2,
+        "peak_r": [
+          0.2695091138021733,
+          2.0431027445635337
+        ],
+        "peak_heights": [
+          3.922628434495,
+          0.8005145666421817
+        ],
+        "peak_prominences": [
+          3.9226283912164255,
+          0.28822316065599984
+        ],
+        "inflection_r": [
+          0.07291718788699904,
+          0.4598036478880482,
+          1.3880909192117146
+        ]
+      }
+    },
+    "Ne": {
+      "scf_converged": true,
+      "iterations": 230,
+      "monotone_energy": true,
+      "candidate": {
+        "peak_count": 1,
+        "peak_r": [
+          0.15604739560402214
+        ],
+        "peak_heights": [
+          12.54474808940765
+        ],
+        "peak_prominences": [
+          12.414541707611502
+        ],
+        "inflection_r": [
+          0.039506215938347314,
+          0.28118459412710173,
+          0.32898614586152436,
+          0.3466620534284379,
+          0.37497243996725604,
+          0.38491399041548097,
+          1.3874480840025925,
+          1.7558842051970383
+        ]
+      },
+      "KS_reference": {
+        "peak_count": 2,
+        "peak_r": [
+          0.10344448824745302,
+          0.6523037219126191
+        ],
+        "peak_heights": [
+          10.827748795677072,
+          7.876086225059644
+        ],
+        "peak_prominences": [
+          10.8277480336082,
+          2.613868608222491
+        ],
+        "inflection_r": [
+          0.17010279977931664,
+          0.4271522638546994,
+          0.9964700795422872
+        ]
+      }
+    }
+  }
+}

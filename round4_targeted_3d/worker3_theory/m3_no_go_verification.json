@@ -1,0 +1,86 @@
+{
+  "all_checks_pass": true,
+  "candidate": null,
+  "checks": {
+    "analytic_Lp_bounds_decrease_to_zero": true,
+    "each_packet_mass_at_most_one": true,
+    "line_limit_zero": true,
+    "packet_mass_bound_at_normalization": true,
+    "parabolic_limit_nonzero": true,
+    "pointwise_target_le_majorant": true,
+    "sampled_Lp_errors_decrease": true,
+    "shell_volume_expansion": true,
+    "shell_volume_limit": true,
+    "smoothstep_first_exp_derivative": true,
+    "smoothstep_left_limit": true,
+    "smoothstep_quotient_derivative_positive": true,
+    "smoothstep_right_limit": true,
+    "smoothstep_second_exp_derivative": true,
+    "smoothstep_symmetry": true,
+    "targets_increase_with_lambda": true,
+    "uniform_particles_per_cell_at_normalization": true
+  },
+  "empirical_parameters": [],
+  "numerical_data": [
+    {
+      "analytic_relative_L5over3_bound": 1.1423403251376036,
+      "base_packet_amplitude": 5.787037037037037e-05,
+      "base_vacuum_gap_Bohr": 21.0,
+      "exact_packet_mass_upper_bound": 0.006615233820084256,
+      "lambda": 24.0,
+      "relative_L1_trench_error": 0.7977248382615234,
+      "relative_L5over3_trench_error": 0.9981380107857158,
+      "sampled_packet_mass": 0.0033108190407802928,
+      "target_minus_majorant_max": 0.0,
+      "torus_particles_uniform": 1.0000000000000002
+    },
+    {
+      "analytic_relative_L5over3_bound": 1.1177954449373853,
+      "base_packet_amplitude": 2.44140625e-05,
+      "base_vacuum_gap_Bohr": 21.0,
+      "exact_packet_mass_upper_bound": 0.059680879152539494,
+      "lambda": 32.0,
+      "relative_L1_trench_error": 0.7638574499150916,
+      "relative_L5over3_trench_error": 0.9718275824767889,
+      "sampled_packet_mass": 0.04733625416668725,
+      "target_minus_majorant_max": 0.0,
+      "torus_particles_uniform": 1.0000000000000002
+    },
+    {
+      "analytic_relative_L5over3_bound": 1.0215052679253829,
+      "base_packet_amplitude": 7.2337962962962966e-06,
+      "base_vacuum_gap_Bohr": 21.0,
+      "exact_packet_mass_upper_bound": 0.20943746154334386,
+      "lambda": 48.0,
+      "relative_L1_trench_error": 0.6514782871993838,
+      "relative_L5over3_trench_error": 0.8822352231834203,
+      "sampled_packet_mass": 0.18917694818293324,
+      "target_minus_majorant_max": 0.0,
+      "torus_particles_uniform": 1.0000000000000002
+    },
+    {
+      "analytic_relative_L5over3_bound": 0.9262292335361163,
+      "base_packet_amplitude": 3.0517578125e-06,
+      "base_vacuum_gap_Bohr": 21.0,
+      "exact_packet_mass_upper_bound": 0.33627614808093953,
+      "lambda": 64.0,
+      "relative_L1_trench_error": 0.5515693908252095,
+      "relative_L5over3_trench_error": 0.7976524337551796,
+      "sampled_packet_mass": 0.31579432661886725,
+      "target_minus_majorant_max": 0.0,
+      "torus_particles_uniform": 1.0000000000000002
+    }
+  ],
+  "operator_import": "verifier.operators.grid3d_integrate",
+  "reference_data_used": false,
+  "scope": {
+    "gateaux_example_is_kedf_witness": false,
+    "not_claimed": "No no-go for pure affine-Gateaux differentiable or only strong-kinetic-metric continuous functionals.",
+    "proved": "No-go when TP is continuous in L^(5/3) at uniform densities (implied by Frechet C1 or usual continuously-Gateaux C1)."
+  },
+  "symbolic_data": {
+    "shell_volume_expansion": "69*a**2/lambda - 1587*a/lambda**2 + 12167/lambda**3",
+    "smoothstep_derivative": "((1 - t)**(-2) + t**(-2))*exp(-1/t)*exp(-1/(1 - t))/(exp(-1/(1 - t)) + exp(-1/t))**2"
+  },
+  "title": "m3 scaled low-mass packet obstruction certificate"
+}

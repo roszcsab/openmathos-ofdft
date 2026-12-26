@@ -1,0 +1,166 @@
+{
+  "all_checks": "PASS",
+  "count": 9,
+  "checks": [
+    {
+      "name": "resolvent_sandwich_Markov_identity",
+      "status": "PASS",
+      "residual": "0"
+    },
+    {
+      "name": "localized_screening_cost_scaling_degree",
+      "status": "PASS",
+      "degree": "2"
+    },
+    {
+      "name": "nonzero_vW_correction_has_negative_schema_vP",
+      "status": "PASS",
+      "vvW": "3/2 - r**2/2",
+      "value_at_r2": "-1/2",
+      "coefficient_alpha": "alpha"
+    },
+    {
+      "name": "homogenized_limit_derivative",
+      "status": "PASS",
+      "derivative": "4.78539000031365*Nbar**(2/3)/V**(2/3)",
+      "schema_vP": "v_TF(mean)-v_TF(rho), negative wherever rho>mean",
+      "rho_max": "rho_max"
+    },
+    {
+      "name": "constant_screening_objective_decreases_to_infinite_ell_limit",
+      "status": "PASS",
+      "monotone_objective": true,
+      "monotone_Phi": true,
+      "mass_conservation_max_abs_error": 8.881784197001252e-16,
+      "rows": [
+        {
+          "ell2": 0.0001,
+          "Phi": 20.58227085581192,
+          "cost": 62831.853071795864,
+          "objective": 62852.435342651675,
+          "TF_minus_Phi": 0.0005599581088482353
+        },
+        {
+          "ell2": 0.01,
+          "Phi": 20.527954219276577,
+          "cost": 628.3185307179587,
+          "objective": 648.8464849372352,
+          "TF_minus_Phi": 0.05487659464419181
+        },
+        {
+          "ell2": 1.0,
+          "Phi": 18.657922431693436,
+          "cost": 6.283185307179586,
+          "objective": 24.941107738873022,
+          "TF_minus_Phi": 1.9249083822273327
+        },
+        {
+          "ell2": 100.0,
+          "Phi": 18.04073668282847,
+          "cost": 0.06283185307179587,
+          "objective": 18.103568535900266,
+          "TF_minus_Phi": 2.5420941310922984
+        },
+        {
+          "ell2": 10000.0,
+          "Phi": 18.04049530807757,
+          "cost": 0.0006283185307179586,
+          "objective": 18.04112362660829,
+          "TF_minus_Phi": 2.542335505843198
+        },
+        {
+          "ell2": 100000000.0,
+          "Phi": 18.040495283456913,
+          "cost": 6.283185307179586e-08,
+          "objective": 18.040495346288765,
+          "TF_minus_Phi": 2.5423355304638555
+        }
+      ]
+    },
+    {
+      "name": "large_ell_energy_is_component_homogenization",
+      "status": "PASS",
+      "numerical": 18.040495346288765,
+      "analytical_limit": 18.040495283456917,
+      "relative_error": 3.4828227929204923e-09
+    },
+    {
+      "name": "opposite_supremum_is_pinned_to_local_TF",
+      "status": "PASS",
+      "max_Phi_minus_TF": -0.0005599581088482353,
+      "argument": "Phi_ell<=Phi_0=T_TF; subtracting a nonnegative cost makes ell=0 the supremum"
+    },
+    {
+      "name": "physical_positivity_does_not_imply_schema_positivity",
+      "status": "PASS",
+      "physical_Pauli_derivative": 4.785390000313652,
+      "min_schema_vP_without_vW": -2.4262132092738877,
+      "min_schema_vP_with_vW": -2.2505375335982074,
+      "max_density": 1.8499999999999999,
+      "mean_density": 1.0
+    },
+    {
+      "name": "collapsed_limit_directional_derivative",
+      "status": "PASS",
+      "fd4": 9.020247641699322,
+      "adjoint_integral": 9.020247641728457,
+      "relative_error": 3.2298479687217166e-12
+    }
+  ],
+  "numerical_summary": {
+    "grid_shape": [
+      64,
+      4,
+      4
+    ],
+    "mass": 6.283185307179586,
+    "volume": 6.283185307179586,
+    "TF_energy": 20.58283081392077,
+    "homogenized_energy": 18.040495283456917,
+    "rows": [
+      {
+        "ell2": 0.0001,
+        "Phi": 20.58227085581192,
+        "cost": 62831.853071795864,
+        "objective": 62852.435342651675,
+        "TF_minus_Phi": 0.0005599581088482353
+      },
+      {
+        "ell2": 0.01,
+        "Phi": 20.527954219276577,
+        "cost": 628.3185307179587,
+        "objective": 648.8464849372352,
+        "TF_minus_Phi": 0.05487659464419181
+      },
+      {
+        "ell2": 1.0,
+        "Phi": 18.657922431693436,
+        "cost": 6.283185307179586,
+        "objective": 24.941107738873022,
+        "TF_minus_Phi": 1.9249083822273327
+      },
+      {
+        "ell2": 100.0,
+        "Phi": 18.04073668282847,
+        "cost": 0.06283185307179587,
+        "objective": 18.103568535900266,
+        "TF_minus_Phi": 2.5420941310922984
+      },
+      {
+        "ell2": 10000.0,
+        "Phi": 18.04049530807757,
+        "cost": 0.0006283185307179586,
+        "objective": 18.04112362660829,
+        "TF_minus_Phi": 2.542335505843198
+      },
+      {
+        "ell2": 100000000.0,
+        "Phi": 18.040495283456913,
+        "cost": 6.283185307179586e-08,
+        "objective": 18.040495346288765,
+        "TF_minus_Phi": 2.5423355304638555
+      }
+    ]
+  },
+  "blind_data_accessed": false
+}

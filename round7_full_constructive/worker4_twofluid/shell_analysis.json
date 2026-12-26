@@ -1,0 +1,161 @@
+{
+  "split": "train_only",
+  "systems": [
+    "Be",
+    "Ne"
+  ],
+  "candidates": {
+    "m4_twofluid_lindhard_gea24": {
+      "candidate": "m4_twofluid_lindhard.py",
+      "systems": {
+        "Be": {
+          "scf_converged": true,
+          "iterations": 39,
+          "gradient_scaled_inf": 0.03379745391510152,
+          "T_s_scf": 7.6819992199064675,
+          "T_P_scf": 3.997606395186889,
+          "vP_total_variation": 31.367698315418213,
+          "scf_peaks": [
+            {
+              "r": 0.5624832181617874,
+              "height": 2.250638153671607,
+              "prominence": 2.248127561100719,
+              "prominence_over_main": 0.9988844974627342
+            }
+          ],
+          "reference_peaks": [
+            {
+              "r": 0.2695091138021733,
+              "height": 3.922628434495,
+              "prominence": 3.9226283912164255,
+              "prominence_over_main": 0.9999999889669452
+            },
+            {
+              "r": 2.0431027445635337,
+              "height": 0.8005145666421817,
+              "prominence": 0.28822316065599984,
+              "prominence_over_main": 0.0734770487363547
+            }
+          ],
+          "interpretation": "CONVERGED_SCF_DIAGNOSTIC"
+        },
+        "Ne": {
+          "scf_converged": true,
+          "iterations": 1035,
+          "gradient_scaled_inf": 0.0082862504440489,
+          "T_s_scf": 87.2196323272049,
+          "T_P_scf": 54.800222691043636,
+          "vP_total_variation": 130.0591116869596,
+          "scf_peaks": [
+            {
+              "r": 0.30016857339173897,
+              "height": 8.30682385044537,
+              "prominence": 8.20955392605719,
+              "prominence_over_main": 0.9882903590903802
+            }
+          ],
+          "reference_peaks": [
+            {
+              "r": 0.10344448824745302,
+              "height": 10.827748795677072,
+              "prominence": 10.8277480336082,
+              "prominence_over_main": 0.9999999296188998
+            },
+            {
+              "r": 0.6523037219126191,
+              "height": 7.876086225059644,
+              "prominence": 2.613868608222491,
+              "prominence_over_main": 0.2414046222854806
+            }
+          ],
+          "interpretation": "CONVERGED_SCF_DIAGNOSTIC"
+        }
+      }
+    },
+    "m4_twofluid_multichannel_gea24": {
+      "candidate": "m4_twofluid_curvature.py",
+      "systems": {
+        "Be": {
+          "scf_converged": false,
+          "iterations": 19,
+          "gradient_scaled_inf": 0.18368451421218232,
+          "T_s_scf": 7.159935327624199,
+          "T_P_scf": 2.5920580844305725,
+          "vP_total_variation": 2133.799305864433,
+          "scf_peaks": [
+            {
+              "r": 0.5200157842107772,
+              "height": 2.69748718937339,
+              "prominence": 0.007441626765378739,
+              "prominence_over_main": 0.0027555310863437484
+            },
+            {
+              "r": 0.5927045557385763,
+              "height": 2.7006143397398086,
+              "prominence": 2.6982744666738716,
+              "prominence_over_main": 0.9991335774858685
+            }
+          ],
+          "reference_peaks": [
+            {
+              "r": 0.2695091138021733,
+              "height": 3.922628434495,
+              "prominence": 3.9226283912164255,
+              "prominence_over_main": 0.9999999889669452
+            },
+            {
+              "r": 2.0431027445635337,
+              "height": 0.8005145666421817,
+              "prominence": 0.28822316065599984,
+              "prominence_over_main": 0.0734770487363547
+            }
+          ],
+          "interpretation": "UNCONVERGED_SCF_DIAGNOSTIC"
+        },
+        "Ne": {
+          "scf_converged": false,
+          "iterations": 5,
+          "gradient_scaled_inf": 0.2837147215603394,
+          "T_s_scf": 92.4592775152887,
+          "T_P_scf": 55.32432815675735,
+          "vP_total_variation": 3422.5170885947696,
+          "scf_peaks": [
+            {
+              "r": 0.010265127497079333,
+              "height": 0.07574232389124413,
+              "prominence": 0.000856052364332463,
+              "prominence_over_main": 8.811747334023307e-05
+            },
+            {
+              "r": 0.2499279265280674,
+              "height": 9.7148991213937,
+              "prominence": 9.645702304081844,
+              "prominence_over_main": 0.9928772479830004
+            },
+            {
+              "r": 0.5773961949398236,
+              "height": 9.713601474823555,
+              "prominence": 0.2697459195214247,
+              "prominence_over_main": 0.027766209010591035
+            }
+          ],
+          "reference_peaks": [
+            {
+              "r": 0.10344448824745302,
+              "height": 10.827748795677072,
+              "prominence": 10.8277480336082,
+              "prominence_over_main": 0.9999999296188998
+            },
+            {
+              "r": 0.6523037219126191,
+              "height": 7.876086225059644,
+              "prominence": 2.613868608222491,
+              "prominence_over_main": 0.2414046222854806
+            }
+          ],
+          "interpretation": "UNCONVERGED_SCF_DIAGNOSTIC"
+        }
+      }
+    }
+  }
+}

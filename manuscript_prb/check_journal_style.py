@@ -290,8 +290,9 @@ add('frontmatter_author_metadata',
 add('backmatter_data_availability',
     '\\section*{Data availability}' in main and 'build_tables_and_figs.py' in main and
     'MANUAL_DOI_CHECKLIST.md' in main and 'manually inspected by the author' in main and
-    'marked \\textbf{OK}' in main,
-    'Data availability statement with scripts and manual DOI status')
+    'marked \\textbf{OK}' in main and 'public repository' in main and
+    'https://github.com/Whitehead22/openmathos-ofdft' in main,
+    'Data availability statement with scripts, repository URL, and manual DOI status')
 add('backmatter_acknowledgments',
     '\\section*{Acknowledgments}' in main and 'Open Math OS' in main and 'DFTpy 2.2.0' in main and
     '[Acknowledgments to be supplied by the authors.]' not in main,

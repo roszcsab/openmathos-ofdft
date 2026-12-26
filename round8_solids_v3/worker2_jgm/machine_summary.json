@@ -1,0 +1,684 @@
+{
+  "scope": "Machine-report extraction only. Blind entries are aggregate scalars only.",
+  "final": {
+    "w2_jgm_relgap8": {
+      "report": "runs/round8/w2_jgm_relgap8_report.json",
+      "overall": "FAIL",
+      "reason": "does_not_beat_tf_vw9_and_lkt_scf_baselines",
+      "empirical_parameters": [],
+      "operator_import_check": "OK",
+      "structural_sha256": "a1a1030dabbde470913991b0d0e189d6be26cf422fb7744005e436d06ed7f051",
+      "gate0": {
+        "status": "PASS",
+        "lindhard_rel_L2": 0.3659801988826001,
+        "lindhard_low_q": 0.18660291694324482,
+        "lindhard_crossover": 0.21543112858038707,
+        "lindhard_high_q": 0.3723912802299334,
+        "min_Ks_over_TF": 1.0168851447769143,
+        "fd4_relative_error": 2.0354809091553097e-13
+      },
+      "gate1": {
+        "status": "PASS",
+        "train_mean_static_T_rel_error": 0.046878259127446684,
+        "train_mean_euler_residual_L2": 3.826323426712489,
+        "blind_aggregate": {
+          "aggregate_status": "PASS",
+          "systems_evaluated": 4,
+          "mean_static_T_rel_error": 0.048219355551557874,
+          "tf_vw9_mean_static_T_rel_error": 0.06532225017895985,
+          "beats_tf_vw9_mean_static_T": true,
+          "mean_euler_residual_L2": 7.495296128061114,
+          "finite_all": true,
+          "satisfies_vw_lower_bound": true
+        },
+        "train_systems": {
+          "Al_fcc": {
+            "T_relative_error": 0.011202850588558154,
+            "euler_residual_L2": 2.148904244361021,
+            "vP_grad_L2": 14.013110677576908,
+            "T_P": 2.3285656148557696,
+            "satisfies_vw_lower_bound": true
+          },
+          "Al_bcc": {
+            "T_relative_error": 0.009588453443709687,
+            "euler_residual_L2": 1.4732567441918325,
+            "vP_grad_L2": 9.858393106525096,
+            "T_P": 1.1581417538300531,
+            "satisfies_vw_lower_bound": true
+          },
+          "Si_diamond": {
+            "T_relative_error": 0.05704730686357012,
+            "euler_residual_L2": 7.635818606299524,
+            "vP_grad_L2": 23.68527386575829,
+            "T_P": 9.351926111457079,
+            "satisfies_vw_lower_bound": true
+          },
+          "Al4_cluster_box": {
+            "T_relative_error": 0.10967442561394876,
+            "euler_residual_L2": 4.0473141119975775,
+            "vP_grad_L2": 15.631033687936178,
+            "T_P": 1.7897136431605665,
+            "satisfies_vw_lower_bound": true
+          }
+        }
+      },
+      "gate2": {
+        "status": "FAIL",
+        "train_mean_D0_percent": 4.249103059112857,
+        "train_mean_abs_dE_meV_per_atom": 763.1176471525384,
+        "blind_aggregate": {
+          "aggregate_status": "FAIL",
+          "systems_evaluated": 4,
+          "all_converged": true,
+          "all_monotone": true,
+          "mean_D0_percent": 3.309139693243199,
+          "mean_abs_dE_meV_per_atom": 1251.5919949518293
+        },
+        "train_systems": {
+          "Al_fcc": {
+            "status": "PASS",
+            "reason": null,
+            "D0_percent": 2.384103088926914,
+            "abs_dE_total_meV_per_atom": 308.51869367215465,
+            "iterations": 27,
+            "converged": true,
+            "monotone": true
+          },
+          "Al_bcc": {
+            "status": "PASS",
+            "reason": null,
+            "D0_percent": 2.2034980197329945,
+            "abs_dE_total_meV_per_atom": 276.97148018493544,
+            "iterations": 34,
+            "converged": true,
+            "monotone": true
+          },
+          "Si_diamond": {
+            "status": "PASS",
+            "reason": null,
+            "D0_percent": 6.220494387645493,
+            "abs_dE_total_meV_per_atom": 950.4979552622012,
+            "iterations": 28,
+            "converged": true,
+            "monotone": true
+          },
+          "Al4_cluster_box": {
+            "status": "PASS",
+            "reason": null,
+            "D0_percent": 6.188316740146024,
+            "abs_dE_total_meV_per_atom": 1516.4824594908625,
+            "iterations": 67,
+            "converged": true,
+            "monotone": true
+          }
+        }
+      }
+    },
+    "w2_jgm_vw8": {
+      "report": "runs/round8/w2_jgm_vw8_report.json",
+      "overall": "FAIL",
+      "reason": "dftpy_scf_not_converged;dftpy_scf_nonmonotone;does_not_beat_tf_vw9_and_lkt_scf_baselines",
+      "empirical_parameters": [],
+      "operator_import_check": "OK",
+      "structural_sha256": "6875df5c8121e0a2ee73546bec175e35511fb70336cb5b571149d066133af4dd",
+      "gate0": {
+        "status": "PASS",
+        "lindhard_rel_L2": 0.05842296792380663,
+        "lindhard_low_q": 0.09299824565019067,
+        "lindhard_crossover": 0.22252112027473703,
+        "lindhard_high_q": 0.03237330407981208,
+        "min_Ks_over_TF": 1.0039864577863131,
+        "fd4_relative_error": 1.5071474854095977e-12
+      },
+      "gate1": {
+        "status": "PASS",
+        "train_mean_static_T_rel_error": 0.02302915402689828,
+        "train_mean_euler_residual_L2": 5.550175984997015,
+        "blind_aggregate": {
+          "aggregate_status": "PASS",
+          "systems_evaluated": 4,
+          "mean_static_T_rel_error": 0.025448256580480846,
+          "tf_vw9_mean_static_T_rel_error": 0.06532225017895985,
+          "beats_tf_vw9_mean_static_T": true,
+          "mean_euler_residual_L2": 274.3482500333273,
+          "finite_all": true,
+          "satisfies_vw_lower_bound": true
+        },
+        "train_systems": {
+          "Al_fcc": {
+            "T_relative_error": 0.012233947844768263,
+            "euler_residual_L2": 2.841416386989418,
+            "vP_grad_L2": 21.974207282842368,
+            "T_P": 2.325843401963877,
+            "satisfies_vw_lower_bound": true
+          },
+          "Al_bcc": {
+            "T_relative_error": 0.009813999178959955,
+            "euler_residual_L2": 1.662938694339287,
+            "vP_grad_L2": 12.628831959282556,
+            "T_P": 1.1578455491268318,
+            "satisfies_vw_lower_bound": true
+          },
+          "Si_diamond": {
+            "T_relative_error": 0.028169171878361442,
+            "euler_residual_L2": 4.975642765771982,
+            "vP_grad_L2": 27.06598747224298,
+            "T_P": 8.29984605263849,
+            "satisfies_vw_lower_bound": true
+          },
+          "Al4_cluster_box": {
+            "T_relative_error": 0.04189949720550346,
+            "euler_residual_L2": 12.72070609288737,
+            "vP_grad_L2": 107.08183405555914,
+            "T_P": 1.3899890560186319,
+            "satisfies_vw_lower_bound": true
+          }
+        }
+      },
+      "gate2": {
+        "status": "FAIL",
+        "train_mean_D0_percent": null,
+        "train_mean_abs_dE_meV_per_atom": null,
+        "blind_aggregate": {
+          "aggregate_status": "FAIL",
+          "systems_evaluated": 4,
+          "all_converged": false,
+          "all_monotone": false,
+          "mean_D0_percent": null,
+          "mean_abs_dE_meV_per_atom": null
+        },
+        "train_systems": {
+          "Al_fcc": {
+            "status": "FAIL",
+            "reason": "dftpy_scf_not_converged_flag_1",
+            "D0_percent": 19.164383182695136,
+            "abs_dE_total_meV_per_atom": 2203.5188813698883,
+            "iterations": 17,
+            "converged": false,
+            "monotone": true
+          },
+          "Al_bcc": {
+            "status": "FAIL",
+            "reason": "dftpy_scf_not_converged_flag_1",
+            "D0_percent": 6.47265408242029,
+            "abs_dE_total_meV_per_atom": 653.5477282271354,
+            "iterations": 27,
+            "converged": false,
+            "monotone": true
+          },
+          "Si_diamond": {
+            "status": "FAIL",
+            "reason": "dftpy_scf_not_converged_flag_1",
+            "D0_percent": 5.521912010009596,
+            "abs_dE_total_meV_per_atom": 1263.9062523347684,
+            "iterations": 8,
+            "converged": false,
+            "monotone": true
+          },
+          "Al4_cluster_box": {
+            "status": "FAIL",
+            "reason": "gate_timeout",
+            "D0_percent": null,
+            "abs_dE_total_meV_per_atom": null,
+            "iterations": null,
+            "converged": null,
+            "monotone": null
+          }
+        }
+      }
+    },
+    "w2_jgm_l2curv": {
+      "report": "runs/round8/w2_jgm_l2curv_report.json",
+      "overall": "FAIL",
+      "reason": "dftpy_scf_not_converged;dftpy_scf_nonmonotone;does_not_beat_tf_vw9_and_lkt_scf_baselines",
+      "empirical_parameters": [],
+      "operator_import_check": "OK",
+      "structural_sha256": "efb18eb4544c2ade3628977efff0bafec4b49b5c9a0f0fa3613908f074b0b307",
+      "gate0": {
+        "status": "PASS",
+        "lindhard_rel_L2": 0.0849614466384054,
+        "lindhard_low_q": 0.33398284125607575,
+        "lindhard_crossover": 0.35870983153347596,
+        "lindhard_high_q": 0.031062811020839975,
+        "min_Ks_over_TF": 1.0271921339541772,
+        "fd4_relative_error": 8.753875221359499e-13
+      },
+      "gate1": {
+        "status": "PASS",
+        "train_mean_static_T_rel_error": 0.04432645653331588,
+        "train_mean_euler_residual_L2": 4.492892420624743,
+        "blind_aggregate": {
+          "aggregate_status": "PASS",
+          "systems_evaluated": 4,
+          "mean_static_T_rel_error": 0.04711331838590904,
+          "tf_vw9_mean_static_T_rel_error": 0.06532225017895985,
+          "beats_tf_vw9_mean_static_T": true,
+          "mean_euler_residual_L2": 10.945200908566271,
+          "finite_all": true,
+          "satisfies_vw_lower_bound": true
+        },
+        "train_systems": {
+          "Al_fcc": {
+            "T_relative_error": 0.0011616596127216718,
+            "euler_residual_L2": 2.8264631327366674,
+            "vP_grad_L2": 20.667517776326722,
+            "T_P": 2.3612093144380726,
+            "satisfies_vw_lower_bound": true
+          },
+          "Al_bcc": {
+            "T_relative_error": 0.0028592100562575768,
+            "euler_residual_L2": 1.9752403132997292,
+            "vP_grad_L2": 15.485428055667338,
+            "T_P": 1.1744890213530488,
+            "satisfies_vw_lower_bound": true
+          },
+          "Si_diamond": {
+            "T_relative_error": 0.061995354645089075,
+            "euler_residual_L2": 8.320656257218152,
+            "vP_grad_L2": 29.04118862034712,
+            "T_P": 9.41301455911264,
+            "satisfies_vw_lower_bound": true
+          },
+          "Al4_cluster_box": {
+            "T_relative_error": 0.11128960181919519,
+            "euler_residual_L2": 4.849209979244423,
+            "vP_grad_L2": 24.974891066452304,
+            "T_P": 1.7939731201853357,
+            "satisfies_vw_lower_bound": true
+          }
+        }
+      },
+      "gate2": {
+        "status": "FAIL",
+        "train_mean_D0_percent": null,
+        "train_mean_abs_dE_meV_per_atom": null,
+        "blind_aggregate": {
+          "aggregate_status": "FAIL",
+          "systems_evaluated": 4,
+          "all_converged": false,
+          "all_monotone": false,
+          "mean_D0_percent": null,
+          "mean_abs_dE_meV_per_atom": null
+        },
+        "train_systems": {
+          "Al_fcc": {
+            "status": "FAIL",
+            "reason": "dftpy_scf_not_converged_flag_2",
+            "D0_percent": 86.71066423783316,
+            "abs_dE_total_meV_per_atom": 26746.50056738666,
+            "iterations": 199,
+            "converged": false,
+            "monotone": true
+          },
+          "Al_bcc": {
+            "status": "FAIL",
+            "reason": "dftpy_scf_not_converged_flag_2",
+            "D0_percent": 86.49076518510967,
+            "abs_dE_total_meV_per_atom": 26702.777487074272,
+            "iterations": 199,
+            "converged": false,
+            "monotone": true
+          },
+          "Si_diamond": {
+            "status": "FAIL",
+            "reason": "dftpy_scf_not_converged_flag_2",
+            "D0_percent": 62.23880825459053,
+            "abs_dE_total_meV_per_atom": 9538.049618059824,
+            "iterations": 199,
+            "converged": false,
+            "monotone": true
+          },
+          "Al4_cluster_box": {
+            "status": "FAIL",
+            "reason": "gate_timeout",
+            "D0_percent": null,
+            "abs_dE_total_meV_per_atom": null,
+            "iterations": null,
+            "converged": null,
+            "monotone": null
+          }
+        }
+      }
+    },
+    "w2_gapless_base": {
+      "report": "runs/round8/w2_gapless_base_report.json",
+      "overall": "FAIL",
+      "reason": "dftpy_scf_not_converged;dftpy_scf_nonmonotone;does_not_beat_tf_vw9_and_lkt_scf_baselines",
+      "empirical_parameters": [],
+      "operator_import_check": "OK",
+      "structural_sha256": "3d39c2d7be9974e38ff4f74e03a923a8ddac241a9b5b2b2bacacff885bcaa633",
+      "gate0": {
+        "status": "PASS",
+        "lindhard_rel_L2": 0.05842318589928144,
+        "lindhard_low_q": 0.09299825150109083,
+        "lindhard_crossover": 0.22252121026929583,
+        "lindhard_high_q": 0.03237368656641554,
+        "min_Ks_over_TF": 1.0039864578027018,
+        "fd4_relative_error": 6.936796840298899e-12
+      },
+      "gate1": {
+        "status": "PASS",
+        "train_mean_static_T_rel_error": 0.04977127969914241,
+        "train_mean_euler_residual_L2": 2.2915476040057596,
+        "blind_aggregate": {
+          "aggregate_status": "PASS",
+          "systems_evaluated": 4,
+          "mean_static_T_rel_error": 0.03909286881895189,
+          "tf_vw9_mean_static_T_rel_error": 0.06532225017895985,
+          "beats_tf_vw9_mean_static_T": true,
+          "mean_euler_residual_L2": 31.935418535812293,
+          "finite_all": true,
+          "satisfies_vw_lower_bound": true
+        },
+        "train_systems": {
+          "Al_fcc": {
+            "T_relative_error": 0.01709428397520292,
+            "euler_residual_L2": 1.1027788354429913,
+            "vP_grad_L2": 0.34127897638414456,
+            "T_P": 2.4032732372930745,
+            "satisfies_vw_lower_bound": true
+          },
+          "Al_bcc": {
+            "T_relative_error": 0.01967951915837986,
+            "euler_residual_L2": 0.772993463339394,
+            "vP_grad_L2": 0.23848760939240768,
+            "T_P": 1.1965787968930603,
+            "satisfies_vw_lower_bound": true
+          },
+          "Si_diamond": {
+            "T_relative_error": 0.09940100178610212,
+            "euler_residual_L2": 5.42266335106762,
+            "vP_grad_L2": 3.347440852726249,
+            "T_P": 9.874823542835646,
+            "satisfies_vw_lower_bound": true
+          },
+          "Al4_cluster_box": {
+            "T_relative_error": 0.06291031387688475,
+            "euler_residual_L2": 1.8677547661730336,
+            "vP_grad_L2": 2.507134860798574,
+            "T_P": 1.6663892288454263,
+            "satisfies_vw_lower_bound": true
+          }
+        }
+      },
+      "gate2": {
+        "status": "FAIL",
+        "train_mean_D0_percent": null,
+        "train_mean_abs_dE_meV_per_atom": null,
+        "blind_aggregate": {
+          "aggregate_status": "FAIL",
+          "systems_evaluated": 4,
+          "all_converged": false,
+          "all_monotone": false,
+          "mean_D0_percent": null,
+          "mean_abs_dE_meV_per_atom": null
+        },
+        "train_systems": {
+          "Al_fcc": {
+            "status": "PASS",
+            "reason": null,
+            "D0_percent": 87.33510574121216,
+            "abs_dE_total_meV_per_atom": 14987.23344135565,
+            "iterations": 87,
+            "converged": true,
+            "monotone": true
+          },
+          "Al_bcc": {
+            "status": "PASS",
+            "reason": null,
+            "D0_percent": 2.7897144519048194,
+            "abs_dE_total_meV_per_atom": 245.682318825287,
+            "iterations": 34,
+            "converged": true,
+            "monotone": true
+          },
+          "Si_diamond": {
+            "status": "FAIL",
+            "reason": "gate_timeout",
+            "D0_percent": null,
+            "abs_dE_total_meV_per_atom": null,
+            "iterations": null,
+            "converged": null,
+            "monotone": null
+          },
+          "Al4_cluster_box": {
+            "status": "FAIL",
+            "reason": "gate_timeout",
+            "D0_percent": null,
+            "abs_dE_total_meV_per_atom": null,
+            "iterations": null,
+            "converged": null,
+            "monotone": null
+          }
+        }
+      }
+    }
+  },
+  "withdrawn": {
+    "w2_jgm_firmscreen": {
+      "report": "runs/round8/w2_jgm_firmscreen_report.json",
+      "overall": "FAIL",
+      "reason": "does_not_beat_tf_vw9_mean_static_T",
+      "empirical_parameters": [],
+      "operator_import_check": "OK",
+      "structural_sha256": "5e76b0ca43b155557d64dd4f5c119a8d6701ffc044f3cc6104f80f0e1d1ef71e",
+      "gate0": {
+        "status": "PASS",
+        "lindhard_rel_L2": 0.058421442165344055,
+        "lindhard_low_q": 0.09299820468906198,
+        "lindhard_crossover": 0.2225204903157785,
+        "lindhard_high_q": 0.03237062672171769,
+        "min_Ks_over_TF": 1.003986457670911,
+        "fd4_relative_error": 3.2177950998066307e-12
+      },
+      "gate1": {
+        "status": "FAIL",
+        "train_mean_static_T_rel_error": 0.2656881280724782,
+        "train_mean_euler_residual_L2": 33.69271396694607,
+        "blind_aggregate": {
+          "aggregate_status": "FAIL",
+          "systems_evaluated": 4,
+          "mean_static_T_rel_error": 0.21225198767422732,
+          "tf_vw9_mean_static_T_rel_error": 0.06532225017895985,
+          "beats_tf_vw9_mean_static_T": false,
+          "mean_euler_residual_L2": 2934.5936431611776,
+          "finite_all": true,
+          "satisfies_vw_lower_bound": true
+        }
+      },
+      "gate2": {
+        "status": "FAIL (diagnostic_after_gate1_fail)",
+        "train_mean_D0_percent": null,
+        "train_mean_abs_dE_meV_per_atom": null,
+        "blind_aggregate": {
+          "aggregate_status": "FAIL",
+          "systems_evaluated": 4,
+          "all_converged": false,
+          "all_monotone": false,
+          "mean_D0_percent": null,
+          "mean_abs_dE_meV_per_atom": null
+        }
+      }
+    },
+    "w2_jgm_vw8_capped": {
+      "report": "runs/round8/w2_jgm_vw8_capped_report.json",
+      "overall": "FAIL",
+      "reason": "dftpy_scf_not_converged;dftpy_scf_nonmonotone;does_not_beat_tf_vw9_and_lkt_scf_baselines",
+      "empirical_parameters": [],
+      "operator_import_check": "OK",
+      "structural_sha256": "0cde459b98c7439784d5e906735f59044ec575cf61afafbe12854d327091d43d",
+      "gate0": {
+        "status": "PASS",
+        "lindhard_rel_L2": 0.05842296792382412,
+        "lindhard_low_q": 0.09299824565019067,
+        "lindhard_crossover": 0.2225211202750708,
+        "lindhard_high_q": 0.032373304079727314,
+        "min_Ks_over_TF": 1.0039864577863131,
+        "fd4_relative_error": 3.1665913135553727e-12
+      },
+      "gate1": {
+        "status": "PASS",
+        "train_mean_static_T_rel_error": 0.013625204150215923,
+        "train_mean_euler_residual_L2": 6.0474462240587,
+        "blind_aggregate": {
+          "aggregate_status": "PASS",
+          "systems_evaluated": 4,
+          "mean_static_T_rel_error": 0.024444349459248213,
+          "tf_vw9_mean_static_T_rel_error": 0.06532225017895985,
+          "beats_tf_vw9_mean_static_T": true,
+          "mean_euler_residual_L2": 318.2157280605448,
+          "finite_all": true,
+          "satisfies_vw_lower_bound": true
+        }
+      },
+      "gate2": {
+        "status": "FAIL",
+        "train_mean_D0_percent": null,
+        "train_mean_abs_dE_meV_per_atom": null,
+        "blind_aggregate": {
+          "aggregate_status": "FAIL",
+          "systems_evaluated": 4,
+          "all_converged": false,
+          "all_monotone": false,
+          "mean_D0_percent": null,
+          "mean_abs_dE_meV_per_atom": null
+        }
+      }
+    },
+    "w2_jgm_sech_gap4": {
+      "report": "runs/round8/w2_jgm_sech_gap4_report.json",
+      "overall": "FAIL",
+      "reason": "does_not_beat_tf_vw9_and_lkt_scf_baselines",
+      "empirical_parameters": [],
+      "operator_import_check": "OK",
+      "structural_sha256": "bdb066d50242f79abe05b081967343a383236c52f6017b7514997b45851ee16f",
+      "gate0": {
+        "status": "PASS",
+        "lindhard_rel_L2": 0.599827960363056,
+        "lindhard_low_q": 0.0881564230373543,
+        "lindhard_crossover": 0.41066880361464425,
+        "lindhard_high_q": 0.6084921348502246,
+        "min_Ks_over_TF": 1.0100000005889425,
+        "fd4_relative_error": 4.662711988263765e-13
+      },
+      "gate1": {
+        "status": "PASS",
+        "train_mean_static_T_rel_error": 0.03467658991227361,
+        "train_mean_euler_residual_L2": 5.420518471761113,
+        "blind_aggregate": {
+          "aggregate_status": "PASS",
+          "systems_evaluated": 4,
+          "mean_static_T_rel_error": 0.04613825955300075,
+          "tf_vw9_mean_static_T_rel_error": 0.06532225017895985,
+          "beats_tf_vw9_mean_static_T": true,
+          "mean_euler_residual_L2": 8.941624705124712,
+          "finite_all": true,
+          "satisfies_vw_lower_bound": true
+        }
+      },
+      "gate2": {
+        "status": "FAIL",
+        "train_mean_D0_percent": 7.268342963484804,
+        "train_mean_abs_dE_meV_per_atom": 1601.2231842393503,
+        "blind_aggregate": {
+          "aggregate_status": "FAIL",
+          "systems_evaluated": 4,
+          "all_converged": true,
+          "all_monotone": true,
+          "mean_D0_percent": 7.356850679395125,
+          "mean_abs_dE_meV_per_atom": 1463.472963375677
+        }
+      }
+    },
+    "w2_jgm_relcurv": {
+      "report": "runs/round8/w2_jgm_relcurv_report.json",
+      "overall": "FAIL",
+      "reason": "dftpy_scf_not_converged;dftpy_scf_nonmonotone;does_not_beat_tf_vw9_and_lkt_scf_baselines",
+      "empirical_parameters": [],
+      "operator_import_check": "OK",
+      "structural_sha256": "efb18eb4544c2ade3628977efff0bafec4b49b5c9a0f0fa3613908f074b0b307",
+      "gate0": {
+        "status": "PASS",
+        "lindhard_rel_L2": 0.3659804590607401,
+        "lindhard_low_q": 0.18660291345923452,
+        "lindhard_crossover": 0.21543117992459956,
+        "lindhard_high_q": 0.3723915480070433,
+        "min_Ks_over_TF": 1.0168851447665241,
+        "fd4_relative_error": 3.731481694066738e-13
+      },
+      "gate1": {
+        "status": "PASS",
+        "train_mean_static_T_rel_error": 0.028521254644087404,
+        "train_mean_euler_residual_L2": 5.063693877754262,
+        "blind_aggregate": {
+          "aggregate_status": "PASS",
+          "systems_evaluated": 4,
+          "mean_static_T_rel_error": 0.042566959174855167,
+          "tf_vw9_mean_static_T_rel_error": 0.06532225017895985,
+          "beats_tf_vw9_mean_static_T": true,
+          "mean_euler_residual_L2": 12.555102578116031,
+          "finite_all": true,
+          "satisfies_vw_lower_bound": true
+        }
+      },
+      "gate2": {
+        "status": "FAIL",
+        "train_mean_D0_percent": null,
+        "train_mean_abs_dE_meV_per_atom": null,
+        "blind_aggregate": {
+          "aggregate_status": "FAIL",
+          "systems_evaluated": 4,
+          "all_converged": false,
+          "all_monotone": false,
+          "mean_D0_percent": null,
+          "mean_abs_dE_meV_per_atom": null
+        }
+      }
+    },
+    "w2_jgm_relgap4": {
+      "report": "runs/round8/w2_jgm_relgap4_report.json",
+      "overall": "FAIL",
+      "reason": "does_not_beat_tf_vw9_and_lkt_scf_baselines",
+      "empirical_parameters": [],
+      "operator_import_check": "OK",
+      "structural_sha256": "a1a1030dabbde470913991b0d0e189d6be26cf422fb7744005e436d06ed7f051",
+      "gate0": {
+        "status": "PASS",
+        "lindhard_rel_L2": 0.365980456379804,
+        "lindhard_low_q": 0.1866029135387288,
+        "lindhard_crossover": 0.21543117778131207,
+        "lindhard_high_q": 0.37239154529583696,
+        "min_Ks_over_TF": 1.0168851447665241,
+        "fd4_relative_error": 9.914262057602947e-13
+      },
+      "gate1": {
+        "status": "PASS",
+        "train_mean_static_T_rel_error": 0.03040557204403814,
+        "train_mean_euler_residual_L2": 4.963399629256802,
+        "blind_aggregate": {
+          "aggregate_status": "PASS",
+          "systems_evaluated": 4,
+          "mean_static_T_rel_error": 0.04466418315291633,
+          "tf_vw9_mean_static_T_rel_error": 0.06532225017895985,
+          "beats_tf_vw9_mean_static_T": true,
+          "mean_euler_residual_L2": 8.468955918900837,
+          "finite_all": true,
+          "satisfies_vw_lower_bound": true
+        }
+      },
+      "gate2": {
+        "status": "FAIL",
+        "train_mean_D0_percent": 6.394777415834981,
+        "train_mean_abs_dE_meV_per_atom": 981.6791704540551,
+        "blind_aggregate": {
+          "aggregate_status": "FAIL",
+          "systems_evaluated": 4,
+          "all_converged": true,
+          "all_monotone": true,
+          "mean_D0_percent": 5.457440896478369,
+          "mean_abs_dE_meV_per_atom": 1268.9251878088053
+        }
+      }
+    }
+  }
+}

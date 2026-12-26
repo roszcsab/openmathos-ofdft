@@ -1,0 +1,15 @@
+{
+  "candidate": "round9_nonlocal_breakthrough/candidates/w1_coercive_q4_filteredconvex.py",
+  "periodic_epsilon": 0.0002,
+  "radial_epsilon": 0.001,
+  "periodic_finite_contrast": {
+    "directional_derivative_FD4": 380.18239865413267,
+    "integral_vs_eta": 380.18239865400466,
+    "relative_error": 3.3671043090829644e-13
+  },
+  "radial_positive_tail": {
+    "directional_derivative_FD4": 11.859304426641218,
+    "integral_vs_eta": 11.85930442666684,
+    "relative_error": 2.1605121286789113e-12
+  }
+}

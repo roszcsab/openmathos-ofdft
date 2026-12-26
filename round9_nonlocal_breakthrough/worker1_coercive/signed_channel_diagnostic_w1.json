@@ -1,0 +1,89 @@
+{
+  "train_reference": {
+    "Al_fcc": {
+      "minimum_density": 0.0031118312388821166,
+      "min_signed_eA_over_CTF": 0.000808841705452414,
+      "negative_points": 0,
+      "negative_eA_integral_Ha": 0.0,
+      "max_u2_over_u1": 1.0481516216981401,
+      "negativity_threshold_u2_over_u1": 1.515716566510398
+    },
+    "Al_bcc": {
+      "minimum_density": 0.0030991041054165007,
+      "min_signed_eA_over_CTF": 0.0009539491430576745,
+      "negative_points": 0,
+      "negative_eA_integral_Ha": 0.0,
+      "max_u2_over_u1": 1.0288854098997466,
+      "negativity_threshold_u2_over_u1": 1.515716566510398
+    },
+    "Si_diamond": {
+      "minimum_density": 0.0034416952387648593,
+      "min_signed_eA_over_CTF": 0.0006192345615193835,
+      "negative_points": 0,
+      "negative_eA_integral_Ha": 0.0,
+      "max_u2_over_u1": 1.1562608676416282,
+      "negativity_threshold_u2_over_u1": 1.515716566510398
+    },
+    "Al4_cluster_box": {
+      "minimum_density": 7.373817334158168e-07,
+      "min_signed_eA_over_CTF": -1.3197150611957505e-07,
+      "negative_points": 15075,
+      "negative_eA_integral_Ha": -0.00016550728580078043,
+      "max_u2_over_u1": 1.6709428774394584,
+      "negativity_threshold_u2_over_u1": 1.515716566510398
+    }
+  },
+  "Al_fcc_positive_periodic_cosine_perturbations": [
+    {
+      "amplitude": 0.5,
+      "minimum_density": 0.00914146740159686,
+      "min_signed_eA_over_CTF": 0.0008219079267624165,
+      "negative_points": 0,
+      "negative_eA_integral_Ha": 0.0,
+      "max_u2_over_u1": 1.0461949041850336,
+      "negativity_threshold_u2_over_u1": 1.515716566510398
+    },
+    {
+      "amplitude": 0.9,
+      "minimum_density": 0.0018282934803193717,
+      "min_signed_eA_over_CTF": 0.0005352492368459588,
+      "negative_points": 0,
+      "negative_eA_integral_Ha": 0.0,
+      "max_u2_over_u1": 1.0984028423523051,
+      "negativity_threshold_u2_over_u1": 1.515716566510398
+    },
+    {
+      "amplitude": 0.98,
+      "minimum_density": 0.0003656586960638747,
+      "min_signed_eA_over_CTF": 0.00039985697388431973,
+      "negative_points": 0,
+      "negative_eA_integral_Ha": 0.0,
+      "max_u2_over_u1": 1.1348451594465891,
+      "negativity_threshold_u2_over_u1": 1.515716566510398
+    }
+  ],
+  "Al_fcc_positive_periodic_gaussian_perturbations": [
+    {
+      "sigma_Bohr": 1.5,
+      "background_before_normalization": 1e-08,
+      "renormalized_to_reference_mean": true,
+      "minimum_density": 7.822988242140741e-07,
+      "min_signed_eA_over_CTF": -6.25007339135016e-06,
+      "negative_points": 437,
+      "negative_eA_integral_Ha": -0.0001836197947920879,
+      "max_u2_over_u1": 1.7322543469907516,
+      "negativity_threshold_u2_over_u1": 1.515716566510398
+    },
+    {
+      "sigma_Bohr": 1.0,
+      "background_before_normalization": 1e-08,
+      "renormalized_to_reference_mean": true,
+      "minimum_density": 7.619999480415496e-09,
+      "min_signed_eA_over_CTF": -4.6898020286319795e-06,
+      "negative_points": 6470,
+      "negative_eA_integral_Ha": -0.0018881547236337946,
+      "max_u2_over_u1": 2.7177448429928552,
+      "negativity_threshold_u2_over_u1": 1.515716566510398
+    }
+  ]
+}

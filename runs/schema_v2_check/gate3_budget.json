@@ -1,0 +1,36 @@
+{
+  "round": "schema_v2_check",
+  "max_unique_evaluations": 3,
+  "max_optimizer_iterations_per_cell": 200,
+  "timeout_seconds_per_cell": 60,
+  "ram_cap_gb": 4,
+  "dedup_rule": "SHA-256 of canonical symbolic expression with numeric constants ignored",
+  "entries": [
+    {
+      "slot": 1,
+      "structural_sha256": "1f4dd8f2bc339d9c07a311d8d8010a45e3bdc562a3c01e7b2cdea388bf448f2b",
+      "exact_sha256": "b3f014be154c982a5a04d8969b458b3ec6d40ec8c20f537b6cd6f9155e96fd35",
+      "candidate": "tf_vw9",
+      "candidate_name": "tf_vw9_control",
+      "locality": "semilocal",
+      "reserved_at": "2026-12-24T08:53:49+00:00",
+      "status": "evaluated",
+      "cells": {
+        "periodic_cosine": {
+          "status": "PASS",
+          "reason": null,
+          "total_energy_Ha": -0.03718191794265235,
+          "converged": true
+        },
+        "jellium": {
+          "status": "PASS",
+          "reason": null,
+          "total_energy_Ha": -0.029611875487739914,
+          "converged": true
+        }
+      },
+      "completed_at": "2026-12-24T08:53:51+00:00",
+      "gate3_status": "PASS"
+    }
+  ]
+}

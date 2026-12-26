@@ -1,0 +1,259 @@
+{
+  "schema_version": "2.0",
+  "round": "schema_v2_check",
+  "candidate": {
+    "path": "verifier/controls/ntf_r2_control.py",
+    "absolute_path": "/workspace/nucleus/work/projects/p-c81752497e19498ca2c83c8c9e58eecd/repo/verifier/controls/ntf_r2_control.py",
+    "stem": "ntf_r2_control"
+  },
+  "cli": {
+    "argv": [
+      "verifier/evaluate_candidate.py",
+      "verifier/controls/ntf_r2_control.py",
+      "--round",
+      "schema_v2_check"
+    ],
+    "allow_gate3": false
+  },
+  "run_started_at_utc": "2026-12-24T08:53:51+00:00",
+  "status": "FAIL",
+  "failed_gate": "gate0",
+  "reason": "size_consistency_failure",
+  "gates": {
+    "gate0": {
+      "gate": "gate0",
+      "title": "Exact Laws & Symbolic Checks",
+      "candidate_path": "/workspace/nucleus/work/projects/p-c81752497e19498ca2c83c8c9e58eecd/repo/verifier/controls/ntf_r2_control.py",
+      "round": "schema_v2_check",
+      "checks": [
+        {
+          "status": "PASS",
+          "reason": null,
+          "tolerance": 1e-10,
+          "max_relative_error": 6.741648674740044e-16,
+          "T_base": 718.7749325817795,
+          "trials": [
+            {
+              "lambda": 0.55,
+              "T_scaled": 217.42941710598834,
+              "lambda2_T_base": 217.42941710598834,
+              "relative_error": 0.0
+            },
+            {
+              "lambda": 1.37,
+              "T_scaled": 1349.068670962743,
+              "lambda2_T_base": 1349.068670962742,
+              "relative_error": 6.741648674740044e-16
+            },
+            {
+              "lambda": 2.0,
+              "T_scaled": 2875.099730327119,
+              "lambda2_T_base": 2875.099730327118,
+              "relative_error": 3.1633500994048975e-16
+            }
+          ],
+          "name": "coordinate_scaling"
+        },
+        {
+          "status": "FAIL",
+          "reason": "size_consistency_failure",
+          "tolerance_absolute": 1e-10,
+          "required_minimum_gap_Bohr": 20.0,
+          "T_A": 24.93941644299099,
+          "T_B": 24.93941644299099,
+          "T_AB": 50.06570267458791,
+          "T_A_plus_T_B": 49.87883288598198,
+          "absolute_error": 0.18686978860593229,
+          "relative_error": 0.0037464747628136756,
+          "N_A": 1.2,
+          "N_B": 1.2,
+          "N_AB": 2.4,
+          "support_radius_Bohr": 2.0,
+          "center_separation_Bohr": 25.0,
+          "vacuum_gap_Bohr": 21.0,
+          "cutoff_stencil_radius_Bohr": 1.0,
+          "separated_beyond_cutoff": true,
+          "name": "size_consistency"
+        },
+        {
+          "name": "functional_derivative",
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "potential_decomposition",
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "ueg_thomas_fermi_limit",
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "adversarial_positivity",
+          "status": "NOT_RUN"
+        }
+      ],
+      "status": "FAIL",
+      "metadata": {
+        "name": "ntf_r2_control",
+        "empirical_parameters": [],
+        "n_empirical_parameters": 0,
+        "locality": "nonlocal",
+        "claims_vP_nonnegative": false,
+        "claims_vTF_excess_nonnegative": false,
+        "is_baseline_control": false,
+        "extra": {
+          "description": "Round-2 NTF form T_vW + a(N) T_TF with global particle-number gating"
+        }
+      },
+      "symbolic": {
+        "parsed_as_sympy": true,
+        "canonical_expr": "Add(Mul(Rational(1, 8), Symbol('grad_rho_sq', nonnegative=True), Pow(Symbol('rho', positive=True), Integer(-1))), Mul(Rational(3, 10), Pow(Integer(3), Rational(2, 3)), Pow(pi, Rational(4, 3)), Pow(Symbol('rho', positive=True), Rational(5, 3)), Function('a')(Symbol('N', positive=True))))",
+        "structural_signature": "[\"Add\",[[\"Mul\",[[\"FUNC\",\"a\",[[\"SYM\",\"N\"]]],[\"Pow\",[[\"NUM\"],[\"NUM\"]]],[\"Pow\",[[\"Pi\",[]],[\"NUM\"]]],[\"Pow\",[[\"SYM\",\"rho\"],[\"NUM\"]]],[\"NUM\"]]],[\"Mul\",[[\"Pow\",[[\"SYM\",\"rho\"],[\"NUM\"]]],[\"SYM\",\"grad_rho_sq\"],[\"NUM\"]]]]]",
+        "exact_sha256": "9d3fd25f09787aaa7a58aa4c99776c795bb2fca07055e3c6ae70a103e571a277",
+        "structural_sha256": "601b8f8dfc3fb7750131955495000a19ddc772d7f4f8edcb8373b37f600e400a",
+        "free_symbols": [
+          "N",
+          "grad_rho_sq",
+          "rho"
+        ]
+      },
+      "reason": "size_consistency_failure",
+      "failed_check": "size_consistency",
+      "process": {
+        "exit_code": 2,
+        "timed_out": false,
+        "elapsed_seconds": 0.38212,
+        "timeout_seconds": 15,
+        "ram_cap_gb": 2
+      }
+    },
+    "gate1": {
+      "status": "NOT_RUN",
+      "reason": "halted_by_failed_gate"
+    },
+    "gate2": {
+      "status": "NOT_RUN",
+      "reason": "halted_by_failed_gate"
+    },
+    "gate3": {
+      "status": "NOT_RUN",
+      "reason": "halted_by_failed_gate"
+    }
+  },
+  "reference_integrity": {
+    "ok": true,
+    "manifest": "reference_data/manifest.json",
+    "files_checked": 9,
+    "errors": [],
+    "manifest_sha256": "3df32f4660ce673be4211f28c7243600f7421f1fa1bd7e3ed7b7659496c34db5",
+    "files": [
+      {
+        "path": "blind/gate1_Ar.npz",
+        "status": "OK",
+        "sha256": "e3df5e8f06e01f6ee5793c23d4c00c11ac7c4da862e807f119da42e5833a098d"
+      },
+      {
+        "path": "blind/gate1_Mg.npz",
+        "status": "OK",
+        "sha256": "554c706b09b4c851b736b117410998bceeceb8182182bb6eba5cc29fcee0893c"
+      },
+      {
+        "path": "blind/gate2_Li_bcc_2atom.npz",
+        "status": "OK",
+        "sha256": "3a6ce639e701555d37197c1e40357a5411cc3e4dae056b4c7da0a52b45ebc689"
+      },
+      {
+        "path": "blind/gate2_Si_diamond_8atom.npz",
+        "status": "OK",
+        "sha256": "d630af440c5f8c86723c1e8e3764dc3ae74e795a90d11aad0da5a2ea06c164ce"
+      },
+      {
+        "path": "train/gate1_Be.npz",
+        "status": "OK",
+        "sha256": "9a3ad72e6705524315ce54ee161b140b26d9615cb0b12bcfc2a13e75d7a160a5"
+      },
+      {
+        "path": "train/gate1_He.npz",
+        "status": "OK",
+        "sha256": "75d270eb35b3833d4e0ab85258c5c897eb3c82cef65421e2ae1dee0c1c400052"
+      },
+      {
+        "path": "train/gate1_Ne.npz",
+        "status": "OK",
+        "sha256": "2feca4f77675e7e6899a52cca4c13dcfef430eef76f31ec5e3bed5112b53cb33"
+      },
+      {
+        "path": "train/gate2_Al_fcc_4atom.npz",
+        "status": "OK",
+        "sha256": "1525a4711ca1aa290f072f35d9ef36fc0923cde794a806654d64053760ee7fea"
+      },
+      {
+        "path": "train/gate2_H2_box.npz",
+        "status": "OK",
+        "sha256": "04823d7cea71c2a56fa61f7fcdd88c3b61a533ebf1973d4ee40c5264e295368b"
+      }
+    ],
+    "expected_files": 9
+  },
+  "operator_import_check": {
+    "status": "EXEMPT",
+    "compliant": true,
+    "exempt": true,
+    "exempt_reason": "legacy_verifier_control",
+    "imports_verifier_operators": false,
+    "imported_operators": [],
+    "custom_stencil_indicators": [],
+    "warning": null
+  },
+  "metadata": {
+    "name": "ntf_r2_control",
+    "empirical_parameters": [],
+    "n_empirical_parameters": 0,
+    "locality": "nonlocal",
+    "claims_vP_nonnegative": false,
+    "claims_vTF_excess_nonnegative": false,
+    "is_baseline_control": false,
+    "extra": {
+      "description": "Round-2 NTF form T_vW + a(N) T_TF with global particle-number gating"
+    },
+    "operator_import_check": {
+      "status": "EXEMPT",
+      "compliant": true,
+      "exempt": true,
+      "exempt_reason": "legacy_verifier_control",
+      "imports_verifier_operators": false,
+      "imported_operators": [],
+      "custom_stencil_indicators": [],
+      "warning": null
+    }
+  },
+  "symbolic": {
+    "parsed_as_sympy": true,
+    "canonical_expr": "Add(Mul(Rational(1, 8), Symbol('grad_rho_sq', nonnegative=True), Pow(Symbol('rho', positive=True), Integer(-1))), Mul(Rational(3, 10), Pow(Integer(3), Rational(2, 3)), Pow(pi, Rational(4, 3)), Pow(Symbol('rho', positive=True), Rational(5, 3)), Function('a')(Symbol('N', positive=True))))",
+    "structural_signature": "[\"Add\",[[\"Mul\",[[\"FUNC\",\"a\",[[\"SYM\",\"N\"]]],[\"Pow\",[[\"NUM\"],[\"NUM\"]]],[\"Pow\",[[\"Pi\",[]],[\"NUM\"]]],[\"Pow\",[[\"SYM\",\"rho\"],[\"NUM\"]]],[\"NUM\"]]],[\"Mul\",[[\"Pow\",[[\"SYM\",\"rho\"],[\"NUM\"]]],[\"SYM\",\"grad_rho_sq\"],[\"NUM\"]]]]]",
+    "exact_sha256": "9d3fd25f09787aaa7a58aa4c99776c795bb2fca07055e3c6ae70a103e571a277",
+    "structural_sha256": "601b8f8dfc3fb7750131955495000a19ddc772d7f4f8edcb8373b37f600e400a",
+    "free_symbols": [
+      "N",
+      "grad_rho_sq",
+      "rho"
+    ]
+  },
+  "run_finished_at_utc": "2026-12-24T08:53:51+00:00",
+  "elapsed_seconds_total": 0.384646,
+  "gate3_budget": {
+    "ledger_path": "runs/schema_v2_check/gate3_budget.json",
+    "max_unique_evaluations": 3,
+    "used_unique_evaluations": 1,
+    "entries": [
+      {
+        "slot": 1,
+        "candidate": "tf_vw9",
+        "structural_sha256": "1f4dd8f2bc339d9c07a311d8d8010a45e3bdc562a3c01e7b2cdea388bf448f2b",
+        "exact_sha256": "b3f014be154c982a5a04d8969b458b3ec6d40ec8c20f537b6cd6f9155e96fd35",
+        "status": "evaluated",
+        "reserved_at": "2026-12-24T08:53:49+00:00"
+      }
+    ]
+  }
+}
