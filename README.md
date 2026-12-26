@@ -6,7 +6,7 @@ on bulk-derived local pseudopotentials”** by Csaba Rosztóczy (Department of
 Medical Physics and Informatics, University of Szeged; ORCID
 `0009-0006-0945-422X`).
 
-Repository: <https://github.com/Whitehead22/openmathos-ofdft>
+Repository: <https://github.com/roszcsab/openmathos-ofdft>
 
 ## Contents
 

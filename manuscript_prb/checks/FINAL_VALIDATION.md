@@ -9,4 +9,4 @@
 - w2 bound uses `max (40/27) S^3/(1+S^2)^2 = 5 sqrt(3)/18 < 1/2`.
 - Five page contact sheets and all four figure renders were visually inspected; strict audit CLEAN with 489 checks.
 
-Final PDF SHA-256: `555875d54c3ee6bc9a1e42d0ee1af07c6c492467d666862494c561b7d1d5c2a4`
+Final PDF SHA-256: `ecd45feddf217775ca0bc67ac609658e12d3b7c7fcc169edfff144e30fb1c05b`

@@ -807,7 +807,7 @@
     {
       "id": "table_inputs_ascending",
       "passed": true,
-      "detail": "[('tab_axiom_exit', 37465), ('tab_response', 51645), ('tab_gate0', 51673), ('tab_static_summary', 52377), ('tab_static_systems', 52411), ('tab_scf_summary', 54321), ('tab_scf_details', 56483), ('tab_scf_details', 56483), ('tab_scf_details', 56483), ('tab_scf_details', 56483), ('tab_scf_details', 56483), ('tab_failures', 56525), ('tab_phase', 57619), ('tab_eos', 57644), ('tab_cross_metric', 59645), ('tab_provenance', 93443)]"
+      "detail": "[('tab_axiom_exit', 37465), ('tab_response', 51645), ('tab_gate0', 51673), ('tab_static_summary', 52377), ('tab_static_systems', 52411), ('tab_scf_summary', 54321), ('tab_scf_details', 56483), ('tab_scf_details', 56483), ('tab_scf_details', 56483), ('tab_scf_details', 56483), ('tab_scf_details', 56483), ('tab_failures', 56525), ('tab_phase', 57619), ('tab_eos', 57644), ('tab_cross_metric', 59645), ('tab_provenance', 93440)]"
     },
     {
       "id": "unit_forbidden:main.tex:Bohr",

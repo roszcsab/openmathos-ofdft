@@ -148,7 +148,7 @@ Final PDF SHA-256: `527fee2931650338d1ccc5eafe522c4e384d1237de7a0d5ac26555be4030
 
 ## Public repository availability
 
-Added the public repository URL `https://github.com/Whitehead22/openmathos-ofdft` (branch `main`) to the Data availability statement and the Change Log, and added a top-level `README.md` describing the manuscript, verifier harness, frozen reference sets, generator sources, external validation, and reproduction commands. Regenerated the 28-page PDF and reran the strict numeric audit (`489/489`), journal-style checks (`345/345`), and final validation (`61/61`). Duplicate frozen `*_bundle.zip` archives and the local `.skill/` directory are excluded from version control; the unpacked reference trees are canonical.
+Added the public repository URL `https://github.com/roszcsab/openmathos-ofdft` (branch `main`) to the Data availability statement and the Change Log, and added a top-level `README.md` describing the manuscript, verifier harness, frozen reference sets, generator sources, external validation, and reproduction commands. Regenerated the 28-page PDF and reran the strict numeric audit (`489/489`), journal-style checks (`345/345`), and final validation (`61/61`). Duplicate frozen `*_bundle.zip` archives and the local `.skill/` directory are excluded from version control; the unpacked reference trees are canonical.
 
 Final PDF SHA-256: `555875d54c3ee6bc9a1e42d0ee1af07c6c492467d666862494c561b7d1d5c2a4`.
 

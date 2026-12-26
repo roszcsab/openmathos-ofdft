@@ -64,7 +64,7 @@ for key in bibkeys:
 
 record('public repository availability',
        'public repository' in (OUT/'main.tex').read_text() and
-       'https://github.com/Whitehead22/openmathos-ofdft' in (OUT/'main.tex').read_text(),
+       'https://github.com/roszcsab/openmathos-ofdft' in (OUT/'main.tex').read_text(),
        'public repository URL present in Data availability')
 record('table fragments', len(list((OUT/'tables').glob('*.tex'))) == 12, '12 generated LaTeX table fragments')
 record('vector figures', len(list((OUT/'figs').glob('*.pdf'))) == 4, '4 single-page vector PDFs')

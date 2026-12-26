@@ -7,8 +7,8 @@ authors:
     given-names: Csaba
     orcid: "https://orcid.org/0009-0006-0945-422X"
     affiliation: "Department of Medical Physics and Informatics, University of Szeged, Korányi Fasor 9, H-6720 Szeged, Hungary"
-repository-code: "https://github.com/Whitehead22/openmathos-ofdft"
-url: "https://github.com/Whitehead22/openmathos-ofdft"
+repository-code: "https://github.com/roszcsab/openmathos-ofdft"
+url: "https://github.com/roszcsab/openmathos-ofdft"
 license: Apache-2.0
 keywords:
   - orbital-free density functional theory
