@@ -1,0 +1,16 @@
+Orbital-Free KEDF Obstructions and Helmholtz Verification
+Copyright 2026 Csaba Rosztóczy
+
+This repository's original source code, manuscript sources, build/audit scripts,
+and documentation are licensed under the Apache License, Version 2.0 (see
+LICENSE).
+
+Third-party data notice:
+The BLPS pseudopotential files under reference_data_blps/pseudopotentials/ are
+redistributed from Princeton University BLPSLibrary commit
+b3406622cd129478002ef16e53044e175321ad71 (and the byte-identical DFTpy
+examples/DATA mirror commit 35e39032db3d839cd813dfdf84e18ae24e810a08) under the
+Creative Commons Attribution-NoDerivatives 4.0 license. See
+reference_data_blps/pseudopotentials/PROVENANCE.json and
+BLPSLibrary_LICENSE.md for the upstream notice. Third-party Python packages
+retain their own licenses.

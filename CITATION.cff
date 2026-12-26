@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this manuscript, code, or frozen data, please cite this repository and the associated arXiv preprint."
+title: "Obstructions to globally positive orbital-free kinetic functionals and tests of nonlocal Helmholtz constructions on bulk-derived local pseudopotentials"
+type: software
+authors:
+  - family-names: Rosztóczy
+    given-names: Csaba
+    orcid: "https://orcid.org/0009-0006-0945-422X"
+    affiliation: "Department of Medical Physics and Informatics, University of Szeged, Korányi Fasor 9, H-6720 Szeged, Hungary"
+repository-code: "https://github.com/Whitehead22/openmathos-ofdft"
+url: "https://github.com/Whitehead22/openmathos-ofdft"
+license: Apache-2.0
+keywords:
+  - orbital-free density functional theory
+  - kinetic energy density functionals
+  - Pauli potential
+  - Helmholtz screening
+  - reproducibility
+abstract: >-
+  Manuscript source, verification harness, frozen reference datasets,
+  generator scripts, external-validation records, and reproducible build and
+  audit scripts for the study of globally positive orbital-free kinetic
+  functionals and nonlocal Helmholtz constructions on bulk-derived local
+  pseudopotentials.

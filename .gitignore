@@ -8,6 +8,9 @@ __pycache__/
 # Scratch build/test files
 .scratch/
 
+# Generated arXiv upload archive
+dist/
+
 # Duplicate frozen ZIP bundles; the unpacked reference_data* trees are canonical
 reference_data_bundle.zip
 reference_data_lpp_bundle.zip

@@ -45,7 +45,12 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 python3 -B audit_manuscript.py --strict
 python3 -B check_journal_style.py
 python3 -B validate_manuscript.py
+python3 -B build_arxiv_package.py --out ../dist/arxiv_source.tar.gz
 ```
+
+The last command writes a deterministic minimal arXiv upload archive containing
+`main.tex`, `refs.bib`, `main.bbl`, `sections/*.tex`, `tables/*.tex`, and
+`figs/*.pdf`.
 
 `manuscript_prb/audit_manuscript.py --strict` regenerates the tables/figures in
 an isolated temporary tree, rebuilds the PDF with `pdflatex`/`bibtex`, reruns
@@ -83,3 +88,11 @@ All 21 DOI records in `manuscript_prb/MANUAL_DOI_CHECKLIST.md` were manually
 inspected by the author and marked `OK`; the build scripts record that flag but
 do not re-derive the human inspection. Remaining scientific blockers are
 listed in Appendix C of the manuscript.
+
+## License and citation
+
+Original project code, manuscript sources, build/audit scripts, and
+documentation are licensed under the Apache License, Version 2.0 (see
+`LICENSE`); third-party notices, including the CC BY-ND 4.0 terms of the BLPS
+pseudopotential files, are recorded in `NOTICE` and the BLPS provenance file.
+Citation metadata are provided in `CITATION.cff`.

@@ -12,6 +12,7 @@ latexmk -pdf main.tex
 python3 -B audit_manuscript.py --strict
 python3 -B check_journal_style.py
 python3 -B validate_manuscript.py
+python3 -B build_arxiv_package.py --out ../dist/arxiv_source.tar.gz
 ```
 
 `check_solver.py` performs the separate $48^3$ C99/fallback solver check and writes
