@@ -486,17 +486,11 @@ def prose_checks(a: Audit, D, M, summary):
             "results_blps.json aggregates, EOS metrics, and phase ordering",
             literals=("six, four, and seven Helmholtz solves",))
     a.claim("prose_conclusions", "manuscript_prb/sections/conclusions.tex", "The external BLPS results remain mixed by metric",
-            [fnum(D["aggregates"]["static"]["synth_nl_a"]["all_8"]["mean_static_T_relative_error_percent"], 3),
-             fnum(D["aggregates"]["scf"]["synth_nl_a"]["all_8"]["mean_abs_dE_meV_per_atom"], 3),
-             fnum(D["aggregates"]["static"]["lkt"]["all_8"]["mean_static_T_relative_error_percent"], 3),
-             fnum(D["aggregates"]["scf"]["lkt"]["all_8"]["mean_abs_dE_meV_per_atom"], 3),
-             fnum(D["aggregates"]["scf"]["synth_nl_a"]["bulk_6"]["mean_abs_dE_meV_per_atom"], 3),
-             fnum(D["aggregates"]["scf"]["lkt"]["bulk_6"]["mean_abs_dE_meV_per_atom"], 3),
-             fnum(D["eos"]["synth_nl_a"]["Al_fcc"]["metrics"]["B0_signed_error_percent"], 3, True),
-             fnum(D["eos"]["lkt"]["Al_fcc"]["metrics"]["B0_signed_error_percent"], 3, True),
-             fnum(D["aggregates"]["scf"]["synth_nl_a"]["all_8"]["mean_wall_seconds"], 2),
-             fnum(D["aggregates"]["scf"]["lkt"]["all_8"]["mean_wall_seconds"], 2)],
-            "results_blps.json aggregates and EOS metrics")
+            [], "results_blps.json aggregate trends and EOS review",
+            literals=("lower all-eight static and self-consistent energy errors than LKT",
+                      "bulk energy error is slightly larger", "Si phase sign is wrong",
+                      "all-eight energy advantage is driven by the two periodic arrays",
+                      "not a general materials benefit"))
     a.claim("prose_conclusions_bound", "manuscript_prb/sections/conclusions.tex", "The three frozen Helmholtz constructions",
             [], "sections/constructions.tex analytical bounds", literals=(r"$T_s\ge\TTF/4+7\TvW/9$",))
     # Reproducibility appendix.
@@ -617,7 +611,7 @@ def prose_checks(a: Audit, D, M, summary):
              fnum(D["aggregates"]["scf"]["w2_windowed_vw_reg"]["all_8"]["mean_abs_dE_meV_per_atom"] -
                   D["aggregates"]["scf"]["synth_nl_a"]["all_8"]["mean_abs_dE_meV_per_atom"], 3)],
             "results_blps.json SCF aggregates and Si2 rows")
-    a.claim("prose_builtin_results", "manuscript_prb/sections/results.tex", "Bulk-only WT and default HC set stronger",
+    a.claim("prose_builtin_results", "manuscript_prb/sections/results.tex", "Bulk-only WT and default HC give smaller bulk reference errors",
             [fnum(D["aggregates"]["scf"]["synth_nl_a"]["bulk_6"]["mean_D0_percent"], 3),
              fnum(D["aggregates"]["scf"]["synth_nl_a"]["bulk_6"]["mean_abs_dE_meV_per_atom"], 3),
              fnum(D["aggregates"]["scf"]["WT"]["bulk_6"]["mean_D0_percent"], 3),
@@ -691,63 +685,34 @@ def prose_checks(a: Audit, D, M, summary):
              fnum(D["aggregates"]["scf"]["WT"]["bulk_6"]["mean_abs_dE_meV_per_atom"], 3),
              fnum(D["aggregates"]["scf"]["HC"]["bulk_6"]["mean_abs_dE_meV_per_atom"], 3)],
             "results_blps.json SCF wall times and energy aggregates")
-    # Limitations repeat values; check them independently rather than assuming the Results section is sufficient.
+    # Section VI now points to the Results and Appendix for repeated details; check its concise scope claims.
     a.claim("prose_limitations_response", "manuscript_prb/sections/limitations.tex", "The PSD crossover statement",
             [fnum(gate0(REPORTS["m3_lindhard_ratio10x93"], "ueg_lindhard_response")["lindhard_rel_L2_error"] * 100, 3)],
-            "Round-6 machine report")
-    a.claim("prose_limitations_al", "manuscript_prb/sections/limitations.tex", "For Al fcc,",
-            [fnum(D["eos"]["synth_nl_a"]["Al_fcc"]["metrics"]["B0_GPa"], 3),
-             fnum(D["eos"]["synth_nl_a"]["Al_fcc"]["metrics"]["B0_signed_error_percent"], 3, True),
-             fnum(D["eos"]["synth_nl_a"]["Al_fcc"]["reference"]["B0_GPa"], 3),
-             fnum(D["eos"]["lkt"]["Al_fcc"]["metrics"]["B0_GPa"], 3),
-             fnum(D["eos"]["lkt"]["Al_fcc"]["metrics"]["B0_signed_error_percent"], 3, True),
-             fnum(D["eos"]["w1_coercive_q4_filteredconvex"]["Al_fcc"]["metrics"]["B0_signed_error_percent"], 3, True),
-             fnum(D["eos"]["w2_windowed_vw_reg"]["Al_fcc"]["metrics"]["B0_signed_error_percent"], 3, True)],
-            "results_blps.json Al-fcc EOS metrics")
-    a.claim("prose_limitations_phase", "manuscript_prb/sections/limitations.tex", "Si phase sign and other phase trade-offs",
-            [fnum(D["phase_ordering"]["functionals"]["synth_nl_a"]["Si_betaSn_minus_diamond"]["deltaE_meV_per_atom"], 3, True),
-             fnum(D["phase_ordering"]["reference"]["Si_betaSn_minus_diamond"]["dE_meV_per_atom"], 3, True),
-             fnum(D["phase_ordering"]["reference"]["Si_betaSn_minus_diamond"]["dF_meV_per_atom"], 3, True)],
-            "results_blps.json phase reference and functional")
-    a.claim("prose_limitations_bulk", "manuscript_prb/sections/limitations.tex", "Bulk energy and density gaps to built-ins",
-            [fnum(D["aggregates"]["scf"]["synth_nl_a"]["bulk_6"]["mean_D0_percent"], 3),
-             fnum(D["aggregates"]["scf"]["synth_nl_a"]["bulk_6"]["mean_abs_dE_meV_per_atom"], 3),
-             fnum(D["aggregates"]["scf"]["WT"]["bulk_6"]["mean_D0_percent"], 3),
-             fnum(D["aggregates"]["scf"]["WT"]["bulk_6"]["mean_abs_dE_meV_per_atom"], 3),
-             fnum(D["aggregates"]["scf"]["HC"]["bulk_6"]["mean_D0_percent"], 3),
-             fnum(D["aggregates"]["scf"]["HC"]["bulk_6"]["mean_abs_dE_meV_per_atom"], 3),
-             fnum(D["aggregates"]["scf"]["synth_nl_a"]["bulk_6"]["mean_abs_dE_meV_per_atom"] -
-                  D["aggregates"]["scf"]["lkt"]["bulk_6"]["mean_abs_dE_meV_per_atom"], 3),
-             fnum(D["aggregates"]["scf"]["lkt"]["bulk_6"]["mean_abs_dE_meV_per_atom"], 3),
-             fnum(D["aggregates"]["scf"]["lkt"]["bulk_6"]["mean_D0_percent"], 3),
-             fnum(D["aggregates"]["scf"]["synth_nl_a"]["all_8"]["mean_abs_dE_meV_per_atom"], 3),
-             fnum(D["aggregates"]["scf"]["lkt"]["all_8"]["mean_abs_dE_meV_per_atom"], 3)],
-            "results_blps.json SCF aggregates")
-    a.claim("prose_limitations_cost", "manuscript_prb/sections/limitations.tex", "The all-eight mean wall time",
-            [fnum(D["aggregates"]["scf"]["synth_nl_a"]["all_8"]["mean_wall_seconds"], 2),
-             fnum(D["aggregates"]["scf"]["lkt"]["all_8"]["mean_wall_seconds"], 2),
-             fnum(D["scf"]["synth_nl_a"]["Si2_dimer_box"]["elapsed_seconds"], 2),
-             fnum(D["scf"]["lkt"]["Si2_dimer_box"]["elapsed_seconds"], 2),
-             fnum(D["aggregates"]["scf"]["w2_windowed_vw_reg"]["all_8"]["mean_wall_seconds"], 2),
-             fnum(D["aggregates"]["scf"]["w1_coercive_q4_filteredconvex"]["all_8"]["mean_wall_seconds"], 2),
-             fnum(D["scf"]["w1_coercive_q4_filteredconvex"]["Si2_dimer_box"]["elapsed_seconds"], 2), "120", "18"],
-            "results_blps.json wall times and timeout records")
-    a.claim("prose_limitations_solver", "manuscript_prb/sections/limitations.tex", "The fresh $48^3$",
-            ["48", fnum(solver["median_speedup_python_over_c99"], 2), fnum(solver["finite_volume_symmetry_relative_error"] * 1e16, 2), "14.4", "3"],
-            "manuscript_prb/checks/solver_check.json", literals=(r"3.68\times10^{-16}", r"<3\times10^{-16}"))
-    a.claim("prose_limitations_reference", "manuscript_prb/sections/limitations.tex", "Default literature settings",
+            "Round-6 machine report", literals=("finite-grid diagnostics", "remains unimodal"))
+    a.claim("prose_limitations_al", "manuscript_prb/sections/limitations.tex", "a shared Al fcc curvature error",
+            [], "Results section EOS scope", literals=("metric-specific trade-offs", "not a general materials ranking"))
+    a.claim("prose_limitations_phase", "manuscript_prb/sections/limitations.tex", "a wrong Si $\\beta$-Sn--diamond sign",
+            [], "Results section phase-ordering scope")
+    a.claim("prose_limitations_bulk", "manuscript_prb/sections/limitations.tex", "smaller bulk errors for WT and default HC",
+            [], "Results section bulk benchmark scope", literals=("without complete all-eight coverage",))
+    a.claim("prose_limitations_cost", "manuscript_prb/sections/limitations.tex", "All reported times come from one concurrent two-process schedule",
+            ["199"], "results_blps.json optimizer and timing metadata",
+            literals=("one sample per task", "No Euler-stationarity or alternative-optimizer conclusion"))
+    a.claim("prose_limitations_discretization", "manuscript_prb/sections/limitations.tex", "Discretization and potential scope",
+            ["700", "1.949"], "operator-scope record and Round-6 response report",
+            literals=("masked vacuum cells", "No exact-derivative claim is made for those paths"))
+    a.claim("prose_limitations_reference", "manuscript_prb/sections/limitations.tex", "External benchmark scope and reference convention",
             ["0.01"], "reference_data_blps/manifest.json and results_blps.json runner",
-            literals=("seven EOS volumes", "restricted-spin", "finite FFT grids", "fixed occupations"))
+            literals=("restricted spin", "fixed occupations", "unmatched-temperature convention"))
     a.claim("prose_limitations_clusters", "manuscript_prb/sections/limitations.tex", "Al$_4$ and Si$_2$ occupy",
             ["18"], "reference_data_blps/manifest.json cluster records", literals=("restricted spin", "$\\Gamma$"))
     # Construction and obstruction numerical diagnostics.
     a.claim("prose_construction_min_tp", "manuscript_prb/sections/constructions.tex", "On the external frozen-KS grids",
             [fnum(D["aggregates"]["static"][f]["all_8"]["min_T_P_Ha"], 6) for f in ROUND9] + ["8/8"],
             "results_blps.json static all_8 min_T_P_Ha")
-    a.claim("prose_construction_solver", "manuscript_prb/sections/constructions.tex", "A fresh read-only check",
-            ["48", fnum(solver["c99_median_s"], 5), fnum(solver["python_fallback_median_s"], 5),
-             fnum(solver["median_speedup_python_over_c99"], 2), "1.36", "3.68", "3.58", "14.4", "3"],
-            "manuscript_prb/checks/solver_check.json", literals=(r"10^{-16}", r"10^{-12}", r"3.70\times"))
+    a.claim("prose_construction_solver", "manuscript_prb/sections/constructions.tex", "A read-only check on the frozen Al$_4$",
+            ["48"], "manuscript_prb/checks/solver_check.json",
+            literals=("Appendix~\\ref{app:solver-check}", "not a complexity or iteration-bound claim"))
     a.claim("prose_helmholtz_example", "manuscript_prb/sections/obstructions.tex", "A genuine three-dimensional planar-periodic",
             ["0.18", "0.01", "1", "-4.7649", "0.1461"], "round3_size_consistent_3d/m8_counterexamples.py output and m8_notes.md",
             literals=(r"a/(12b)", r"\grad w\!\cdot\!\grad u>0"))
@@ -1206,7 +1171,7 @@ def check_sensationalism(a: Audit):
               "regex plus manual context review", note)
     # Additional superiority wording is manually mapped to the numeric claims above.
     for path, anchor, cid in [
-        ("sections/results.tex", "Bulk-only WT and default HC set stronger", "prose_builtin_results"),
+        ("sections/results.tex", "Bulk-only WT and default HC give smaller bulk reference errors", "prose_builtin_results"),
         ("sections/results.tex", "w1 has slightly better EOS volume", "prose_eos_means"),
         ("sections/results.tex", "synth\\_nl\\_a is better on mean", "prose_eos_means"),
     ]:

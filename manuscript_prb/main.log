@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.10.2)  26 DEC 2026 20:12
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.10.2)  26 DEC 2026 21:47
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -438,7 +438,7 @@ LaTeX Info: Redefining \cite on input line 694.
 \c@NAT@ctr=\count318
 )
 \c@theorem=\count319
-LaTeX Font Info:    Trying to load font information for T1+lmr on input line 54
+LaTeX Font Info:    Trying to load font information for T1+lmr on input line 58
 .
 
 (/usr/share/texmf/tex/latex/lm/t1lmr.fd
@@ -451,24 +451,24 @@ File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 (./main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 54.
-LaTeX Font Info:    ... okay on input line 54.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 54.
-LaTeX Font Info:    ... okay on input line 54.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 54.
-LaTeX Font Info:    ... okay on input line 54.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 54.
-LaTeX Font Info:    ... okay on input line 54.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 54.
-LaTeX Font Info:    ... okay on input line 54.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 54.
-LaTeX Font Info:    ... okay on input line 54.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 54.
-LaTeX Font Info:    ... okay on input line 54.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 54.
-LaTeX Font Info:    ... okay on input line 54.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 54.
-LaTeX Font Info:    ... okay on input line 54.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 58.
+LaTeX Font Info:    ... okay on input line 58.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 58.
+LaTeX Font Info:    ... okay on input line 58.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 58.
+LaTeX Font Info:    ... okay on input line 58.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 58.
+LaTeX Font Info:    ... okay on input line 58.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 58.
+LaTeX Font Info:    ... okay on input line 58.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 58.
+LaTeX Font Info:    ... okay on input line 58.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 58.
+LaTeX Font Info:    ... okay on input line 58.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 58.
+LaTeX Font Info:    ... okay on input line 58.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 58.
+LaTeX Font Info:    ... okay on input line 58.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -504,13 +504,13 @@ LaTeX Font Info:    ... okay on input line 54.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-LaTeX Info: Redefining \microtypecontext on input line 54.
-Package microtype Info: Applying patch `item' on input line 54.
-Package microtype Info: Applying patch `toc' on input line 54.
-Package microtype Info: Applying patch `eqnum' on input line 54.
-Package microtype Info: Applying patch `footnote' on input line 54.
-Package microtype Info: Applying patch `verbatim' on input line 54.
-LaTeX Info: Redefining \microtypesetup on input line 54.
+LaTeX Info: Redefining \microtypecontext on input line 58.
+Package microtype Info: Applying patch `item' on input line 58.
+Package microtype Info: Applying patch `toc' on input line 58.
+Package microtype Info: Applying patch `eqnum' on input line 58.
+Package microtype Info: Applying patch `footnote' on input line 58.
+Package microtype Info: Applying patch `verbatim' on input line 58.
+LaTeX Info: Redefining \microtypesetup on input line 58.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -555,42 +555,42 @@ G,.JBIG2,.JB2,.eps]
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
-Package hyperref Info: Link coloring ON on input line 54.
+Package hyperref Info: Link coloring ON on input line 58.
 
 (./main.out) (./main.out)
 \@outlinefile=\write3
 \openout3 = `main.out'.
 
-LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 5
-6.
+LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 6
+0.
  (/usr/share/texmf/tex/latex/lm/ot1lmr.fd
 File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OML+lmm on input line 5
-6.
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 6
+0.
 
 (/usr/share/texmf/tex/latex/lm/omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
-56.
+60.
 
 (/usr/share/texmf/tex/latex/lm/omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 
-56.
+60.
 
 (/usr/share/texmf/tex/latex/lm/omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <12> on input line 56.
+(Font)              <12> on input line 60.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8> on input line 56.
+(Font)              <8> on input line 60.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 56.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 56.
+(Font)              <6> on input line 60.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 60.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
@@ -599,7 +599,7 @@ File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 (/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 56.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 60.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
@@ -609,13 +609,13 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 59.
+(Font)              <10> on input line 63.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 59.
+(Font)              <7> on input line 63.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 59.
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 5
-9.
+(Font)              <5> on input line 63.
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 6
+3.
 
 (/usr/share/texmf/tex/latex/lm/t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
@@ -625,13 +625,13 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 
-Underfull \hbox (badness 1533) in paragraph at lines 58--61
+Underfull \hbox (badness 1533) in paragraph at lines 62--65
 \T1/lmr/m/n/10 (+20) con-struc-tions. An $\U/msb/m/n/10 R[]$ \T1/lmr/m/n/10 (+2
 0) packet the-o-rem ex-cludes si-
  []
 
 
-Underfull \hbox (badness 1102) in paragraph at lines 58--61
+Underfull \hbox (badness 1102) in paragraph at lines 62--65
 \T1/lmr/m/n/10 (+20) mo-dy-namic Thomas--Fermi be-hav-ior, and pack-et-wise
  []
 
@@ -648,7 +648,7 @@ c/dvips/lm/lm-ec.enc}
 {/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/share/texmf/fonts/enc/
 dvips/lm/lm-rm.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}{/usr/sha
 re/texmf/fonts/enc/dvips/lm/lm-mathex.enc}])
-Underfull \hbox (badness 10000) in paragraph at lines 64--64
+Underfull \hbox (badness 10000) in paragraph at lines 68--68
 []\T1/lmr/bx/n/14.4 (+20) Structural ob-struc-tions to
  []
 
@@ -657,13 +657,17 @@ Underfull \hbox (badness 1418) in paragraph at lines 1--1
 []\T1/lmr/bx/n/12 (+20) Background con-text and two at-
  []
 
-[2]
+
+Underfull \vbox (badness 1308) has occurred while \output is active []
+
+ [2]
+[3]
 Underfull \hbox (badness 1968) in paragraph at lines 136--137
 []\T1/lmr/m/n/10 (+20) The strong-kinetic es-cape is ex-plicit. If $\OML/lmm/m/
 it/10 I[] \OT1/lmr/m/n/10 (+20) =
  []
 
-[3]
+
 Underfull \hbox (badness 10000) in paragraph at lines 145--145
 []\T1/lmr/bx/n/12 (+20) Quartic Laplacian-level meta-
  []
@@ -674,29 +678,26 @@ Underfull \hbox (badness 10000) in paragraph at lines 145--145
  []
 
 [4])
-Underfull \hbox (badness 10000) in paragraph at lines 269--66
+Underfull \hbox (badness 10000) in paragraph at lines 269--70
 []\T1/lmr/m/n/10 (+20) Second, the crossover-ratio func-tional
  []
 
 
-Underfull \hbox (badness 1173) in paragraph at lines 269--66
+Underfull \hbox (badness 1173) in paragraph at lines 269--70
 \T1/lmtt/m/n/10 m3_lindhard_ratio10x93 \T1/lmr/m/n/10 (+20) at-tained a finite-
 grid Lind-
  []
 
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <14.4> on input line 66.
+(Font)              <14.4> on input line 70.
+(./sections/constructions.tex
+Underfull \vbox (badness 5756) has occurred while \output is active []
 
-Underfull \hbox (badness 7631) in paragraph at lines 66--66
-[]\T1/lmr/bx/n/14.4 (+20) Parameter-free $\OML/lmm/m/it/14.4 ^^Z[]$\T1/lmr/bx/n
-/14.4 (+20) -free real-
- []
-
-(./sections/constructions.tex [5]
+ [5]
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <12> not available
 (Font)              Font shape `T1/lmtt/b/n' tried instead on input line 57.
- [6] [7] (./tables/tab_axiom_exit.tex))
-(./sections/protocol.tex
+
+[6] [7] (./tables/tab_axiom_exit.tex)) (./sections/protocol.tex
 Underfull \hbox (badness 7030) in paragraph at lines 6--6
 []\T1/lmr/bx/n/12 (+20) Reference prove-nance, in-de-pen-
  []
@@ -728,39 +729,21 @@ Underfull \hbox (badness 3668) in paragraph at lines 26--26
 []\T1/lmr/bx/n/12 (+20) Executed OF-DFT op-tions and
  []
 
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [9])
-(./sections/results.tex
-<figs/fig1_ueg_response.pdf, id=375, 514.32103pt x 333.64601pt>
+[9]) (./sections/results.tex
+<figs/fig1_ueg_response.pdf, id=388, 514.32103pt x 333.64601pt>
 File: figs/fig1_ueg_response.pdf Graphic file (type pdf)
 <use figs/fig1_ueg_response.pdf>
 Package pdftex.def Info: figs/fig1_ueg_response.pdf  used on input line 4.
 (pdftex.def)             Requested size: 499.53459pt x 324.0537pt.
- (./tables/tab_response.tex) (./tables/tab_gate0.tex)
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-(./tables/tab_static_summary.tex) (./tables/tab_static_systems.tex)
-<figs/fig2_scf_metrics.pdf, id=379, 514.20291pt x 446.18109pt>
+ (./tables/tab_response.tex)
+(./tables/tab_gate0.tex) (./tables/tab_static_summary.tex)
+(./tables/tab_static_systems.tex)
+<figs/fig2_scf_metrics.pdf, id=393, 514.20291pt x 446.18109pt>
 File: figs/fig2_scf_metrics.pdf Graphic file (type pdf)
 <use figs/fig2_scf_metrics.pdf>
 Package pdftex.def Info: figs/fig2_scf_metrics.pdf  used on input line 21.
 (pdftex.def)             Requested size: 509.93576pt x 442.48996pt.
-
-(./tables/tab_scf_summary.tex) [10]
-Underfull \hbox (badness 1189) in paragraph at lines 31--32
-[]\T1/lmr/m/n/10 (+20) Bulk-only WT and de-fault HC set stronger bulk
- []
-
-
-Underfull \hbox (badness 3209) in paragraph at lines 31--32
-\T1/lmr/m/n/10 (+20) of smaller stored-$\OML/lmm/m/it/10 E[]$ \T1/lmr/m/n/10 (+
-20) er-rors; here de-fault HC is
- []
-
-
+ (./tables/tab_scf_summary.tex)
 Underfull \hbox (badness 4927) in paragraph at lines 31--32
 \T1/lmr/m/n/10 (+20) com-pare with $\OT1/lmr/m/n/10 (+20) 1\OML/lmm/m/it/10 :\O
 T1/lmr/m/n/10 (+20) 268%\OML/lmm/m/it/10 =\OT1/lmr/m/n/10 (+20) 169\OML/lmm/m/i
@@ -781,18 +764,18 @@ Underfull \hbox (badness 10000) in paragraph at lines 31--32
 T1/lmr/m/n/10 (+20) 642$ \T1/lmr/m/n/10 (+20) meV/atom on bulk but
  []
 
-(./tables/tab_scf_details.tex) [11
+[10] (./tables/tab_scf_details.tex) [11
 
- <./figs/fig1_ueg_response.pdf>] [12]
-[13 <./figs/fig2_scf_metrics.pdf>] [14] [15] (./tables/tab_failures.tex)
-<figs/fig3_eos_curves.pdf, id=477, 514.32103pt x 405.66531pt>
+ <./figs/fig1_ueg_response.pdf>]
+[12] [13 <./figs/fig2_scf_metrics.pdf>] [14] [15] (./tables/tab_failures.tex)
+<figs/fig3_eos_curves.pdf, id=490, 514.32103pt x 405.66531pt>
 File: figs/fig3_eos_curves.pdf Graphic file (type pdf)
 <use figs/fig3_eos_curves.pdf>
 Package pdftex.def Info: figs/fig3_eos_curves.pdf  used on input line 40.
 (pdftex.def)             Requested size: 499.53459pt x 394.00244pt.
 
 (./tables/tab_phase.tex) (./tables/tab_eos.tex) (./tables/tab_cross_metric.tex)
-<figs/fig4_accuracy_time.pdf, id=478, 496.1998pt x 446.61858pt>
+<figs/fig4_accuracy_time.pdf, id=498, 496.1998pt x 446.61858pt>
 File: figs/fig4_accuracy_time.pdf Graphic file (type pdf)
 <use figs/fig4_accuracy_time.pdf>
 Package pdftex.def Info: figs/fig4_accuracy_time.pdf  used on input line 56.
@@ -804,68 +787,51 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 ]
-Underfull \hbox (badness 1178) in paragraph at lines 11--12
-[]\T1/lmr/bx/n/10 (+20) Si phase sign and other phase trade-offs.
- []
+[17]) (./sections/conclusions.tex [18 <./figs/fig3_eos_curves.pdf>]
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
-[17]
-Underfull \hbox (badness 10000) in paragraph at lines 12--13
-[]\T1/lmr/bx/n/10 (+20) Bulk en-ergy and den-sity gaps to
- []
+)
+Underfull \vbox (badness 2384) has occurred while \output is active []
 
-
-Underfull \hbox (badness 10000) in paragraph at lines 12--13
-\T1/lmr/bx/n/10 (+20) built-ins. \T1/lmtt/m/n/10 synth_nl_a\T1/lmr/m/n/10 (+20)
- 's bulk $\OML/lmm/m/it/10 D[]=\OMS/lmsy/m/n/10 j\OT1/lmr/m/n/10 (+20) ^^A\OML/
-lmm/m/it/10 E\OMS/lmsy/m/n/10 j$ \T1/lmr/m/n/10 (+20) is
+ [19]
+Underfull \hbox (badness 2368) in paragraph at lines 82--83
+\T1/lmr/m/n/10 (+20) All nu-mer-i-cal ta-bles and fig-ures are gen-er-ated by
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 12--13
-\OT1/lmr/m/n/10 (+20) 2\OML/lmm/m/it/10 :\OT1/lmr/m/n/10 (+20) 319%\OML/lmm/m/i
-t/10 =\OT1/lmr/m/n/10 (+20) 590\OML/lmm/m/it/10 :\OT1/lmr/m/n/10 (+20) 646$ \T1
-/lmr/m/n/10 (+20) meV/atom, com-pared with
+Underfull \hbox (badness 10000) in paragraph at lines 82--83
+\T1/lmtt/m/n/10 manuscript _ prb / build _ tables _ and _ figs . py$ \T1/lmr/m/
+n/10 (+20) from
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 12--13
-\OT1/lmr/m/n/10 (+20) 1\OML/lmm/m/it/10 :\OT1/lmr/m/n/10 (+20) 268%\OML/lmm/m/i
-t/10 =\OT1/lmr/m/n/10 (+20) 169\OML/lmm/m/it/10 :\OT1/lmr/m/n/10 (+20) 215$ \T1
-/lmr/m/n/10 (+20) meV/atom for WT and
- []
+Underfull \hbox (badness 2828) in paragraph at lines 82--83
+\T1/lmr/m/n/10 (+20) the frozen out-puts de-scribed in Ap-pendix [][]B[][]; the
 
-[18] [19]) (./sections/conclusions.tex)
-Underfull \hbox (badness 3861) in paragraph at lines 78--79
-\T1/lmtt/m/n/10 prb / build _ tables _ and _ figs . py$\T1/lmr/m/n/10 (+20) . T
-he in-de-pen-dent
  []
 
 
-Underfull \hbox (badness 1377) in paragraph at lines 78--79
-\T1/lmr/m/n/10 (+20) nu-meric au-dit is $\T1/lmtt/m/n/10 manuscript _ prb / aud
-it _ manuscript .
+Underfull \hbox (badness 10000) in paragraph at lines 82--83
+\T1/lmr/m/n/10 (+20) in-de-pen-dent checks are $\T1/lmtt/m/n/10 manuscript _ pr
+b / audit _
  []
 
 
-Underfull \hbox (badness 1590) in paragraph at lines 78--79
-\T1/lmtt/m/n/10 prb / checks / input _ integrity . json$\T1/lmr/m/n/10 (+20) , 
-$\T1/lmtt/m/n/10 manuscript _ prb /
+Underfull \hbox (badness 10000) in paragraph at lines 82--83
+\T1/lmtt/m/n/10 manuscript . py$\T1/lmr/m/n/10 (+20) , $\T1/lmtt/m/n/10 manuscr
+ipt _ prb / check _ journal _
  []
 
-[20] [21 <./figs/fig3_eos_curves.pdf>] [22 <./figs/fig4_accuracy_time.pdf>]
-(./sections/appendix_adjoints.tex [23
+[20] [21 <./figs/fig4_accuracy_time.pdf>] (./sections/appendix_adjoints.tex
+[22
 
-]) [24] (./sections/appendix_repro.tex
-Underfull \hbox (badness 1259) in paragraph at lines 22--23
-\T1/lmr/m/n/10 (+20) energy con-ven-tion is nei-ther a matched-temperature
+]) [23] (./sections/appendix_repro.tex
+Underfull \hbox (badness 1237) in paragraph at lines 2--3
+\T1/lmtt/m/n/10 build_tables_and_figs.py \T1/lmr/m/n/10 (+20) from \T1/lmtt/m/n
+/10 results_blps.json\T1/lmr/m/n/10 (+20) ,
  []
 
-
-Underfull \hbox (badness 1215) in paragraph at lines 22--23
-\T1/lmr/m/n/10 (+20) en-sem-ble nor a true zero-temperature KS en-sem-ble.
- []
-
-[25
+[24
 
 ] (./tables/tab_provenance.tex
 Underfull \hbox (badness 10000) in paragraph at lines 11--11
@@ -903,9 +869,9 @@ Underfull \hbox (badness 10000) in paragraph at lines 21--21
 a .
  []
 
-)) [26
+)) [25
 
-] [27] (./main.bbl
+] [26] (./main.bbl
 Underfull \hbox (badness 10000) in paragraph at lines 24--31
 []\T1/lmr/m/n/10 (+20) DFTpy.  DFTpy: Python pack-ages for
  []
@@ -941,7 +907,7 @@ Underfull \hbox (badness 1424) in paragraph at lines 141--146
 \T1/lmr/m/n/10 (+20) b3406622cd129478002ef16e53044e175321ad71; Cre-
  []
 
-[28
+[27
 
 
 ])
@@ -959,22 +925,22 @@ Pagestretch: 0.0pt
 FLUSHEND [output]: 52.0pt
 FLUSHEND [leftcolumn badness]: 100
 FUSHEND [rightcolumn badness]: 10000
- [29] (./main.aux)
+ [28] (./main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 066F272E2930BC6A7B2C012EFC127E3E;9871.
+(rerunfilecheck)             Checksum: 5B489E1DA3A2FEB5EE00DAF94D31323B;9849.
  ) 
 Here is how much of TeX's memory you used:
- 14862 strings out of 469438
- 230197 string characters out of 5468410
- 769917 words of memory out of 5000000
- 42671 multiletter control sequences out of 15000+600000
- 741842 words of font info for 287 fonts, out of 8000000 for 9000
+ 14851 strings out of 469438
+ 230137 string characters out of 5468410
+ 769521 words of memory out of 5000000
+ 42673 multiletter control sequences out of 15000+600000
+ 741749 words of font info for 286 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
- 75i,17n,79p,2117b,633s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,17n,79p,2050b,692s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/ty
 pe1/public/lm/lmbx12.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx5.pfb></us
 r/share/texmf/fonts/type1/public/lm/lmbx7.pfb></usr/share/texmf/fonts/type1/pub
@@ -995,10 +961,10 @@ re/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/share/texmf/fonts/type1/public/
 lm/lmtt8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols
 /msbm10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/
 msbm7.pfb>
-Output written on main.pdf (29 pages, 792642 bytes).
+Output written on main.pdf (28 pages, 787858 bytes).
 PDF statistics:
- 848 PDF objects out of 1000 (max. 8388607)
- 682 compressed objects within 7 object streams
- 223 named destinations out of 1000 (max. 500000)
- 60205 words of extra memory for PDF output out of 61914 (max. 10000000)
+ 861 PDF objects out of 1000 (max. 8388607)
+ 693 compressed objects within 7 object streams
+ 212 named destinations out of 1000 (max. 500000)
+ 60213 words of extra memory for PDF output out of 61914 (max. 10000000)
 

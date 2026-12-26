@@ -83,19 +83,21 @@ for acr, expansion in ACRONYMS.items():
 add('abstract_lkt_first_use', 'Luo--Karasiev--Trickey (LKT)' in abstract, 'LKT expanded in Abstract')
 
 smearing_sentence = r'Metallic solids and periodic-array clusters use $0.01$~Ha Fermi--Dirac smearing, whereas diamond Si uses fixed occupations with zero smearing.'
+add('smearing_exact_once_protocol',
+    (OUT/'sections/protocol.tex').read_text().count(smearing_sentence) == 1,
+    'canonical metallic/cluster smearing and diamond-Si fixed-occupation sentence appears once in protocol')
 smearing_locations = {
     'main.tex': main,
     'introduction.tex': (OUT/'sections/introduction.tex').read_text(),
     'conclusions.tex': (OUT/'sections/conclusions.tex').read_text(),
-    'protocol.tex': (OUT/'sections/protocol.tex').read_text(),
     'limitations.tex': (OUT/'sections/limitations.tex').read_text(),
     'tab_phase.tex': (OUT/'tables/tab_phase.tex').read_text(),
 }
 for name, text in smearing_locations.items():
-    add(f'smearing_exact_sentence:{name}', smearing_sentence in text, smearing_sentence)
+    add(f'smearing_de_duplicated:{name}', smearing_sentence not in text, 'full canonical sentence not repeated')
 add('abstract_smearing_no_overgeneralization',
-    smearing_sentence in abstract and 'finite-smearing references' not in abstract,
-    'explicit metallic/cluster smearing and fixed-occupation diamond-Si exception')
+    'unmatched-temperature internal-energy convention' in abstract and 'finite-smearing references' not in abstract,
+    'abstract states the unmatched-temperature convention without overgeneralizing references')
 add('abstract_no_undefined_vw_or_rms', r'\TvW' not in abstract and 'RMS-inadequate' not in abstract,
     'no undefined vW macro or RMS shorthand in Abstract')
 
@@ -117,16 +119,17 @@ add('standalone_OF_removed', not re.search(r'(?<![A-Za-z])OF(?![A-Za-z])(?!-DFT)
 add('standalone_VM_removed', not re.search(r'(?<![A-Za-z])VM(?![A-Za-z])', all_sources), 'no standalone VM')
 
 TIMING_STATEMENT = 'All reported times are scheduling diagnostics from two concurrent worker processes on a single host, not controlled cost measurements.'
-for name, text, expected in [
-    ('protocol', protocol_text, 1), ('limitations', limitations_text, 2),
-    ('results', results_text, 2), ('tab_eos', (OUT/'tables/tab_eos.tex').read_text(), 1),
-]:
-    add(f'timing_exact_statement:{name}', text.count(TIMING_STATEMENT) == expected,
-        f'{text.count(TIMING_STATEMENT)} occurrences; expected {expected}')
+add('timing_exact_once_protocol', protocol_text.count(TIMING_STATEMENT) == 1,
+    f'{protocol_text.count(TIMING_STATEMENT)} occurrences in protocol; expected 1')
+for name, text in [('limitations', limitations_text), ('results', results_text),
+                   ('tab_eos', (OUT/'tables/tab_eos.tex').read_text())]:
+    add(f'timing_de_duplicated:{name}', TIMING_STATEMENT not in text,
+        f'{text.count(TIMING_STATEMENT)} full repeats; expected 0')
 add('timing_legacy_scope_removed',
     not re.search(r'one-VM|one computer|two-worker', all_sources + builder),
     'no one-VM, one computer, or two-worker wording')
-add('solver_single_host_scope', 'one grid and one screening field on a single host' in limitations_text,
+add('solver_single_host_scope',
+    'one grid and one screening field on a single host' in appendix_repro_text,
     'solver check uses single-host scope without inventing worker parallelism')
 
 add('status_NA_expansion_consistent',
@@ -139,12 +142,15 @@ add('status_LMGP_phase_incomplete',
 add('status_LMGP_cross_incomplete',
     'incomplete / incomplete' in cross_text and 'N/A / N/A' not in cross_text,
     'failed LMGP phase signs are incomplete')
-add('status_rejected_EOS_FAIL',
-    'otherwise it is marked FAIL' in cross_text and 'N/A is reserved for protocol exclusions' in cross_text,
-    'rejected or unsuccessful EOS aggregates use FAIL, distinct from N/A')
+add('status_rejected_EOS_excluded',
+    'otherwise it is marked excluded' in cross_text and "`not evaluated' is reserved for protocol exclusions" in cross_text,
+    'rejected or unsuccessful EOS aggregates use excluded, distinct from protocol exclusion')
 add('status_results_semantics',
-    'N/A marks protocol exclusion' in results_text and 'FAIL and incomplete denote attempted but unsuccessful calculations' in results_text,
-    'Results distinguish protocol exclusion from failed/incomplete runs')
+    'N/A marks protocol exclusion' in results_text and 'timeout (TO)' in results_text and 'nonconverged (NC)' in results_text,
+    'Results distinguish protocol exclusion from unfinished/nonconverged runs')
+add('status_no_uppercase_walls',
+    not re.search(r'\b(?:PASS|FAIL|TIMEOUT)\b', all_sources),
+    'no literal PASS/FAIL/TIMEOUT status walls in visible manuscript text')
 
 add('identifier_22Bohr_exact',
     'numeric\\_full\\_field\\_22Bohr\\_additivity\\_failure' in appendix_repro_text and
@@ -166,12 +172,8 @@ add('unit_spacing_shell_radii', '$r=0.342127$~bohr' in obstructions_text and '$r
 for token in ['$603.564$~meV/atom versus', '$886.466$~meV/atom versus', '$+84.583$~meV/atom',
               '$-747.589$~meV/atom versus', '$169.215$ and $113.309$~meV/atom, respectively']:
     add(f'unit_attachment_results:{token}', token in results_text, token)
-for token in ['$1.268\\%/169.215$~meV/atom', '$1.117\\%/113.309$~meV/atom',
-              '$603.564$~meV/atom versus', '$52.73$~s and $3.72$~s']:
-    add(f'unit_attachment_limitations:{token}', token in limitations_text, token)
-for token in ['$590.646$~meV/atom versus', '$15.22$~s versus', '$-4.135$~meV/atom from six bulks',
-              '$+927.176$~meV/atom from two periodic arrays']:
-    add(f'unit_attachment_conclusions:{token}', token in conclusions_text, token)
+add('unit_attachment_eos_status', '1.0~meV/atom' in (OUT/'tables/tab_eos.tex').read_text(), 'RMS threshold carries units')
+add('unit_attachment_time_limit', '120~s limit' in (OUT/'tables/tab_failures.tex').read_text(), 'timeout limit carries units')
 
 add('workflow_labels_removed_from_prose',
     not re.search(r'Round-9|development schema|Worker-3|\bW3\b|two-worker', prose_no_appendix),
@@ -280,9 +282,55 @@ for key,journal in {
     add(f'bib_journal:{key}', bool(block_match and 'journal = {'+journal+'}' in block_match.group(0)), journal)
 blg = OUT/'main.blg'
 add('bibtex_no_warnings', blg.exists() and 'Warning--' not in blg.read_text(), blg.read_text() if blg.exists() else 'main.blg missing')
-add('frontmatter_author_placeholders', '[Author names]' in main and '[Department, Institution, City, Country]' in main, 'author/affiliation placeholders')
-add('backmatter_data_availability', '\\section*{Data availability}' in main and 'build_tables_and_figs.py' in main and 'input_integrity.json' in main, 'Data availability statement')
-add('backmatter_acknowledgments', '\\section*{Acknowledgments}' in main and '[Acknowledgments to be supplied by the authors.]' in main, 'Acknowledgments placeholder')
+add('frontmatter_author_metadata',
+    'Csaba Rosztóczy' in main and '0009-0006-0945-422X' in main and
+    'rosztoczy.csaba@gmail.com' in main and 'University of Szeged' in main and
+    '[Author names]' not in main and '[Department, Institution, City, Country]' not in main,
+    'author, affiliation, ORCID, and corresponding email populated')
+add('backmatter_data_availability',
+    '\\section*{Data availability}' in main and 'build_tables_and_figs.py' in main and
+    'MANUAL_DOI_CHECKLIST.md' in main and 'not represented as human-inspected' in main,
+    'Data availability statement with scripts and DOI status')
+add('backmatter_acknowledgments',
+    '\\section*{Acknowledgments}' in main and 'Open Math OS' in main and 'DFTpy 2.2.0' in main and
+    '[Acknowledgments to be supplied by the authors.]' not in main,
+    'Acknowledgments credit tools/infrastructure and Open Math OS')
+add('backmatter_ai_statement',
+    '\\section*{AI usage statement}' in main and 'no AI system is an author' in main and
+    'human verification' in main,
+    'neutral AI usage statement with human-verification boundary')
+add('backmatter_changelog',
+    '\\section{Change log and remaining blockers}' in main and '5.06\\times10^{-16}' in main and
+    '21 DOI records' in main and '11/13' in main,
+    'Change log and remaining blockers present')
+add('doi_pending_count',
+    main.count('PENDING HUMAN') >= 1 and '21 DOI entries' in appendix_repro_text and
+    '**PENDING HUMAN**' in (OUT/'MANUAL_DOI_CHECKLIST.md').read_text(),
+    '21 DOI entries remain PENDING HUMAN')
+add('rho0_free_notation',
+    'po-free' not in all_sources.lower() and '\\rho_0$-free' in main and
+    '\\texorpdfstring{$\\rho_0$}{rho0}-free' in main,
+    'consistent $\\rho_0$-free notation; no po-free typo')
+add('scaling_error_exponent',
+    '5.06\\times10^{-16}' in appendix_repro_text and '5.06e16' not in all_sources and
+    '5.06\\times10^{16}' not in all_sources,
+    'scaling-error bound is 5.06e-16, not 5.06e16')
+proof_failures = []
+for p in body_files:
+    text = p.read_text()
+    for m in re.finditer(r'\\begin\{proof\}(.*?)\\end\{proof\}', text, re.S):
+        if '\\qedhere' not in m.group(1):
+            proof_failures.append(p.name)
+add('proof_markers_consistent', not proof_failures, f'proofs missing qedhere: {proof_failures}')
+boxed_missing_punct = []
+for p in body_files:
+    text = p.read_text()
+    for m in re.finditer(r'\\begin\{equation\}(.*?)\\end\{equation\}', text, re.S):
+        if '\\boxed{' in m.group(1):
+            before_label = m.group(1).split('\\label')[0]
+            if not re.search(r'[.,;]\s*(?:\\end\{aligned\})?\}+\s*$', before_label.strip()):
+                boxed_missing_punct.append((p.name, before_label[-50:].replace('\n',' ')))
+add('box_markers_punctuated', not boxed_missing_punct, boxed_missing_punct)
 
 failures = [c for c in checks if not c['passed']]
 result = {'all_passed': not failures, 'check_count': len(checks), 'failures': failures, 'abstract_words': wc,

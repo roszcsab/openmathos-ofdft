@@ -1,13 +1,13 @@
 {
   "all_passed": true,
-  "check_count": 332,
+  "check_count": 344,
   "failures": [],
-  "abstract_words": 246,
+  "abstract_words": 234,
   "checks": [
     {
       "id": "abstract_word_count_le_250",
       "passed": true,
-      "detail": "246 words"
+      "detail": "234 words"
     },
     {
       "id": "abstract_no_citations",
@@ -375,39 +375,39 @@
       "detail": "LKT expanded in Abstract"
     },
     {
-      "id": "smearing_exact_sentence:main.tex",
+      "id": "smearing_exact_once_protocol",
       "passed": true,
-      "detail": "Metallic solids and periodic-array clusters use $0.01$~Ha Fermi--Dirac smearing, whereas diamond Si uses fixed occupations with zero smearing."
+      "detail": "canonical metallic/cluster smearing and diamond-Si fixed-occupation sentence appears once in protocol"
     },
     {
-      "id": "smearing_exact_sentence:introduction.tex",
+      "id": "smearing_de_duplicated:main.tex",
       "passed": true,
-      "detail": "Metallic solids and periodic-array clusters use $0.01$~Ha Fermi--Dirac smearing, whereas diamond Si uses fixed occupations with zero smearing."
+      "detail": "full canonical sentence not repeated"
     },
     {
-      "id": "smearing_exact_sentence:conclusions.tex",
+      "id": "smearing_de_duplicated:introduction.tex",
       "passed": true,
-      "detail": "Metallic solids and periodic-array clusters use $0.01$~Ha Fermi--Dirac smearing, whereas diamond Si uses fixed occupations with zero smearing."
+      "detail": "full canonical sentence not repeated"
     },
     {
-      "id": "smearing_exact_sentence:protocol.tex",
+      "id": "smearing_de_duplicated:conclusions.tex",
       "passed": true,
-      "detail": "Metallic solids and periodic-array clusters use $0.01$~Ha Fermi--Dirac smearing, whereas diamond Si uses fixed occupations with zero smearing."
+      "detail": "full canonical sentence not repeated"
     },
     {
-      "id": "smearing_exact_sentence:limitations.tex",
+      "id": "smearing_de_duplicated:limitations.tex",
       "passed": true,
-      "detail": "Metallic solids and periodic-array clusters use $0.01$~Ha Fermi--Dirac smearing, whereas diamond Si uses fixed occupations with zero smearing."
+      "detail": "full canonical sentence not repeated"
     },
     {
-      "id": "smearing_exact_sentence:tab_phase.tex",
+      "id": "smearing_de_duplicated:tab_phase.tex",
       "passed": true,
-      "detail": "Metallic solids and periodic-array clusters use $0.01$~Ha Fermi--Dirac smearing, whereas diamond Si uses fixed occupations with zero smearing."
+      "detail": "full canonical sentence not repeated"
     },
     {
       "id": "abstract_smearing_no_overgeneralization",
       "passed": true,
-      "detail": "explicit metallic/cluster smearing and fixed-occupation diamond-Si exception"
+      "detail": "abstract states the unmatched-temperature convention without overgeneralizing references"
     },
     {
       "id": "abstract_no_undefined_vw_or_rms",
@@ -435,24 +435,24 @@
       "detail": "no standalone VM"
     },
     {
-      "id": "timing_exact_statement:protocol",
+      "id": "timing_exact_once_protocol",
       "passed": true,
-      "detail": "1 occurrences; expected 1"
+      "detail": "1 occurrences in protocol; expected 1"
     },
     {
-      "id": "timing_exact_statement:limitations",
+      "id": "timing_de_duplicated:limitations",
       "passed": true,
-      "detail": "2 occurrences; expected 2"
+      "detail": "0 full repeats; expected 0"
     },
     {
-      "id": "timing_exact_statement:results",
+      "id": "timing_de_duplicated:results",
       "passed": true,
-      "detail": "2 occurrences; expected 2"
+      "detail": "0 full repeats; expected 0"
     },
     {
-      "id": "timing_exact_statement:tab_eos",
+      "id": "timing_de_duplicated:tab_eos",
       "passed": true,
-      "detail": "1 occurrences; expected 1"
+      "detail": "0 full repeats; expected 0"
     },
     {
       "id": "timing_legacy_scope_removed",
@@ -480,14 +480,19 @@
       "detail": "failed LMGP phase signs are incomplete"
     },
     {
-      "id": "status_rejected_EOS_FAIL",
+      "id": "status_rejected_EOS_excluded",
       "passed": true,
-      "detail": "rejected or unsuccessful EOS aggregates use FAIL, distinct from N/A"
+      "detail": "rejected or unsuccessful EOS aggregates use excluded, distinct from protocol exclusion"
     },
     {
       "id": "status_results_semantics",
       "passed": true,
-      "detail": "Results distinguish protocol exclusion from failed/incomplete runs"
+      "detail": "Results distinguish protocol exclusion from unfinished/nonconverged runs"
+    },
+    {
+      "id": "status_no_uppercase_walls",
+      "passed": true,
+      "detail": "no literal PASS/FAIL/TIMEOUT status walls in visible manuscript text"
     },
     {
       "id": "identifier_22Bohr_exact",
@@ -540,44 +545,14 @@
       "detail": "$169.215$ and $113.309$~meV/atom, respectively"
     },
     {
-      "id": "unit_attachment_limitations:$1.268\\%/169.215$~meV/atom",
+      "id": "unit_attachment_eos_status",
       "passed": true,
-      "detail": "$1.268\\%/169.215$~meV/atom"
+      "detail": "RMS threshold carries units"
     },
     {
-      "id": "unit_attachment_limitations:$1.117\\%/113.309$~meV/atom",
+      "id": "unit_attachment_time_limit",
       "passed": true,
-      "detail": "$1.117\\%/113.309$~meV/atom"
-    },
-    {
-      "id": "unit_attachment_limitations:$603.564$~meV/atom versus",
-      "passed": true,
-      "detail": "$603.564$~meV/atom versus"
-    },
-    {
-      "id": "unit_attachment_limitations:$52.73$~s and $3.72$~s",
-      "passed": true,
-      "detail": "$52.73$~s and $3.72$~s"
-    },
-    {
-      "id": "unit_attachment_conclusions:$590.646$~meV/atom versus",
-      "passed": true,
-      "detail": "$590.646$~meV/atom versus"
-    },
-    {
-      "id": "unit_attachment_conclusions:$15.22$~s versus",
-      "passed": true,
-      "detail": "$15.22$~s versus"
-    },
-    {
-      "id": "unit_attachment_conclusions:$-4.135$~meV/atom from six bulks",
-      "passed": true,
-      "detail": "$-4.135$~meV/atom from six bulks"
-    },
-    {
-      "id": "unit_attachment_conclusions:$+927.176$~meV/atom from two periodic arrays",
-      "passed": true,
-      "detail": "$+927.176$~meV/atom from two periodic arrays"
+      "detail": "timeout limit carries units"
     },
     {
       "id": "workflow_labels_removed_from_prose",
@@ -665,6 +640,16 @@
       "detail": "For comparison, w1 omits Eqs.~\\eqref{app:jreg}--\\eqref{app:chi-adjoint} and the last flux in Eq.~\\eqref{app:synth-vp}, and splits $W$ into a bulk pole-1 solve and a separate $R_1j_"
     },
     {
+      "id": "crossref_mid_short:appendix_repro.tex:22:Sec.",
+      "passed": true,
+      "detail": "The manifest's named KS generator and a complete execution record are absent from the repository and frozen archive. No independent plane-wave solver cross-validation or convergenc"
+    },
+    {
+      "id": "crossref_mid_short:conclusions.tex:5:Sec.",
+      "passed": true,
+      "detail": "The external BLPS results remain mixed by metric and follow the unmatched-temperature internal-energy convention of Sec.~\\ref{sec:blps-protocol}. \\texttt{synth\\_nl\\_a} has lower al"
+    },
+    {
       "id": "crossref_mid_short:constructions.tex:55:Eq.",
       "passed": true,
       "detail": "which imposes exact UEG, GEA2, GEA4, and the large-$q$ vW term. All additional switches and windows below enter at sufficiently high order to leave Eq.~\\eqref{eq:two-pole-response}"
@@ -683,6 +668,11 @@
       "id": "crossref_mid_short:constructions.tex:108:Eq.",
       "passed": true,
       "detail": "The cruder bound $0\\le W\\le1/4$ also yields $T_s^{\\mathrm{w2}}\\ge\\TTF/2+7\\TvW/9$, but is not needed for the vW lower bound. The $40/27$ prefactor is the product of $8/9$ in the reg"
+    },
+    {
+      "id": "crossref_mid_short:constructions.tex:146:Eq.",
+      "passed": true,
+      "detail": "The channel difference is generically first order, $e_B-e_A=O(\\varepsilon)$, because it contains $2(\\rho-u_1)+(u_2-\\rho)$. Hence $\\bar\\lambda(e_B-e_A)=O(\\varepsilon^5)$ generically"
     },
     {
       "id": "crossref_mid_short:constructions.tex:161:Eq.",
@@ -707,17 +697,17 @@
     {
       "id": "crossref_sentence_start:limitations.tex:4:Equation",
       "passed": true,
-      "detail": "\\item \\textbf{Semilocal and kernel class restrictions.} Equation~\\eqref{eq:quartic-inflection} concerns isotropic $\\int\\rho^{5/3}G(p,q)$ laws with $G\\in C^2$ near the origin and ra"
+      "detail": "\\item \\textbf{Semilocal, kernel, and Helmholtz scope.} Equation~\\eqref{eq:quartic-inflection} concerns isotropic $\\int\\rho^{5/3}G(p,q)$ laws with $G\\in C^2$ near the origin and rad"
     },
     {
-      "id": "crossref_mid_short:limitations.tex:9:Eq.",
+      "id": "crossref_mid_short:limitations.tex:5:Eq.",
       "passed": true,
-      "detail": "\\item \\textbf{No global Pauli-potential positivity claim.} The integrated lower bounds in Theorem~\\ref{thm:w2-bound}, Eq.~\\eqref{eq:w1-coercivity}, and Eq.~\\eqref{eq:synth-bound} d"
+      "detail": "\\item \\textbf{Discretization and potential scope.} Exact-adjoint statements are restricted to consistent periodic or radial operators on active positive cells. Spectral constant-co"
     },
     {
-      "id": "crossref_mid_short:limitations.tex:19:Fig.",
+      "id": "crossref_mid_short:limitations.tex:6:Sec.",
       "passed": true,
-      "detail": "\\item \\textbf{EOS fit review.} Stored BM validity checks do not require a bracketed minimum, inactive bounds, or numerical RMS adequacy. The independent screen requires exact seven"
+      "detail": "\\item \\textbf{External benchmark scope and reference convention.} The BLPS confirmation set repeats systems used after earlier model-form selection and is therefore not an independ"
     },
     {
       "id": "crossref_mid_short:obstructions.tex:37:Eq.",
@@ -750,6 +740,11 @@
       "detail": "The built-in controls are used without material-specific tuning. WT uses $x=y=1$, $\\alpha=\\beta=5/6$, and the density mean $\\rho_0$ at each evaluation \\cite{WangTeter1992}. LMGP us"
     },
     {
+      "id": "crossref_mid_short:protocol.tex:53:Sec.",
+      "passed": true,
+      "detail": "Stored validity is not accepted as sufficient evidence of a physical minimum. The independent review requires (i) all seven points converged and the stored fit valid, (ii) exact re"
+    },
+    {
       "id": "crossref_mid_short:protocol.tex:55:Sec.",
       "passed": true,
       "detail": "The EOS panels in Sec.~\\ref{sec:results-eos} plot only computed points, connected in volume order, using common $V/V_{0,\\mathrm{KS}}$ and $E-E_{0,\\mathrm{KS}}$ axes. Every point is"
@@ -760,9 +755,39 @@
       "detail": "The nonlocal switch and window corrections preserve the same two-pole quadratic response, so their curves coincide in Fig.~\\ref{fig:response}. Their legacy relative $L^2$ error is "
     },
     {
+      "id": "crossref_mid_short:results.tex:16:Sec.",
+      "passed": true,
+      "detail": "On all eight external frozen-KS grids, \\texttt{synth\\_nl\\_a} has mean static error $2.412\\%$, compared with $2.558\\%$ for w2, $4.100\\%$ for w1, $6.302\\%$ for LKT, $5.384\\%$ for ear"
+    },
+    {
+      "id": "crossref_mid_short:results.tex:41:Sec.",
+      "passed": true,
+      "detail": "\\caption{Seven-point BM curves normalized by common KS reference values: stored seven-point EOS data on common $V/V_{0,\\mathrm{KS}}$ and $E-E_{0,\\mathrm{KS}}$ axes, using stored $E"
+    },
+    {
+      "id": "crossref_mid_short:results.tex:57:Sec.",
+      "passed": true,
+      "detail": "\\caption{Accuracy and one-shot wall time on complete bulk and periodic-array groups. One-shot all-eight mean wall time is $15.22$~s for \\texttt{synth\\_nl\\_a}, $13.41$~s for w2, $20"
+    },
+    {
+      "id": "crossref_mid_short:results.tex:61:Sec.",
+      "passed": true,
+      "detail": "The six-solve merge reduces the \\texttt{synth\\_nl\\_a} one-schedule mean wall time relative to seven-solve w1. As defined in Sec.~\\ref{sec:executed-options}, times are one-shot sche"
+    },
+    {
+      "id": "crossref_mid_short:tab_eos.tex:63:Sec.",
+      "passed": true,
+      "detail": "\\begin{minipage}{0.98\\textwidth}\\vspace{2pt}\\footnotesize $V_0$ and $B_0$ entries show the fitted value followed by the signed percentage error relative to the BLPS KS fit. Exact p"
+    },
+    {
       "id": "crossref_mid_short:tab_gate0.tex:4:Sec.",
       "passed": true,
       "detail": "\\caption{Selected exact-law and response diagnostics from the development harness. These finite-grid checks are distinct from the analytical theorems in Sec.~\\ref{sec:obstructions}"
+    },
+    {
+      "id": "crossref_mid_short:tab_phase.tex:23:Sec.",
+      "passed": true,
+      "detail": "\\begin{minipage}{0.98\\textwidth}\\vspace{2pt}\\footnotesize Reference energies follow the unmatched-temperature internal-energy convention of Sec.~\\ref{sec:blps-protocol}. Smeared $\\"
     },
     {
       "id": "crossref_table_not_tab",
@@ -782,7 +807,7 @@
     {
       "id": "table_inputs_ascending",
       "passed": true,
-      "detail": "[('tab_axiom_exit', 37287), ('tab_response', 51682), ('tab_gate0', 51710), ('tab_static_summary', 52414), ('tab_static_systems', 52448), ('tab_scf_summary', 54364), ('tab_scf_details', 56749), ('tab_scf_details', 56749), ('tab_scf_details', 56749), ('tab_scf_details', 56749), ('tab_scf_details', 56749), ('tab_failures', 56791), ('tab_phase', 57996), ('tab_eos', 58021), ('tab_cross_metric', 60036), ('tab_provenance', 96492)]"
+      "detail": "[('tab_axiom_exit', 37431), ('tab_response', 51347), ('tab_gate0', 51375), ('tab_static_summary', 52079), ('tab_static_systems', 52113), ('tab_scf_summary', 54023), ('tab_scf_details', 56185), ('tab_scf_details', 56185), ('tab_scf_details', 56185), ('tab_scf_details', 56185), ('tab_scf_details', 56185), ('tab_failures', 56227), ('tab_phase', 57321), ('tab_eos', 57346), ('tab_cross_metric', 59347), ('tab_provenance', 92096)]"
     },
     {
       "id": "unit_forbidden:main.tex:Bohr",
@@ -1650,19 +1675,54 @@
       "detail": "This is BibTeX, Version 0.99d (TeX Live 2025/Debian)\nCapacity: max_strings=200000, hash_size=200000, hash_prime=170003\nThe top-level auxiliary file: main.aux\nThe style file: plainnat.bst\nDatabase file #1: refs.bib\nYou've used 23 entries,\n            2773 wiz_defined-function locations,\n            782 strings with 9896 characters,\nand the built_in function-call counts, 11088 in all, are:\n= -- 1024\n> -- 602\n< -- 11\n+ -- 203\n- -- 180\n* -- 977\n:= -- 1712\nadd.period$ -- 93\ncall.type$ -- 23\nchange.case$ -- 130\nchr.to.int$ -- 23\ncite$ -- 46\nduplicate$ -- 461\nempty$ -- 914\nformat.name$ -- 220\nif$ -- 2314\nint.to.chr$ -- 1\nint.to.str$ -- 1\nmissing$ -- 21\nnewline$ -- 147\nnum.names$ -- 88\npop$ -- 204\npreamble$ -- 1\npurify$ -- 107\nquote$ -- 0\nskip$ -- 354\nstack$ -- 0\nsubstring$ -- 509\nswap$ -- 23\ntext.length$ -- 0\ntext.prefix$ -- 0\ntop$ -- 0\ntype$ -- 253\nwarning$ -- 0\nwhile$ -- 94\nwidth$ -- 0\nwrite$ -- 352\n"
     },
     {
-      "id": "frontmatter_author_placeholders",
+      "id": "frontmatter_author_metadata",
       "passed": true,
-      "detail": "author/affiliation placeholders"
+      "detail": "author, affiliation, ORCID, and corresponding email populated"
     },
     {
       "id": "backmatter_data_availability",
       "passed": true,
-      "detail": "Data availability statement"
+      "detail": "Data availability statement with scripts and DOI status"
     },
     {
       "id": "backmatter_acknowledgments",
       "passed": true,
-      "detail": "Acknowledgments placeholder"
+      "detail": "Acknowledgments credit tools/infrastructure and Open Math OS"
+    },
+    {
+      "id": "backmatter_ai_statement",
+      "passed": true,
+      "detail": "neutral AI usage statement with human-verification boundary"
+    },
+    {
+      "id": "backmatter_changelog",
+      "passed": true,
+      "detail": "Change log and remaining blockers present"
+    },
+    {
+      "id": "doi_pending_count",
+      "passed": true,
+      "detail": "21 DOI entries remain PENDING HUMAN"
+    },
+    {
+      "id": "rho0_free_notation",
+      "passed": true,
+      "detail": "consistent $\\rho_0$-free notation; no po-free typo"
+    },
+    {
+      "id": "scaling_error_exponent",
+      "passed": true,
+      "detail": "scaling-error bound is 5.06e-16, not 5.06e16"
+    },
+    {
+      "id": "proof_markers_consistent",
+      "passed": true,
+      "detail": "proofs missing qedhere: []"
+    },
+    {
+      "id": "box_markers_punctuated",
+      "passed": true,
+      "detail": "[]"
     }
   ]
 }

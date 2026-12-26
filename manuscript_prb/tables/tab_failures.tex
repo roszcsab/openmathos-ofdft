@@ -1,23 +1,23 @@
 \begin{table*}[t]
 \centering
 \scriptsize
-\caption{Complete equilibrium-SCF and EOS nonconvergence ledger. No failed or timed-out calculation is counted as converged.}
+\caption{Complete equilibrium-SCF and EOS ledger of calculations not retained as converged. No unfinished or nonconverged calculation is counted in a complete-group mean.}
 \label{tab:failures}
 \begin{tabular}{lllll}
 \toprule
-Kind & Functional & System & Status & Structured reason \\
+Kind & Functional & System & Outcome & Reason \\
 \midrule
-SCF & WT & Al$_4$ box & N/A & protocol exclusion: bulk only \\
-SCF & WT & Si$_2$ box & N/A & protocol exclusion: bulk only \\
-SCF & LMGP & Al fcc & FAIL & dftpy\_scf\_not\_converged\_flag\_1 \\
-SCF & LMGP & Si $\beta$-Sn & FAIL & dftpy\_scf\_not\_converged\_flag\_1 \\
-SCF & LMGP & Al$_4$ box & TIMEOUT & hard\_timeout\_120\_s \\
-SCF & LMGP & Si$_2$ box & TIMEOUT & hard\_timeout\_120\_s \\
-SCF & HC & Al$_4$ box & TIMEOUT & hard\_timeout\_120\_s \\
-SCF & HC & Si$_2$ box & TIMEOUT & hard\_timeout\_120\_s \\
-EOS & LMGP & Al fcc v1.050 & FAIL & dftpy\_scf\_not\_converged\_flag\_1 \\
-EOS & LMGP & Si dia. v0.850 & FAIL & dftpy\_scf\_not\_converged\_flag\_1 \\
+SCF & WT & Al$_4$ box & protocol exclusion & bulk-only protocol \\
+SCF & WT & Si$_2$ box & protocol exclusion & bulk-only protocol \\
+SCF & LMGP & Al fcc & nonconverged & DFTpy flag 1 \\
+SCF & LMGP & Si $\beta$-Sn & nonconverged & DFTpy flag 1 \\
+SCF & LMGP & Al$_4$ box & time limit & 120~s limit \\
+SCF & LMGP & Si$_2$ box & time limit & 120~s limit \\
+SCF & HC & Al$_4$ box & time limit & 120~s limit \\
+SCF & HC & Si$_2$ box & time limit & 120~s limit \\
+EOS & LMGP & Al fcc v1.050 & nonconverged & DFTpy flag 1 \\
+EOS & LMGP & Si dia. v0.850 & nonconverged & DFTpy flag 1 \\
 \bottomrule
 \end{tabular}
-\begin{minipage}{0.98\textwidth}\vspace{2pt}\footnotesize LMGP also has one failed point in each of the Al-fcc and diamond-Si EOS scans; consequently those two BM fits are invalid. The two WT protocol exclusions, all six equilibrium nonconvergence outcomes, and both EOS-point failures are listed. N/A marks protocol exclusion; FAIL and TIMEOUT mark attempted but unsuccessful calculations.\end{minipage}
+\begin{minipage}{0.98\textwidth}\vspace{2pt}\footnotesize LMGP has one nonconverged point in each of the Al-fcc and diamond-Si EOS scans; consequently those two BM fits are invalid. The two WT protocol exclusions, all six equilibrium nonconvergence or time-limit outcomes, and both EOS-point nonconvergence outcomes are listed. Protocol exclusions are distinguished from attempted but unsuccessful calculations.\end{minipage}
 \end{table*}

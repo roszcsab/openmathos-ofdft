@@ -1,31 +1,31 @@
 \begin{table*}[t]
 \centering
 \scriptsize
-\caption{Detailed equilibrium SCF ledger for synth\_nl\_a and w2. Energies are meV/atom. N/A marks protocol exclusion; finite nonconverged values are diagnostic only. $D_0$ is density distance, $\Delta E$ total-energy difference per atom, Iter. iterations, and Mono. monotonicity. PASS, FAIL, and TIMEOUT are literal run statuses.}
+\caption{Detailed equilibrium SCF ledger for synth\_nl\_a and w2. Energies are meV/atom. Protocol exclusions, nonconverged outcomes, and time limits are reported explicitly; finite nonconverged values are diagnostic only. $D_0$ is density distance, $\Delta E$ total-energy difference per atom, Iter. iterations, and Mono. monotonicity.}
 \label{tab:scf-detail-1}
 \begin{tabular}{lrrrrrll}
 \toprule
 System & $D_0$ (\%) & signed $\Delta E$ & $|\Delta E|$ & Iter. & Mono. & Wall (s) & Status \\
 \midrule
 \multicolumn{8}{l}{\textbf{synth\_nl\_a}} \\
-Al fcc & 1.671 & +119.672 & 119.672 & 24 & yes & 2.27 & PASS \\
-Al bcc & 1.111 & +68.110 & 68.110 & 30 & yes & 2.97 & PASS \\
-Li bcc & 1.286 & -25.743 & 25.743 & 35 & yes & 3.09 & PASS \\
-Mg fcc & 1.390 & +31.534 & 31.534 & 27 & yes & 2.46 & PASS \\
-Si dia. & 5.382 & +2122.041 & 2122.041 & 31 & yes & 5.74 & PASS \\
-Si $\beta$-Sn & 3.077 & +1176.778 & 1176.778 & 40 & yes & 9.43 & PASS \\
-Al$_4$ box & 4.134 & +149.930 & 149.930 & 53 & yes & 43.09 & PASS \\
-Si$_2$ box & 3.709 & +1134.704 & 1134.704 & 53 & yes & 52.73 & PASS \\
+Al fcc & 1.671 & +119.672 & 119.672 & 24 & yes & 2.27 & converged \\
+Al bcc & 1.111 & +68.110 & 68.110 & 30 & yes & 2.97 & converged \\
+Li bcc & 1.286 & -25.743 & 25.743 & 35 & yes & 3.09 & converged \\
+Mg fcc & 1.390 & +31.534 & 31.534 & 27 & yes & 2.46 & converged \\
+Si dia. & 5.382 & +2122.041 & 2122.041 & 31 & yes & 5.74 & converged \\
+Si $\beta$-Sn & 3.077 & +1176.778 & 1176.778 & 40 & yes & 9.43 & converged \\
+Al$_4$ box & 4.134 & +149.930 & 149.930 & 53 & yes & 43.09 & converged \\
+Si$_2$ box & 3.709 & +1134.704 & 1134.704 & 53 & yes & 52.73 & converged \\
 \midrule
 \multicolumn{8}{l}{\textbf{w2}} \\
-Al fcc & 1.802 & +82.237 & 82.237 & 44 & yes & 2.74 & PASS \\
-Al bcc & 1.079 & +24.523 & 24.523 & 36 & yes & 2.39 & PASS \\
-Li bcc & 1.456 & -23.389 & 23.389 & 35 & yes & 2.23 & PASS \\
-Mg fcc & 1.540 & +6.400 & 6.400 & 27 & yes & 1.94 & PASS \\
-Si dia. & 5.228 & +2601.956 & 2601.956 & 37 & yes & 4.76 & PASS \\
-Si $\beta$-Sn & 4.128 & +1188.964 & 1188.964 & 38 & yes & 6.35 & PASS \\
-Al$_4$ box & 4.594 & +199.632 & 199.632 & 59 & yes & 36.87 & PASS \\
-Si$_2$ box & 3.670 & +886.466 & 886.466 & 68 & yes & 50.00 & PASS \\
+Al fcc & 1.802 & +82.237 & 82.237 & 44 & yes & 2.74 & converged \\
+Al bcc & 1.079 & +24.523 & 24.523 & 36 & yes & 2.39 & converged \\
+Li bcc & 1.456 & -23.389 & 23.389 & 35 & yes & 2.23 & converged \\
+Mg fcc & 1.540 & +6.400 & 6.400 & 27 & yes & 1.94 & converged \\
+Si dia. & 5.228 & +2601.956 & 2601.956 & 37 & yes & 4.76 & converged \\
+Si $\beta$-Sn & 4.128 & +1188.964 & 1188.964 & 38 & yes & 6.35 & converged \\
+Al$_4$ box & 4.594 & +199.632 & 199.632 & 59 & yes & 36.87 & converged \\
+Si$_2$ box & 3.670 & +886.466 & 886.466 & 68 & yes & 50.00 & converged \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -33,31 +33,31 @@ Si$_2$ box & 3.670 & +886.466 & 886.466 & 68 & yes & 50.00 & PASS \\
 \begin{table*}[t]
 \centering
 \scriptsize
-\caption{Detailed equilibrium SCF ledger for w1 and TF+vW/9. Energies are meV/atom. N/A marks protocol exclusion; finite nonconverged values are diagnostic only. $D_0$ is density distance, $\Delta E$ total-energy difference per atom, Iter. iterations, and Mono. monotonicity. PASS, FAIL, and TIMEOUT are literal run statuses.}
+\caption{Detailed equilibrium SCF ledger for w1 and TF+vW/9. Energies are meV/atom. Protocol exclusions, nonconverged outcomes, and time limits are reported explicitly; finite nonconverged values are diagnostic only. $D_0$ is density distance, $\Delta E$ total-energy difference per atom, Iter. iterations, and Mono. monotonicity.}
 \label{tab:scf-detail-2}
 \begin{tabular}{lrrrrrll}
 \toprule
 System & $D_0$ (\%) & signed $\Delta E$ & $|\Delta E|$ & Iter. & Mono. & Wall (s) & Status \\
 \midrule
 \multicolumn{8}{l}{\textbf{w1}} \\
-Al fcc & 1.674 & +119.760 & 119.760 & 26 & yes & 2.90 & PASS \\
-Al bcc & 1.115 & +68.184 & 68.184 & 33 & yes & 3.67 & PASS \\
-Li bcc & 1.290 & -25.739 & 25.739 & 36 & yes & 3.72 & PASS \\
-Mg fcc & 1.384 & +31.593 & 31.593 & 26 & yes & 2.92 & PASS \\
-Si dia. & 5.427 & +2137.365 & 2137.365 & 32 & yes & 6.66 & PASS \\
-Si $\beta$-Sn & 3.086 & +1177.179 & 1177.179 & 43 & yes & 13.44 & PASS \\
-Al$_4$ box & 5.783 & +1154.339 & 1154.339 & 57 & yes & 57.88 & PASS \\
-Si$_2$ box & 5.204 & +3561.394 & 3561.394 & 55 & yes & 71.58 & PASS \\
+Al fcc & 1.674 & +119.760 & 119.760 & 26 & yes & 2.90 & converged \\
+Al bcc & 1.115 & +68.184 & 68.184 & 33 & yes & 3.67 & converged \\
+Li bcc & 1.290 & -25.739 & 25.739 & 36 & yes & 3.72 & converged \\
+Mg fcc & 1.384 & +31.593 & 31.593 & 26 & yes & 2.92 & converged \\
+Si dia. & 5.427 & +2137.365 & 2137.365 & 32 & yes & 6.66 & converged \\
+Si $\beta$-Sn & 3.086 & +1177.179 & 1177.179 & 43 & yes & 13.44 & converged \\
+Al$_4$ box & 5.783 & +1154.339 & 1154.339 & 57 & yes & 57.88 & converged \\
+Si$_2$ box & 5.204 & +3561.394 & 3561.394 & 55 & yes & 71.58 & converged \\
 \midrule
 \multicolumn{8}{l}{\textbf{TF+vW/9}} \\
-Al fcc & 10.016 & -2542.614 & 2542.614 & 19 & yes & 0.75 & PASS \\
-Al bcc & 10.145 & -2646.669 & 2646.669 & 24 & yes & 0.79 & PASS \\
-Li bcc & 4.667 & -343.880 & 343.880 & 26 & yes & 0.80 & PASS \\
-Mg fcc & 10.322 & -1357.287 & 1357.287 & 24 & yes & 0.82 & PASS \\
-Si dia. & 9.255 & -4043.553 & 4043.553 & 18 & yes & 0.85 & PASS \\
-Si $\beta$-Sn & 9.022 & -4436.652 & 4436.652 & 25 & yes & 0.87 & PASS \\
-Al$_4$ box & 13.024 & -4180.700 & 4180.700 & 37 & yes & 1.92 & PASS \\
-Si$_2$ box & 11.179 & -6945.176 & 6945.176 & 36 & yes & 1.91 & PASS \\
+Al fcc & 10.016 & -2542.614 & 2542.614 & 19 & yes & 0.75 & converged \\
+Al bcc & 10.145 & -2646.669 & 2646.669 & 24 & yes & 0.79 & converged \\
+Li bcc & 4.667 & -343.880 & 343.880 & 26 & yes & 0.80 & converged \\
+Mg fcc & 10.322 & -1357.287 & 1357.287 & 24 & yes & 0.82 & converged \\
+Si dia. & 9.255 & -4043.553 & 4043.553 & 18 & yes & 0.85 & converged \\
+Si $\beta$-Sn & 9.022 & -4436.652 & 4436.652 & 25 & yes & 0.87 & converged \\
+Al$_4$ box & 13.024 & -4180.700 & 4180.700 & 37 & yes & 1.92 & converged \\
+Si$_2$ box & 11.179 & -6945.176 & 6945.176 & 36 & yes & 1.91 & converged \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -65,31 +65,31 @@ Si$_2$ box & 11.179 & -6945.176 & 6945.176 & 36 & yes & 1.91 & PASS \\
 \begin{table*}[t]
 \centering
 \scriptsize
-\caption{Detailed equilibrium SCF ledger for LKT and synth\_a. Energies are meV/atom. N/A marks protocol exclusion; finite nonconverged values are diagnostic only. $D_0$ is density distance, $\Delta E$ total-energy difference per atom, Iter. iterations, and Mono. monotonicity. PASS, FAIL, and TIMEOUT are literal run statuses.}
+\caption{Detailed equilibrium SCF ledger for LKT and synth\_a. Energies are meV/atom. Protocol exclusions, nonconverged outcomes, and time limits are reported explicitly; finite nonconverged values are diagnostic only. $D_0$ is density distance, $\Delta E$ total-energy difference per atom, Iter. iterations, and Mono. monotonicity.}
 \label{tab:scf-detail-3}
 \begin{tabular}{lrrrrrll}
 \toprule
 System & $D_0$ (\%) & signed $\Delta E$ & $|\Delta E|$ & Iter. & Mono. & Wall (s) & Status \\
 \midrule
 \multicolumn{8}{l}{\textbf{LKT}} \\
-Al fcc & 2.275 & -114.092 & 114.092 & 24 & yes & 0.87 & PASS \\
-Al bcc & 1.452 & -193.938 & 193.938 & 30 & yes & 0.85 & PASS \\
-Li bcc & 1.338 & -55.609 & 55.609 & 40 & yes & 0.96 & PASS \\
-Mg fcc & 2.336 & -48.010 & 48.010 & 26 & yes & 0.84 & PASS \\
-Si dia. & 7.134 & +2531.348 & 2531.348 & 27 & yes & 1.05 & PASS \\
-Si $\beta$-Sn & 3.452 & +567.803 & 567.803 & 33 & yes & 1.08 & PASS \\
-Al$_4$ box & 6.758 & +2466.051 & 2466.051 & 63 & yes & 4.04 & PASS \\
-Si$_2$ box & 7.430 & +6235.987 & 6235.987 & 60 & yes & 3.72 & PASS \\
+Al fcc & 2.275 & -114.092 & 114.092 & 24 & yes & 0.87 & converged \\
+Al bcc & 1.452 & -193.938 & 193.938 & 30 & yes & 0.85 & converged \\
+Li bcc & 1.338 & -55.609 & 55.609 & 40 & yes & 0.96 & converged \\
+Mg fcc & 2.336 & -48.010 & 48.010 & 26 & yes & 0.84 & converged \\
+Si dia. & 7.134 & +2531.348 & 2531.348 & 27 & yes & 1.05 & converged \\
+Si $\beta$-Sn & 3.452 & +567.803 & 567.803 & 33 & yes & 1.08 & converged \\
+Al$_4$ box & 6.758 & +2466.051 & 2466.051 & 63 & yes & 4.04 & converged \\
+Si$_2$ box & 7.430 & +6235.987 & 6235.987 & 60 & yes & 3.72 & converged \\
 \midrule
 \multicolumn{8}{l}{\textbf{synth\_a}} \\
-Al fcc & 2.070 & -114.938 & 114.938 & 26 & yes & 0.95 & PASS \\
-Al bcc & 1.127 & -179.052 & 179.052 & 28 & yes & 0.93 & PASS \\
-Li bcc & 1.525 & -70.902 & 70.902 & 38 & yes & 1.07 & PASS \\
-Mg fcc & 1.932 & -83.774 & 83.774 & 29 & yes & 0.97 & PASS \\
-Si dia. & 5.846 & +2122.363 & 2122.363 & 34 & yes & 1.25 & PASS \\
-Si $\beta$-Sn & 3.403 & +812.764 & 812.764 & 47 & yes & 1.52 & PASS \\
-Al$_4$ box & 6.601 & +1862.363 & 1862.363 & 66 & yes & 5.21 & PASS \\
-Si$_2$ box & 7.497 & +4854.158 & 4854.158 & 62 & yes & 4.85 & PASS \\
+Al fcc & 2.070 & -114.938 & 114.938 & 26 & yes & 0.95 & converged \\
+Al bcc & 1.127 & -179.052 & 179.052 & 28 & yes & 0.93 & converged \\
+Li bcc & 1.525 & -70.902 & 70.902 & 38 & yes & 1.07 & converged \\
+Mg fcc & 1.932 & -83.774 & 83.774 & 29 & yes & 0.97 & converged \\
+Si dia. & 5.846 & +2122.363 & 2122.363 & 34 & yes & 1.25 & converged \\
+Si $\beta$-Sn & 3.403 & +812.764 & 812.764 & 47 & yes & 1.52 & converged \\
+Al$_4$ box & 6.601 & +1862.363 & 1862.363 & 66 & yes & 5.21 & converged \\
+Si$_2$ box & 7.497 & +4854.158 & 4854.158 & 62 & yes & 4.85 & converged \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -97,31 +97,31 @@ Si$_2$ box & 7.497 & +4854.158 & 4854.158 & 62 & yes & 4.85 & PASS \\
 \begin{table*}[t]
 \centering
 \scriptsize
-\caption{Detailed equilibrium SCF ledger for WT and LMGP. Energies are meV/atom. N/A marks protocol exclusion; finite nonconverged values are diagnostic only. $D_0$ is density distance, $\Delta E$ total-energy difference per atom, Iter. iterations, and Mono. monotonicity. PASS, FAIL, and TIMEOUT are literal run statuses.}
+\caption{Detailed equilibrium SCF ledger for WT and LMGP. Energies are meV/atom. Protocol exclusions, nonconverged outcomes, and time limits are reported explicitly; finite nonconverged values are diagnostic only. $D_0$ is density distance, $\Delta E$ total-energy difference per atom, Iter. iterations, and Mono. monotonicity.}
 \label{tab:scf-detail-4}
 \begin{tabular}{lrrrrrll}
 \toprule
 System & $D_0$ (\%) & signed $\Delta E$ & $|\Delta E|$ & Iter. & Mono. & Wall (s) & Status \\
 \midrule
 \multicolumn{8}{l}{\textbf{WT}} \\
-Al fcc & 0.809 & -26.993 & 26.993 & 33 & yes & 0.84 & PASS \\
-Al bcc & 0.636 & -34.242 & 34.242 & 32 & yes & 0.77 & PASS \\
-Li bcc & 1.143 & -35.756 & 35.756 & 40 & yes & 0.78 & PASS \\
-Mg fcc & 0.622 & -35.604 & 35.604 & 29 & yes & 0.75 & PASS \\
-Si dia. & 3.304 & +790.915 & 790.915 & 32 & yes & 0.95 & PASS \\
-Si $\beta$-Sn & 1.092 & +91.780 & 91.780 & 40 & yes & 0.91 & PASS \\
-Al$_4$ box & -- & -- & -- & -- & -- & -- & N/A (bulk only) \\
-Si$_2$ box & -- & -- & -- & -- & -- & -- & N/A (bulk only) \\
+Al fcc & 0.809 & -26.993 & 26.993 & 33 & yes & 0.84 & converged \\
+Al bcc & 0.636 & -34.242 & 34.242 & 32 & yes & 0.77 & converged \\
+Li bcc & 1.143 & -35.756 & 35.756 & 40 & yes & 0.78 & converged \\
+Mg fcc & 0.622 & -35.604 & 35.604 & 29 & yes & 0.75 & converged \\
+Si dia. & 3.304 & +790.915 & 790.915 & 32 & yes & 0.95 & converged \\
+Si $\beta$-Sn & 1.092 & +91.780 & 91.780 & 40 & yes & 0.91 & converged \\
+Al$_4$ box & -- & -- & -- & -- & -- & -- & protocol exclusion \\
+Si$_2$ box & -- & -- & -- & -- & -- & -- & protocol exclusion \\
 \midrule
 \multicolumn{8}{l}{\textbf{LMGP}} \\
-Al fcc & 0.850 & -28.129 & 28.129 & 24 & yes & 23.21 & FAIL: dftpy\_scf\_not\_converged\_flag\_1 \\
-Al bcc & 0.643 & -38.311 & 38.311 & 33 & yes & 22.40 & PASS \\
-Li bcc & 1.147 & -34.711 & 34.711 & 40 & yes & 27.02 & PASS \\
-Mg fcc & 0.686 & -29.317 & 29.317 & 28 & yes & 19.83 & PASS \\
-Si dia. & 2.193 & +224.255 & 224.255 & 32 & yes & 32.38 & PASS \\
-Si $\beta$-Sn & 1.189 & +124.830 & 124.830 & 35 & yes & 57.89 & FAIL: dftpy\_scf\_not\_converged\_flag\_1 \\
-Al$_4$ box & -- & -- & -- & -- & -- & 120.01 & TIMEOUT: hard\_timeout\_120\_s \\
-Si$_2$ box & -- & -- & -- & -- & -- & 120.01 & TIMEOUT: hard\_timeout\_120\_s \\
+Al fcc & 0.850 & -28.129 & 28.129 & 24 & yes & 23.21 & nonconverged (DFTpy flag 1) \\
+Al bcc & 0.643 & -38.311 & 38.311 & 33 & yes & 22.40 & converged \\
+Li bcc & 1.147 & -34.711 & 34.711 & 40 & yes & 27.02 & converged \\
+Mg fcc & 0.686 & -29.317 & 29.317 & 28 & yes & 19.83 & converged \\
+Si dia. & 2.193 & +224.255 & 224.255 & 32 & yes & 32.38 & converged \\
+Si $\beta$-Sn & 1.189 & +124.830 & 124.830 & 35 & yes & 57.89 & nonconverged (DFTpy flag 1) \\
+Al$_4$ box & -- & -- & -- & -- & -- & 120.01 & 120~s limit \\
+Si$_2$ box & -- & -- & -- & -- & -- & 120.01 & 120~s limit \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -129,31 +129,31 @@ Si$_2$ box & -- & -- & -- & -- & -- & 120.01 & TIMEOUT: hard\_timeout\_120\_s \\
 \begin{table*}[t]
 \centering
 \scriptsize
-\caption{Detailed equilibrium SCF ledger for MGP and HC. Energies are meV/atom. N/A marks protocol exclusion; finite nonconverged values are diagnostic only. $D_0$ is density distance, $\Delta E$ total-energy difference per atom, Iter. iterations, and Mono. monotonicity. PASS, FAIL, and TIMEOUT are literal run statuses.}
+\caption{Detailed equilibrium SCF ledger for MGP and HC. Energies are meV/atom. Protocol exclusions, nonconverged outcomes, and time limits are reported explicitly; finite nonconverged values are diagnostic only. $D_0$ is density distance, $\Delta E$ total-energy difference per atom, Iter. iterations, and Mono. monotonicity.}
 \label{tab:scf-detail-5}
 \begin{tabular}{lrrrrrll}
 \toprule
 System & $D_0$ (\%) & signed $\Delta E$ & $|\Delta E|$ & Iter. & Mono. & Wall (s) & Status \\
 \midrule
 \multicolumn{8}{l}{\textbf{MGP}} \\
-Al fcc & 0.922 & +13.501 & 13.501 & 34 & yes & 1.27 & PASS \\
-Al bcc & 0.669 & -0.427 & 0.427 & 34 & yes & 1.26 & PASS \\
-Li bcc & 1.283 & -22.453 & 22.453 & 39 & yes & 1.31 & PASS \\
-Mg fcc & 0.921 & +3.575 & 3.575 & 29 & yes & 1.27 & PASS \\
-Si dia. & 5.438 & -2537.811 & 2537.811 & 31 & yes & 1.63 & PASS \\
-Si $\beta$-Sn & 2.564 & -288.084 & 288.084 & 45 & yes & 1.95 & PASS \\
-Al$_4$ box & 14.320 & -11373.524 & 11373.524 & 59 & yes & 5.50 & PASS \\
-Si$_2$ box & 14.712 & -24204.868 & 24204.868 & 53 & yes & 5.34 & PASS \\
+Al fcc & 0.922 & +13.501 & 13.501 & 34 & yes & 1.27 & converged \\
+Al bcc & 0.669 & -0.427 & 0.427 & 34 & yes & 1.26 & converged \\
+Li bcc & 1.283 & -22.453 & 22.453 & 39 & yes & 1.31 & converged \\
+Mg fcc & 0.921 & +3.575 & 3.575 & 29 & yes & 1.27 & converged \\
+Si dia. & 5.438 & -2537.811 & 2537.811 & 31 & yes & 1.63 & converged \\
+Si $\beta$-Sn & 2.564 & -288.084 & 288.084 & 45 & yes & 1.95 & converged \\
+Al$_4$ box & 14.320 & -11373.524 & 11373.524 & 59 & yes & 5.50 & converged \\
+Si$_2$ box & 14.712 & -24204.868 & 24204.868 & 53 & yes & 5.34 & converged \\
 \midrule
 \multicolumn{8}{l}{\textbf{HC}} \\
-Al fcc & 0.797 & -33.552 & 33.552 & 35 & yes & 10.75 & PASS \\
-Al bcc & 0.645 & -39.417 & 39.417 & 32 & yes & 10.09 & PASS \\
-Li bcc & 1.151 & -34.675 & 34.675 & 40 & yes & 13.81 & PASS \\
-Mg fcc & 0.652 & -32.615 & 32.615 & 27 & yes & 9.30 & PASS \\
-Si dia. & 2.292 & +414.703 & 414.703 & 33 & yes & 15.68 & PASS \\
-Si $\beta$-Sn & 1.167 & +124.894 & 124.894 & 41 & yes & 28.86 & PASS \\
-Al$_4$ box & -- & -- & -- & -- & -- & 120.01 & TIMEOUT: hard\_timeout\_120\_s \\
-Si$_2$ box & -- & -- & -- & -- & -- & 120.01 & TIMEOUT: hard\_timeout\_120\_s \\
+Al fcc & 0.797 & -33.552 & 33.552 & 35 & yes & 10.75 & converged \\
+Al bcc & 0.645 & -39.417 & 39.417 & 32 & yes & 10.09 & converged \\
+Li bcc & 1.151 & -34.675 & 34.675 & 40 & yes & 13.81 & converged \\
+Mg fcc & 0.652 & -32.615 & 32.615 & 27 & yes & 9.30 & converged \\
+Si dia. & 2.292 & +414.703 & 414.703 & 33 & yes & 15.68 & converged \\
+Si $\beta$-Sn & 1.167 & +124.894 & 124.894 & 41 & yes & 28.86 & converged \\
+Al$_4$ box & -- & -- & -- & -- & -- & 120.01 & 120~s limit \\
+Si$_2$ box & -- & -- & -- & -- & -- & 120.01 & 120~s limit \\
 \bottomrule
 \end{tabular}
 \end{table*}

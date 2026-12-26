@@ -135,16 +135,44 @@ def sci(value, digits=2):
 
 def status_text(row):
     if row is None:
-        return "N/A"
+        return "not evaluated"
     status = row.get("status", "N/A")
     if status == "N/A":
-        return "N/A (bulk only)"
-    reason = row.get("reason")
+        return "protocol exclusion"
+    reason = str(row.get("reason") or "")
     if status == "PASS":
-        return "PASS"
-    if reason:
-        return f"{status}: {reason}".replace("_", "\\_")
-    return status.replace("_", "\\_")
+        return "converged"
+    if status == "TIMEOUT" or "hard_timeout" in reason:
+        return "120~s limit"
+    if "flag_1" in reason:
+        return "nonconverged (DFTpy flag 1)"
+    return "nonconverged"
+
+
+def outcome_text(row):
+    status = row.get("status", "N/A")
+    if status == "N/A":
+        return "protocol exclusion"
+    if status == "TIMEOUT":
+        return "time limit"
+    if status == "PASS":
+        return "converged"
+    return "nonconverged"
+
+
+def reason_text(reason):
+    text = str(reason or "--")
+    if "hard_timeout_120" in text:
+        return "120~s limit"
+    if "dftpy_scf_not_converged_flag_1" in text:
+        return "DFTpy flag 1"
+    if "eos_scf_not_converged" in text:
+        return "EOS point nonconverged"
+    return text.replace("_", "\\_")
+
+
+def eos_status_text(row):
+    return "valid" if row.get("status") == "PASS" else "invalid"
 
 
 def hashwrap(value: str) -> str:
@@ -367,7 +395,7 @@ for pair_start in range(0, len(FUNCTIONALS), 2):
         for system in SYSTEMS:
             row = D["scf"][fun].get(system)
             if not row:
-                rows.append(f"{SYS_LABEL[system]} & -- & -- & -- & -- & -- & -- & N/A \\\\")
+                rows.append(f"{SYS_LABEL[system]} & -- & -- & -- & -- & -- & -- & not evaluated \\\\")
                 continue
             iterations = row.get("iterations")
             monotone = row.get("monotone")
@@ -381,27 +409,28 @@ for pair_start in range(0, len(FUNCTIONALS), 2):
             rows.append("\\midrule")
     caption = (f"Detailed equilibrium SCF ledger for {SHORT[pair[0]]}" +
                (f" and {SHORT[pair[1]]}" if len(pair) > 1 else "") +
-               ". Energies are meV/atom. N/A marks protocol exclusion; finite nonconverged values are diagnostic only. $D_0$ is density distance, $\\Delta E$ total-energy difference per atom, Iter. iterations, and Mono. monotonicity. PASS, FAIL, and TIMEOUT are literal run statuses.")
+               ". Energies are meV/atom. Protocol exclusions, nonconverged outcomes, and time limits are reported explicitly; finite nonconverged values are diagnostic only. $D_0$ is density distance, $\\Delta E$ total-energy difference per atom, Iter. iterations, and Mono. monotonicity.")
     scf_detail_parts.append(table_environment(caption, f"tab:scf-detail-{pair_start//2+1}",
         "lrrrrrll", rows, font="\\scriptsize"))
 write(TABLES / "tab_scf_details.tex", "\n".join(scf_detail_parts))
 
-failure_rows = ["Kind & Functional & System & Status & Structured reason \\\\", "\\midrule"]
+failure_rows = ["Kind & Functional & System & Outcome & Reason \\\\", "\\midrule"]
 for fun in FUNCTIONALS:
     for system in SYSTEMS:
         row = D["scf"][fun].get(system)
         if row and row.get("status") != "PASS":
-            failure_rows.append(f"SCF & {SHORT[fun]} & {SYS_LABEL[system]} & {row.get('status','--')} & {'protocol exclusion: bulk only' if row.get('status') == 'N/A' else str(row.get('reason') or row.get('status') or '--').replace('_','\\_')} \\\\")
+            reason = "bulk-only protocol" if row.get("status") == "N/A" else reason_text(row.get("reason") or row.get("status"))
+            failure_rows.append(f"SCF & {SHORT[fun]} & {SYS_LABEL[system]} & {outcome_text(row)} & {reason} \\\\")
 for fun in FUNCTIONALS:
     for system in EOS_SYSTEMS:
         eos = D["eos"][fun][system]
         for point in eos["points"]:
             if point.get("status") != "PASS":
-                failure_rows.append(f"EOS & {SHORT[fun]} & {SYS_LABEL[system]} {point['system'].split('_')[-1]} & {point.get('status','--')} & {str(point.get('reason') or '--').replace('_','\\_')} \\\\")
+                failure_rows.append(f"EOS & {SHORT[fun]} & {SYS_LABEL[system]} {point['system'].split('_')[-1]} & {outcome_text(point)} & {reason_text(point.get('reason') or point.get('status'))} \\\\")
 write(TABLES / "tab_failures.tex", table_environment(
-    "Complete equilibrium-SCF and EOS nonconvergence ledger. No failed or timed-out calculation is counted as converged.",
+    "Complete equilibrium-SCF and EOS ledger of calculations not retained as converged. No unfinished or nonconverged calculation is counted in a complete-group mean.",
     "tab:failures", "lllll", failure_rows,
-    "LMGP also has one failed point in each of the Al-fcc and diamond-Si EOS scans; consequently those two BM fits are invalid. The two WT protocol exclusions, all six equilibrium nonconvergence outcomes, and both EOS-point failures are listed. N/A marks protocol exclusion; FAIL and TIMEOUT mark attempted but unsuccessful calculations."))
+    "LMGP has one nonconverged point in each of the Al-fcc and diamond-Si EOS scans; consequently those two BM fits are invalid. The two WT protocol exclusions, all six equilibrium nonconvergence or time-limit outcomes, and both EOS-point nonconvergence outcomes are listed. Protocol exclusions are distinguished from attempted but unsuccessful calculations."))
 
 
 # ---------- Phase table ----------
@@ -417,7 +446,7 @@ phase_rows.append(
 for fun in FUNCTIONALS:
     row = D["phase_ordering"]["functionals"][fun]
     al, si = row["Al_bcc_minus_fcc"], row["Si_betaSn_minus_diamond"]
-    sign = lambda x: "incomplete" if x is None else ("yes" if x else "NO")
+    sign = lambda x: "incomplete" if x is None else ("yes" if x else "no")
     phase_rows.append(
         f"{SHORT[fun]} & {fnum(al['deltaE_meV_per_atom'],3,True)} & {fnum(al['reference_dF_meV_per_atom'],3,True)} & {sign(al['stability_sign_correct'])} & "
         f"{fnum(si['deltaE_meV_per_atom'],3,True)} & {fnum(si['reference_dF_meV_per_atom'],3,True)} & {sign(si['stability_sign_correct'])} \\\\"
@@ -425,7 +454,7 @@ for fun in FUNCTIONALS:
 write(TABLES / "tab_phase.tex", table_environment(
     "Phase-energy ordering at the supplied geometries, in meV/atom. Positive $\\Delta E$ means fcc Al is more stable than bcc Al, and diamond Si more stable than $\\beta$-Sn Si.",
     "tab:phase", "lrrcrrc", phase_rows,
-    "OF-DFT zero-temperature energies are compared with the KS internal energy $E_{\\mathrm{total}}=T_s+E_{\\mathrm{loc}}+E_H+E_{\\mathrm{xc}}+E_{\\mathrm{ewald}}$ stored by the reference calculations. Metallic solids and periodic-array clusters use $0.01$~Ha Fermi--Dirac smearing, whereas diamond Si uses fixed occupations with zero smearing. This is an unmatched-temperature internal-energy convention, not a matched-temperature ensemble or a true zero-temperature KS ensemble. Smeared $\\Delta F$ values are contextual only and are not used as the OF-DFT target. LMGP is incomplete because required SCF calculations failed in each pair; this is not a protocol exclusion."))
+    "Reference energies follow the unmatched-temperature internal-energy convention of Sec.~\\ref{sec:blps-protocol}. Smeared $\\Delta F$ values are contextual only and are not used as the OF-DFT target. LMGP is incomplete because required SCF calculations failed in each pair; this is not a protocol exclusion."))
 
 
 # ---------- EOS and cross-metric tables ----------
@@ -513,20 +542,35 @@ def eos_mean(fun, key):
 
 def eos_mean_text(fun, key):
     value = eos_mean(fun, key)
-    return fnum(value) if value is not None else "FAIL"
+    return fnum(value) if value is not None else "excluded"
 
 
 def review_text(fun, system):
     assessment = EOS_ASSESSMENTS[f"{fun}/{system}"]
     if assessment["accepted"]:
         return "accepted"
-    reasons = "; ".join("RMS fail" if reason == "RMS adequacy >1.0 meV/atom" else reason
-                         for reason in assessment["reasons"]) if assessment["reasons"] else "stored invalid"
-    return reasons.replace("_", "\\_")
+    reasons = []
+    for reason in assessment["reasons"]:
+        if reason == "RMS adequacy >1.0 meV/atom":
+            text = "RMS > 1.0"
+        elif reason == "unbracketed V0":
+            text = "unbracketed $V_0$"
+        elif reason.startswith("V0 "):
+            text = "$V_0$ bound"
+        elif reason.startswith("B0 "):
+            text = "$B_0$ bound"
+        elif reason.startswith("B' "):
+            text = "$B'$ bound"
+        else:
+            text = reason_text(reason)
+        reasons.append(text)
+    if not reasons:
+        reasons = ["stored fit invalid"]
+    return "rejected (" + "; ".join(reasons) + ")"
 
 
 eos_rows = [
-    "Functional & $V_0$ (bohr$^3$/atom) / err & $B_0$ (GPa) / err & $E_0$ signed (abs) err & Points; stored / fit review & Wall (s) \\\\",
+    "Functional & $V_0$ (bohr$^3$/atom) / err & $B_0$ (GPa) / err & $E_0$ signed (abs) err & Pts; fit review & Wall (s) \\\\",
     "\\midrule",
 ]
 for system in EOS_SYSTEMS:
@@ -545,14 +589,14 @@ for system in EOS_SYSTEMS:
             f"{SHORT[fun]} & {fnum(met.get('V0_per_atom_bohr3'),3)} / {fnum(met.get('V0_signed_error_percent'),3,True)}\\% & "
             f"{fnum(met.get('B0_GPa'),3)} / {fnum(met.get('B0_signed_error_percent'),3,True)}\\% & "
             f"{fnum(met.get('E0_signed_error_meV_per_atom'),3,True)} ({fnum(met.get('E0_abs_error_meV_per_atom'),3)}) & "
-            f"{points}/7; {row.get('status','--')} / {review_text(fun, system)} & {fnum(row.get('elapsed_seconds'),2)} \\\\"
+            f"{points}/7; {review_text(fun, system)} & {fnum(row.get('elapsed_seconds'),2)} \\\\"
         )
     if system != EOS_SYSTEMS[-1]:
         eos_rows.append("\\midrule")
 write(TABLES / "tab_eos.tex", table_environment(
     "Seven-point BM stored fits and independent fit review on the new-reference BLPS data. $E_0$ errors are in meV/atom; signed errors are followed by absolute errors in parentheses. Unbracketed, bound-active, or RMS-inadequate fits are diagnostic only.",
     "tab:eos", "lrrrrr", eos_rows,
-    "$V_0$ and $B_0$ entries show the fitted value followed by the signed percentage error relative to the BLPS KS fit. Exact per-curve RMS values in meV/atom and `adequacy\\_pass'/`adequacy\\_reason' flags are recorded in \\path{manuscript_prb/checks/bm_identity.json}. The declared numerical adequacy rule requires RMS at most 1.0~meV/atom; `RMS fail' in the review column excludes that curve from derived aggregates. For example, earlier synth\\_a fails diamond Si at $1.457248$~meV/atom, while w2 passes at $0.181515$~meV/atom. This is a fit-quality screen, not an accuracy certification. The review also rejects unbracketed $V_0$ and active $V_0,B_0,B'$ bounds while preserving the stored status separately. All fits use stored $E_{\\mathrm{tot}}$ under the unmatched-temperature internal-energy convention; smeared $\\Delta F$ is context only. All reported times are scheduling diagnostics from two concurrent worker processes on a single host, not controlled cost measurements.",
+    "$V_0$ and $B_0$ entries show the fitted value followed by the signed percentage error relative to the BLPS KS fit. Exact per-curve RMS values in meV/atom, stored validity, and review flags are recorded in \\path{manuscript_prb/checks/bm_identity.json}. The declared numerical adequacy rule requires RMS at most 1.0~meV/atom; `RMS > 1.0' excludes that curve from derived aggregates. Rejected fits remain diagnostic only and are not accuracy certifications. The review also rejects unbracketed $V_0$ and active $V_0,B_0,B'$ bounds while preserving stored status separately. All fits use stored $E_{\\mathrm{tot}}$ under the unmatched-temperature convention of Sec.~\\ref{sec:blps-protocol}. Times are one-shot scheduling diagnostics (Sec.~\\ref{sec:executed-options}).",
     font="\\tiny"))
 
 cross_rows = [
@@ -563,7 +607,7 @@ for fun in FUNCTIONALS:
     agg = D["aggregates"]["scf"][fun]
     al = D["phase_ordering"]["functionals"][fun]["Al_bcc_minus_fcc"]["stability_sign_correct"]
     si = D["phase_ordering"]["functionals"][fun]["Si_betaSn_minus_diamond"]["stability_sign_correct"]
-    sign = lambda x: ("incomplete" if fun == "LMGP" else "N/A") if x is None else ("yes" if x else "NO")
+    sign = lambda x: ("incomplete" if fun == "LMGP" else "not evaluated") if x is None else ("yes" if x else "no")
     cross_rows.append(
         f"{SHORT[fun]} & {fnum(D['aggregates']['static'][fun]['all_8'].get('mean_static_T_relative_error_percent'))} & "
         f"{fnum(agg['bulk_6']['mean_D0_percent'])} & {fnum(agg['all_8']['mean_abs_dE_meV_per_atom'],3)} & "
@@ -573,7 +617,7 @@ for fun in FUNCTIONALS:
 write(TABLES / "tab_cross_metric.tex", table_environment(
     "Cross-metric summary with complete-group means only. Static and equilibrium $|\\Delta E|$ entries and EOS $E_0$ entries are meV/atom where applicable; EOS $V_0/B_0$ entries are mean absolute percentage errors over all four curves.",
     "tab:cross", "lrrrrrrc", cross_rows,
-    "An EOS aggregate is shown only when all four fits are converged, bracketed, free of active bounds, and have recomputed RMS at most 1.0~meV/atom; otherwise it is marked FAIL. TF+vW/9, WT, MGP, and HC therefore receive no four-EOS mean because their diamond-Si fits fail this review; earlier synth\\_a fails the diamond-Si RMS rule, and LMGP lacks two valid curves. WT and HC also lack all-8 SCF aggregates. FAIL marks unsuccessful calculations or rejected fits; incomplete marks missing phase pairs from failed calculations; N/A is reserved for protocol exclusions. This table deliberately keeps frozen-KS, SCF, EOS, and phase metrics in separate columns.",
+    "An EOS aggregate is shown only when all four fits are converged, bracketed, free of active bounds, and have recomputed RMS at most 1.0~meV/atom; otherwise it is marked excluded. TF+vW/9, WT, MGP, and HC therefore receive no four-EOS mean because their diamond-Si fits fail this review; earlier synth\\_a fails the diamond-Si RMS rule, and LMGP lacks two valid curves. WT and HC also lack all-8 SCF aggregates. `incomplete' marks missing phase pairs from failed calculations; `not evaluated' is reserved for protocol exclusions. This table deliberately keeps frozen-KS, SCF, EOS, and phase metrics in separate columns.",
     font="\\tiny"))
 
 
@@ -631,7 +675,7 @@ prov_rows = ["Item & Frozen path & SHA-256 \\\\", "\\midrule"]
 for item, path, digest in prov_items:
     prov_rows.append(f"{item.replace('_','\\_')} & \\path{{{path}}} & \\texttt{{{hashwrap(digest)}}} \\\\")
 write(TABLES / "tab_provenance.tex", table_environment(
-    "Frozen SHA-256 ledger. The build script recomputes candidate, all seven response-report, manifest, runner-record, and reciprocal-space pseudopotential hashes and refuses to continue on any available-ledger mismatch. Six reports have archived report-file hashes; the crossover-ratio report ledger supplies only the report path and structural hash, so its recomputed file hash is recorded without claiming an archived report-hash comparison.",
+    "Frozen SHA-256 ledger. The build script recomputes candidate, all seven response-report, manifest, runner-record, and reciprocal-space pseudopotential hashes and refuses to continue on any available-ledger mismatch. Six reports have archived report-file hashes; one development-report ledger supplies only the report path and structural hash, so its recomputed file hash is recorded without claiming an archived report-hash comparison.",
     "tab:provenance", "p{0.16\\textwidth}p{0.28\\textwidth}p{0.46\\textwidth}", prov_rows,
     "The Princeton BLPSLibrary commit is b3406622cd129478002ef16e53044e175321ad71; the byte-identical DFTpy \\path{examples/DATA} recpot mirror commit is 35e39032db3d839cd813dfdf84e18ae24e810a08. This mirror commit does not identify the package-source release. The runner hash is recomputed from the frozen runner source. Full upstream commit identifiers and conversion conventions are in the archived provenance file.",
     font="\\tiny"))
@@ -743,7 +787,7 @@ for ax, metric, title, cmap, vmax in [
     ax.tick_params(which="minor", bottom=False, left=False)
     cbar = fig.colorbar(image, ax=ax, pad=0.015, fraction=0.025)
     cbar.ax.tick_params(labelsize=6.5)
-fig.text(0.01, 0.002, "$\\dagger$ finite diagnostic value from a nonconverged SCF; N/A = not evaluated; TO = timeout (120 s); NC = nonconverged without an energy/density result.", fontsize=6.6)
+fig.text(0.01, 0.002, "$\\dagger$ finite diagnostic value from a nonconverged SCF; N/A = not evaluated; TO = 120 s limit; NC = nonconverged without an energy/density result.", fontsize=6.6)
 save(fig, "fig2_scf_metrics.pdf")
 
 
@@ -772,7 +816,7 @@ for ax, system in zip(axes.flat, EOS_SYSTEMS):
         y = (energy[order]-e0_ref)*HA_TO_MEV
         ax.plot(x, y, color=color, lw=1.0, ls="-" if accepted else ":",
                 marker=marker, ms=4.0, markerfacecolor=color if accepted else "white",
-                label=label if accepted else label+" (fit review failed)")
+                label=label if accepted else label+" (fit-review rejected)")
     ax.set_title(SYS_LABEL[system])
     ax.set(xlabel=r"$V/V_{0,\mathrm{KS}}$", ylabel=r"$E(V)-E_{0,\mathrm{KS}}$ (meV/atom)")
     ax.margins(x=0.035, y=0.08)
@@ -811,14 +855,14 @@ for ax, systems, metric, title, ylabel, logy in panels:
         x, y, complete = point
         ax.plot(x, y, marker=MARKERS[fun], ms=6.0, ls="none", color=COLORS[fun],
                 markerfacecolor=COLORS[fun] if complete else "white", markeredgewidth=1.3,
-                label=f"{LABEL[fun]}" + ("" if complete else " (PASS-only; incomplete)"))
+                label=f"{LABEL[fun]}" + ("" if complete else " (converged-only; incomplete)"))
     from matplotlib.ticker import LogLocator, NullLocator
     ax.set_xscale("log")
     ax.xaxis.set_major_locator(LogLocator(base=10.0, numticks=3))
     ax.xaxis.set_minor_locator(NullLocator())
     if logy:
         ax.set_yscale("log")
-    ax.set(xlabel="One-shot mean wall time per PASS system (s)", ylabel=ylabel)
+    ax.set(xlabel="One-shot mean wall time per evaluated system (s)", ylabel=ylabel)
     ax.set_title(title, loc="left")
     ax.grid(alpha=0.2, lw=0.45, which="both")
 axes[0, 1].text(0.03, 0.97, "WT: not evaluated; HC and LMGP: both periodic-array SCFs timed out",
@@ -826,7 +870,7 @@ axes[0, 1].text(0.03, 0.97, "WT: not evaluated; HC and LMGP: both periodic-array
                 bbox={"boxstyle": "round,pad=0.25", "fc": "white", "ec": "#999999", "lw": 0.5})
 handles, labels = axes[0, 0].get_legend_handles_labels()
 fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 0.985), ncol=4, frameon=False, fontsize=6.5)
-fig.text(0.09, 0.035, "Filled markers: complete group means. Open markers: PASS-only available systems, not complete-group means\n(LMGP bulk 4/6 only).", fontsize=6.8, ha="left", va="bottom", linespacing=1.6)
+fig.text(0.09, 0.035, "Filled markers: complete group means. Open markers: means over converged available systems, not complete-group means\n(LMGP bulk 4/6 only).", fontsize=6.8, ha="left", va="bottom", linespacing=1.6)
 save(fig, "fig4_accuracy_time.pdf")
 
 

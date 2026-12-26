@@ -6,13 +6,19 @@ From the project root:
 
 ```bash
 python3 -B manuscript_prb/build_tables_and_figs.py
-python3 -B manuscript_prb/check_solver.py
 python3 -B manuscript_prb/check_operator_scope.py
 cd manuscript_prb
 latexmk -pdf main.tex
 python3 -B audit_manuscript.py --strict
+python3 -B check_journal_style.py
 python3 -B validate_manuscript.py
 ```
+
+`check_solver.py` performs the separate $48^3$ C99/fallback solver check and writes
+`checks/solver_check.json`. Its relative-$L^2$, symmetry, and residual values are
+deterministic, but its timing medians are host-specific; the manuscript quotes the
+frozen run, so rerun `check_solver.py` only when refreshing those timing values and
+the corresponding audit anchors.
 
 `revtex4-2` is not installed in this VM, so `main.tex` uses the requested clean
 `article` fallback with `amsmath`, `amssymb`, `amsthm`, `booktabs`, `graphicx`, and
@@ -29,7 +35,9 @@ python3 -B validate_manuscript.py
 - Nothing outside `manuscript_prb/` is written by the manuscript build. Frozen
   candidates, `verifier/`, and `reference_data*` are read-only.
 - `MANUAL_DOI_CHECKLIST.md` marks every DOI `PENDING HUMAN`; no human DOI inspection
-  is claimed. Author names and affiliations remain blank intentionally.
+  is claimed. The author block, ORCID, corresponding email, affiliation, acknowledgments,
+  AI usage statement, DOI-status note, and Change Log are populated without inventing
+  any missing identifier or verification claim.
 
 ## R1 corrections and scope decisions
 
@@ -45,7 +53,7 @@ python3 -B validate_manuscript.py
    periodic arrays, not isolated clusters, and BLPS is a new-reference confirmation
    set rather than an independent generalization test after earlier model selection.
 3. **DFTpy options and controls.** The actual 199-iteration cap, unenforced `maxfun`
-   and `ftol`, energy-only convergence check, and one concurrent two-worker schedule
+   and `ftol`, energy-only convergence check, and one concurrent two-process schedule
    are documented. Default HC is explicitly gradient-free (`params=None`,
    `hc_lambda=0`) and is not identified with the published gradient-dependent HC
    model (`HuangCarterHC2010`).
@@ -64,10 +72,10 @@ python3 -B validate_manuscript.py
    quarantined. w1's frozen symbolic string is inconsistent with execution; its
    exact/structural symbolic hashes are not treated as semantically valid, and only
    its file-byte SHA-256 is asserted.
-7. **Timing and aggregation.** LMGP timing points use PASS rows only. The all-eight
+7. **Timing and aggregation.** LMGP timing points use converged rows only. The all-eight
    energy advantage is explicitly decomposed into bulk and periodic-array
-   contributions and is entirely array-driven. All times are one-VM diagnostics, not
-   controlled speed benchmarks.
+   contributions and is entirely array-driven. All times are one-host scheduling
+   diagnostics, not controlled speed benchmarks.
 
 ## Figure inspection
 
@@ -78,6 +86,8 @@ vector artwork; PNGs are inspection artifacts only.
 
 ## Final verification
 
-`audit_manuscript.py --strict` reports **CLEAN, 485 checks, 0 failures**. The response
-letter is `REFEREE_RESPONSE_R1.md`, with exact revised file/line/equation locations
-for every audit and referee item.
+`audit_manuscript.py --strict` reports **CLEAN, 485 checks, 0 failures**;
+`check_journal_style.py` reports **344/344 checks passed**; and
+`validate_manuscript.py` reports **57/57 checks passed** on the 28-page PDF.
+The response letter is `REFEREE_RESPONSE_R1.md`, with exact revised
+file/line/equation locations for every audit and referee item.

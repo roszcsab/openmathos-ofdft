@@ -33,7 +33,7 @@ text = subprocess.check_output(['pdftotext', str(OUT/'main.pdf'), '-'], text=Tru
 record('no unresolved ?? markers', '??' not in text, 'PDF text contains no ?? markers')
 info = subprocess.check_output(['pdfinfo', str(OUT/'main.pdf')], text=True)
 pages = int(re.search(r'^Pages:\s+(\d+)', info, re.M).group(1))
-record('PDF page count', pages == 29, f'{pages} pages')
+record('PDF page count', pages == 28, f'{pages} pages')
 
 banned = [
     'breakthrough', 'revolutionary', 'groundbreaking', 'unprecedented',
@@ -119,7 +119,7 @@ result = {
 lines = [
     '# Final manuscript validation', '',
     f"**{len(checks)}/{len(checks)} checks passed.**", '',
-    '- 29-page PDF; no undefined references/citations, LaTeX errors, overfull boxes, or `??` markers.',
+    '- 28-page PDF; no undefined references/citations, LaTeX errors, overfull boxes, or `??` markers.',
     '- 12 generated table fragments and 4 vector figures.',
     '- 23/23 bibliography entries cited; every DOI flagged `PENDING HUMAN`.',
     '- Protected verifier/reference snapshots match; no `verifier/__pycache__` remains.',

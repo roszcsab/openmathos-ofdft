@@ -125,3 +125,14 @@ The external BLPS results remain mixed by metric and are stored-$E_{\mathrm{tot}
 
 These outcomes are not an independent generalization test: model form was selected earlier, the custom KS generator is unavailable for independent validation, and the small systems are restricted-spin periodic arrays. Metallic solids and periodic-array clusters use $0.01$~Ha Fermi--Dirac smearing, whereas diamond Si uses fixed occupations with zero smearing. The available data support a constrained theorem map and metric-specific confirmation diagnostics, not a general materials accuracy, convergence, or cost ranking. Independently validated zero-$T$ references, controlled timings, and genuinely held-out systems remain necessary before making those broader claims.
 ```
+
+## Publication-readiness polish
+
+### Changes
+
+1. **Front and back matter.** Populated the title block with Csaba Rosztóczy, Department of Medical Physics and Informatics, University of Szeged, ORCID 0009-0006-0945-422X, and corresponding email; added a tool/infrastructure Acknowledgment crediting the Open Math OS environment; added a neutral AI usage statement; added a DOI-status note; and added Appendix C, a concise Change Log and Remaining Blockers summary.
+2. **Caveat de-duplication.** Kept the canonical smearing/timing conventions in Sec. IV.B/IV.C, and replaced repeated full statements in the Abstract, Introduction, Results captions, limitations, conclusions, tables, and Appendix B with concise cross-references. Condensed Sec. VI to six scoped items and moved ledger/hash mechanics into Appendix B.
+3. **Notation, rendering, and diagnostics.** Normalized `$\rho_0$-free` notation (removing any `po-free` form), confirmed the scaling-error bound as `$5.06\times10^{-16}$`, converted visible `PASS`/`FAIL`/`TIMEOUT` status walls into physics-facing outcomes (`converged`, `nonconverged`, `120~s limit`, `accepted`, `rejected`, `excluded`), preserved boxed main equations with punctuation and `\qedhere` proof markers, and retained the `w1` symbolic-vs.-executed drift and `13/13 -> 11/13` quarantine in concise form.
+4. **Verification.** Rebuilt all 12 tables and four vector figures, recompiled a 28-page PDF, and reran the numeric audit (`485/485`), journal-style checks (`344/344`), and final validation (`57/57`). All protected candidate/verifier/reference/external-validation trees remain unchanged.
+
+Final PDF SHA-256: `8c99ee2ba87737ceb0b2575029b90ddf007924d9590336d8f2bfab2c513869fb`.
