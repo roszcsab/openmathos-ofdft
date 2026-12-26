@@ -1,5 +1,7 @@
 # Manuscript build and verification notes
 
+Repository: <https://github.com/roszcsab/openmathos-ofdft>
+
 ## Build
 
 From the project root:
