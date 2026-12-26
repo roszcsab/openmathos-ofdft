@@ -3,7 +3,7 @@
 \tiny
 \caption{Frozen SHA-256 ledger. The build script recomputes candidate, all seven response-report, manifest, runner-record, reciprocal-space pseudopotential, and generator-source hashes and refuses to continue on any available-ledger mismatch. The BLPS generator hash is checked against the BLPS manifest; the LPP and gate manifests name their generator files without recording source hashes, so those computed source hashes are not presented as manifest comparisons. Six reports have archived report-file hashes; one development-report ledger supplies only the report path and structural hash, so its recomputed file hash is recorded without claiming an archived report-hash comparison.}
 \label{tab:provenance}
-\begin{tabular}{p{0.16\textwidth}p{0.28\textwidth}p{0.46\textwidth}}
+\begin{tabular}{p{0.15\textwidth}p{0.37\textwidth}p{0.38\textwidth}}
 \toprule
 Item & Frozen path & SHA-256 \\
 \midrule
@@ -21,7 +21,7 @@ Mg reciprocal-space BLPS & \path{reference_data_blps/pseudopotentials/recpot/mg.
 Si reciprocal-space BLPS & \path{reference_data_blps/pseudopotentials/recpot/si.lda.recpot} & \texttt{9ff34bdeb5fbce1c\allowbreak 0a1231c2f7dd3fdd\allowbreak efaace6499366501\allowbreak eea11ac7add98b50} \\
 BLPS KS generator & \path{reference_generator_scripts/generate_blps_ks_references.py} & \texttt{0d093d0817cee1fe\allowbreak 5f02e5c5ab039e0a\allowbreak efdbcb9ede210c54\allowbreak 12bf1fa11865800c} \\
 LPP KS generator & \path{reference_generator_scripts/generate_lpp_ks_references.py} & \texttt{6e2cf6acc2463cc7\allowbreak 1223db24dc33d1cf\allowbreak 4a3ee156b6c4b564\allowbreak 7d386df30115a130} \\
-Gate KS generator & \path{reference_generator_scripts/generate_ks_references (1).py} & \texttt{eff42e978ff9e5aa\allowbreak dde377abdd76ac6e\allowbreak d64e9ee97547a560\allowbreak 2e5659b97464497e} \\
+Gate KS generator & \path{reference_generator_scripts/generate_ks_references.py} & \texttt{eff42e978ff9e5aa\allowbreak dde377abdd76ac6e\allowbreak d64e9ee97547a560\allowbreak 2e5659b97464497e} \\
 \bottomrule
 \end{tabular}
 \begin{minipage}{0.98\textwidth}\vspace{2pt}\footnotesize The Princeton BLPSLibrary commit is b3406622cd129478002ef16e53044e175321ad71; the byte-identical DFTpy \path{examples/DATA} recpot mirror commit is 35e39032db3d839cd813dfdf84e18ae24e810a08. This mirror commit does not identify the package-source release. The runner and generator hashes are recomputed from the archived sources. Full upstream commit identifiers and conversion conventions are in the archived provenance file.\end{minipage}

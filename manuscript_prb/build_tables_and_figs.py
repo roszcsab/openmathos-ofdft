@@ -34,7 +34,7 @@ PROVENANCE_PATH = ROOT / "reference_data_blps/pseudopotentials/PROVENANCE.json"
 GENERATOR_PATHS = {
     "BLPS KS generator": ROOT / "reference_generator_scripts/generate_blps_ks_references.py",
     "LPP KS generator": ROOT / "reference_generator_scripts/generate_lpp_ks_references.py",
-    "Gate KS generator": ROOT / "reference_generator_scripts/generate_ks_references (1).py",
+    "Gate KS generator": ROOT / "reference_generator_scripts/generate_ks_references.py",
 }
 D = json.loads(RESULTS_PATH.read_text())
 MANIFEST = json.loads(MANIFEST_PATH.read_text())
@@ -321,7 +321,7 @@ def response_rows():
 write(TABLES / "tab_response.tex", table_environment(
     "Finite-grid UEG response $K_s(\\eta)/K_{\\mathrm{TF}}$ read directly from exact-constraint machine reports. The three nonlocal modules share the same quadratic two-pole response; their higher-order corrections do not alter it.",
     "tab:response", "lrrrrrrrrrr", response_rows(),
-    "These are ten finite-grid diagnostics at $\\rho_0=1$ and perturbation $10^{-4}$, not a continuum convergence proof. The crossover-ratio row uses the earlier response diagnostic; the other rows use the development records identified in Appendix~\ref{app:repro}. ",
+    "These are ten finite-grid diagnostics at $\\rho_0=1$ and perturbation $10^{-4}$, not a continuum convergence proof. The crossover-ratio row uses the earlier response diagnostic; the other rows use the development records identified in Appendix~\\ref{app:repro}. ",
     font="\\tiny"))
 
 
@@ -443,7 +443,7 @@ write(TABLES / "tab_failures.tex", table_environment(
 
 # ---------- Phase table ----------
 phase_rows = [
-    "Functional & Al $\\Delta E_{\\mathrm{bcc--fcc}}$ & KS Al $\\Delta F$ & Sign & Si $\\Delta E_{\\beta\\mathrm{Sn}--CD}$ & KS Si $\\Delta F$ & Sign \\\\",
+    "Functional & Al $\\Delta E_{\\text{bcc--fcc}}$ & KS Al $\\Delta F$ & Sign & Si $\\Delta E_{\\beta\\text{-Sn--CD}}$ & KS Si $\\Delta F$ & Sign \\\\",
     "\\midrule",
 ]
 ref = D["phase_ordering"]["reference"]
@@ -460,7 +460,7 @@ for fun in FUNCTIONALS:
         f"{fnum(si['deltaE_meV_per_atom'],3,True)} & {fnum(si['reference_dF_meV_per_atom'],3,True)} & {sign(si['stability_sign_correct'])} \\\\"
     )
 write(TABLES / "tab_phase.tex", table_environment(
-    "Phase-energy ordering at the supplied geometries, in meV/atom. Positive $\\Delta E$ means fcc Al is more stable than bcc Al, and diamond Si more stable than $\\beta$-Sn Si.",
+    "Phase-energy ordering at the supplied geometries, in meV/atom. Positive $\\Delta E$ means fcc Al is more stable than bcc Al, and diamond Si more stable than Si $\\beta$-Sn.",
     "tab:phase", "lrrcrrc", phase_rows,
     "Reference energies follow the unmatched-temperature internal-energy convention of Sec.~\\ref{sec:blps-protocol}. Smeared $\\Delta F$ values are contextual only and are not used as the OF-DFT target. LMGP is incomplete because required SCF calculations failed in each pair; this is not a protocol exclusion."))
 
@@ -663,7 +663,7 @@ axiom_rows = [
 write(TABLES / "tab_axiom_exit.tex", table_environment(
     "Constructive-module exit map relative to the packet hypotheses A1--A6. These entries do not assert satisfaction of the full hypothesis package. A3--A5 report only the recorded finite-grid checks, not a thermodynamic packet proof. A1 is restricted to order-related affine paths on the specified positive cone; all modules additionally have masked-vacuum nondifferentiability.",
     "tab:axiom-exit", "lllllll", axiom_rows,
-    "For w1 and w2, $T_P$ has a strictly positive lower bound for positive integrated $\rho_+$, contradicting exact two-electron singlet vanishing. For synth\\_nl\\_a, the weaker bound does not decide singlet behavior. All three metadata records disclaim global potential positivity, and none supplies A6 or a general G\\^ateaux derivative at vacuum. A1--A6 are the hypotheses enumerated in Sec.~\ref{sec:packet-theorem}.",
+    "For w1 and w2, $T_P$ has a strictly positive lower bound for positive integrated $\\rho_+$, contradicting exact two-electron singlet vanishing. For synth\\_nl\\_a, the weaker bound does not decide singlet behavior. All three metadata records disclaim global potential positivity, and none supplies A6 or a general G\\^ateaux derivative at vacuum. A1--A6 are the hypotheses enumerated in Sec.~\\ref{sec:packet-theorem}.",
     font="\\tiny"))
 
 
@@ -686,7 +686,7 @@ for item, path, digest in prov_items:
     prov_rows.append(f"{item.replace('_','\\_')} & \\path{{{path}}} & \\texttt{{{hashwrap(digest)}}} \\\\")
 write(TABLES / "tab_provenance.tex", table_environment(
     "Frozen SHA-256 ledger. The build script recomputes candidate, all seven response-report, manifest, runner-record, reciprocal-space pseudopotential, and generator-source hashes and refuses to continue on any available-ledger mismatch. The BLPS generator hash is checked against the BLPS manifest; the LPP and gate manifests name their generator files without recording source hashes, so those computed source hashes are not presented as manifest comparisons. Six reports have archived report-file hashes; one development-report ledger supplies only the report path and structural hash, so its recomputed file hash is recorded without claiming an archived report-hash comparison.",
-    "tab:provenance", "p{0.16\\textwidth}p{0.28\\textwidth}p{0.46\\textwidth}", prov_rows,
+    "tab:provenance", "p{0.15\\textwidth}p{0.37\\textwidth}p{0.38\\textwidth}", prov_rows,
     "The Princeton BLPSLibrary commit is b3406622cd129478002ef16e53044e175321ad71; the byte-identical DFTpy \\path{examples/DATA} recpot mirror commit is 35e39032db3d839cd813dfdf84e18ae24e810a08. This mirror commit does not identify the package-source release. The runner and generator hashes are recomputed from the archived sources. Full upstream commit identifiers and conversion conventions are in the archived provenance file.",
     font="\\tiny"))
 
@@ -761,11 +761,19 @@ for ax, metric, title, cmap, vmax in [
             row = D["scf"][fun].get(system)
             if row and row.get(metric) is not None:
                 matrix[i, j] = row[metric]
-    if metric == "D0_percent":
-        image = ax.imshow(matrix, aspect="auto", cmap=cmap, vmin=0, vmax=vmax)
-    else:
-        from matplotlib.colors import LogNorm
-        image = ax.imshow(matrix, aspect="auto", cmap=cmap, norm=LogNorm(vmin=0.4, vmax=25000))
+    from matplotlib.colors import LogNorm, Normalize
+    from matplotlib.cm import ScalarMappable
+    from matplotlib.patches import Rectangle
+    norm = Normalize(vmin=0, vmax=vmax) if metric == "D0_percent" else LogNorm(vmin=0.4, vmax=25000)
+    cmap_obj = plt.get_cmap(cmap)
+    for i in range(len(fig2_funcs)):
+        for j in range(len(SYSTEMS)):
+            value = matrix[i, j]
+            face = cmap_obj(norm(value)) if np.isfinite(value) else (1.0, 1.0, 1.0, 1.0)
+            ax.add_patch(Rectangle((j - 0.5, i - 0.5), 1.0, 1.0, facecolor=face,
+                                   edgecolor="white", linewidth=0.75))
+    ax.set_xlim(-0.5, len(SYSTEMS) - 0.5)
+    ax.set_ylim(len(fig2_funcs) - 0.5, -0.5)
     ax.set_xticks(range(len(SYSTEMS)), [SYS_LABEL[s] for s in SYSTEMS])
     ax.set_yticks(range(len(fig2_funcs)), [LABEL[f] for f in fig2_funcs])
     ax.set_title(title, loc="left")
@@ -787,15 +795,15 @@ for ax, metric, title, cmap, vmax in [
                     text = f"{value:.1f}{suffix}"
                 else:
                     text = f"{value:.0f}{suffix}"
-                rgba = image.cmap(image.norm(value))
+                rgba = cmap_obj(norm(value))
                 luminance = 0.2126*rgba[0] + 0.7152*rgba[1] + 0.0722*rgba[2]
                 color = "#111111" if luminance > 0.55 else "white"
                 ax.text(j, i, text, ha="center", va="center", color=color, fontsize=6.4)
-    ax.set_xticks(np.arange(-0.5, len(SYSTEMS), 1), minor=True)
-    ax.set_yticks(np.arange(-0.5, len(fig2_funcs), 1), minor=True)
-    ax.grid(which="minor", color="white", lw=0.75)
-    ax.tick_params(which="minor", bottom=False, left=False)
-    cbar = fig.colorbar(image, ax=ax, pad=0.015, fraction=0.025)
+    ax.tick_params(bottom=False, left=False)
+    mappable = ScalarMappable(norm=norm, cmap=cmap_obj)
+    mappable.set_array([])
+    cbar = fig.colorbar(mappable, ax=ax, pad=0.015, fraction=0.025)
+    cbar.solids.set_rasterized(False)
     cbar.ax.tick_params(labelsize=6.5)
 fig.text(0.01, 0.002, "$\\dagger$ finite diagnostic value from a nonconverged SCF; N/A = not evaluated; TO = 120 s limit; NC = nonconverged without an energy/density result.", fontsize=6.6)
 save(fig, "fig2_scf_metrics.pdf")

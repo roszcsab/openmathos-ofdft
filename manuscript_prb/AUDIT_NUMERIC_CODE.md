@@ -211,7 +211,7 @@ Every automated check is listed. `PASS` means the stated check passed; it does n
 | 104 | PASS | provenance_hashes | hash_input_integrity:reference_data_blps/manifest.json | reference_data_blps/manifest.json |
 | 105 | PASS | provenance_hashes | hash_input_integrity:reference_data_blps/pseudopotentials/PROVENANCE.json | reference_data_blps/pseudopotentials/PROVENANCE.json |
 | 106 | PASS | provenance_hashes | hash_input_integrity:reference_generator_scripts/generate_blps_ks_references.py | reference_generator_scripts/generate_blps_ks_references.py |
-| 107 | PASS | provenance_hashes | hash_input_integrity:reference_generator_scripts/generate_ks_references (1).py | reference_generator_scripts/generate_ks_references (1).py |
+| 107 | PASS | provenance_hashes | hash_input_integrity:reference_generator_scripts/generate_ks_references.py | reference_generator_scripts/generate_ks_references.py |
 | 108 | PASS | provenance_hashes | hash_input_integrity:reference_generator_scripts/generate_lpp_ks_references.py | reference_generator_scripts/generate_lpp_ks_references.py |
 | 109 | PASS | provenance_hashes | hash_input_integrity:round9_nonlocal_breakthrough/summary_r9.csv | round9_nonlocal_breakthrough/summary_r9.csv |
 | 110 | PASS | provenance_hashes | hash_input_report:lkt | runs/verifier_v3_1_check/lkt_report.json |
@@ -568,9 +568,9 @@ Every automated check is listed. `PASS` means the stated check passed; it does n
 | 461 | PASS | build_reproducibility | build_tables_tab_static_systems.tex_byte_identical | manuscript_prb/tables/tab_static_systems.tex |
 | 462 | PASS | build_reproducibility | build_figures_inventory | /workspace/nucleus/work/projects/p-c81752497e19498ca2c83c8c9e58eecd/repo/manuscript_prb/figures |
 | 463 | PASS | build_layout | tex_fresh_build_exit | isolated copy of manuscript_prb |
-| 464 | PASS | build_layout | tex_fresh_main_log:errors | .scratch/manuscript_tex_bf4557w0/main.log |
-| 465 | PASS | build_layout | tex_fresh_main_log:undefined | .scratch/manuscript_tex_bf4557w0/main.log |
-| 466 | PASS | build_layout | tex_fresh_main_log:overfull_hbox_gt10 | .scratch/manuscript_tex_bf4557w0/main.log |
+| 464 | PASS | build_layout | tex_fresh_main_log:errors | .scratch/manuscript_tex_c1_kwwik/main.log |
+| 465 | PASS | build_layout | tex_fresh_main_log:undefined | .scratch/manuscript_tex_c1_kwwik/main.log |
+| 466 | PASS | build_layout | tex_fresh_main_log:overfull_hbox_gt10 | .scratch/manuscript_tex_c1_kwwik/main.log |
 | 467 | PASS | build_layout | tex_figure_present:fig1_ueg_response.pdf | sections/results.tex and figs/fig1_ueg_response.pdf |
 | 468 | PASS | build_layout | tex_figure_present:fig2_scf_metrics.pdf | sections/results.tex and figs/fig2_scf_metrics.pdf |
 | 469 | PASS | build_layout | tex_figure_present:fig3_eos_curves.pdf | sections/results.tex and figs/fig3_eos_curves.pdf |

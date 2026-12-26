@@ -71,6 +71,14 @@ record('vector figures', len(list((OUT/'figs').glob('*.pdf'))) == 4, '4 single-p
 for p in sorted((OUT/'figs').glob('*.pdf')):
     fig_info = subprocess.check_output(['pdfinfo', str(p)], text=True)
     record(f'one-page figure:{p.name}', re.search(r'^Pages:\s+1$', fig_info, re.M) is not None, 'one page')
+images = subprocess.check_output(['pdfimages', '-list', str(OUT/'main.pdf')], text=True)
+image_types = []
+for line in images.splitlines()[2:]:
+    parts = line.split()
+    if len(parts) > 2:
+        image_types.append(parts[2])
+record('vector-only figure embedding', not any(x in ('image', 'smask') for x in image_types),
+       f'{len(image_types)} raster entries')
 
 analytical = json.loads((OUT/'checks/analytical_checks.json').read_text())
 record('w2 exact bound', analytical['w2_max_40_over_27_times_window_argument'].startswith('5*sqrt(3)/18') and analytical['w2_T_s_minus_T_vW_strictly_positive'], analytical)

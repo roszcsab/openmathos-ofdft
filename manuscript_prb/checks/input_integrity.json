@@ -6,7 +6,7 @@
     "reference_data_blps/pseudopotentials/PROVENANCE.json": "3de97f6f8e79236aa6c14cacccd90968f0593227046c2018b544a5704bb866db",
     "reference_generator_scripts/generate_blps_ks_references.py": "0d093d0817cee1fe5f02e5c5ab039e0aefdbcb9ede210c5412bf1fa11865800c",
     "reference_generator_scripts/generate_lpp_ks_references.py": "6e2cf6acc2463cc71223db24dc33d1cf4a3ee156b6c4b5647d386df30115a130",
-    "reference_generator_scripts/generate_ks_references (1).py": "eff42e978ff9e5aadde377abdd76ac6ed64e9ee97547a5602e5659b97464497e"
+    "reference_generator_scripts/generate_ks_references.py": "eff42e978ff9e5aadde377abdd76ac6ed64e9ee97547a5602e5659b97464497e"
   },
   "round9_report_sha256": {
     "synth_nl_a": "cdcdc0942bf391f1c323014db284cc9b836e20faf8cd05c9f2f888aff0aaf3b4",

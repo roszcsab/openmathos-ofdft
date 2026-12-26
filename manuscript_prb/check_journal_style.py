@@ -158,9 +158,9 @@ add('identifier_22Bohr_exact',
     'frozen 22Bohr identifier restored')
 add('phase_pair_en_dashes',
     'bcc-fcc' not in all_sources and 'Sn-CD' not in all_sources and
-    '\\mathrm{bcc--fcc}' in results_text and '\\mathrm{bcc--fcc}' in phase_text and
-    '\\beta\\mathrm{Sn}--CD' in results_text and '\\beta\\mathrm{Sn}--CD' in phase_text,
-    'bcc--fcc and Sn--CD in Results and phase table')
+    '\\text{bcc--fcc}' in results_text and '\\text{bcc--fcc}' in phase_text and
+    '\\beta\\text{-Sn--CD}' in results_text and '\\beta\\text{-Sn--CD}' in phase_text,
+    'bcc--fcc and beta-Sn--CD rendered with text en dashes in Results and phase table')
 add('pauli_gradient_notation_unified',
     'vP_{' not in all_sources and '$G_P=' in results_text and
     '$\\overline{G_P}$' in (OUT/'tables/tab_static_summary.tex').read_text() and
@@ -279,7 +279,8 @@ for key,journal in {
     'HuangCarterBLPS2008':'Phys. Chem. Chem. Phys.','ZhouWangCarter2004':'Phys. Rev. B','HuangCarterHC2010':'Phys. Rev. B',
 }.items():
     block_match = re.search(r'@\w+\{'+re.escape(key)+r',.*?(?=\n@|\Z)',bib,re.S)
-    add(f'bib_journal:{key}', bool(block_match and 'journal = {'+journal+'}' in block_match.group(0)), journal)
+    block_normalized = block_match.group(0).replace('~', ' ') if block_match else ''
+    add(f'bib_journal:{key}', bool(block_match and 'journal = {'+journal+'}' in block_normalized), journal)
 blg = OUT/'main.blg'
 add('bibtex_no_warnings', blg.exists() and 'Warning--' not in blg.read_text(), blg.read_text() if blg.exists() else 'main.blg missing')
 add('frontmatter_author_metadata',
@@ -341,6 +342,52 @@ for p in body_files:
             if not re.search(r'[.,;]\s*(?:\\end\{aligned\})?\}+\s*$', before_label.strip()):
                 boxed_missing_punct.append((p.name, before_label[-50:].replace('\n',' ')))
 add('box_markers_punctuated', not boxed_missing_punct, boxed_missing_punct)
+
+# Raw control characters, mangled reference prefixes, notation, and table structure.
+control_failures = []
+for p in body_files + table_files:
+    raw = p.read_bytes()
+    if any(byte < 32 and byte not in (9, 10) for byte in raw):
+        control_failures.append(p.name)
+add('no_control_chars_in_tex', not control_failures, control_failures)
+add('no_mangled_ref_prefixes',
+    re.search(r'(?<![A-Za-z])ef(?:sec|app):', all_sources) is None,
+    'no efsec:/efapp: reference leakage')
+add('si_beta_sn_standardized',
+    '$\\beta$-Sn Si' not in all_sources and 'beta-Sn' not in all_sources and 'B-Sn' not in all_sources,
+    'Si beta-Sn notation standardized')
+table_issues = []
+for p in table_files:
+    text = p.read_text()
+    if '\\caption{' not in text:
+        table_issues.append((p.name, 'missing caption'))
+    for m in re.finditer(r'\\begin\{tabular\}\{((?:[^{}]|\{[^{}]*\})*)\}(.*?)\\end\{tabular\}', text, re.S):
+        spec = re.sub(r'p\{[^{}]*\}', 'p', m.group(1))
+        ncols = len(spec)
+        for line in m.group(2).splitlines():
+            row = line.strip()
+            if not row or row.startswith(('\\toprule', '\\midrule', '\\bottomrule', '\\cmidrule')):
+                continue
+            amps = len(re.findall(r'(?<!\\)&', row))
+            extra = sum(int(x) - 1 for x in re.findall(r'\\multicolumn\{(\d+)\}', row))
+            cols = amps + 1 + extra
+            if cols != ncols:
+                table_issues.append((p.name, row[:90], cols, ncols))
+add('table_column_consistency', not table_issues, table_issues[:10])
+gate0_text = (OUT/'tables/tab_gate0.tex').read_text()
+def gate0_row(label):
+    return next((line for line in gate0_text.splitlines() if line.startswith(label + ' &')), '')
+for label in ('synth\\_nl\\_a', 'w2', 'w1'):
+    add(f'table3_scaling:{label}', '$5.06\\times10^{-16}$' in gate0_row(label), gate0_row(label)[:120])
+add('table3_tf_lkt_alignment',
+    '0.828401' in gate0_row('TF+vW/9') and '0.436688' in gate0_row('LKT') and
+    '0.828401' not in gate0_row('LKT') and '0.436688' not in gate0_row('TF+vW/9'),
+    'TF+vW/9 and LKT Lindhard rows aligned')
+add('table_notes_refs_clean',
+    '\\rho_+' in (OUT/'tables/tab_axiom_exit.tex').read_text() and
+    '\\ref{sec:packet-theorem}' in (OUT/'tables/tab_axiom_exit.tex').read_text() and
+    '\\ref{app:repro}' in (OUT/'tables/tab_response.tex').read_text(),
+    'Table I rho_+ and both cross-references intact')
 
 failures = [c for c in checks if not c['passed']]
 result = {'all_passed': not failures, 'check_count': len(checks), 'failures': failures, 'abstract_words': wc,

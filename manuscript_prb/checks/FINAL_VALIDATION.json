@@ -1,6 +1,6 @@
 {
   "all_passed": true,
-  "check_count": 61,
+  "check_count": 62,
   "checks": {
     "file:main.tex": {
       "passed": true,
@@ -74,19 +74,23 @@
       "passed": true,
       "detail": "marked OK (manual inspection recorded)"
     },
-    "human DOI flag:KarasievTrickey2015": {
-      "passed": true,
-      "detail": "marked OK (manual inspection recorded)"
-    },
     "human DOI flag:Lieb1983": {
       "passed": true,
       "detail": "marked OK (manual inspection recorded)"
     },
-    "human DOI flag:Kvaal2014": {
+    "human DOI flag:HuangCarterBLPS2008": {
       "passed": true,
       "detail": "marked OK (manual inspection recorded)"
     },
-    "human DOI flag:ZhouWangCarter2004": {
+    "human DOI flag:Karasiev2009": {
+      "passed": true,
+      "detail": "marked OK (manual inspection recorded)"
+    },
+    "human DOI flag:KraislerSchild2020": {
+      "passed": true,
+      "detail": "marked OK (manual inspection recorded)"
+    },
+    "human DOI flag:WangTeter1992": {
       "passed": true,
       "detail": "marked OK (manual inspection recorded)"
     },
@@ -94,11 +98,47 @@
       "passed": true,
       "detail": "marked OK (manual inspection recorded)"
     },
-    "human DOI flag:Sarcinella2021": {
+    "human DOI flag:ZhouWangCarter2004": {
       "passed": true,
       "detail": "marked OK (manual inspection recorded)"
     },
-    "human DOI flag:KraislerSchild2020": {
+    "human DOI flag:ConstantinDSLP2025": {
+      "passed": true,
+      "detail": "marked OK (manual inspection recorded)"
+    },
+    "human DOI flag:LuoLKT2018": {
+      "passed": true,
+      "detail": "marked OK (manual inspection recorded)"
+    },
+    "human DOI flag:BlancCances2005": {
+      "passed": true,
+      "detail": "marked OK (manual inspection recorded)"
+    },
+    "human DOI flag:Kvaal2014": {
+      "passed": true,
+      "detail": "marked OK (manual inspection recorded)"
+    },
+    "human DOI flag:Laricchia2014": {
+      "passed": true,
+      "detail": "marked OK (manual inspection recorded)"
+    },
+    "human DOI flag:KarasievTrickey2015": {
+      "passed": true,
+      "detail": "marked OK (manual inspection recorded)"
+    },
+    "human DOI flag:PerdewConstantin2007": {
+      "passed": true,
+      "detail": "marked OK (manual inspection recorded)"
+    },
+    "human DOI flag:HuangCarterHC2010": {
+      "passed": true,
+      "detail": "marked OK (manual inspection recorded)"
+    },
+    "human DOI flag:MiMGP2018": {
+      "passed": true,
+      "detail": "marked OK (manual inspection recorded)"
+    },
+    "human DOI flag:Sarcinella2021": {
       "passed": true,
       "detail": "marked OK (manual inspection recorded)"
     },
@@ -110,47 +150,7 @@
       "passed": true,
       "detail": "marked OK (manual inspection recorded)"
     },
-    "human DOI flag:MiMGP2018": {
-      "passed": true,
-      "detail": "marked OK (manual inspection recorded)"
-    },
-    "human DOI flag:Karasiev2009": {
-      "passed": true,
-      "detail": "marked OK (manual inspection recorded)"
-    },
-    "human DOI flag:LuoLKT2018": {
-      "passed": true,
-      "detail": "marked OK (manual inspection recorded)"
-    },
-    "human DOI flag:ConstantinDSLP2025": {
-      "passed": true,
-      "detail": "marked OK (manual inspection recorded)"
-    },
-    "human DOI flag:WangTeter1992": {
-      "passed": true,
-      "detail": "marked OK (manual inspection recorded)"
-    },
-    "human DOI flag:HuangCarterBLPS2008": {
-      "passed": true,
-      "detail": "marked OK (manual inspection recorded)"
-    },
-    "human DOI flag:BlancCances2005": {
-      "passed": true,
-      "detail": "marked OK (manual inspection recorded)"
-    },
     "human DOI flag:Sarcinella2023": {
-      "passed": true,
-      "detail": "marked OK (manual inspection recorded)"
-    },
-    "human DOI flag:PerdewConstantin2007": {
-      "passed": true,
-      "detail": "marked OK (manual inspection recorded)"
-    },
-    "human DOI flag:Laricchia2014": {
-      "passed": true,
-      "detail": "marked OK (manual inspection recorded)"
-    },
-    "human DOI flag:HuangCarterHC2010": {
       "passed": true,
       "detail": "marked OK (manual inspection recorded)"
     },
@@ -181,6 +181,10 @@
     "one-page figure:fig4_accuracy_time.pdf": {
       "passed": true,
       "detail": "one page"
+    },
+    "vector-only figure embedding": {
+      "passed": true,
+      "detail": "0 raster entries"
     },
     "w2 exact bound": {
       "passed": true,
@@ -233,13 +237,13 @@
       "passed": true,
       "detail": "6e2cf6acc2463cc71223db24dc33d1cf4a3ee156b6c4b5647d386df30115a130"
     },
-    "input hash:reference_generator_scripts/generate_ks_references (1).py": {
+    "input hash:reference_generator_scripts/generate_ks_references.py": {
       "passed": true,
       "detail": "eff42e978ff9e5aadde377abdd76ac6ed64e9ee97547a5602e5659b97464497e"
     },
     "final PDF hash": {
       "passed": true,
-      "detail": "ecd45feddf217775ca0bc67ac609658e12d3b7c7fcc169edfff144e30fb1c05b"
+      "detail": "1a9d8bed1f252bc67f22dcabd88fdab33a5ba4eb11236b31505292837e9643ca"
     },
     "operator scope artifact": {
       "passed": true,

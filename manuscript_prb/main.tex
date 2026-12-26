@@ -101,6 +101,9 @@ This revision consolidated repeated caveats about reference smearing, the custom
 Remaining blockers before submission are: independent validation of the archived custom Kohn--Sham generator and a QE or ABINIT cross-check; a matched-temperature or converged zero-temperature reference ensemble; reconciliation of the archived $13/13$ variable-field certificate with the fresh $11/13$ rerun (Appendix~\ref{app:verification-records}); correction or quarantine of the frozen \texttt{w1} symbolic string; replacement of one-shot scheduling diagnostics with controlled timing; and a constructive $\rho_0$-free functional that reproduces atomic K/L shell structure.
 
 \clearpage
+\makeatletter
+\@ifundefined{doi}{\newcommand{\doi}[1]{\mbox{doi:~\url{#1}}}}{\renewcommand{\doi}[1]{\mbox{doi:~\url{#1}}}}
+\makeatother
 \bibliographystyle{plainnat}
 \bibliography{refs}
 \end{document}

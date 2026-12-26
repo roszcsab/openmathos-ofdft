@@ -4,8 +4,8 @@
     "bytes": 18679
   },
   "manuscript_prb/figs/fig2_scf_metrics.pdf": {
-    "sha256": "46b120041a19704ae1b203c37f34e17d83d7193fef15257a6fe0392da2201c30",
-    "bytes": 26170
+    "sha256": "6ee4f2633cde9dfef3170842c59162be2291a4f1b5c295f89fa6a89208898ca4",
+    "bytes": 37924
   },
   "manuscript_prb/figs/fig3_eos_curves.pdf": {
     "sha256": "0c27c2eb974ddf73c2e42dfb160c6c091a5213149d0002f4cc5a45b37b5bab9f",
@@ -16,8 +16,8 @@
     "bytes": 18736
   },
   "manuscript_prb/tables/tab_axiom_exit.tex": {
-    "sha256": "e54a86e23d3ced27f912ba6d28d3fb05268f01bfd8690f5ff883b852bec47955",
-    "bytes": 1504
+    "sha256": "5d9c3a48c269c6f46443a7faccf120d87b53ca7c9e6221db623cb2406c252a9d",
+    "bytes": 1506
   },
   "manuscript_prb/tables/tab_cross_metric.tex": {
     "sha256": "373ba30ca75662a72ffc86f4c7be7ffb439ddae40f0eede4d0ee4f32521d441d",
@@ -36,16 +36,16 @@
     "bytes": 1470
   },
   "manuscript_prb/tables/tab_phase.tex": {
-    "sha256": "af7fea73223ab2a6223d4b69844fa8a87d4c24c51b29cf1d49a44025fc2f04e9",
-    "bytes": 1538
+    "sha256": "d0ccdcd733fac7ae7b6809d6096bc9c6f59708c94dfd2f77bf7c4645f349f194",
+    "bytes": 1535
   },
   "manuscript_prb/tables/tab_provenance.tex": {
-    "sha256": "dadf6d419a790887380d8cb8a56af7b10dcf325e00ed1edcb1e601a307447c6e",
-    "bytes": 4272
+    "sha256": "1f45056de6fa1ff752dd20e99c280249759326bc96112a62aa09ef24f564e8c0",
+    "bytes": 4268
   },
   "manuscript_prb/tables/tab_response.tex": {
-    "sha256": "66fd1fc3883b27688d871c15205fb20cdb207ebdecbdb94a86eb661d2c4a6752",
-    "bytes": 1685
+    "sha256": "e139ca810b2189700fee04bdffb98d77a05304f784573a8f200f9b70e9bd7ba8",
+    "bytes": 1686
   },
   "manuscript_prb/tables/tab_scf_details.tex": {
     "sha256": "d75d32c423c8056ffc91f14d0aad8fed8a364ca50a30bdf07609f3bd5d4146f9",

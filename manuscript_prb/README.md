@@ -93,7 +93,7 @@ vector artwork; PNGs are inspection artifacts only.
 ## Final verification
 
 `audit_manuscript.py --strict` reports **CLEAN, 489 checks, 0 failures**;
-`check_journal_style.py` reports **345/345 checks passed**; and
-`validate_manuscript.py` reports **61/61 checks passed** on the 28-page PDF.
+`check_journal_style.py` reports **355/355 checks passed**; and
+`validate_manuscript.py` reports **62/62 checks passed** on the 28-page PDF.
 The response letter is `REFEREE_RESPONSE_R1.md`, with exact revised
 file/line/equation locations for every audit and referee item.
