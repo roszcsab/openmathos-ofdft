@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\tiny
+\caption{Finite-grid UEG response $K_s(\eta)/K_{\mathrm{TF}}$ read directly from exact-constraint machine reports. The three nonlocal modules share the same quadratic two-pole response; their higher-order corrections do not alter it.}
+\label{tab:response}
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+Functional & $\eta=0.1$ & $\eta=0.25$ & $\eta=0.5$ & $\eta=0.75$ & $\eta=1$ & $\eta=1.25$ & $\eta=1.5$ & $\eta=2$ & $\eta=2.5$ & $\eta=3$ \\
+\midrule
+Exact Lindhard & 1.0034 & 1.0216 & 1.0965 & 1.2759 & 2.0000 & 3.9555 & 6.0716 & 11.3610 & 18.1262 & 26.3839 \\
+synth\_nl\_a & 1.0040 & 1.0310 & 1.2640 & 1.9532 & 3.1353 & 4.7596 & 6.7908 & 12.0155 & 18.7571 & 27.0038 \\
+w2 & 1.0040 & 1.0310 & 1.2640 & 1.9532 & 3.1353 & 4.7596 & 6.7908 & 12.0155 & 18.7571 & 27.0038 \\
+w1 & 1.0040 & 1.0310 & 1.2640 & 1.9532 & 3.1353 & 4.7596 & 6.7908 & 12.0155 & 18.7571 & 27.0038 \\
+TF+vW/9 & 1.0033 & 1.0208 & 1.0833 & 1.1875 & 1.3333 & 1.5208 & 1.7500 & 2.3333 & 3.0833 & 4.0000 \\
+LKT & 1.0148 & 1.0924 & 1.3698 & 1.8319 & 2.4790 & 3.3109 & 4.3278 & 6.9160 & 10.2438 & 14.3110 \\
+synth\_a & 1.0264 & 1.1649 & 1.6596 & 2.4841 & 3.6384 & 5.1225 & 6.9364 & 11.5536 & 17.4899 & 24.7455 \\
+crossover ratio & 1.0033 & 1.0060 & 0.9679 & 1.1619 & 2.0120 & 3.5894 & 5.7498 & 11.3418 & 18.3538 & 26.7608 \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.98\textwidth}\vspace{2pt}\footnotesize These are ten finite-grid diagnostics at $\rho_0=1$ and perturbation $10^{-4}$, not a continuum convergence proof. The crossover-ratio row uses the earlier response diagnostic; the other rows use the development records identified in Appendix~ef{app:repro}. \end{minipage}
+\end{table*}

@@ -1,0 +1,245 @@
+{
+  "all_passed": true,
+  "check_count": 57,
+  "checks": {
+    "file:main.tex": {
+      "passed": true,
+      "detail": "present"
+    },
+    "file:main.pdf": {
+      "passed": true,
+      "detail": "present"
+    },
+    "file:refs.bib": {
+      "passed": true,
+      "detail": "present"
+    },
+    "file:MANUAL_DOI_CHECKLIST.md": {
+      "passed": true,
+      "detail": "present"
+    },
+    "file:build_tables_and_figs.py": {
+      "passed": true,
+      "detail": "present"
+    },
+    "file:check_solver.py": {
+      "passed": true,
+      "detail": "present"
+    },
+    "file:check_operator_scope.py": {
+      "passed": true,
+      "detail": "present"
+    },
+    "file:audit_manuscript.py": {
+      "passed": true,
+      "detail": "present"
+    },
+    "file:REFEREE_RESPONSE_R1.md": {
+      "passed": true,
+      "detail": "present"
+    },
+    "no undefined references/citations": {
+      "passed": true,
+      "detail": "0 matches"
+    },
+    "no LaTeX errors": {
+      "passed": true,
+      "detail": "0 matches"
+    },
+    "no overfull boxes": {
+      "passed": true,
+      "detail": "0 matches"
+    },
+    "no unresolved ?? markers": {
+      "passed": true,
+      "detail": "PDF text contains no ?? markers"
+    },
+    "PDF page count": {
+      "passed": true,
+      "detail": "29 pages"
+    },
+    "anti-sensationalism charter": {
+      "passed": true,
+      "detail": "banned phrases: []"
+    },
+    "all citations defined": {
+      "passed": true,
+      "detail": "23 cited keys, 23 bibliography entries"
+    },
+    "bibliography used fully": {
+      "passed": true,
+      "detail": "23 entries; uncited: []"
+    },
+    "human DOI flag:ConstantinDSLP2025": {
+      "passed": true,
+      "detail": "flagged PENDING HUMAN"
+    },
+    "human DOI flag:WangTeter1992": {
+      "passed": true,
+      "detail": "flagged PENDING HUMAN"
+    },
+    "human DOI flag:LuoLKT2018": {
+      "passed": true,
+      "detail": "flagged PENDING HUMAN"
+    },
+    "human DOI flag:Fabiano2022": {
+      "passed": true,
+      "detail": "flagged PENDING HUMAN"
+    },
+    "human DOI flag:Kvaal2014": {
+      "passed": true,
+      "detail": "flagged PENDING HUMAN"
+    },
+    "human DOI flag:MiLMGP2019": {
+      "passed": true,
+      "detail": "flagged PENDING HUMAN"
+    },
+    "human DOI flag:HuangCarterHC2010": {
+      "passed": true,
+      "detail": "flagged PENDING HUMAN"
+    },
+    "human DOI flag:LevyOuYang1988": {
+      "passed": true,
+      "detail": "flagged PENDING HUMAN"
+    },
+    "human DOI flag:KarasievTrickey2015": {
+      "passed": true,
+      "detail": "flagged PENDING HUMAN"
+    },
+    "human DOI flag:Laricchia2014": {
+      "passed": true,
+      "detail": "flagged PENDING HUMAN"
+    },
+    "human DOI flag:KraislerSchild2020": {
+      "passed": true,
+      "detail": "flagged PENDING HUMAN"
+    },
+    "human DOI flag:ZhouWangCarter2004": {
+      "passed": true,
+      "detail": "flagged PENDING HUMAN"
+    },
+    "human DOI flag:Sarcinella2023": {
+      "passed": true,
+      "detail": "flagged PENDING HUMAN"
+    },
+    "human DOI flag:Lieb1983": {
+      "passed": true,
+      "detail": "flagged PENDING HUMAN"
+    },
+    "human DOI flag:Karasiev2009": {
+      "passed": true,
+      "detail": "flagged PENDING HUMAN"
+    },
+    "human DOI flag:BlancCances2005": {
+      "passed": true,
+      "detail": "flagged PENDING HUMAN"
+    },
+    "human DOI flag:HuangCarterBLPS2008": {
+      "passed": true,
+      "detail": "flagged PENDING HUMAN"
+    },
+    "human DOI flag:Sarcinella2021": {
+      "passed": true,
+      "detail": "flagged PENDING HUMAN"
+    },
+    "human DOI flag:MiMGP2018": {
+      "passed": true,
+      "detail": "flagged PENDING HUMAN"
+    },
+    "human DOI flag:MiReview2023": {
+      "passed": true,
+      "detail": "flagged PENDING HUMAN"
+    },
+    "human DOI flag:PerdewConstantin2007": {
+      "passed": true,
+      "detail": "flagged PENDING HUMAN"
+    },
+    "table fragments": {
+      "passed": true,
+      "detail": "12 generated LaTeX table fragments"
+    },
+    "vector figures": {
+      "passed": true,
+      "detail": "4 single-page vector PDFs"
+    },
+    "one-page figure:fig1_ueg_response.pdf": {
+      "passed": true,
+      "detail": "one page"
+    },
+    "one-page figure:fig2_scf_metrics.pdf": {
+      "passed": true,
+      "detail": "one page"
+    },
+    "one-page figure:fig3_eos_curves.pdf": {
+      "passed": true,
+      "detail": "one page"
+    },
+    "one-page figure:fig4_accuracy_time.pdf": {
+      "passed": true,
+      "detail": "one page"
+    },
+    "w2 exact bound": {
+      "passed": true,
+      "detail": {
+        "w2_max_S3_over_1_plus_S2_squared_at_S_sqrt3": "3*sqrt(3)/16",
+        "w2_tau_vW_over_tau_TF": "5*S/3",
+        "w2_max_40_over_27_times_window_argument": "5*sqrt(3)/18 = 0.4811252243246881",
+        "w2_pointwise_excess_over_tau_TF_min": "(1-5*sqrt(3)/9)/2 = 0.0188747756753119",
+        "w2_T_s_minus_T_vW_strictly_positive": true,
+        "singlet_floor_value_first_second_derivative_at_z1": [
+          1,
+          1,
+          0
+        ]
+      }
+    },
+    "solver artifact": {
+      "passed": true,
+      "detail": "speedup=3.6995, symmetry=3.6795e-16"
+    },
+    "protected trees match frozen snapshot": {
+      "passed": true,
+      "detail": "verifier, reference_data, reference_data_lpp, and frozen candidates"
+    },
+    "no verifier bytecode cache": {
+      "passed": true,
+      "detail": "verifier/__pycache__ absent"
+    },
+    "input hash:external_validation_blps/results_blps.json": {
+      "passed": true,
+      "detail": "826da206d0a66cf51a024b28987b414258f97ce1bfd0efdbd59ce5bc65e10a87"
+    },
+    "input hash:reference_data_blps/manifest.json": {
+      "passed": true,
+      "detail": "38e9c3a702b38d24705cf2a313fef703d2d71f0d0926ff22d238b6ba72e9bad6"
+    },
+    "input hash:round9_nonlocal_breakthrough/summary_r9.csv": {
+      "passed": true,
+      "detail": "8f2f48046c919350f936fb4354e6d314dec543ade2f8dadb4cb897b0f9f07447"
+    },
+    "input hash:reference_data_blps/pseudopotentials/PROVENANCE.json": {
+      "passed": true,
+      "detail": "3de97f6f8e79236aa6c14cacccd90968f0593227046c2018b544a5704bb866db"
+    },
+    "final PDF hash": {
+      "passed": true,
+      "detail": "dea212421a5fd6a749d7d7833b3f0daddf72cc3d0ea780e982af779094866f97"
+    },
+    "operator scope artifact": {
+      "passed": true,
+      "detail": "max screening/quadrature error=2.552e-16; cap dF/dx, dF/dz, returned Fz, and boundary jump documented"
+    },
+    "strict numeric audit clean": {
+      "passed": true,
+      "detail": "485 checks, 0 failures"
+    },
+    "point-by-point response coverage": {
+      "passed": true,
+      "detail": "41/41 audit/referee items covered; missing=[]"
+    },
+    "render inspection artifacts": {
+      "passed": true,
+      "detail": "5 page contact sheets and 4 figure renders; visually inspected"
+    }
+  }
+}

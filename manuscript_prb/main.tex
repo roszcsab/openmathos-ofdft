@@ -1,0 +1,94 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[letterpaper,margin=0.65in,top=0.65in,bottom=0.72in,columnsep=0.23in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,bm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue!45!black,urlcolor=blue!45!black,breaklinks=true]{hyperref}
+\usepackage{flushend}
+\usepackage[numbers,sort&compress]{natbib}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\thesection.\Alph{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
+\numberwithin{equation}{section}
+\renewcommand{\thetable}{\Roman{table}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\sign}{sign}
+\newcommand{\CTF}{C_{\mathrm{TF}}}
+\newcommand{\CF}{C_F}
+\newcommand{\TTF}{T_{\mathrm{TF}}}
+\newcommand{\TvW}{T_{\mathrm{vW}}}
+\newcommand{\TP}{T_P}
+\newcommand{\vTF}{v_{\mathrm{TF}}}
+\newcommand{\vW}{v_{\mathrm{vW}}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\grad}{\nabla}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\calD}{\mathcal{D}}
+\graphicspath{{figs/}}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{7pt plus 2pt minus 2pt}
+\setlength{\intextsep}{7pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{2pt}
+\emergencystretch=1.2em
+
+\title{\Large Obstructions to globally positive orbital-free kinetic functionals and tests of nonlocal Helmholtz constructions on bulk-derived local pseudopotentials}
+\author{[Author names]\\[3pt]\small [Department, Institution, City, Country]\\[2pt]\small [Second affiliation, if applicable]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+We prove obstructions to globally positive orbital-free kinetic functionals and evaluate three $\rho_0$-free Helmholtz constructions. An $\mathbb R^3$ packet theorem excludes simultaneous ordered-path positivity, two-electron singlet vanishing, fixed-gap size consistency, $\lambda^2$ scaling, thermodynamic Thomas--Fermi behavior, and packetwise lower semicontinuity. We also treat quartic curvature and planar screening-envelope non-attainment. The frozen modules \texttt{synth\_nl\_a}, \texttt{w2\_windowed\_vw\_reg}, and \texttt{w1\_coercive\_q4\_filteredconvex} have no fitted parameters and use six, four, and seven Helmholtz solves. The second has a strict positive-mass lower bound above the von Weizsäcker energy. Adjoints exclude nonperiodic, vacuum-masked, public-radial-$v_P$, and capped paths. Earlier model selection, an unverified custom Kohn--Sham generator, and restricted-spin periodic arrays preclude independent generalization or zero-temperature claims. Metallic solids and periodic-array clusters use $0.01$~Ha Fermi--Dirac smearing, whereas diamond Si uses fixed occupations with zero smearing. All-eight frozen-Kohn--Sham mean errors are $2.412\%$, $2.558\%$, and $4.100\%$, bulk self-consistent density errors are $2.319\%$, $2.539\%$, and $2.330\%$, and bulk mean absolute energy errors are $590.646$, $654.578$, and $593.303$~meV/atom. For \texttt{synth\_nl\_a}, all-eight energy error and one-shot mean wall time are $603.564$~meV/atom and $15.22$~s, versus $1526.605$~meV/atom and $1.67$~s for Luo--Karasiev--Trickey (LKT). The advantage is array-driven: bulk error exceeds LKT's $585.133$~meV/atom, Al-fcc bulk-modulus error is $+25.210\%$ versus $+6.605\%$, and Si $\beta$-Sn--diamond difference is $-747.589$ versus $+197.674$~meV/atom. Bulk-only Wang--Teter and gradient-free default Huang--Carter models give smaller bulk errors. Unbracketed, bound-active, or residual-inadequate fits are excluded from derived aggregates. Results are metric-specific diagnostics, not a general ranking.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+\input{sections/introduction}
+\section{Structural obstructions to smooth globally positive KEDFs}\label{sec:obstructions}
+\input{sections/obstructions}
+\section{Parameter-free \texorpdfstring{$\rho_0$}{rho0}-free real-space Helmholtz KEDFs}\label{sec:constructions}
+\input{sections/constructions}
+\section{Verification protocol and external BLPS benchmark design}\label{sec:protocol}
+\input{sections/protocol}
+\section{Results}\label{sec:results}
+\input{sections/results}
+\section{Scope, limitations, and open problems}\label{sec:limitations}
+\input{sections/limitations}
+\section{Conclusions}\label{sec:conclusions}
+\input{sections/conclusions}
+
+\section*{Data availability}
+The deterministic figure/table builder is \path{manuscript_prb/build_tables_and_figs.py}. The independent numeric audit is \path{manuscript_prb/audit_manuscript.py}, the journal-style linter is \path{manuscript_prb/check_journal_style.py}, and the operator-domain check is \path{manuscript_prb/check_operator_scope.py}. Archived input and output hashes are recorded in \path{manuscript_prb/checks/input_integrity.json}, \path{manuscript_prb/checks/output_ledger.json}, and the SHA-256 ledger in Appendix~\ref{app:repro}. Frozen candidate, verifier, reference, and external-validation files were read only; no benchmark value was changed. All generated tables and figures can be regenerated with the commands in Appendix~\ref{app:build}.
+
+\section*{Acknowledgments}
+[Acknowledgments to be supplied by the authors.]
+
+\clearpage
+\appendix
+\section{Complete discrete adjoint equations}\label{app:adjoints}
+\input{sections/appendix_adjoints}
+\clearpage
+\section{Reproducibility and frozen SHA-256 ledger}\label{app:repro}
+\input{sections/appendix_repro}
+
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

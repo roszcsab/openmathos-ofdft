@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering
+\scriptsize
+\caption{Phase-energy ordering at the supplied geometries, in meV/atom. Positive $\Delta E$ means fcc Al is more stable than bcc Al, and diamond Si more stable than $\beta$-Sn Si.}
+\label{tab:phase}
+\begin{tabular}{lrrcrrc}
+\toprule
+Functional & Al $\Delta E_{\mathrm{bcc--fcc}}$ & KS Al $\Delta F$ & Sign & Si $\Delta E_{\beta\mathrm{Sn}--CD}$ & KS Si $\Delta F$ & Sign \\
+\midrule
+BLPS KS reference & +84.583 & +80.545 & ref. & +197.674 & +130.407 & ref. \\
+synth\_nl\_a & +33.021 & +80.545 & yes & -747.589 & +130.407 & NO \\
+w2 & +26.869 & +80.545 & yes & -1215.318 & +130.407 & NO \\
+w1 & +33.007 & +80.545 & yes & -762.512 & +130.407 & NO \\
+TF+vW/9 & -19.473 & +80.545 & NO & -195.425 & +130.407 & NO \\
+LKT & +4.738 & +80.545 & yes & -1765.870 & +130.407 & NO \\
+synth\_a & +20.469 & +80.545 & yes & -1111.925 & +130.407 & NO \\
+WT & +77.334 & +80.545 & yes & -501.460 & +130.407 & NO \\
+LMGP & -- & +80.545 & incomplete & -- & +130.407 & incomplete \\
+MGP & +70.654 & +80.545 & yes & +2447.401 & +130.407 & yes \\
+HC & +78.718 & +80.545 & yes & -92.135 & +130.407 & NO \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.98\textwidth}\vspace{2pt}\footnotesize OF-DFT zero-temperature energies are compared with the KS internal energy $E_{\mathrm{total}}=T_s+E_{\mathrm{loc}}+E_H+E_{\mathrm{xc}}+E_{\mathrm{ewald}}$ stored by the reference calculations. Metallic solids and periodic-array clusters use $0.01$~Ha Fermi--Dirac smearing, whereas diamond Si uses fixed occupations with zero smearing. This is an unmatched-temperature internal-energy convention, not a matched-temperature ensemble or a true zero-temperature KS ensemble. Smeared $\Delta F$ values are contextual only and are not used as the OF-DFT target. LMGP is incomplete because required SCF calculations failed in each pair; this is not a protocol exclusion.\end{minipage}
+\end{table*}

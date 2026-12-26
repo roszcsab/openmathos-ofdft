@@ -1,0 +1,30 @@
+The noninteracting kinetic energy density functional (KEDF) of Kohn--Sham (KS) density functional theory (DFT) is, in principle, a map from the three-dimensional one-electron density rather than the full $3N$-dimensional wavefunction. Orbital-free density functional theory (OF-DFT) seeks a computationally useful approximation to that map \cite{MiReview2023}. We use atomic units and write
+\begin{equation}
+\begin{aligned}
+T_s[\rho]&=\TvW[\rho]+\TP[\rho],\\
+\TvW[\rho]&=\frac12\int_{\mathbb R^3}\left|\grad\sqrt{\rho(\mathbf r)}\right|^2\dd^3r,
+\end{aligned}
+\label{eq:pauli-split}
+\end{equation}
+\noindent where $\TvW$ is the von Weizsäcker (vW) kinetic energy, $\TP$ is the Pauli kinetic functional, and $v_P=\delta\TP/\delta\rho$ is the physical Pauli potential. The Thomas--Fermi (TF) terms are
+\begin{equation}
+\begin{aligned}
+\CF&=(3\pi^2)^{2/3}, &\CTF&=\frac{3}{10}\CF,\\
+\tau_{\mathrm{TF}}&=\CTF\rho^{5/3}, &\vTF&=\frac53\CTF\rho^{2/3}.
+\end{aligned}
+\label{eq:tf-definitions}
+\end{equation}
+Levy--Ou-Yang established positivity and one-orbital properties of the exact ground-state Pauli potential on its physical domain \cite{LevyOuYang1988}. Those statements do not imply unrestricted differentiability or positivity on an arbitrary off-shell density cone; the exact ensemble functional has its own domain and integer-electron discontinuities \cite{Lieb1983,KraislerSchild2020}.
+
+Three exact reference behaviors recur throughout. First, $T_s$ is homogeneous of degree two under $\rho_\lambda(\mathbf r)=\lambda^3\rho(\lambda\mathbf r)$. Second, on a uniform electron gas (UEG), $T_s=\TTF$ and $v_s=\vTF$. Third, the exact static UEG response is determined by the Lindhard function. With $\eta=q/(2k_F)$ and $K_{\mathrm{TF}}=\pi^2/k_F$,
+\begin{equation}
+F_{\mathrm{L}}(\eta)=\frac12+\frac{1-\eta^2}{4\eta}
+\ln\left|\frac{1+\eta}{1-\eta}\right|,
+\qquad \frac{K_s(\eta)}{K_{\mathrm{TF}}}=\frac1{F_{\mathrm{L}}(\eta)}.
+\label{eq:lindhard}
+\end{equation}
+In particular, $K_s/K_{\mathrm{TF}}=1+\eta^2/3+8\eta^4/45+O(\eta^6)$ and equals $2$ at $\eta=1$. The second-order gradient-expansion approximation (GEA2) is exact when $T_s=\TTF+\TvW/9$, while the fourth-order gradient-expansion approximation (GEA4) coefficient is fixed by Eq.~\eqref{eq:lindhard}.
+
+The approximation landscape is constrained by different choices of nonlocality. TF+vW/9 is a semilocal second-gradient functional; the LKT functional modifies the reduced-gradient enhancement to improve atomic-potential behavior while relaxing exact GEA2 \cite{LuoLKT2018,KarasievTrickey2015}. Wang--Teter (WT) and related two-point kernels reproduce the UEG response around a selected bulk density through a density scale $\rho_0$ \cite{WangTeter1992}. Mi--Genova--Pavanello (MGP) and local-MGP (LMGP) introduce density-weighted nonlocal line-integral constructions \cite{MiMGP2018,MiLMGP2019}. Density-independent kernels can also be nonlinearly unstable away from their reference UEG \cite{BlancCances2005}. A $\rho_0$-dependent bulk kernel is therefore not interchangeable with a $\rho_0$-free real-space functional intended for both periodic solids and vacuum-separated clusters.
+
+This paper has two deliberately separate scopes. Section~\ref{sec:obstructions} establishes analytical obstructions for specified functional classes, including a thermodynamic-limit packet theorem on $\mathbb R^3$, a Laplacian-level inflection identity, and a self-adjoint Helmholtz adjoint identity. Finite-grid Nyquist and atomic-shell observations are labeled as numerical diagnostics rather than continuum nonexistence claims. Sec.~\ref{sec:constructions} and Sec.~\ref{sec:results} then examine three frozen, parameter-free, $\rho_0$-free Helmholtz KEDFs. Their internal development checks are distinguished from a zero-source-modification confirmation record using archived Huang--Carter bulk-derived local pseudopotentials (BLPS) \cite{HuangCarterBLPS2008,ZhouWangCarter2004,BLPSLibrary}. That record follows earlier model-form selection and uses an unavailable custom KS generator. Metallic solids and periodic-array clusters use $0.01$~Ha Fermi--Dirac smearing, whereas diamond Si uses fixed occupations with zero smearing. It is therefore not an independent generalization test or matched zero-temperature benchmark. Frozen-KS kinetic errors, stored-$E_{\mathrm{tot}}$ self-consistent-field (SCF) differences, equations of state (EOS), phase differences, and one-shot wall times are reported separately because accuracy in one does not imply accuracy in another.

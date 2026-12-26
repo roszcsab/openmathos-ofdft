@@ -1,0 +1,33 @@
+{
+  "system": "Al4_cluster_box",
+  "grid_shape": [
+    48,
+    48,
+    48
+  ],
+  "box_bohr": 18.0,
+  "tolerance": 1e-11,
+  "c99_times_s": [
+    0.0179817870084662,
+    0.0183557860145811,
+    0.018176373007008806,
+    0.018515264993766323,
+    0.018240771983982995,
+    0.018006684025749564,
+    0.018469169997842982
+  ],
+  "python_fallback_times_s": [
+    0.07231042499188334,
+    0.06681164499605075,
+    0.06748202099697664
+  ],
+  "c99_median_s": 0.018240771983982995,
+  "python_fallback_median_s": 0.06748202099697664,
+  "median_speedup_python_over_c99": 3.6995156266539486,
+  "c99_vs_python_relative_L2": 1.3586582123398883e-16,
+  "finite_volume_symmetry_relative_error": 3.6795220582694873e-16,
+  "c99_finite_volume_residual_relative_L2": 3.578293647006002e-12,
+  "rhs_formula": "frozen Al4 BLPS rho",
+  "ell2_formula": "1/(a1*CF*rho^(2/3)) where rho>0, else zero; a1=4/(4/3+sqrt(116/135))",
+  "note": "Timing is specific to this VM and this frozen 48^3 vacuum grid; not a scaling-law benchmark."
+}

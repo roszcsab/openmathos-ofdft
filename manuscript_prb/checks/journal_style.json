@@ -1,0 +1,1668 @@
+{
+  "all_passed": true,
+  "check_count": 332,
+  "failures": [],
+  "abstract_words": 246,
+  "checks": [
+    {
+      "id": "abstract_word_count_le_250",
+      "passed": true,
+      "detail": "246 words"
+    },
+    {
+      "id": "abstract_no_citations",
+      "passed": true,
+      "detail": "no \\cite in Abstract"
+    },
+    {
+      "id": "abstract_no_numbered_crossrefs",
+      "passed": true,
+      "detail": "no numbered Eq/Fig/Table/Sec/Ref text in Abstract"
+    },
+    {
+      "id": "acronym_first_use:KEDF",
+      "passed": true,
+      "detail": "kinetic energy density functional (KEDF)"
+    },
+    {
+      "id": "acronym_single_definition:KEDF",
+      "passed": true,
+      "detail": "1 definitions; exactly one required"
+    },
+    {
+      "id": "acronym_first_use:OF-DFT",
+      "passed": true,
+      "detail": "orbital-free density functional theory (OF-DFT)"
+    },
+    {
+      "id": "acronym_single_definition:OF-DFT",
+      "passed": true,
+      "detail": "1 definitions; exactly one required"
+    },
+    {
+      "id": "acronym_first_use:KS",
+      "passed": true,
+      "detail": "Kohn--Sham (KS)"
+    },
+    {
+      "id": "acronym_single_definition:KS",
+      "passed": true,
+      "detail": "1 definitions; exactly one required"
+    },
+    {
+      "id": "acronym_first_use:DFT",
+      "passed": true,
+      "detail": "density functional theory (DFT)"
+    },
+    {
+      "id": "acronym_single_definition:DFT",
+      "passed": true,
+      "detail": "1 definitions; exactly one required"
+    },
+    {
+      "id": "acronym_first_use:TF",
+      "passed": true,
+      "detail": "Thomas--Fermi (TF)"
+    },
+    {
+      "id": "acronym_single_definition:TF",
+      "passed": true,
+      "detail": "1 definitions; exactly one required"
+    },
+    {
+      "id": "acronym_first_use:vW",
+      "passed": true,
+      "detail": "von Weizsäcker (vW)"
+    },
+    {
+      "id": "acronym_single_definition:vW",
+      "passed": true,
+      "detail": "1 definitions; exactly one required"
+    },
+    {
+      "id": "acronym_first_use:UEG",
+      "passed": true,
+      "detail": "uniform electron gas (UEG)"
+    },
+    {
+      "id": "acronym_single_definition:UEG",
+      "passed": true,
+      "detail": "1 definitions; exactly one required"
+    },
+    {
+      "id": "acronym_first_use:GEA2",
+      "passed": true,
+      "detail": "second-order gradient-expansion approximation (GEA2)"
+    },
+    {
+      "id": "acronym_single_definition:GEA2",
+      "passed": true,
+      "detail": "1 definitions; exactly one required"
+    },
+    {
+      "id": "acronym_first_use:GEA4",
+      "passed": true,
+      "detail": "fourth-order gradient-expansion approximation (GEA4)"
+    },
+    {
+      "id": "acronym_single_definition:GEA4",
+      "passed": true,
+      "detail": "1 definitions; exactly one required"
+    },
+    {
+      "id": "acronym_first_use:GGA",
+      "passed": true,
+      "detail": "generalized-gradient-approximation (GGA)"
+    },
+    {
+      "id": "acronym_single_definition:GGA",
+      "passed": true,
+      "detail": "1 definitions; exactly one required"
+    },
+    {
+      "id": "acronym_first_use:meta-GGA",
+      "passed": true,
+      "detail": "meta-generalized-gradient-approximation (meta-GGA)"
+    },
+    {
+      "id": "acronym_single_definition:meta-GGA",
+      "passed": true,
+      "detail": "1 definitions; exactly one required"
+    },
+    {
+      "id": "acronym_first_use:WT",
+      "passed": true,
+      "detail": "Wang--Teter (WT)"
+    },
+    {
+      "id": "acronym_single_definition:WT",
+      "passed": true,
+      "detail": "1 definitions; exactly one required"
+    },
+    {
+      "id": "acronym_first_use:MGP",
+      "passed": true,
+      "detail": "Mi--Genova--Pavanello (MGP)"
+    },
+    {
+      "id": "acronym_single_definition:MGP",
+      "passed": true,
+      "detail": "1 definitions; exactly one required"
+    },
+    {
+      "id": "acronym_first_use:LMGP",
+      "passed": true,
+      "detail": "local-MGP (LMGP)"
+    },
+    {
+      "id": "acronym_single_definition:LMGP",
+      "passed": true,
+      "detail": "1 definitions; exactly one required"
+    },
+    {
+      "id": "acronym_first_use:LKT",
+      "passed": true,
+      "detail": "Luo--Karasiev--Trickey (LKT)"
+    },
+    {
+      "id": "acronym_single_definition:LKT",
+      "passed": true,
+      "detail": "1 definitions; exactly one required"
+    },
+    {
+      "id": "acronym_first_use:HC",
+      "passed": true,
+      "detail": "Huang--Carter (HC)"
+    },
+    {
+      "id": "acronym_single_definition:HC",
+      "passed": true,
+      "detail": "1 definitions; exactly one required"
+    },
+    {
+      "id": "acronym_first_use:BLPS",
+      "passed": true,
+      "detail": "bulk-derived local pseudopotentials (BLPS)"
+    },
+    {
+      "id": "acronym_single_definition:BLPS",
+      "passed": true,
+      "detail": "1 definitions; exactly one required"
+    },
+    {
+      "id": "acronym_first_use:LDA-PZ",
+      "passed": true,
+      "detail": "local-density-approximation Perdew--Zunger (LDA-PZ)"
+    },
+    {
+      "id": "acronym_single_definition:LDA-PZ",
+      "passed": true,
+      "detail": "1 definitions; exactly one required"
+    },
+    {
+      "id": "acronym_first_use:EOS",
+      "passed": true,
+      "detail": "equations of state (EOS)"
+    },
+    {
+      "id": "acronym_single_definition:EOS",
+      "passed": true,
+      "detail": "1 definitions; exactly one required"
+    },
+    {
+      "id": "acronym_first_use:SCF",
+      "passed": true,
+      "detail": "self-consistent-field (SCF)"
+    },
+    {
+      "id": "acronym_single_definition:SCF",
+      "passed": true,
+      "detail": "1 definitions; exactly one required"
+    },
+    {
+      "id": "acronym_first_use:BM",
+      "passed": true,
+      "detail": "Birch--Murnaghan (BM)"
+    },
+    {
+      "id": "acronym_single_definition:BM",
+      "passed": true,
+      "detail": "1 definitions; exactly one required"
+    },
+    {
+      "id": "acronym_first_use:FD4",
+      "passed": true,
+      "detail": "fourth-order finite-difference (FD4)"
+    },
+    {
+      "id": "acronym_single_definition:FD4",
+      "passed": true,
+      "detail": "1 definitions; exactly one required"
+    },
+    {
+      "id": "acronym_first_use:PSD",
+      "passed": true,
+      "detail": "positive-semidefinite (PSD)"
+    },
+    {
+      "id": "acronym_single_definition:PSD",
+      "passed": true,
+      "detail": "1 definitions; exactly one required"
+    },
+    {
+      "id": "acronym_first_use:FFT",
+      "passed": true,
+      "detail": "fast-Fourier-transform (FFT)"
+    },
+    {
+      "id": "acronym_single_definition:FFT",
+      "passed": true,
+      "detail": "1 definitions; exactly one required"
+    },
+    {
+      "id": "acronym_first_use:RMS",
+      "passed": true,
+      "detail": "root-mean-square (RMS)"
+    },
+    {
+      "id": "acronym_single_definition:RMS",
+      "passed": true,
+      "detail": "1 definitions; exactly one required"
+    },
+    {
+      "id": "acronym_first_use:FV",
+      "passed": true,
+      "detail": "finite-volume (FV)"
+    },
+    {
+      "id": "acronym_single_definition:FV",
+      "passed": true,
+      "detail": "1 definitions; exactly one required"
+    },
+    {
+      "id": "acronym_first_use:CD",
+      "passed": true,
+      "detail": "cubic diamond (CD)"
+    },
+    {
+      "id": "acronym_single_definition:CD",
+      "passed": true,
+      "detail": "1 definitions; exactly one required"
+    },
+    {
+      "id": "acronym_first_use:N/A",
+      "passed": true,
+      "detail": "not evaluated by protocol (N/A)"
+    },
+    {
+      "id": "acronym_single_definition:N/A",
+      "passed": true,
+      "detail": "1 definitions; exactly one required"
+    },
+    {
+      "id": "acronym_first_use:NC",
+      "passed": true,
+      "detail": "nonconverged (NC)"
+    },
+    {
+      "id": "acronym_single_definition:NC",
+      "passed": true,
+      "detail": "1 definitions; exactly one required"
+    },
+    {
+      "id": "acronym_first_use:TO",
+      "passed": true,
+      "detail": "timeout (TO)"
+    },
+    {
+      "id": "acronym_single_definition:TO",
+      "passed": true,
+      "detail": "1 definitions; exactly one required"
+    },
+    {
+      "id": "acronym_first_use:NPZ",
+      "passed": true,
+      "detail": "NumPy ZIP archive (NPZ)"
+    },
+    {
+      "id": "acronym_single_definition:NPZ",
+      "passed": true,
+      "detail": "1 definitions; exactly one required"
+    },
+    {
+      "id": "acronym_first_use:QE",
+      "passed": true,
+      "detail": "Quantum ESPRESSO (QE)"
+    },
+    {
+      "id": "acronym_single_definition:QE",
+      "passed": true,
+      "detail": "1 definitions; exactly one required"
+    },
+    {
+      "id": "acronym_first_use:CSV",
+      "passed": true,
+      "detail": "comma-separated values (CSV)"
+    },
+    {
+      "id": "acronym_single_definition:CSV",
+      "passed": true,
+      "detail": "1 definitions; exactly one required"
+    },
+    {
+      "id": "acronym_first_use:DOI",
+      "passed": true,
+      "detail": "Digital Object Identifier (DOI)"
+    },
+    {
+      "id": "acronym_single_definition:DOI",
+      "passed": true,
+      "detail": "1 definitions; exactly one required"
+    },
+    {
+      "id": "acronym_first_use:SHA-256",
+      "passed": true,
+      "detail": "Secure Hash Algorithm 256-bit (SHA-256)"
+    },
+    {
+      "id": "acronym_single_definition:SHA-256",
+      "passed": true,
+      "detail": "1 definitions; exactly one required"
+    },
+    {
+      "id": "abstract_lkt_first_use",
+      "passed": true,
+      "detail": "LKT expanded in Abstract"
+    },
+    {
+      "id": "smearing_exact_sentence:main.tex",
+      "passed": true,
+      "detail": "Metallic solids and periodic-array clusters use $0.01$~Ha Fermi--Dirac smearing, whereas diamond Si uses fixed occupations with zero smearing."
+    },
+    {
+      "id": "smearing_exact_sentence:introduction.tex",
+      "passed": true,
+      "detail": "Metallic solids and periodic-array clusters use $0.01$~Ha Fermi--Dirac smearing, whereas diamond Si uses fixed occupations with zero smearing."
+    },
+    {
+      "id": "smearing_exact_sentence:conclusions.tex",
+      "passed": true,
+      "detail": "Metallic solids and periodic-array clusters use $0.01$~Ha Fermi--Dirac smearing, whereas diamond Si uses fixed occupations with zero smearing."
+    },
+    {
+      "id": "smearing_exact_sentence:protocol.tex",
+      "passed": true,
+      "detail": "Metallic solids and periodic-array clusters use $0.01$~Ha Fermi--Dirac smearing, whereas diamond Si uses fixed occupations with zero smearing."
+    },
+    {
+      "id": "smearing_exact_sentence:limitations.tex",
+      "passed": true,
+      "detail": "Metallic solids and periodic-array clusters use $0.01$~Ha Fermi--Dirac smearing, whereas diamond Si uses fixed occupations with zero smearing."
+    },
+    {
+      "id": "smearing_exact_sentence:tab_phase.tex",
+      "passed": true,
+      "detail": "Metallic solids and periodic-array clusters use $0.01$~Ha Fermi--Dirac smearing, whereas diamond Si uses fixed occupations with zero smearing."
+    },
+    {
+      "id": "abstract_smearing_no_overgeneralization",
+      "passed": true,
+      "detail": "explicit metallic/cluster smearing and fixed-occupation diamond-Si exception"
+    },
+    {
+      "id": "abstract_no_undefined_vw_or_rms",
+      "passed": true,
+      "detail": "no undefined vW macro or RMS shorthand in Abstract"
+    },
+    {
+      "id": "notation_initial_definitions",
+      "passed": true,
+      "detail": "V0/B0/E0 and Delta F are defined at first protocol use"
+    },
+    {
+      "id": "abinit_package_name_explicit",
+      "passed": true,
+      "detail": "ABINIT identified as a package name"
+    },
+    {
+      "id": "standalone_OF_removed",
+      "passed": true,
+      "detail": "standalone OF removed; OF-DFT used instead"
+    },
+    {
+      "id": "standalone_VM_removed",
+      "passed": true,
+      "detail": "no standalone VM"
+    },
+    {
+      "id": "timing_exact_statement:protocol",
+      "passed": true,
+      "detail": "1 occurrences; expected 1"
+    },
+    {
+      "id": "timing_exact_statement:limitations",
+      "passed": true,
+      "detail": "2 occurrences; expected 2"
+    },
+    {
+      "id": "timing_exact_statement:results",
+      "passed": true,
+      "detail": "2 occurrences; expected 2"
+    },
+    {
+      "id": "timing_exact_statement:tab_eos",
+      "passed": true,
+      "detail": "1 occurrences; expected 1"
+    },
+    {
+      "id": "timing_legacy_scope_removed",
+      "passed": true,
+      "detail": "no one-VM, one computer, or two-worker wording"
+    },
+    {
+      "id": "solver_single_host_scope",
+      "passed": true,
+      "detail": "solver check uses single-host scope without inventing worker parallelism"
+    },
+    {
+      "id": "status_NA_expansion_consistent",
+      "passed": true,
+      "detail": "N/A is defined once as not evaluated by protocol"
+    },
+    {
+      "id": "status_LMGP_phase_incomplete",
+      "passed": true,
+      "detail": "failed LMGP phase pairs are incomplete, not N/A"
+    },
+    {
+      "id": "status_LMGP_cross_incomplete",
+      "passed": true,
+      "detail": "failed LMGP phase signs are incomplete"
+    },
+    {
+      "id": "status_rejected_EOS_FAIL",
+      "passed": true,
+      "detail": "rejected or unsuccessful EOS aggregates use FAIL, distinct from N/A"
+    },
+    {
+      "id": "status_results_semantics",
+      "passed": true,
+      "detail": "Results distinguish protocol exclusion from failed/incomplete runs"
+    },
+    {
+      "id": "identifier_22Bohr_exact",
+      "passed": true,
+      "detail": "frozen 22Bohr identifier restored"
+    },
+    {
+      "id": "phase_pair_en_dashes",
+      "passed": true,
+      "detail": "bcc--fcc and Sn--CD in Results and phase table"
+    },
+    {
+      "id": "pauli_gradient_notation_unified",
+      "passed": true,
+      "detail": "G_P used for the Pauli-potential gradient norm; raw key only literal text"
+    },
+    {
+      "id": "unit_spacing_protocol_conversion",
+      "passed": true,
+      "detail": "non-breaking meV/Ha space"
+    },
+    {
+      "id": "unit_spacing_shell_radii",
+      "passed": true,
+      "detail": "non-breaking shell-radius units"
+    },
+    {
+      "id": "unit_attachment_results:$603.564$~meV/atom versus",
+      "passed": true,
+      "detail": "$603.564$~meV/atom versus"
+    },
+    {
+      "id": "unit_attachment_results:$886.466$~meV/atom versus",
+      "passed": true,
+      "detail": "$886.466$~meV/atom versus"
+    },
+    {
+      "id": "unit_attachment_results:$+84.583$~meV/atom",
+      "passed": true,
+      "detail": "$+84.583$~meV/atom"
+    },
+    {
+      "id": "unit_attachment_results:$-747.589$~meV/atom versus",
+      "passed": true,
+      "detail": "$-747.589$~meV/atom versus"
+    },
+    {
+      "id": "unit_attachment_results:$169.215$ and $113.309$~meV/atom, respectively",
+      "passed": true,
+      "detail": "$169.215$ and $113.309$~meV/atom, respectively"
+    },
+    {
+      "id": "unit_attachment_limitations:$1.268\\%/169.215$~meV/atom",
+      "passed": true,
+      "detail": "$1.268\\%/169.215$~meV/atom"
+    },
+    {
+      "id": "unit_attachment_limitations:$1.117\\%/113.309$~meV/atom",
+      "passed": true,
+      "detail": "$1.117\\%/113.309$~meV/atom"
+    },
+    {
+      "id": "unit_attachment_limitations:$603.564$~meV/atom versus",
+      "passed": true,
+      "detail": "$603.564$~meV/atom versus"
+    },
+    {
+      "id": "unit_attachment_limitations:$52.73$~s and $3.72$~s",
+      "passed": true,
+      "detail": "$52.73$~s and $3.72$~s"
+    },
+    {
+      "id": "unit_attachment_conclusions:$590.646$~meV/atom versus",
+      "passed": true,
+      "detail": "$590.646$~meV/atom versus"
+    },
+    {
+      "id": "unit_attachment_conclusions:$15.22$~s versus",
+      "passed": true,
+      "detail": "$15.22$~s versus"
+    },
+    {
+      "id": "unit_attachment_conclusions:$-4.135$~meV/atom from six bulks",
+      "passed": true,
+      "detail": "$-4.135$~meV/atom from six bulks"
+    },
+    {
+      "id": "unit_attachment_conclusions:$+927.176$~meV/atom from two periodic arrays",
+      "passed": true,
+      "detail": "$+927.176$~meV/atom from two periodic arrays"
+    },
+    {
+      "id": "workflow_labels_removed_from_prose",
+      "passed": true,
+      "detail": "neutral scientific phrasing in main prose"
+    },
+    {
+      "id": "workflow_labels_removed_from_visible_tables",
+      "passed": true,
+      "detail": "no workflow labels in generated tables; verbatim paths remain available in the appendix"
+    },
+    {
+      "id": "figure3_annotation_removed",
+      "passed": true,
+      "detail": "Figure 3 fit-review status is caption-only, leaving all Si points unobstructed"
+    },
+    {
+      "id": "eponym_en_dash:Thomas-Fermi",
+      "passed": true,
+      "detail": "Thomas-Fermi"
+    },
+    {
+      "id": "eponym_en_dash:Kohn-Sham",
+      "passed": true,
+      "detail": "Kohn-Sham"
+    },
+    {
+      "id": "eponym_en_dash:Birch-Murnaghan",
+      "passed": true,
+      "detail": "Birch-Murnaghan"
+    },
+    {
+      "id": "eponym_en_dash:Huang-Carter",
+      "passed": true,
+      "detail": "Huang-Carter"
+    },
+    {
+      "id": "eponym_en_dash:Perdew-Zunger",
+      "passed": true,
+      "detail": "Perdew-Zunger"
+    },
+    {
+      "id": "eponym_en_dash:Levy-Ou-Yang",
+      "passed": true,
+      "detail": "Levy-Ou-Yang"
+    },
+    {
+      "id": "eponym_en_dash:Kraisler-Schild",
+      "passed": true,
+      "detail": "Kraisler-Schild"
+    },
+    {
+      "id": "eponym_en_dash:Euler-Lagrange",
+      "passed": true,
+      "detail": "Euler-Lagrange"
+    },
+    {
+      "id": "eponym_en_dash:Wang-Teter",
+      "passed": true,
+      "detail": "Wang-Teter"
+    },
+    {
+      "id": "eponym_en_dash:Luo-Karasiev-Trickey",
+      "passed": true,
+      "detail": "Luo-Karasiev-Trickey"
+    },
+    {
+      "id": "eponym_en_dash:Mi-Genova-Pavanello",
+      "passed": true,
+      "detail": "Mi-Genova-Pavanello"
+    },
+    {
+      "id": "beta_sn_diamond_en_dash",
+      "passed": true,
+      "detail": "expected $\\beta$-Sn--diamond"
+    },
+    {
+      "id": "crossref_mid_short:appendix_adjoints.tex:26:Eq.",
+      "passed": true,
+      "detail": "Every screening variation below uses Eq.~\\eqref{app:generic-variation} with periodic boundaries. The direct small-grid check in \\texttt{checks/operator\\_scope.json} verifies this c"
+    },
+    {
+      "id": "crossref_mid_short:appendix_adjoints.tex:156:Eq.",
+      "passed": true,
+      "detail": "For comparison, w1 omits Eqs.~\\eqref{app:jreg}--\\eqref{app:chi-adjoint} and the last flux in Eq.~\\eqref{app:synth-vp}, and splits $W$ into a bulk pole-1 solve and a separate $R_1j_"
+    },
+    {
+      "id": "crossref_mid_short:constructions.tex:55:Eq.",
+      "passed": true,
+      "detail": "which imposes exact UEG, GEA2, GEA4, and the large-$q$ vW term. All additional switches and windows below enter at sufficiently high order to leave Eq.~\\eqref{eq:two-pole-response}"
+    },
+    {
+      "id": "crossref_mid_short:constructions.tex:75:Eq.",
+      "passed": true,
+      "detail": "For every density with positive integrated positive part $N_+=\\int\\rho_+\\,d^3r>0$ for which the terms in Eq.~\\eqref{eq:w2-functional} are defined, with the masked-vacuum convention"
+    },
+    {
+      "id": "crossref_mid_short:constructions.tex:106:Eq.",
+      "passed": true,
+      "detail": "Substitution proves Eq.~\\eqref{eq:w2-strong-bound}. The coefficient $1-5\\sqrt3/9$ is approximately $0.0377495514$, so the remaining TF fraction is strictly positive. \\qedhere"
+    },
+    {
+      "id": "crossref_mid_short:constructions.tex:108:Eq.",
+      "passed": true,
+      "detail": "The cruder bound $0\\le W\\le1/4$ also yields $T_s^{\\mathrm{w2}}\\ge\\TTF/2+7\\TvW/9$, but is not needed for the vW lower bound. The $40/27$ prefactor is the product of $8/9$ in the reg"
+    },
+    {
+      "id": "crossref_mid_short:constructions.tex:161:Eq.",
+      "passed": true,
+      "detail": "The energy weight in the regulator remains the original $\\tau_{\\mathrm{vW}}$; only its partition coordinate is filtered. The $S_U$ regulator is $O(\\varepsilon^6)$, while the switch"
+    },
+    {
+      "id": "crossref_mid_short:introduction.tex:26:Eq.",
+      "passed": true,
+      "detail": "In particular, $K_s/K_{\\mathrm{TF}}=1+\\eta^2/3+8\\eta^4/45+O(\\eta^6)$ and equals $2$ at $\\eta=1$. The second-order gradient-expansion approximation (GEA2) is exact when $T_s=\\TTF+\\T"
+    },
+    {
+      "id": "crossref_sentence_start:introduction.tex:30:Section",
+      "passed": true,
+      "detail": "This paper has two deliberately separate scopes. Section~\\ref{sec:obstructions} establishes analytical obstructions for specified functional classes, including a thermodynamic-limi"
+    },
+    {
+      "id": "crossref_mid_short:introduction.tex:30:Sec.",
+      "passed": true,
+      "detail": "This paper has two deliberately separate scopes. Section~\\ref{sec:obstructions} establishes analytical obstructions for specified functional classes, including a thermodynamic-limi"
+    },
+    {
+      "id": "crossref_sentence_start:limitations.tex:4:Equation",
+      "passed": true,
+      "detail": "\\item \\textbf{Semilocal and kernel class restrictions.} Equation~\\eqref{eq:quartic-inflection} concerns isotropic $\\int\\rho^{5/3}G(p,q)$ laws with $G\\in C^2$ near the origin and ra"
+    },
+    {
+      "id": "crossref_mid_short:limitations.tex:9:Eq.",
+      "passed": true,
+      "detail": "\\item \\textbf{No global Pauli-potential positivity claim.} The integrated lower bounds in Theorem~\\ref{thm:w2-bound}, Eq.~\\eqref{eq:w1-coercivity}, and Eq.~\\eqref{eq:synth-bound} d"
+    },
+    {
+      "id": "crossref_mid_short:limitations.tex:19:Fig.",
+      "passed": true,
+      "detail": "\\item \\textbf{EOS fit review.} Stored BM validity checks do not require a bracketed minimum, inactive bounds, or numerical RMS adequacy. The independent screen requires exact seven"
+    },
+    {
+      "id": "crossref_mid_short:obstructions.tex:37:Eq.",
+      "passed": true,
+      "detail": "Coordinate covariance forces $K$ to be homogeneous of degree $3(a+b)-8$, while the three-dimensional TF law forces $a+b=5/3$ and therefore degree $-3$. A nonzero nonnegative measur"
+    },
+    {
+      "id": "crossref_mid_short:obstructions.tex:146:Eq.",
+      "passed": true,
+      "detail": "For Eq.~\\eqref{eq:semilocal-pq} with $G\\in C^2$ near $(0,0)$, compactly supported or periodic variations give"
+    },
+    {
+      "id": "crossref_mid_short:obstructions.tex:167:Eq.",
+      "passed": true,
+      "detail": "At the stated point the radial Hessian vanishes, so $\\grad p=\\nabla^2p=\\grad q=0$ and $\\nabla^2q=\\nabla^4\\rho/(4\\CF\\rho_0^{5/3})$. Substitution into Eq.~\\eqref{eq:meta-EL} yields E"
+    },
+    {
+      "id": "crossref_mid_short:obstructions.tex:234:Eq.",
+      "passed": true,
+      "detail": "The mechanism differs from real-space yGGA/Yukawa functionals, which use an asymmetric integral kernel with bare local $k_F(\\mathbf r)$ rather than the self-adjoint divergence-form"
+    },
+    {
+      "id": "crossref_mid_short:obstructions.tex:236:Eq.",
+      "passed": true,
+      "detail": "If $\\ell$ is fixed independently of $\\rho$, Eq.~\\eqref{eq:helmholtz-adjoint} reduces to $v_P=w\\ge0$ by positivity preservation. More generally, an envelope over an independent scre"
+    },
+    {
+      "id": "crossref_mid_short:protocol.tex:31:Ref.",
+      "passed": true,
+      "detail": "The built-in controls are used without material-specific tuning. WT uses $x=y=1$, $\\alpha=\\beta=5/6$, and the density mean $\\rho_0$ at each evaluation \\cite{WangTeter1992}. LMGP us"
+    },
+    {
+      "id": "crossref_mid_short:protocol.tex:55:Sec.",
+      "passed": true,
+      "detail": "The EOS panels in Sec.~\\ref{sec:results-eos} plot only computed points, connected in volume order, using common $V/V_{0,\\mathrm{KS}}$ and $E-E_{0,\\mathrm{KS}}$ axes. Every point is"
+    },
+    {
+      "id": "crossref_mid_short:results.tex:11:Fig.",
+      "passed": true,
+      "detail": "The nonlocal switch and window corrections preserve the same two-pole quadratic response, so their curves coincide in Fig.~\\ref{fig:response}. Their legacy relative $L^2$ error is "
+    },
+    {
+      "id": "crossref_mid_short:tab_gate0.tex:4:Sec.",
+      "passed": true,
+      "detail": "\\caption{Selected exact-law and response diagnostics from the development harness. These finite-grid checks are distinct from the analytical theorems in Sec.~\\ref{sec:obstructions}"
+    },
+    {
+      "id": "crossref_table_not_tab",
+      "passed": true,
+      "detail": "Table is always spelled out"
+    },
+    {
+      "id": "roman_table_numbers",
+      "passed": true,
+      "detail": "Roman table numbering enabled"
+    },
+    {
+      "id": "figure_first_citations_ascending",
+      "passed": true,
+      "detail": "['fig1_ueg_response.pdf', 'fig2_scf_metrics.pdf', 'fig3_eos_curves.pdf', 'fig4_accuracy_time.pdf']"
+    },
+    {
+      "id": "table_inputs_ascending",
+      "passed": true,
+      "detail": "[('tab_axiom_exit', 37287), ('tab_response', 51682), ('tab_gate0', 51710), ('tab_static_summary', 52414), ('tab_static_systems', 52448), ('tab_scf_summary', 54364), ('tab_scf_details', 56749), ('tab_scf_details', 56749), ('tab_scf_details', 56749), ('tab_scf_details', 56749), ('tab_scf_details', 56749), ('tab_failures', 56791), ('tab_phase', 57996), ('tab_eos', 58021), ('tab_cross_metric', 60036), ('tab_provenance', 96492)]"
+    },
+    {
+      "id": "unit_forbidden:main.tex:Bohr",
+      "passed": true,
+      "detail": "Bohr"
+    },
+    {
+      "id": "unit_forbidden:main.tex:meV/atomom",
+      "passed": true,
+      "detail": "meV/atomom"
+    },
+    {
+      "id": "unit_forbidden:main.tex:Ha/at",
+      "passed": true,
+      "detail": "Ha/at"
+    },
+    {
+      "id": "unit_forbidden:main.tex:bohr$^3$/at",
+      "passed": true,
+      "detail": "bohr$^3$/at"
+    },
+    {
+      "id": "unit_meV_at:main.tex",
+      "passed": true,
+      "detail": "meV/at is forbidden; use meV/atom"
+    },
+    {
+      "id": "unit_no_old_rm:main.tex",
+      "passed": true,
+      "detail": "use braced \\mathrm{...}"
+    },
+    {
+      "id": "unit_forbidden:appendix_adjoints.tex:Bohr",
+      "passed": true,
+      "detail": "Bohr"
+    },
+    {
+      "id": "unit_forbidden:appendix_adjoints.tex:meV/atomom",
+      "passed": true,
+      "detail": "meV/atomom"
+    },
+    {
+      "id": "unit_forbidden:appendix_adjoints.tex:Ha/at",
+      "passed": true,
+      "detail": "Ha/at"
+    },
+    {
+      "id": "unit_forbidden:appendix_adjoints.tex:bohr$^3$/at",
+      "passed": true,
+      "detail": "bohr$^3$/at"
+    },
+    {
+      "id": "unit_meV_at:appendix_adjoints.tex",
+      "passed": true,
+      "detail": "meV/at is forbidden; use meV/atom"
+    },
+    {
+      "id": "unit_no_old_rm:appendix_adjoints.tex",
+      "passed": true,
+      "detail": "use braced \\mathrm{...}"
+    },
+    {
+      "id": "unit_forbidden:appendix_repro.tex:Bohr",
+      "passed": true,
+      "detail": "Bohr"
+    },
+    {
+      "id": "unit_forbidden:appendix_repro.tex:meV/atomom",
+      "passed": true,
+      "detail": "meV/atomom"
+    },
+    {
+      "id": "unit_forbidden:appendix_repro.tex:Ha/at",
+      "passed": true,
+      "detail": "Ha/at"
+    },
+    {
+      "id": "unit_forbidden:appendix_repro.tex:bohr$^3$/at",
+      "passed": true,
+      "detail": "bohr$^3$/at"
+    },
+    {
+      "id": "unit_meV_at:appendix_repro.tex",
+      "passed": true,
+      "detail": "meV/at is forbidden; use meV/atom"
+    },
+    {
+      "id": "unit_no_old_rm:appendix_repro.tex",
+      "passed": true,
+      "detail": "use braced \\mathrm{...}"
+    },
+    {
+      "id": "unit_forbidden:conclusions.tex:Bohr",
+      "passed": true,
+      "detail": "Bohr"
+    },
+    {
+      "id": "unit_forbidden:conclusions.tex:meV/atomom",
+      "passed": true,
+      "detail": "meV/atomom"
+    },
+    {
+      "id": "unit_forbidden:conclusions.tex:Ha/at",
+      "passed": true,
+      "detail": "Ha/at"
+    },
+    {
+      "id": "unit_forbidden:conclusions.tex:bohr$^3$/at",
+      "passed": true,
+      "detail": "bohr$^3$/at"
+    },
+    {
+      "id": "unit_meV_at:conclusions.tex",
+      "passed": true,
+      "detail": "meV/at is forbidden; use meV/atom"
+    },
+    {
+      "id": "unit_no_old_rm:conclusions.tex",
+      "passed": true,
+      "detail": "use braced \\mathrm{...}"
+    },
+    {
+      "id": "unit_forbidden:constructions.tex:Bohr",
+      "passed": true,
+      "detail": "Bohr"
+    },
+    {
+      "id": "unit_forbidden:constructions.tex:meV/atomom",
+      "passed": true,
+      "detail": "meV/atomom"
+    },
+    {
+      "id": "unit_forbidden:constructions.tex:Ha/at",
+      "passed": true,
+      "detail": "Ha/at"
+    },
+    {
+      "id": "unit_forbidden:constructions.tex:bohr$^3$/at",
+      "passed": true,
+      "detail": "bohr$^3$/at"
+    },
+    {
+      "id": "unit_meV_at:constructions.tex",
+      "passed": true,
+      "detail": "meV/at is forbidden; use meV/atom"
+    },
+    {
+      "id": "unit_no_old_rm:constructions.tex",
+      "passed": true,
+      "detail": "use braced \\mathrm{...}"
+    },
+    {
+      "id": "unit_forbidden:introduction.tex:Bohr",
+      "passed": true,
+      "detail": "Bohr"
+    },
+    {
+      "id": "unit_forbidden:introduction.tex:meV/atomom",
+      "passed": true,
+      "detail": "meV/atomom"
+    },
+    {
+      "id": "unit_forbidden:introduction.tex:Ha/at",
+      "passed": true,
+      "detail": "Ha/at"
+    },
+    {
+      "id": "unit_forbidden:introduction.tex:bohr$^3$/at",
+      "passed": true,
+      "detail": "bohr$^3$/at"
+    },
+    {
+      "id": "unit_meV_at:introduction.tex",
+      "passed": true,
+      "detail": "meV/at is forbidden; use meV/atom"
+    },
+    {
+      "id": "unit_no_old_rm:introduction.tex",
+      "passed": true,
+      "detail": "use braced \\mathrm{...}"
+    },
+    {
+      "id": "unit_forbidden:limitations.tex:Bohr",
+      "passed": true,
+      "detail": "Bohr"
+    },
+    {
+      "id": "unit_forbidden:limitations.tex:meV/atomom",
+      "passed": true,
+      "detail": "meV/atomom"
+    },
+    {
+      "id": "unit_forbidden:limitations.tex:Ha/at",
+      "passed": true,
+      "detail": "Ha/at"
+    },
+    {
+      "id": "unit_forbidden:limitations.tex:bohr$^3$/at",
+      "passed": true,
+      "detail": "bohr$^3$/at"
+    },
+    {
+      "id": "unit_meV_at:limitations.tex",
+      "passed": true,
+      "detail": "meV/at is forbidden; use meV/atom"
+    },
+    {
+      "id": "unit_no_old_rm:limitations.tex",
+      "passed": true,
+      "detail": "use braced \\mathrm{...}"
+    },
+    {
+      "id": "unit_forbidden:obstructions.tex:Bohr",
+      "passed": true,
+      "detail": "Bohr"
+    },
+    {
+      "id": "unit_forbidden:obstructions.tex:meV/atomom",
+      "passed": true,
+      "detail": "meV/atomom"
+    },
+    {
+      "id": "unit_forbidden:obstructions.tex:Ha/at",
+      "passed": true,
+      "detail": "Ha/at"
+    },
+    {
+      "id": "unit_forbidden:obstructions.tex:bohr$^3$/at",
+      "passed": true,
+      "detail": "bohr$^3$/at"
+    },
+    {
+      "id": "unit_meV_at:obstructions.tex",
+      "passed": true,
+      "detail": "meV/at is forbidden; use meV/atom"
+    },
+    {
+      "id": "unit_no_old_rm:obstructions.tex",
+      "passed": true,
+      "detail": "use braced \\mathrm{...}"
+    },
+    {
+      "id": "unit_forbidden:protocol.tex:Bohr",
+      "passed": true,
+      "detail": "Bohr"
+    },
+    {
+      "id": "unit_forbidden:protocol.tex:meV/atomom",
+      "passed": true,
+      "detail": "meV/atomom"
+    },
+    {
+      "id": "unit_forbidden:protocol.tex:Ha/at",
+      "passed": true,
+      "detail": "Ha/at"
+    },
+    {
+      "id": "unit_forbidden:protocol.tex:bohr$^3$/at",
+      "passed": true,
+      "detail": "bohr$^3$/at"
+    },
+    {
+      "id": "unit_meV_at:protocol.tex",
+      "passed": true,
+      "detail": "meV/at is forbidden; use meV/atom"
+    },
+    {
+      "id": "unit_no_old_rm:protocol.tex",
+      "passed": true,
+      "detail": "use braced \\mathrm{...}"
+    },
+    {
+      "id": "unit_forbidden:results.tex:Bohr",
+      "passed": true,
+      "detail": "Bohr"
+    },
+    {
+      "id": "unit_forbidden:results.tex:meV/atomom",
+      "passed": true,
+      "detail": "meV/atomom"
+    },
+    {
+      "id": "unit_forbidden:results.tex:Ha/at",
+      "passed": true,
+      "detail": "Ha/at"
+    },
+    {
+      "id": "unit_forbidden:results.tex:bohr$^3$/at",
+      "passed": true,
+      "detail": "bohr$^3$/at"
+    },
+    {
+      "id": "unit_meV_at:results.tex",
+      "passed": true,
+      "detail": "meV/at is forbidden; use meV/atom"
+    },
+    {
+      "id": "unit_no_old_rm:results.tex",
+      "passed": true,
+      "detail": "use braced \\mathrm{...}"
+    },
+    {
+      "id": "unit_forbidden:tab_axiom_exit.tex:Bohr",
+      "passed": true,
+      "detail": "Bohr"
+    },
+    {
+      "id": "unit_forbidden:tab_axiom_exit.tex:meV/atomom",
+      "passed": true,
+      "detail": "meV/atomom"
+    },
+    {
+      "id": "unit_forbidden:tab_axiom_exit.tex:Ha/at",
+      "passed": true,
+      "detail": "Ha/at"
+    },
+    {
+      "id": "unit_forbidden:tab_axiom_exit.tex:bohr$^3$/at",
+      "passed": true,
+      "detail": "bohr$^3$/at"
+    },
+    {
+      "id": "unit_meV_at:tab_axiom_exit.tex",
+      "passed": true,
+      "detail": "meV/at is forbidden; use meV/atom"
+    },
+    {
+      "id": "unit_no_old_rm:tab_axiom_exit.tex",
+      "passed": true,
+      "detail": "use braced \\mathrm{...}"
+    },
+    {
+      "id": "unit_forbidden:tab_cross_metric.tex:Bohr",
+      "passed": true,
+      "detail": "Bohr"
+    },
+    {
+      "id": "unit_forbidden:tab_cross_metric.tex:meV/atomom",
+      "passed": true,
+      "detail": "meV/atomom"
+    },
+    {
+      "id": "unit_forbidden:tab_cross_metric.tex:Ha/at",
+      "passed": true,
+      "detail": "Ha/at"
+    },
+    {
+      "id": "unit_forbidden:tab_cross_metric.tex:bohr$^3$/at",
+      "passed": true,
+      "detail": "bohr$^3$/at"
+    },
+    {
+      "id": "unit_meV_at:tab_cross_metric.tex",
+      "passed": true,
+      "detail": "meV/at is forbidden; use meV/atom"
+    },
+    {
+      "id": "unit_no_old_rm:tab_cross_metric.tex",
+      "passed": true,
+      "detail": "use braced \\mathrm{...}"
+    },
+    {
+      "id": "unit_forbidden:tab_eos.tex:Bohr",
+      "passed": true,
+      "detail": "Bohr"
+    },
+    {
+      "id": "unit_forbidden:tab_eos.tex:meV/atomom",
+      "passed": true,
+      "detail": "meV/atomom"
+    },
+    {
+      "id": "unit_forbidden:tab_eos.tex:Ha/at",
+      "passed": true,
+      "detail": "Ha/at"
+    },
+    {
+      "id": "unit_forbidden:tab_eos.tex:bohr$^3$/at",
+      "passed": true,
+      "detail": "bohr$^3$/at"
+    },
+    {
+      "id": "unit_meV_at:tab_eos.tex",
+      "passed": true,
+      "detail": "meV/at is forbidden; use meV/atom"
+    },
+    {
+      "id": "unit_no_old_rm:tab_eos.tex",
+      "passed": true,
+      "detail": "use braced \\mathrm{...}"
+    },
+    {
+      "id": "unit_forbidden:tab_failures.tex:Bohr",
+      "passed": true,
+      "detail": "Bohr"
+    },
+    {
+      "id": "unit_forbidden:tab_failures.tex:meV/atomom",
+      "passed": true,
+      "detail": "meV/atomom"
+    },
+    {
+      "id": "unit_forbidden:tab_failures.tex:Ha/at",
+      "passed": true,
+      "detail": "Ha/at"
+    },
+    {
+      "id": "unit_forbidden:tab_failures.tex:bohr$^3$/at",
+      "passed": true,
+      "detail": "bohr$^3$/at"
+    },
+    {
+      "id": "unit_meV_at:tab_failures.tex",
+      "passed": true,
+      "detail": "meV/at is forbidden; use meV/atom"
+    },
+    {
+      "id": "unit_no_old_rm:tab_failures.tex",
+      "passed": true,
+      "detail": "use braced \\mathrm{...}"
+    },
+    {
+      "id": "unit_forbidden:tab_gate0.tex:Bohr",
+      "passed": true,
+      "detail": "Bohr"
+    },
+    {
+      "id": "unit_forbidden:tab_gate0.tex:meV/atomom",
+      "passed": true,
+      "detail": "meV/atomom"
+    },
+    {
+      "id": "unit_forbidden:tab_gate0.tex:Ha/at",
+      "passed": true,
+      "detail": "Ha/at"
+    },
+    {
+      "id": "unit_forbidden:tab_gate0.tex:bohr$^3$/at",
+      "passed": true,
+      "detail": "bohr$^3$/at"
+    },
+    {
+      "id": "unit_meV_at:tab_gate0.tex",
+      "passed": true,
+      "detail": "meV/at is forbidden; use meV/atom"
+    },
+    {
+      "id": "unit_no_old_rm:tab_gate0.tex",
+      "passed": true,
+      "detail": "use braced \\mathrm{...}"
+    },
+    {
+      "id": "unit_forbidden:tab_phase.tex:Bohr",
+      "passed": true,
+      "detail": "Bohr"
+    },
+    {
+      "id": "unit_forbidden:tab_phase.tex:meV/atomom",
+      "passed": true,
+      "detail": "meV/atomom"
+    },
+    {
+      "id": "unit_forbidden:tab_phase.tex:Ha/at",
+      "passed": true,
+      "detail": "Ha/at"
+    },
+    {
+      "id": "unit_forbidden:tab_phase.tex:bohr$^3$/at",
+      "passed": true,
+      "detail": "bohr$^3$/at"
+    },
+    {
+      "id": "unit_meV_at:tab_phase.tex",
+      "passed": true,
+      "detail": "meV/at is forbidden; use meV/atom"
+    },
+    {
+      "id": "unit_no_old_rm:tab_phase.tex",
+      "passed": true,
+      "detail": "use braced \\mathrm{...}"
+    },
+    {
+      "id": "unit_forbidden:tab_provenance.tex:Bohr",
+      "passed": true,
+      "detail": "Bohr"
+    },
+    {
+      "id": "unit_forbidden:tab_provenance.tex:meV/atomom",
+      "passed": true,
+      "detail": "meV/atomom"
+    },
+    {
+      "id": "unit_forbidden:tab_provenance.tex:Ha/at",
+      "passed": true,
+      "detail": "Ha/at"
+    },
+    {
+      "id": "unit_forbidden:tab_provenance.tex:bohr$^3$/at",
+      "passed": true,
+      "detail": "bohr$^3$/at"
+    },
+    {
+      "id": "unit_meV_at:tab_provenance.tex",
+      "passed": true,
+      "detail": "meV/at is forbidden; use meV/atom"
+    },
+    {
+      "id": "unit_no_old_rm:tab_provenance.tex",
+      "passed": true,
+      "detail": "use braced \\mathrm{...}"
+    },
+    {
+      "id": "unit_forbidden:tab_response.tex:Bohr",
+      "passed": true,
+      "detail": "Bohr"
+    },
+    {
+      "id": "unit_forbidden:tab_response.tex:meV/atomom",
+      "passed": true,
+      "detail": "meV/atomom"
+    },
+    {
+      "id": "unit_forbidden:tab_response.tex:Ha/at",
+      "passed": true,
+      "detail": "Ha/at"
+    },
+    {
+      "id": "unit_forbidden:tab_response.tex:bohr$^3$/at",
+      "passed": true,
+      "detail": "bohr$^3$/at"
+    },
+    {
+      "id": "unit_meV_at:tab_response.tex",
+      "passed": true,
+      "detail": "meV/at is forbidden; use meV/atom"
+    },
+    {
+      "id": "unit_no_old_rm:tab_response.tex",
+      "passed": true,
+      "detail": "use braced \\mathrm{...}"
+    },
+    {
+      "id": "unit_forbidden:tab_scf_details.tex:Bohr",
+      "passed": true,
+      "detail": "Bohr"
+    },
+    {
+      "id": "unit_forbidden:tab_scf_details.tex:meV/atomom",
+      "passed": true,
+      "detail": "meV/atomom"
+    },
+    {
+      "id": "unit_forbidden:tab_scf_details.tex:Ha/at",
+      "passed": true,
+      "detail": "Ha/at"
+    },
+    {
+      "id": "unit_forbidden:tab_scf_details.tex:bohr$^3$/at",
+      "passed": true,
+      "detail": "bohr$^3$/at"
+    },
+    {
+      "id": "unit_meV_at:tab_scf_details.tex",
+      "passed": true,
+      "detail": "meV/at is forbidden; use meV/atom"
+    },
+    {
+      "id": "unit_no_old_rm:tab_scf_details.tex",
+      "passed": true,
+      "detail": "use braced \\mathrm{...}"
+    },
+    {
+      "id": "unit_forbidden:tab_scf_summary.tex:Bohr",
+      "passed": true,
+      "detail": "Bohr"
+    },
+    {
+      "id": "unit_forbidden:tab_scf_summary.tex:meV/atomom",
+      "passed": true,
+      "detail": "meV/atomom"
+    },
+    {
+      "id": "unit_forbidden:tab_scf_summary.tex:Ha/at",
+      "passed": true,
+      "detail": "Ha/at"
+    },
+    {
+      "id": "unit_forbidden:tab_scf_summary.tex:bohr$^3$/at",
+      "passed": true,
+      "detail": "bohr$^3$/at"
+    },
+    {
+      "id": "unit_meV_at:tab_scf_summary.tex",
+      "passed": true,
+      "detail": "meV/at is forbidden; use meV/atom"
+    },
+    {
+      "id": "unit_no_old_rm:tab_scf_summary.tex",
+      "passed": true,
+      "detail": "use braced \\mathrm{...}"
+    },
+    {
+      "id": "unit_forbidden:tab_static_summary.tex:Bohr",
+      "passed": true,
+      "detail": "Bohr"
+    },
+    {
+      "id": "unit_forbidden:tab_static_summary.tex:meV/atomom",
+      "passed": true,
+      "detail": "meV/atomom"
+    },
+    {
+      "id": "unit_forbidden:tab_static_summary.tex:Ha/at",
+      "passed": true,
+      "detail": "Ha/at"
+    },
+    {
+      "id": "unit_forbidden:tab_static_summary.tex:bohr$^3$/at",
+      "passed": true,
+      "detail": "bohr$^3$/at"
+    },
+    {
+      "id": "unit_meV_at:tab_static_summary.tex",
+      "passed": true,
+      "detail": "meV/at is forbidden; use meV/atom"
+    },
+    {
+      "id": "unit_no_old_rm:tab_static_summary.tex",
+      "passed": true,
+      "detail": "use braced \\mathrm{...}"
+    },
+    {
+      "id": "unit_forbidden:tab_static_systems.tex:Bohr",
+      "passed": true,
+      "detail": "Bohr"
+    },
+    {
+      "id": "unit_forbidden:tab_static_systems.tex:meV/atomom",
+      "passed": true,
+      "detail": "meV/atomom"
+    },
+    {
+      "id": "unit_forbidden:tab_static_systems.tex:Ha/at",
+      "passed": true,
+      "detail": "Ha/at"
+    },
+    {
+      "id": "unit_forbidden:tab_static_systems.tex:bohr$^3$/at",
+      "passed": true,
+      "detail": "bohr$^3$/at"
+    },
+    {
+      "id": "unit_meV_at:tab_static_systems.tex",
+      "passed": true,
+      "detail": "meV/at is forbidden; use meV/atom"
+    },
+    {
+      "id": "unit_no_old_rm:tab_static_systems.tex",
+      "passed": true,
+      "detail": "use braced \\mathrm{...}"
+    },
+    {
+      "id": "workflow_jargon:\\bRound\\s+[0-9]+\\b",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "id": "workflow_jargon:\\bGate[- ]?[0-3]\\b",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "id": "workflow_jargon:\\bWorker\\s+[0-9]+\\b",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "id": "workflow_jargon:\\bStage-[12]\\b",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "id": "workflow_jargon:\\bsolids_v3\\b",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "id": "workflow_jargon:\\bSchema[- ]2\\.0\\b",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "id": "workflow_jargon:\\bVerifier v[0-9.]+\\b",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "id": "workflow_jargon:\\bR[89]\\b",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "id": "workflow_jargon:\\bR6\\b",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "id": "display_trailing_punctuation:main.tex",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "id": "display_trailing_punctuation:appendix_adjoints.tex",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "id": "display_trailing_punctuation:appendix_repro.tex",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "id": "display_trailing_punctuation:conclusions.tex",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "id": "display_trailing_punctuation:constructions.tex",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "id": "display_trailing_punctuation:introduction.tex",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "id": "display_trailing_punctuation:limitations.tex",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "id": "display_trailing_punctuation:obstructions.tex",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "id": "display_trailing_punctuation:protocol.tex",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "id": "display_trailing_punctuation:results.tex",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "id": "bib_journal:MiReview2023",
+      "passed": true,
+      "detail": "Chem. Rev."
+    },
+    {
+      "id": "bib_journal:LevyOuYang1988",
+      "passed": true,
+      "detail": "Phys. Rev. A"
+    },
+    {
+      "id": "bib_journal:Lieb1983",
+      "passed": true,
+      "detail": "Int. J. Quantum Chem."
+    },
+    {
+      "id": "bib_journal:KraislerSchild2020",
+      "passed": true,
+      "detail": "Phys. Rev. Research"
+    },
+    {
+      "id": "bib_journal:Kvaal2014",
+      "passed": true,
+      "detail": "J. Chem. Phys."
+    },
+    {
+      "id": "bib_journal:WangTeter1992",
+      "passed": true,
+      "detail": "Phys. Rev. B"
+    },
+    {
+      "id": "bib_journal:BlancCances2005",
+      "passed": true,
+      "detail": "J. Chem. Phys."
+    },
+    {
+      "id": "bib_journal:Karasiev2009",
+      "passed": true,
+      "detail": "Phys. Rev. B"
+    },
+    {
+      "id": "bib_journal:KarasievTrickey2015",
+      "passed": true,
+      "detail": "Adv. Quantum Chem."
+    },
+    {
+      "id": "bib_journal:LuoLKT2018",
+      "passed": true,
+      "detail": "Phys. Rev. B"
+    },
+    {
+      "id": "bib_journal:PerdewConstantin2007",
+      "passed": true,
+      "detail": "Phys. Rev. B"
+    },
+    {
+      "id": "bib_journal:Laricchia2014",
+      "passed": true,
+      "detail": "J. Chem. Theory Comput."
+    },
+    {
+      "id": "bib_journal:ConstantinDSLP2025",
+      "passed": true,
+      "detail": "J. Chem. Phys."
+    },
+    {
+      "id": "bib_journal:Sarcinella2021",
+      "passed": true,
+      "detail": "Phys. Rev. B"
+    },
+    {
+      "id": "bib_journal:Sarcinella2023",
+      "passed": true,
+      "detail": "Int. J. Quantum Chem."
+    },
+    {
+      "id": "bib_journal:Fabiano2022",
+      "passed": true,
+      "detail": "Computation"
+    },
+    {
+      "id": "bib_journal:MiMGP2018",
+      "passed": true,
+      "detail": "J. Chem. Phys."
+    },
+    {
+      "id": "bib_journal:MiLMGP2019",
+      "passed": true,
+      "detail": "Phys. Rev. B"
+    },
+    {
+      "id": "bib_journal:HuangCarterBLPS2008",
+      "passed": true,
+      "detail": "Phys. Chem. Chem. Phys."
+    },
+    {
+      "id": "bib_journal:ZhouWangCarter2004",
+      "passed": true,
+      "detail": "Phys. Rev. B"
+    },
+    {
+      "id": "bib_journal:HuangCarterHC2010",
+      "passed": true,
+      "detail": "Phys. Rev. B"
+    },
+    {
+      "id": "bibtex_no_warnings",
+      "passed": true,
+      "detail": "This is BibTeX, Version 0.99d (TeX Live 2025/Debian)\nCapacity: max_strings=200000, hash_size=200000, hash_prime=170003\nThe top-level auxiliary file: main.aux\nThe style file: plainnat.bst\nDatabase file #1: refs.bib\nYou've used 23 entries,\n            2773 wiz_defined-function locations,\n            782 strings with 9896 characters,\nand the built_in function-call counts, 11088 in all, are:\n= -- 1024\n> -- 602\n< -- 11\n+ -- 203\n- -- 180\n* -- 977\n:= -- 1712\nadd.period$ -- 93\ncall.type$ -- 23\nchange.case$ -- 130\nchr.to.int$ -- 23\ncite$ -- 46\nduplicate$ -- 461\nempty$ -- 914\nformat.name$ -- 220\nif$ -- 2314\nint.to.chr$ -- 1\nint.to.str$ -- 1\nmissing$ -- 21\nnewline$ -- 147\nnum.names$ -- 88\npop$ -- 204\npreamble$ -- 1\npurify$ -- 107\nquote$ -- 0\nskip$ -- 354\nstack$ -- 0\nsubstring$ -- 509\nswap$ -- 23\ntext.length$ -- 0\ntext.prefix$ -- 0\ntop$ -- 0\ntype$ -- 253\nwarning$ -- 0\nwhile$ -- 94\nwidth$ -- 0\nwrite$ -- 352\n"
+    },
+    {
+      "id": "frontmatter_author_placeholders",
+      "passed": true,
+      "detail": "author/affiliation placeholders"
+    },
+    {
+      "id": "backmatter_data_availability",
+      "passed": true,
+      "detail": "Data availability statement"
+    },
+    {
+      "id": "backmatter_acknowledgments",
+      "passed": true,
+      "detail": "Acknowledgments placeholder"
+    }
+  ]
+}

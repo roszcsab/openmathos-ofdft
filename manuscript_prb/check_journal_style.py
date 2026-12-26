@@ -1,0 +1,299 @@
+#!/usr/bin/env python3
+"""Deterministic APS/PRB copy-editing checks for manuscript_prb."""
+from __future__ import annotations
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / 'manuscript_prb'
+checks = []
+
+def add(cid, ok, detail):
+    checks.append({'id': cid, 'passed': bool(ok), 'detail': str(detail)})
+
+main = (OUT/'main.tex').read_text()
+abstract = main.split(r'\begin{abstract}',1)[1].split(r'\end{abstract}',1)[0]
+body_files = [OUT/'main.tex', *sorted((OUT/'sections').glob('*.tex'))]
+table_files = sorted((OUT/'tables').glob('*.tex'))
+ordered_names = ['introduction.tex','obstructions.tex','constructions.tex','protocol.tex','results.tex','limitations.tex','conclusions.tex','appendix_adjoints.tex','appendix_repro.tex']
+body = '\n'.join((OUT/'sections'/name).read_text() for name in ordered_names[:7]) + '\n' + main.split(r'\section*{Data availability}',1)[1] + '\n' + '\n'.join((OUT/'sections'/name).read_text() for name in ordered_names[7:])
+prose_no_appendix = '\n'.join((OUT/'sections'/name).read_text() for name in ordered_names[:-1])
+all_tex = body + '\n' + '\n'.join(p.read_text() for p in table_files)
+builder = (OUT/'build_tables_and_figs.py').read_text()
+
+# (a) Abstract constraints.
+plain = re.sub(r'\$[^$]*\$', ' MATH ', abstract)
+plain = re.sub(r'\\[A-Za-z]+(?:\[[^]]*\])?(?:\{[^{}]*\})?', ' ', plain)
+plain = re.sub(r'[{}\\]', ' ', plain)
+wc = len(plain.split())
+add('abstract_word_count_le_250', wc <= 250, f'{wc} words')
+add('abstract_no_citations', not re.search(r'\\cite\{', abstract), 'no \\cite in Abstract')
+add('abstract_no_numbered_crossrefs', not re.search(r'\b(?:Eq|Fig|Table|Sec|Figure|Equation|Section|Reference)\b', abstract), 'no numbered Eq/Fig/Table/Sec/Ref text in Abstract')
+
+# Acronym first-use map. The Abstract is a valid independent first-use location.
+ACRONYMS = {
+    'KEDF': 'kinetic energy density functional (KEDF)',
+    'OF-DFT': 'orbital-free density functional theory (OF-DFT)',
+    'KS': 'Kohn--Sham (KS)',
+    'DFT': 'density functional theory (DFT)',
+    'TF': 'Thomas--Fermi (TF)',
+    'vW': 'von Weizsäcker (vW)',
+    'UEG': 'uniform electron gas (UEG)',
+    'GEA2': 'second-order gradient-expansion approximation (GEA2)',
+    'GEA4': 'fourth-order gradient-expansion approximation (GEA4)',
+    'GGA': 'generalized-gradient-approximation (GGA)',
+    'meta-GGA': 'meta-generalized-gradient-approximation (meta-GGA)',
+    'WT': 'Wang--Teter (WT)',
+    'MGP': 'Mi--Genova--Pavanello (MGP)',
+    'LMGP': 'local-MGP (LMGP)',
+    'LKT': 'Luo--Karasiev--Trickey (LKT)',
+    'HC': 'Huang--Carter (HC)',
+    'BLPS': 'bulk-derived local pseudopotentials (BLPS)',
+    'LDA-PZ': 'local-density-approximation Perdew--Zunger (LDA-PZ)',
+    'EOS': 'equations of state (EOS)',
+    'SCF': 'self-consistent-field (SCF)',
+    'BM': 'Birch--Murnaghan (BM)',
+    'FD4': 'fourth-order finite-difference (FD4)',
+    'PSD': 'positive-semidefinite (PSD)',
+    'FFT': 'fast-Fourier-transform (FFT)',
+    'RMS': 'root-mean-square (RMS)',
+    'FV': 'finite-volume (FV)',
+    'CD': 'cubic diamond (CD)',
+    'N/A': 'not evaluated by protocol (N/A)',
+    'NC': 'nonconverged (NC)',
+    'TO': 'timeout (TO)',
+    'NPZ': 'NumPy ZIP archive (NPZ)',
+    'QE': 'Quantum ESPRESSO (QE)',
+    'CSV': 'comma-separated values (CSV)',
+    'DOI': 'Digital Object Identifier (DOI)',
+    'SHA-256': 'Secure Hash Algorithm 256-bit (SHA-256)',
+}
+definition_source = abstract + '\n' + body
+all_sources = main + '\n' + '\n'.join(p.read_text() for p in body_files[1:] + table_files)
+for acr, expansion in ACRONYMS.items():
+    match = re.search(re.escape(expansion), definition_source, re.I)
+    first_ok = bool(match) and not re.search(
+        r'(?<![A-Za-z])' + re.escape(acr) + r'(?![A-Za-z])',
+        definition_source[:match.start()] if match else '')
+    add(f'acronym_first_use:{acr}', first_ok, expansion)
+    definition_count = len(re.findall(re.escape(expansion), all_sources, re.I))
+    add(f'acronym_single_definition:{acr}', definition_count == 1,
+        f'{definition_count} definitions; exactly one required')
+add('abstract_lkt_first_use', 'Luo--Karasiev--Trickey (LKT)' in abstract, 'LKT expanded in Abstract')
+
+smearing_sentence = r'Metallic solids and periodic-array clusters use $0.01$~Ha Fermi--Dirac smearing, whereas diamond Si uses fixed occupations with zero smearing.'
+smearing_locations = {
+    'main.tex': main,
+    'introduction.tex': (OUT/'sections/introduction.tex').read_text(),
+    'conclusions.tex': (OUT/'sections/conclusions.tex').read_text(),
+    'protocol.tex': (OUT/'sections/protocol.tex').read_text(),
+    'limitations.tex': (OUT/'sections/limitations.tex').read_text(),
+    'tab_phase.tex': (OUT/'tables/tab_phase.tex').read_text(),
+}
+for name, text in smearing_locations.items():
+    add(f'smearing_exact_sentence:{name}', smearing_sentence in text, smearing_sentence)
+add('abstract_smearing_no_overgeneralization',
+    smearing_sentence in abstract and 'finite-smearing references' not in abstract,
+    'explicit metallic/cluster smearing and fixed-occupation diamond-Si exception')
+add('abstract_no_undefined_vw_or_rms', r'\TvW' not in abstract and 'RMS-inadequate' not in abstract,
+    'no undefined vW macro or RMS shorthand in Abstract')
+
+protocol_text = (OUT/'sections/protocol.tex').read_text()
+limitations_text = (OUT/'sections/limitations.tex').read_text()
+results_text = (OUT/'sections/results.tex').read_text()
+conclusions_text = (OUT/'sections/conclusions.tex').read_text()
+obstructions_text = (OUT/'sections/obstructions.tex').read_text()
+appendix_repro_text = (OUT/'sections/appendix_repro.tex').read_text()
+phase_text = (OUT/'tables/tab_phase.tex').read_text()
+cross_text = (OUT/'tables/tab_cross_metric.tex').read_text()
+add('notation_initial_definitions',
+    '$V_0$ denotes fitted equilibrium volume, $B_0$ bulk modulus, and $E_0$ fitted minimum energy' in protocol_text and
+    'let $\\Delta F$ denote a free-energy difference between phases' in protocol_text,
+    'V0/B0/E0 and Delta F are defined at first protocol use')
+add('abinit_package_name_explicit', 'the ABINIT package' in protocol_text, 'ABINIT identified as a package name')
+add('standalone_OF_removed', not re.search(r'(?<![A-Za-z])OF(?![A-Za-z])(?!-DFT)(?!\\text\{-\}DFT)', all_sources),
+    'standalone OF removed; OF-DFT used instead')
+add('standalone_VM_removed', not re.search(r'(?<![A-Za-z])VM(?![A-Za-z])', all_sources), 'no standalone VM')
+
+TIMING_STATEMENT = 'All reported times are scheduling diagnostics from two concurrent worker processes on a single host, not controlled cost measurements.'
+for name, text, expected in [
+    ('protocol', protocol_text, 1), ('limitations', limitations_text, 2),
+    ('results', results_text, 2), ('tab_eos', (OUT/'tables/tab_eos.tex').read_text(), 1),
+]:
+    add(f'timing_exact_statement:{name}', text.count(TIMING_STATEMENT) == expected,
+        f'{text.count(TIMING_STATEMENT)} occurrences; expected {expected}')
+add('timing_legacy_scope_removed',
+    not re.search(r'one-VM|one computer|two-worker', all_sources + builder),
+    'no one-VM, one computer, or two-worker wording')
+add('solver_single_host_scope', 'one grid and one screening field on a single host' in limitations_text,
+    'solver check uses single-host scope without inventing worker parallelism')
+
+add('status_NA_expansion_consistent',
+    'not available or not evaluated' not in all_sources and 'not evaluated (N/A)' not in all_sources,
+    'N/A is defined once as not evaluated by protocol')
+add('status_LMGP_phase_incomplete',
+    'LMGP & -- & +80.545 & incomplete & -- & +130.407 & incomplete' in phase_text and
+    'Local-MGP is N/A' not in phase_text,
+    'failed LMGP phase pairs are incomplete, not N/A')
+add('status_LMGP_cross_incomplete',
+    'incomplete / incomplete' in cross_text and 'N/A / N/A' not in cross_text,
+    'failed LMGP phase signs are incomplete')
+add('status_rejected_EOS_FAIL',
+    'otherwise it is marked FAIL' in cross_text and 'N/A is reserved for protocol exclusions' in cross_text,
+    'rejected or unsuccessful EOS aggregates use FAIL, distinct from N/A')
+add('status_results_semantics',
+    'N/A marks protocol exclusion' in results_text and 'FAIL and incomplete denote attempted but unsuccessful calculations' in results_text,
+    'Results distinguish protocol exclusion from failed/incomplete runs')
+
+add('identifier_22Bohr_exact',
+    'numeric\\_full\\_field\\_22Bohr\\_additivity\\_failure' in appendix_repro_text and
+    '22bohr' not in appendix_repro_text,
+    'frozen 22Bohr identifier restored')
+add('phase_pair_en_dashes',
+    'bcc-fcc' not in all_sources and 'Sn-CD' not in all_sources and
+    '\\mathrm{bcc--fcc}' in results_text and '\\mathrm{bcc--fcc}' in phase_text and
+    '\\beta\\mathrm{Sn}--CD' in results_text and '\\beta\\mathrm{Sn}--CD' in phase_text,
+    'bcc--fcc and Sn--CD in Results and phase table')
+add('pauli_gradient_notation_unified',
+    'vP_{' not in all_sources and '$G_P=' in results_text and
+    '$\\overline{G_P}$' in (OUT/'tables/tab_static_summary.tex').read_text() and
+    '/ $G_P$' in (OUT/'tables/tab_static_systems.tex').read_text(),
+    'G_P used for the Pauli-potential gradient norm; raw key only literal text')
+add('unit_spacing_protocol_conversion', '$27211.386245988$~meV/Ha' in protocol_text, 'non-breaking meV/Ha space')
+add('unit_spacing_shell_radii', '$r=0.342127$~bohr' in obstructions_text and '$r=0.156047$~bohr' in obstructions_text,
+    'non-breaking shell-radius units')
+for token in ['$603.564$~meV/atom versus', '$886.466$~meV/atom versus', '$+84.583$~meV/atom',
+              '$-747.589$~meV/atom versus', '$169.215$ and $113.309$~meV/atom, respectively']:
+    add(f'unit_attachment_results:{token}', token in results_text, token)
+for token in ['$1.268\\%/169.215$~meV/atom', '$1.117\\%/113.309$~meV/atom',
+              '$603.564$~meV/atom versus', '$52.73$~s and $3.72$~s']:
+    add(f'unit_attachment_limitations:{token}', token in limitations_text, token)
+for token in ['$590.646$~meV/atom versus', '$15.22$~s versus', '$-4.135$~meV/atom from six bulks',
+              '$+927.176$~meV/atom from two periodic arrays']:
+    add(f'unit_attachment_conclusions:{token}', token in conclusions_text, token)
+
+add('workflow_labels_removed_from_prose',
+    not re.search(r'Round-9|development schema|Worker-3|\bW3\b|two-worker', prose_no_appendix),
+    'neutral scientific phrasing in main prose')
+add('workflow_labels_removed_from_visible_tables',
+    not re.search(r'Round-[0-9]+|Worker-[0-9]+|two-worker', '\n'.join(p.read_text() for p in table_files)),
+    'no workflow labels in generated tables; verbatim paths remain available in the appendix')
+add('figure3_annotation_removed',
+    'WT and HC: fit review failed' not in builder and 'Every point is visible' in protocol_text,
+    'Figure 3 fit-review status is caption-only, leaving all Si points unobstructed')
+
+# (b) Compound eponyms and ranges must use LaTeX en dashes.
+eponyms = ['Thomas-Fermi','Kohn-Sham','Birch-Murnaghan','Huang-Carter','Perdew-Zunger',
+           'Levy-Ou-Yang','Kraisler-Schild','Euler-Lagrange','Wang-Teter','Luo-Karasiev-Trickey',
+           'Mi-Genova-Pavanello']
+for term in eponyms:
+    add(f'eponym_en_dash:{term}', term not in all_tex and term not in builder, term)
+add('beta_sn_diamond_en_dash', '$\\beta$-Sn-diamond' not in all_tex, 'expected $\\beta$-Sn--diamond')
+
+# (c) Cross-reference casing and non-breaking spaces.
+for p in body_files + table_files:
+    text = p.read_text()
+    for i,line in enumerate(text.splitlines(),1):
+        stripped = line.lstrip()
+        for full,short in [('Equation','Eq.'),('Figure','Fig.'),('Section','Sec.'),('Reference','Ref.')]:
+            if re.search(rf'\b{full}~\\(?:eqref|ref|cite)', stripped):
+                is_start = bool(re.search(r'(?:^|[.!?]\s+)(?:\\item\s*)?(?:\\textbf\{[^}]*\}\s*)?'+full+r'~', stripped))
+                add(f'crossref_sentence_start:{p.name}:{i}:{full}', is_start, stripped[:180])
+            if re.search(rf'\b{short}~\\(?:eqref|ref|cite)', stripped):
+                add(f'crossref_mid_short:{p.name}:{i}:{short}', not stripped.startswith(short+'~'), stripped[:180])
+        for token in ['Eq.','Fig.','Sec.','Ref.','Table','Appendix']:
+            if re.search(re.escape(token)+r'\s+\\(?:eqref|ref|cite)', stripped):
+                add(f'crossref_missing_nbspace:{p.name}:{i}:{token}', False, stripped[:180])
+add('crossref_table_not_tab', 'Tab.' not in all_tex, 'Table is always spelled out')
+add('roman_table_numbers', r'\renewcommand{\thetable}{\Roman{table}}' in main, 'Roman table numbering enabled')
+
+# First citations/inputs in ascending order.
+fig_order = ['fig:response','fig:scf','fig:eos','fig:time']
+fig_files = re.findall(r'\\includegraphics(?:\[[^]]*\])?\{([^}]+)\}', body)
+expected_fig_files = ['fig1_ueg_response.pdf','fig2_scf_metrics.pdf','fig3_eos_curves.pdf','fig4_accuracy_time.pdf']
+add('figure_first_citations_ascending', fig_files == expected_fig_files, fig_files)
+table_order = ['tab:axiom-exit','tab:response','tab:gate0','tab:static-summary','tab:static-systems','tab:scf-summary',
+               'tab:scf-detail-1','tab:scf-detail-2','tab:scf-detail-3','tab:scf-detail-4','tab:scf-detail-5',
+               'tab:failures','tab:phase','tab:eos','tab:cross','tab:provenance']
+pos = []
+for label in table_order:
+    target = 'tables/'+label.replace('tab:scf-detail-1','tab_scf_details').replace('tab:scf-detail-2','tab_scf_details').replace('tab:scf-detail-3','tab_scf_details').replace('tab:scf-detail-4','tab_scf_details').replace('tab:scf-detail-5','tab_scf_details') if label.startswith('tab:scf-detail') else 'tables/'+label.replace(':','_').replace('-','_')+'.tex'
+    pos.append((label, body.find(target)))
+# More robust: compare label-to-file inclusion order directly.
+expected_inputs = ['tab_axiom_exit','tab_response','tab_gate0','tab_static_summary','tab_static_systems','tab_scf_summary',
+                   'tab_scf_details','tab_scf_details','tab_scf_details','tab_scf_details','tab_scf_details',
+                   'tab_failures','tab_phase','tab_eos','tab_cross_metric','tab_provenance']
+positions = [(name, body.find('tables/'+name)) for name in expected_inputs]
+add('table_inputs_ascending', all(positions[i][1] <= positions[i+1][1] and positions[i][1] >= 0 for i in range(len(positions)-1)), positions)
+
+# (d) Unit consistency and non-breaking spaces.
+for p in body_files + table_files:
+    text = p.read_text()
+    unit_text = text.replace('numeric\\_full\\_field\\_22Bohr\\_additivity\\_failure', 'FROZEN_CHECK_IDENTIFIER')
+    for bad in ['Bohr','meV/atomom','Ha/at','bohr$^3$/at']:
+        add(f'unit_forbidden:{p.name}:{bad}', not re.search(re.escape(bad)+r'(?!om)', unit_text), bad)
+    add(f'unit_meV_at:{p.name}', not re.search(r'meV/at(?!om)', text), 'meV/at is forbidden; use meV/atom')
+    for m in re.finditer(r'(?<=\d) (Ha|GPa|meV/atom|bohr|s|K)(?![A-Za-z])', text):
+        add(f'unit_nbspace:{p.name}:{m.group(1)}', False, text[max(0,m.start()-30):m.end()+20].replace('\n',' '))
+    add(f'unit_no_old_rm:{p.name}', '\\rm ' not in text and '\\rm}' not in text, 'use braced \\mathrm{...}')
+
+# (e) Internal workflow jargon outside the reproducibility appendix.
+jargon_patterns = [r'\bRound\s+[0-9]+\b',r'\bGate[- ]?[0-3]\b',r'\bWorker\s+[0-9]+\b',r'\bStage-[12]\b',
+                   r'\bsolids_v3\b',r'\bSchema[- ]2\.0\b',r'\bVerifier v[0-9.]+\b',r'\bR[89]\b',r'\bR6\b']
+for pattern in jargon_patterns:
+    hits = re.findall(pattern, prose_no_appendix)
+    add(f'workflow_jargon:{pattern}', not hits, hits)
+
+# (f) Displayed-equation trailing punctuation.
+def punctuation_issues(text, name):
+    issues=[]
+    for env in ['equation','align']:
+        for m in re.finditer(r'\\begin\{'+env+r'\}(.*?)\\end\{'+env+r'\}', text, re.S):
+            block = m.group(1)
+            for lm in re.finditer(r'\\label\{[^}]+\}', block):
+                before = block[:lm.start()]
+                before = re.sub(r'\\end\{aligned\}', '', before)
+                before = re.sub(r'\\qedhere', '', before)
+                before = re.sub(r'\\end\{cases\}', '', before)
+                before = before.replace('&&','').replace('\\','').strip()
+                before = before.rstrip('}').rstrip()
+                if before and before[-1] not in '.,;':
+                    issues.append((name,lm.group(0),before[-80:].replace('\n',' ')))
+    return issues
+for p in body_files:
+    issues = punctuation_issues(p.read_text(),p.name)
+    add(f'display_trailing_punctuation:{p.name}', not issues, issues)
+
+# (g) Bibliography style.
+bib = (OUT/'refs.bib').read_text()
+for key,journal in {
+    'MiReview2023':'Chem. Rev.','LevyOuYang1988':'Phys. Rev. A','Lieb1983':'Int. J. Quantum Chem.',
+    'KraislerSchild2020':'Phys. Rev. Research','Kvaal2014':'J. Chem. Phys.','WangTeter1992':'Phys. Rev. B',
+    'BlancCances2005':'J. Chem. Phys.','Karasiev2009':'Phys. Rev. B','KarasievTrickey2015':'Adv. Quantum Chem.',
+    'LuoLKT2018':'Phys. Rev. B','PerdewConstantin2007':'Phys. Rev. B','Laricchia2014':'J. Chem. Theory Comput.',
+    'ConstantinDSLP2025':'J. Chem. Phys.','Sarcinella2021':'Phys. Rev. B','Sarcinella2023':'Int. J. Quantum Chem.',
+    'Fabiano2022':'Computation','MiMGP2018':'J. Chem. Phys.','MiLMGP2019':'Phys. Rev. B',
+    'HuangCarterBLPS2008':'Phys. Chem. Chem. Phys.','ZhouWangCarter2004':'Phys. Rev. B','HuangCarterHC2010':'Phys. Rev. B',
+}.items():
+    block_match = re.search(r'@\w+\{'+re.escape(key)+r',.*?(?=\n@|\Z)',bib,re.S)
+    add(f'bib_journal:{key}', bool(block_match and 'journal = {'+journal+'}' in block_match.group(0)), journal)
+blg = OUT/'main.blg'
+add('bibtex_no_warnings', blg.exists() and 'Warning--' not in blg.read_text(), blg.read_text() if blg.exists() else 'main.blg missing')
+add('frontmatter_author_placeholders', '[Author names]' in main and '[Department, Institution, City, Country]' in main, 'author/affiliation placeholders')
+add('backmatter_data_availability', '\\section*{Data availability}' in main and 'build_tables_and_figs.py' in main and 'input_integrity.json' in main, 'Data availability statement')
+add('backmatter_acknowledgments', '\\section*{Acknowledgments}' in main and '[Acknowledgments to be supplied by the authors.]' in main, 'Acknowledgments placeholder')
+
+failures = [c for c in checks if not c['passed']]
+result = {'all_passed': not failures, 'check_count': len(checks), 'failures': failures, 'abstract_words': wc,
+          'checks': checks}
+(OUT/'checks').mkdir(exist_ok=True)
+(OUT/'checks/journal_style.json').write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n')
+lines = ['# APS/PRB journal-style report','',f"**{'CLEAN' if not failures else 'DEFECTS_FOUND'}: {len(checks)-len(failures)}/{len(checks)} checks passed.**",'']
+if failures:
+    lines += ['## Failures',''] + [f"- **{c['id']}** — {c['detail']}" for c in failures]
+else:
+    lines += ['No style defects found.']
+(OUT/'checks/JOURNAL_STYLE.md').write_text('\n'.join(lines)+'\n')
+print(json.dumps({'all_passed': not failures, 'check_count': len(checks), 'failure_count': len(failures), 'failures': failures[:30]},indent=2,ensure_ascii=False))
+raise SystemExit(1 if failures else 0)

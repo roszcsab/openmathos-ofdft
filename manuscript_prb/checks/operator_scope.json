@@ -1,0 +1,64 @@
+{
+  "scope": "synthetic operator/domain diagnostics only; no benchmark or tuning",
+  "periodic_fv_symmetry_relative_error": 0.0,
+  "spectral_vs_fv_relative_L2": 0.5798220987391668,
+  "nonperiodic_integration_by_parts_residual": 41.06757945787547,
+  "radial_public_vP_vs_internal_max_abs": 11.621811697856847,
+  "screening_powers_and_quadratures": {
+    "grid_shape": [
+      4,
+      4,
+      4
+    ],
+    "cell_face_quadrature_relative_error": 9.613467788345769e-17,
+    "generic_variation_relative_error": 9.100552879908305e-17,
+    "w2_H1_relative_L2": 1.1233024828029336e-16,
+    "w2_H2_relative_L2": 1.1677978153435072e-16,
+    "w2_total_potential_recomposition_relative_L2": 0.0,
+    "synth_AR_relative_L2": 2.5517706496076815e-16,
+    "required_formulas": {
+      "H_j": "a_j*q_j**2*k_F**2*G(w_j,u_j), q_j=ell_j**2",
+      "A_R": "a_1*q_1**2*(G(W,U)+G(d_eff,lambda_bar))+a_2*q_2**2*G(w_2,u_2)"
+    }
+  },
+  "vacuum_masked_potential_at_zero": 0.0,
+  "vacuum_one_sided_derivatives": [
+    {
+      "step": 1e-06,
+      "one_sided_energy_derivative": -671361.4241587749
+    },
+    {
+      "step": 1e-05,
+      "one_sided_energy_derivative": -68150.7055064415
+    },
+    {
+      "step": 0.0001,
+      "one_sided_energy_derivative": -7158.171408250524
+    },
+    {
+      "step": 0.001,
+      "one_sided_energy_derivative": -810.9954519679548
+    }
+  ],
+  "sech_cap": {
+    "x": 701.0,
+    "z": 276413.0625,
+    "uncapped_F": 7.254344594099045e-305,
+    "uncapped_dF_dx": -7.254344594099045e-305,
+    "uncapped_dF_dz": -9.1987251153578e-308,
+    "implemented_F": 1.971935308751954e-304,
+    "implemented_returned_Fz": -2.500472732606694e-307,
+    "implemented_over_uncapped": 2.718281828459045,
+    "true_clamped_dF_dx_for_x_above_700": 0.0,
+    "true_clamped_dF_dz_for_x_above_700": 0.0,
+    "returned_Fz_minus_true_clamped_dF_dz": -2.500472732606694e-307,
+    "boundary_x_700": {
+      "left_uncapped_dF_dz": -2.504044836510418e-307,
+      "right_clamped_dF_dz": 0.0,
+      "implemented_returned_Fz": -2.504044836510418e-307,
+      "right_minus_left_derivative_jump": 2.504044836510418e-307
+    },
+    "note": "For x>700 the clamped F(z) is constant and has zero derivative; returned Fz instead uses F(700), tanh(700), and the original x. At x=700 the right derivative is zero while the left and returned values agree."
+  },
+  "conclusion": "Exact-adjoint claims are restricted to consistent periodic or radial active positive operators; nonperiodic, public radial-vP, masked-vacuum, and capped paths are excluded."
+}

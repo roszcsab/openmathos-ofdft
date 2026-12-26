@@ -1,0 +1,156 @@
+\subsection{Operator domains and generic resolvent adjoint}\label{app:generic-adjoint}
+The notation must distinguish three different discretizations. Finite-volume (FV) denotes the cell/face discretization used for array screening lengths. Let $\langle f,g\rangle_{\mathrm{sp}}$ be the periodic cell-sum quadrature, $\mathbb G_{\mathrm{sp}}$ the zero-Nyquist spectral gradient, and $\mathbb G_{\mathrm{sp}}^*$ its adjoint under $\langle\cdot,\cdot\rangle_{\mathrm{sp}}$ (the negative spectral divergence). A constant-coefficient periodic one-shot solve uses
+\begin{equation}
+L_{\mathrm{sp}}[\ell^2]=I+\mathbb G_{\mathrm{sp}}^*\ell^2\mathbb G_{\mathrm{sp}},
+\qquad \ell^2=\text{constant scalar}.
+\label{app:spectral-operator}
+\end{equation}
+This operator is not substituted for the variable-coefficient solve.
+
+For an array $\ell^2(\mathbf r)$, cell-centered fields $f_i$ use weights $W_i=dV$ and the cell quadrature $\langle f,g\rangle_{\mathrm{cell}}=\sum_iW_if_ig_i$. A forward $\alpha$ face has the face-centered coefficient $\ell^2_{\mathrm{face}}=(\ell_i^2+\ell_{i+e_\alpha}^2)/2$ and conductance weight $W^f_{i\alpha}=dV/h_\alpha^2$. If $\mathbb D_{\mathrm{FV}}$ is its centered incidence difference, the face finite-volume product is $\sum_{i,\alpha}W^f_{i\alpha}\ell^2_{\mathrm{face}}(\mathbb D_{\mathrm{FV}}w)_{i\alpha}(\mathbb D_{\mathrm{FV}}u)_{i\alpha}$. The actual resolvent and its adjoint under the cell quadrature are
+\begin{equation}
+L_{{\mathrm{FV}},j}=I+\mathbb D_{\mathrm{FV}}^*\ell_j^2\mathbb D_{\mathrm{FV}},
+\qquad u_j=R_j\rho,\qquad R_j=L_{{\mathrm{FV}},j}^{-1}.
+\label{app:resolvent}
+\end{equation}
+The function \texttt{grid3d\_helmholtz\_grad\_dot} averages the forward and backward face products $(w_i-w_{i\pm e_\alpha})(u_i-u_{i\pm e_\alpha})/h_\alpha^2$ onto each cell. Its cell-centered output $\calG(w,u)$ is not $\mathbb G_{\mathrm{sp}}w\cdot\mathbb G_{\mathrm{sp}}u$ and is not itself a face quadrature. It is summed with cell weights, giving $\langle\delta\ell_j^2,\calG(w,u_j)\rangle_{\mathrm{cell}}$, exactly the face product above. If $w=R_jf$, then
+\begin{equation}
+\begin{aligned}
+L_{{\mathrm{FV}},j}\delta u_j&=\delta\rho-\mathbb D_{\mathrm{FV}}^*(\delta\ell_j^2\,\mathbb D_{\mathrm{FV}}u_j),\\
+\langle w,L_{{\mathrm{FV}},j}\delta u_j\rangle_{\mathrm{cell}}
+&=\langle w,\delta\rho\rangle_{\mathrm{cell}}-
+\langle\delta\ell_j^2,\calG(w,u_j)\rangle_{\mathrm{cell}}.
+\end{aligned}
+\label{app:generic-variation}
+\end{equation}
+Every screening variation below uses Eq.~\eqref{app:generic-variation} with periodic boundaries. The direct small-grid check in \texttt{checks/operator\_scope.json} verifies this cell/face identity and variation at $10^{-16}$ relative error, separately from the nonzero spectral/FV operator discrepancy.
+
+The nonperiodic path is excluded from every exact-adjoint assertion. On such grids \texttt{grid3d\_div} applies an ordinary finite-difference divergence; the negative-transpose identity is documented only for periodic grids and omits the nonperiodic weighted transpose and boundary terms. Consequently $-\texttt{grid3d\_div}$ is not the required nonperiodic quadrature adjoint. We do not claim an exact nonperiodic potential or directional derivative, and the periodic FD4 test is not offered as evidence for that path.
+
+For radial operators, let $\mathbb G_r$ be the logarithmic-grid derivative and $\mathbb G_r^{*W}$ its exact transpose under the spherical weight $W_i=4\pi r_i^2dr_i$. The total $v_s$ on strictly positive radial cells uses this $\mathbb G_r^{*W}$ and the radial finite-volume face product. Separately, the public third return slot subtracts \texttt{vw\_potential\_radial}, whose positive branch uses a different logarithmic vW discretization. Thus the public radial $v_P$ slot is not generally identical to the internal Pauli term of $v_s$. We withdraw any exact-derivative claim for that public slot and for radial total-variation/adversarial diagnostics derived from it; energies and the internal total-$v_s$ adjoint are the only radial derivative statements retained. The operator-scope check records this mismatch rather than hiding it behind the matching logarithmic exact-constraint comparison.
+
+All formulas below are restricted to active, strictly positive cells. The active masks are algebraic source conventions, not G\^ateaux derivatives at $\rho=0$. A one-cell activation can have a nonzero, step-growing, or direction-dependent right derivative even though the masked potential at zero is returned as zero. No vacuum potential, vacuum finite-difference check, or global differentiability claim is made. Numerical caps at $700$ in sech, $\pm700$ in $Q$, and $\pm700$ in $\log X$ further restrict the executed branches. In particular, for $x>700$ the clamped $F(z)=\sech[\min(x,700)]$ is constant and its true $dF/dz$ is zero, whereas the returned $F_z$ is a nonzero algebraic formula using $F(700)$ and the original $x$. At $x=700$, the right derivative is zero but the left derivative and returned $F_z$ agree, giving a one-sided derivative jump. The formulas below are uncapped analytical adjoints, not exact derivatives of these executed branches.
+
+For reference, the periodic spectral and radial square-root-density vW forms are, respectively,
+\begin{equation}
+\begin{aligned}
+\psi&=\sqrt{\rho_+}, &g_{\mathrm{sp}}&=\mathbb G_{\mathrm{sp}}\psi,\\
+\TvW&=\frac12\langle g_{\mathrm{sp}},g_{\mathrm{sp}}\rangle_{\mathrm{sp}},
+&v_{\mathrm{vW}}^{\mathrm{sp}}&=\frac{\mathbb G_{\mathrm{sp}}^*g_{\mathrm{sp}}}{2\psi},\\
+g_r&=\mathbb G_r\psi,
+&\TvW&=\frac12\langle g_r,g_r\rangle_W,\\
+&v_{\mathrm{vW}}^{r,W}&=\frac{\mathbb G_r^{*W}g_r}{2\psi}. &&
+\end{aligned}
+\label{app:vw-adjoint}
+\end{equation}
+Only the second expression belongs to the radial total-$v_s$ adjoint; the separate logarithmic public-slot subtraction is not used as its substitute. We also use $V_{\mathrm{TF}}=(5/3)\CTF$ and $c=8/9$.
+
+\subsection{Four-solve w2 adjoint}\label{app:w2-adjoint}
+The forward solves are $u_1=R_1\rho$ and $u_2=R_2\rho$. Let $u_{j+}=\max(u_j,0)$, $\Phi'=\Phi'(z_A)$, and define
+\begin{equation}
+\begin{aligned}
+\lambda_1&=\frac{10}{3}\Phi'u_{1+}^{2/3}, &\lambda_2&=-\frac53\Phi'u_{2+}^{2/3},\\
+w_1&=R_1\lambda_1, &w_2&=R_2\lambda_2 .
+\end{aligned}
+\label{app:w2-pole-adjoints}
+\end{equation}
+These are the two adjoint solves. With $a_j=4/\alpha_j$, $\ell_j^{-2}=a_jk_F^2$, and $q_j=\ell_j^2$, define
+\begin{equation}
+H_j=a_jq_j^2k_F^2\,\calG(w_j,u_j)=a_j\ell_j^4k_F^2\,\calG(w_j,u_j).
+\label{app:w2-screening}
+\end{equation}
+The derivative of the floored two-pole energy is
+\begin{equation}
+\begin{aligned}
+v_{\mathrm{2pole}}={}&V_{\mathrm{TF}}\rho^{2/3}(\Phi-z_A\Phi')
++\CTF(w_1+w_2)\\
+&+\frac{2\CTF}{3\rho}(H_1+H_2).
+\end{aligned}
+\label{app:w2-base-potential}
+\end{equation}
+
+For the regulator, let $W_S=\dd W/\dd S$ and
+\begin{equation}
+S W_S=\frac{2S^2(1-S^2)}{(1+S^2)^3},\qquad
+J=W+S W_S=\frac{S^2(3-S^2)}{(1+S^2)^3}.
+\label{app:w2-window-derivatives}
+\end{equation}
+The direct and flux terms are
+\begin{equation}
+v_{\mathrm{reg}}=\frac{5c}{6}\frac{|g|^2S W_S}{\rho}
++\frac{\mathbb G^*(-cJg)}{2\psi}.
+\label{app:w2-regulator-adjoint}
+\end{equation}
+The full potential is $v_s=v_{\mathrm{vW}}+v_{\mathrm{2pole}}+v_{\mathrm{reg}}$. Equations~\eqref{app:w2-pole-adjoints}--\eqref{app:w2-regulator-adjoint} are exactly the operations in the frozen module; in particular, $J$, rather than $W$ alone, enters the regulator flux.
+
+\subsection{Six-solve synthesis adjoint}\label{app:synth-adjoint}
+Write $U=u_1$, $U_{53}=\CTF U_+^{5/3}$, $F_z=\dd F/\dd z_B$, and $d=e_B-e_A$. The first three forward resolvent calls produce $u_1,u_2,\bar\lambda=R_1\lambda_*$. The fourth produces the exact output-filter adjoint
+\begin{equation}
+d_{\mathrm{eff}}=R_1d .
+\label{app:synth-deff}
+\end{equation}
+Let $A_X=(27\pi^2/25)Z^2e^{-Q}$ and $B_X=3\pi^2Q^4/(1+e^Q)$, so that $X=A_X+B_X$. Define
+\begin{equation}
+\begin{aligned}
+\omega_A&=\frac{A_X}{X}, &\omega_B&=\frac{B_X}{X},\\
+\mu&=\lambda_*(1-2\lambda_*)=\frac{\dd\lambda_*}{\dd\ln X},
+&\sigma_Q&=\frac1{1+e^{-Q}} .
+\end{aligned}
+\label{app:switch-weights}
+\end{equation}
+The switch derivatives are
+\begin{align}
+\lambda_Q&=\begin{cases}
+-\mu\omega_A,&Q=0,\\[2pt]
+\mu\left[-\omega_A+\omega_B\left(\dfrac4Q-\sigma_Q\right)\right],&Q\ne0,
+\end{cases}.\label{app:lambdaQ}\\
+H_Q&=d_{\mathrm{eff}}\lambda_Q,\qquad
+j_Z=\frac{2d_{\mathrm{eff}}\mu\omega_A}{Z}\quad(Z>0),\label{app:Hq-jz}\\
+j_U&=\frac{H_Q\rho}{U^2}-\frac53\frac{j_ZZ}{U}.
+\label{app:jU}
+\end{align}
+The logarithmic implementation in the source evaluates these same expressions without overflow; $\omega_A+\omega_B=1$ wherever $X>0$.
+
+For the filtered window, let $\chi=\sqrt{U_+}$, $g_\chi=\mathbb G\chi$, and $W_S$ denote differentiation with respect to $S_U$. Define
+\begin{align}
+e_S&=-c\,\tau_{\mathrm{vW}}W_S,\qquad
+j_{\mathrm{reg}}=-\frac53\frac{e_SS_U}{U},\label{app:jreg}\\
+F_\chi&=\frac{2e_Sg_\chi}{\CF U^{5/3}},\qquad
+\mathcal A_\chi=\frac{\mathbb G^*F_\chi}{2\chi}.
+\label{app:chi-adjoint}
+\end{align}
+The fifth and sixth solves are combined pole adjoints:
+\begin{align}
+s_1&=2(1-\bar\lambda)V_{\mathrm{TF}}\Phi'u_{1+}^{2/3}
++j_U+j_{\mathrm{reg}}+\mathcal A_\chi,
+&W&=R_1s_1,\label{app:merged-W}\\
+s_2&=-(1-\bar\lambda)V_{\mathrm{TF}}\Phi'u_{2+}^{2/3},
+&w_2&=R_2s_2 .
+\label{app:merged-w2}
+\end{align}
+The complete screening sensitivity, again with $q_j=\ell_j^2$, is
+\begin{equation}
+\begin{aligned}
+A_R={}&a_1q_1^2\left[\calG(W,U)+\calG(d_{\mathrm{eff}},\bar\lambda)\right]
++a_2q_2^2\calG(w_2,u_2)\\
+={}&a_1\ell_1^4\left[\calG(W,U)+\calG(d_{\mathrm{eff}},\bar\lambda)\right]
++a_2\ell_2^4\calG(w_2,u_2).
+\end{aligned}
+\label{app:screening-AR}
+\end{equation}
+Linearity makes $W$ the sum of the separate pole-1 bulk, switch, and implicit-window adjoints. In particular, $\calG(d_{\mathrm{eff}},\bar\lambda)$, not $\calG(d,\bar\lambda)$, is required by the output filter.
+
+Finally, assemble the Pauli potential:
+\begin{align}
+v_P={}&(1-\bar\lambda)V_{\mathrm{TF}}\rho^{2/3}(\Phi-z_A\Phi')
++\bar\lambda V_{\mathrm{TF}}\rho^{2/3}(F-z_BF_z)\nonumber\\
+&+\frac{\mathbb G^*\!\left[(\bar\lambda F_z+j_Z/U_{53})g\right]}{2\psi}
+-\frac{H_Q}{U}+W+w_2\nonumber\\
+&+\frac{2k_F^2}{3\rho}A_R\nonumber\\
+&+\frac{\mathbb G^*[-cW(S_U)g]}{2\psi},\\
+&v_s=v_{\mathrm{vW}}+v_P .
+\label{app:synth-vp}
+\end{align}
+The last term is the explicit $\rho$ flux of the regulator and uses $W(S_U)$, not $J(S_U)$; the implicit $U$ contribution is already inside $W$ through Eqs.~\eqref{app:jreg}--\eqref{app:merged-W}. Since the frozen module sets $\mathrm{BETA}=0$, no additional log-density screening flux appears. The six resolvent calls are precisely $R_1\rho,R_2\rho,R_1\lambda_*,R_1d,R_1s_1,R_2s_2$.
+
+For comparison, w1 omits Eqs.~\eqref{app:jreg}--\eqref{app:chi-adjoint} and the last flux in Eq.~\eqref{app:synth-vp}, and splits $W$ into a bulk pole-1 solve and a separate $R_1j_U$ solve. This gives seven solves while preserving the same output-weight placement and $\calG(d_{\mathrm{eff}},\bar\lambda)$ screening pair.

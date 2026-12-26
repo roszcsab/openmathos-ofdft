@@ -1,0 +1,175 @@
+\subsection{Common two-pole construction}\label{sec:common-poles}
+The three frozen modules use nonnegative numerical densities $\rho_+=\max(\rho,0)$ and vanishing screening conductance in exact vacuum. We suppress the positive-part subscript in the analytical formulas. There are three distinct domain restrictions. First, all adjoint identities below apply only on active, strictly positive cells with the consistent periodic or radial discrete operators specified in Appendix~\ref{app:adjoints}. Second, the active masks are algebraic conventions, not G\^ateaux derivatives at $\rho=0$: activating a zero cell can produce direction-dependent or divergent one-sided derivatives, and the returned masked zero is not a derivative. Third, no exact-adjoint claim is made for the nonperiodic array-$\ell$ path, the logarithmic radial public-$v_P$ subtraction, or vacuum cells. Define
+\begin{equation}
+\begin{aligned}
+R_j&=\left[1-\grad\!\cdot(\ell_j^2\grad)\right]^{-1}, &u_j&=R_j\rho,\\
+\ell_j^{-2}&=a_jk_F^2, &k_F^2&=\CF\rho^{2/3}.
+\end{aligned}
+\label{eq:pole-definitions}
+\end{equation}
+The exact pole constants are
+\begin{equation}
+\begin{aligned}
+\delta&=\sqrt{\frac{116}{135}}, &\alpha_1&=\frac43+\delta,\\
+\alpha_2&=\alpha_1+\delta=\frac43+2\delta, &a_j&=\frac4{\alpha_j}.
+\end{aligned}
+\label{eq:pole-constants}
+\end{equation}
+A $C^2$ monotone floor acts on
+\begin{equation}
+z_A=2\left(\frac{u_1}{\rho}\right)^{5/3}-\left(\frac{u_2}{\rho}\right)^{5/3},
+\qquad
+e_A=\tau_{\mathrm{TF}}\Phi(z_A),
+\label{eq:eA}
+\end{equation}
+where
+\begin{equation}
+\Phi(z)=\begin{cases}
+1/2,&z\le0,\\[2pt]
+1/2+z^3-z^4/2,&0<z<1,\\[2pt]
+z,&z\ge1 .
+\end{cases}.
+\label{eq:singlet-floor}
+\end{equation}
+It satisfies $\Phi\ge\max(z,1/2)$ and has value, first derivative, and second derivative $1,1,0$ at $z=1$. The un-floored signed density can become negative when $u_2>2^{3/5}u_1$; the floor removes that signed channel without changing its UEG Taylor terms through second order.
+
+The high-reduced-gradient channel used by w1 and \texttt{synth\_nl\_a} is
+\begin{equation}
+\begin{aligned}
+z_B&=\frac{\tau_{\mathrm{vW}}}{\tau_{\mathrm{TF}}}, &e_B&=\tau_{\mathrm{TF}}F(z_B),\\
+F(z)&=\sech\!\left(\frac43\sqrt z\right). &&
+\end{aligned}
+\label{eq:eB}
+\end{equation}
+Here $F\ge0$ and $-8/9\le F_z\le0$ in the uncapped analytical expression. The executed modules also contain explicit numerical caps: $x=(4/3)\sqrt{z_B}$ is replaced by $\min(x,700)$ in the sech evaluation, $Q$ is clipped to $[-700,700]$ in the soft-max denominator, and $\log X$ is clipped to $[-700,700]$ in the logistic evaluation. Earlier \texttt{synth\_a} uses the same sech-argument cap. These caps are not inert overflow guards. For $x>700$, the clamped $F(z)$ is constant and has zero true derivative, but the returned $F_z=-2.500472732606694\times10^{-307}$ at $x=701$ is nonzero because it combines $F(700)$ with the original $x$. This returned algebraic quantity is neither the uncapped $dF/dz=-9.198725115357800\times10^{-308}$ nor the true clamped derivative. At $x=700$, the right derivative is zero while the left and returned derivatives agree, so there is a one-sided derivative jump. The uncapped $F$ and $dF/dx$ at $x=701$ are both $7.254344594099045\times10^{-305}$ in magnitude, and $F_{\mathrm{cap}}/F_{\mathrm{uncapped}}=e$. Equations~\eqref{eq:eB} and \eqref{eq:switch-X} therefore describe the uncapped analytical form, not a global exact expression for the floating-point implementation. No cap-invariance or extreme-argument derivative claim is made; the high-precision diagnostic distinguishes $dF/dx$, $dF/dz$, and returned $F_z$.
+
+The quadratic response of the unmodified two-pole channel is
+\begin{equation}
+\begin{aligned}
+\frac{K_s(\eta)}{K_{\mathrm{TF}}}
+={}&3\eta^2+\frac{2}{(1+\alpha_1\eta^2)^2}\\
+&-\frac1{(1+\alpha_2\eta^2)^2},
+\end{aligned}
+\label{eq:two-pole-response}
+\end{equation}
+which imposes exact UEG, GEA2, GEA4, and the large-$q$ vW term. All additional switches and windows below enter at sufficiently high order to leave Eq.~\eqref{eq:two-pole-response} unchanged.
+
+\subsection{Four-solve windowed vW regulator: \texttt{w2\_windowed\_vw\_reg}}\label{sec:w2}
+Define the reduced gradient and partition window
+\begin{equation}
+\begin{aligned}
+S&=\frac{|\grad\sqrt\rho|^2}{\CF\rho^{5/3}},\\
+W(S)&=\frac{S^2}{(1+S^2)^2}=H(1-H),\qquad H=\frac{S^2}{1+S^2}.
+\end{aligned}
+\label{eq:w2-window}
+\end{equation}
+The complete frozen functional is
+\begin{equation}
+\boxed{\begin{aligned}T_s^{\mathrm{w2}}={}&\TvW+\CTF\int\rho^{5/3}\Phi(z_A)\,\dd^3r\\
+&-\frac89\int\tau_{\mathrm{vW}}W(S)\,\dd^3r .\end{aligned}}
+\label{eq:w2-functional}
+\end{equation}
+No fitted amplitude or material-dependent threshold appears; $8/9$ is the exact GEA2/single-orbital vW reduction. Since $\tau_{\mathrm{vW}}=O(\varepsilon^2)$, $S=O(\varepsilon^2)$, and $W=O(\varepsilon^4)$ about a UEG disturbance, the regulator is $O(\varepsilon^6)$.
+
+\begin{theorem}[Global vW lower bound for w2]\label{thm:w2-bound}
+For every density with positive integrated positive part $N_+=\int\rho_+\,d^3r>0$ for which the terms in Eq.~\eqref{eq:w2-functional} are defined, with the masked-vacuum convention treated as an algebraic convention rather than a derivative,
+\begin{equation}
+\begin{aligned}
+T_s^{\mathrm{w2}}[\rho]-\TvW[\rho]
+&\ge \left(\frac12-\frac{5\sqrt3}{18}\right)\TTF[\rho]\\
+&=\frac12\left(1-\frac{5\sqrt3}{9}\right)\TTF[\rho]>0 .
+\end{aligned}
+\label{eq:w2-strong-bound}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The floor gives $\CTF\rho^{5/3}\Phi(z_A)\ge\tau_{\mathrm{TF}}/2$. Since $\CTF=3\CF/10$, the definition of $S$ gives
+\begin{equation}
+\tau_{\mathrm{vW}}=\frac12S\CF\rho^{5/3}
+=\frac{5S}{3}\tau_{\mathrm{TF}} .
+\label{eq:w2-S-tau-relation}
+\end{equation}
+Therefore
+\begin{equation}
+T_s^{\mathrm{w2}}-\TvW
+\ge \int\tau_{\mathrm{TF}}\left[\frac12-\frac{40}{27}\frac{S^3}{(1+S^2)^2}\right]\dd^3r .
+\label{eq:w2-pointwise-proof}
+\end{equation}
+For $S\ge0$, differentiation of $S^3/(1+S^2)^2$ gives its unique maximum at $S=\sqrt3$, with
+\begin{equation}
+\begin{aligned}
+\max_{S\ge0}\frac{S^3}{(1+S^2)^2}&=\frac{3\sqrt3}{16},\\
+\frac{40}{27}\max_{S\ge0}\frac{S^3}{(1+S^2)^2}&=\frac{5\sqrt3}{18}\approx0.481125224 .
+\end{aligned}
+\label{eq:w2-maximum}
+\end{equation}
+Substitution proves Eq.~\eqref{eq:w2-strong-bound}. The coefficient $1-5\sqrt3/9$ is approximately $0.0377495514$, so the remaining TF fraction is strictly positive. \qedhere
+\end{proof}
+The cruder bound $0\le W\le1/4$ also yields $T_s^{\mathrm{w2}}\ge\TTF/2+7\TvW/9$, but is not needed for the vW lower bound. The $40/27$ prefactor is the product of $8/9$ in the regulator and $5/3$ in Eq.~\eqref{eq:w2-S-tau-relation}; it is exactly the coefficient in the frozen code.
+
+The derivative is also elliptic in the square-root-density flux. With
+\begin{equation}
+J=W+S W_S=\frac{S^2(3-S^2)}{(1+S^2)^3},
+\label{eq:w2-J}
+\end{equation}
+the flux coefficient is $1-(8/9)J$. Its exact extrema give
+\begin{equation}
+0.6630775038\le1-\frac89J\le1.0488566526 .
+\label{eq:w2-flux}
+\end{equation}
+This positivity statement concerns the regulator's explicit $\sqrt\rho$ flux and does not assert pointwise Pauli-potential positivity.
+
+\subsection{Seven-solve filtered convex switch: \texttt{w1\_coercive\_q4\_filteredconvex}}\label{sec:w1}
+Set $U=u_1$ and define the filtered-amplitude invariants
+\begin{equation}
+Z=\frac{\tau_{\mathrm{vW}}}{\CTF U^{5/3}},\qquad Q=1-\frac\rho U .
+\label{eq:switch-ZQ}
+\end{equation}
+The exact switch in the source is
+\begin{align}
+X&=\frac{27\pi^2}{25}Z^2e^{-Q}+\frac{3\pi^2Q^4}{1+e^Q},\label{eq:switch-X}\\
+\lambda_*&=\frac{X}{1+2X},\qquad \bar\lambda=R_1\lambda_* .
+\label{eq:switch-lambda}
+\end{align}
+Thus $0\le\lambda_*\le1/2$, and positivity and constant preservation of the elliptic resolvent give $0\le\bar\lambda\le1/2$. The $Q^4$ term remains active on spectral Nyquist modes where the gradient channel vanishes. At fixed wavevector, $U=R_1\rho$ differs from $\rho$ at first order, so $Q=1-\rho/U=O(\varepsilon)$ (with an additional $q^2$ factor in long-wavelength bookkeeping), $Z=O(\varepsilon^2)$, and therefore $X,\bar\lambda=O(\varepsilon^4)$.
+
+The complete functional is
+\begin{equation}
+\boxed{\begin{aligned}T_s^{\mathrm{w1}}=\TvW+\int\left[(1-\bar\lambda)e_A+\bar\lambda e_B\right]\dd^3r .\end{aligned}}
+\label{eq:w1-functional}
+\end{equation}
+Because $e_A\ge\tau_{\mathrm{TF}}/2$, $e_B\ge0$, and $\bar\lambda\le1/2$,
+\begin{equation}
+T_s^{\mathrm{w1}}\ge\TvW+\frac14\TTF .
+\label{eq:w1-coercivity}
+\end{equation}
+The channel difference is generically first order, $e_B-e_A=O(\varepsilon)$, because it contains $2(\rho-u_1)+(u_2-\rho)$. Hence $\bar\lambda(e_B-e_A)=O(\varepsilon^5)$ generically, not $O(\varepsilon^6)$. There is no fourth-order term: the switch begins at fourth order and the channel difference begins at first order, so their leading product is fifth order. A specially symmetric mode can cancel the integrated fifth-order coefficient, but that cancellation is not assumed. The narrower conclusion that UEG, GEA2, GEA4, and quadratic Lindhard response are unchanged remains valid because the correction is higher than second order.
+
+\subsection{Six-solve synthesis: \texttt{synth\_nl\_a}}\label{sec:synth}
+The synthesis retains Eqs.~\eqref{eq:eA}--\eqref{eq:eB} and \eqref{eq:switch-ZQ}--\eqref{eq:w1-functional}, but evaluates the partition coordinate on the already available filtered amplitude $U$. With $\chi=\sqrt U$,
+\begin{equation}
+S_U=\frac{|\grad\chi|^2}{\CF U^{5/3}},\qquad W(S_U)=\frac{S_U^2}{(1+S_U^2)^2},
+\label{eq:synth-window}
+\end{equation}
+and the exact energy is
+\begin{equation}
+\boxed{\begin{aligned}T_s^{\mathrm{synth}}={}&\TvW+
+\int\left[(1-\bar\lambda)e_A+\bar\lambda e_B\right]\dd^3r\\
+&-\frac89\int\tau_{\mathrm{vW}}W(S_U)\,\dd^3r .\end{aligned}}
+\label{eq:synth-functional}
+\end{equation}
+The energy weight in the regulator remains the original $\tau_{\mathrm{vW}}$; only its partition coordinate is filtered. The $S_U$ regulator is $O(\varepsilon^6)$, while the switch mixture is generically $O(\varepsilon^5)$ as explained above; special integrated cancellations can raise the apparent order but are not required. Consequently Eq.~\eqref{eq:two-pole-response} is again unchanged.
+
+Since $(1-\bar\lambda)e_A+\bar\lambda e_B\ge(1-\bar\lambda)\tau_{\mathrm{TF}}/2\ge\tau_{\mathrm{TF}}/4$ and $0\le W\le1/4$,
+\begin{equation}
+\boxed{T_s^{\mathrm{synth}}\ge\frac14\TTF+\frac79\TvW .}
+\label{eq:synth-bound}
+\end{equation}
+This analytical statement is weaker than the separate numerical observation $T_s\ge\TvW$. On the external frozen-KS grids, the minimum integrated $T_P=T_s-\TvW$ is $0.227520$~Ha for \texttt{synth\_nl\_a}, $0.228073$~Ha for w2, and $0.227520$~Ha for w1, with all $8/8$ evaluations satisfying the bound for each module. None of these observations is promoted to a pointwise $v_P\ge0$ claim; all three frozen metadata records explicitly disable that claim.
+
+\input{tables/tab_axiom_exit}
+
+\subsection{Discrete adjoints and solver implementation}\label{sec:adjoint-summary}
+On strictly positive periodic cells, and on strictly positive radial cells for the total $v_s$, the modules place output weights inside their consistent discrete resolvent adjoints and square-root-density fluxes rather than multiplying completed potentials by local weights. The two forward pole solves and two weighted pole-adjoint solves give w2's four solves. w1 adds the forward weight filter, the switch adjoint, and the $U$ adjoint for a total of seven. The synthesis merges the pole-1 bulk adjoint, the switch adjoint, and the implicit-window adjoint by linearity into one solve; its six solves are $u_1,u_2,\bar\lambda,d_{\mathrm{eff}},W,w_2$ in the notation of Appendix~\ref{app:adjoints}. The merge does not approximate the energy or the total $v_s$ on that restricted domain. It does not repair the distinct logarithmic radial public-$v_P$ subtraction, nonperiodic quadrature transpose, capped extreme-argument branches, or masked-vacuum nondifferentiability, none of which is included in an exact-derivative claim.
+
+Periodic differential operators use skew-adjoint spectral derivatives with zero Nyquist modes. Variable-coefficient Helmholtz problems use a stateless C99 symmetric-positive-definite multigrid-preconditioned conjugate-gradient implementation with a symmetric finite-volume operator and exact coarsest Cholesky solve. A fresh read-only check supplied with this manuscript uses the frozen Al$_4$ $48^3$ vacuum-box density and the pole-1 screening field. On this computer, median wall times are $0.01824$~s for C99 and $0.06748$~s for the equivalent Python/SciPy fallback, a $3.70\times$ ratio. Their solution relative $L^2$ difference is $1.36\times10^{-16}$, the finite-volume adjoint-symmetry residual is $3.68\times10^{-16}$, and the C99 equation residual is $3.58\times10^{-12}$. These are implementation-specific measurements, not a complexity result; the previously suggested $14.4\times$ timing and $<3\times10^{-16}$ symmetry figures were not reproduced and are therefore not claimed. Complete formulas and the machine-readable check are given in the appendices.

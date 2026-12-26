@@ -1,0 +1,12 @@
+{
+  "w2_max_S3_over_1_plus_S2_squared_at_S_sqrt3": "3*sqrt(3)/16",
+  "w2_tau_vW_over_tau_TF": "5*S/3",
+  "w2_max_40_over_27_times_window_argument": "5*sqrt(3)/18 = 0.4811252243246881",
+  "w2_pointwise_excess_over_tau_TF_min": "(1-5*sqrt(3)/9)/2 = 0.0188747756753119",
+  "w2_T_s_minus_T_vW_strictly_positive": true,
+  "singlet_floor_value_first_second_derivative_at_z1": [
+    1,
+    1,
+    0
+  ]
+}

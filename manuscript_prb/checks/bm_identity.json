@@ -1,0 +1,503 @@
+{
+  "synth_nl_a/Al_fcc": {
+    "accepted": true,
+    "reasons": [],
+    "v0_bracketed": true,
+    "bound_active": false,
+    "fit_rms_identity_pass": true,
+    "fit_rms_recomputed_Ha": 2.1895072868813e-06,
+    "fit_rms_recomputed_meV_per_atom": 0.014894882117933078,
+    "fit_rms_adequacy_threshold_meV_per_atom": 1.0,
+    "adequacy_pass": true,
+    "adequacy_reason": "PASS: exact identity and RMS 0.0148948821179 <= 1.0 meV/atom"
+  },
+  "synth_nl_a/Li_bcc": {
+    "accepted": true,
+    "reasons": [],
+    "v0_bracketed": true,
+    "bound_active": false,
+    "fit_rms_identity_pass": true,
+    "fit_rms_recomputed_Ha": 7.660157269667798e-07,
+    "fit_rms_recomputed_meV_per_atom": 0.010422174908497166,
+    "fit_rms_adequacy_threshold_meV_per_atom": 1.0,
+    "adequacy_pass": true,
+    "adequacy_reason": "PASS: exact identity and RMS 0.0104221749085 <= 1.0 meV/atom"
+  },
+  "synth_nl_a/Mg_fcc": {
+    "accepted": true,
+    "reasons": [],
+    "v0_bracketed": true,
+    "bound_active": false,
+    "fit_rms_identity_pass": true,
+    "fit_rms_recomputed_Ha": 2.2081390176793705e-06,
+    "fit_rms_recomputed_meV_per_atom": 0.015021630923727469,
+    "fit_rms_adequacy_threshold_meV_per_atom": 1.0,
+    "adequacy_pass": true,
+    "adequacy_reason": "PASS: exact identity and RMS 0.0150216309237 <= 1.0 meV/atom"
+  },
+  "synth_nl_a/Si_diamond": {
+    "accepted": true,
+    "reasons": [],
+    "v0_bracketed": true,
+    "bound_active": false,
+    "fit_rms_identity_pass": true,
+    "fit_rms_recomputed_Ha": 3.636726790102904e-05,
+    "fit_rms_recomputed_meV_per_atom": 0.1237004716957778,
+    "fit_rms_adequacy_threshold_meV_per_atom": 1.0,
+    "adequacy_pass": true,
+    "adequacy_reason": "PASS: exact identity and RMS 0.123700471696 <= 1.0 meV/atom"
+  },
+  "w2_windowed_vw_reg/Al_fcc": {
+    "accepted": true,
+    "reasons": [],
+    "v0_bracketed": true,
+    "bound_active": false,
+    "fit_rms_identity_pass": true,
+    "fit_rms_recomputed_Ha": 9.739733813518343e-06,
+    "fit_rms_recomputed_meV_per_atom": 0.06625791468318933,
+    "fit_rms_adequacy_threshold_meV_per_atom": 1.0,
+    "adequacy_pass": true,
+    "adequacy_reason": "PASS: exact identity and RMS 0.0662579146832 <= 1.0 meV/atom"
+  },
+  "w2_windowed_vw_reg/Li_bcc": {
+    "accepted": true,
+    "reasons": [],
+    "v0_bracketed": true,
+    "bound_active": false,
+    "fit_rms_identity_pass": true,
+    "fit_rms_recomputed_Ha": 7.007520760628535e-07,
+    "fit_rms_recomputed_meV_per_atom": 0.009534217702212133,
+    "fit_rms_adequacy_threshold_meV_per_atom": 1.0,
+    "adequacy_pass": true,
+    "adequacy_reason": "PASS: exact identity and RMS 0.00953421770221 <= 1.0 meV/atom"
+  },
+  "w2_windowed_vw_reg/Mg_fcc": {
+    "accepted": true,
+    "reasons": [],
+    "v0_bracketed": true,
+    "bound_active": false,
+    "fit_rms_identity_pass": true,
+    "fit_rms_recomputed_Ha": 4.004853625376769e-06,
+    "fit_rms_recomputed_meV_per_atom": 0.027244404714693148,
+    "fit_rms_adequacy_threshold_meV_per_atom": 1.0,
+    "adequacy_pass": true,
+    "adequacy_reason": "PASS: exact identity and RMS 0.0272444047147 <= 1.0 meV/atom"
+  },
+  "w2_windowed_vw_reg/Si_diamond": {
+    "accepted": true,
+    "reasons": [],
+    "v0_bracketed": true,
+    "bound_active": false,
+    "fit_rms_identity_pass": true,
+    "fit_rms_recomputed_Ha": 5.336435409003332e-05,
+    "fit_rms_recomputed_meV_per_atom": 0.1815147563639458,
+    "fit_rms_adequacy_threshold_meV_per_atom": 1.0,
+    "adequacy_pass": true,
+    "adequacy_reason": "PASS: exact identity and RMS 0.181514756364 <= 1.0 meV/atom"
+  },
+  "w1_coercive_q4_filteredconvex/Al_fcc": {
+    "accepted": true,
+    "reasons": [],
+    "v0_bracketed": true,
+    "bound_active": false,
+    "fit_rms_identity_pass": true,
+    "fit_rms_recomputed_Ha": 2.3217372608434883e-06,
+    "fit_rms_recomputed_meV_per_atom": 0.01579442234162859,
+    "fit_rms_adequacy_threshold_meV_per_atom": 1.0,
+    "adequacy_pass": true,
+    "adequacy_reason": "PASS: exact identity and RMS 0.0157944223416 <= 1.0 meV/atom"
+  },
+  "w1_coercive_q4_filteredconvex/Li_bcc": {
+    "accepted": true,
+    "reasons": [],
+    "v0_bracketed": true,
+    "bound_active": false,
+    "fit_rms_identity_pass": true,
+    "fit_rms_recomputed_Ha": 7.712440631243483e-07,
+    "fit_rms_recomputed_meV_per_atom": 0.010493310045800897,
+    "fit_rms_adequacy_threshold_meV_per_atom": 1.0,
+    "adequacy_pass": true,
+    "adequacy_reason": "PASS: exact identity and RMS 0.0104933100458 <= 1.0 meV/atom"
+  },
+  "w1_coercive_q4_filteredconvex/Mg_fcc": {
+    "accepted": true,
+    "reasons": [],
+    "v0_bracketed": true,
+    "bound_active": false,
+    "fit_rms_identity_pass": true,
+    "fit_rms_recomputed_Ha": 1.9118563649483207e-06,
+    "fit_rms_recomputed_meV_per_atom": 0.013006065498364836,
+    "fit_rms_adequacy_threshold_meV_per_atom": 1.0,
+    "adequacy_pass": true,
+    "adequacy_reason": "PASS: exact identity and RMS 0.0130060654984 <= 1.0 meV/atom"
+  },
+  "w1_coercive_q4_filteredconvex/Si_diamond": {
+    "accepted": true,
+    "reasons": [],
+    "v0_bracketed": true,
+    "bound_active": false,
+    "fit_rms_identity_pass": true,
+    "fit_rms_recomputed_Ha": 3.4958561185465054e-05,
+    "fit_rms_recomputed_meV_per_atom": 0.11890886387771171,
+    "fit_rms_adequacy_threshold_meV_per_atom": 1.0,
+    "adequacy_pass": true,
+    "adequacy_reason": "PASS: exact identity and RMS 0.118908863878 <= 1.0 meV/atom"
+  },
+  "tf_vw9/Al_fcc": {
+    "accepted": false,
+    "reasons": [
+      "unbracketed V0"
+    ],
+    "v0_bracketed": false,
+    "bound_active": false,
+    "fit_rms_identity_pass": true,
+    "fit_rms_recomputed_Ha": 2.996224432912672e-06,
+    "fit_rms_recomputed_meV_per_atom": 0.02038285508091327,
+    "fit_rms_adequacy_threshold_meV_per_atom": 1.0,
+    "adequacy_pass": true,
+    "adequacy_reason": "PASS: exact identity and RMS 0.0203828550809 <= 1.0 meV/atom"
+  },
+  "tf_vw9/Li_bcc": {
+    "accepted": true,
+    "reasons": [],
+    "v0_bracketed": true,
+    "bound_active": false,
+    "fit_rms_identity_pass": true,
+    "fit_rms_recomputed_Ha": 1.1887997647327861e-06,
+    "fit_rms_recomputed_meV_per_atom": 0.016174444783641755,
+    "fit_rms_adequacy_threshold_meV_per_atom": 1.0,
+    "adequacy_pass": true,
+    "adequacy_reason": "PASS: exact identity and RMS 0.0161744447836 <= 1.0 meV/atom"
+  },
+  "tf_vw9/Mg_fcc": {
+    "accepted": true,
+    "reasons": [],
+    "v0_bracketed": true,
+    "bound_active": false,
+    "fit_rms_identity_pass": true,
+    "fit_rms_recomputed_Ha": 2.370878428598807e-06,
+    "fit_rms_recomputed_meV_per_atom": 0.016128722165720807,
+    "fit_rms_adequacy_threshold_meV_per_atom": 1.0,
+    "adequacy_pass": true,
+    "adequacy_reason": "PASS: exact identity and RMS 0.0161287221657 <= 1.0 meV/atom"
+  },
+  "tf_vw9/Si_diamond": {
+    "accepted": false,
+    "reasons": [
+      "unbracketed V0",
+      "B' upper bound"
+    ],
+    "v0_bracketed": false,
+    "bound_active": true,
+    "fit_rms_identity_pass": true,
+    "fit_rms_recomputed_Ha": 0.0002544976836674563,
+    "fit_rms_recomputed_meV_per_atom": 0.8656543461230533,
+    "fit_rms_adequacy_threshold_meV_per_atom": 1.0,
+    "adequacy_pass": true,
+    "adequacy_reason": "PASS: exact identity and RMS 0.865654346123 <= 1.0 meV/atom"
+  },
+  "lkt/Al_fcc": {
+    "accepted": true,
+    "reasons": [],
+    "v0_bracketed": true,
+    "bound_active": false,
+    "fit_rms_identity_pass": true,
+    "fit_rms_recomputed_Ha": 2.8650143674052077e-06,
+    "fit_rms_recomputed_meV_per_atom": 0.019490253137942018,
+    "fit_rms_adequacy_threshold_meV_per_atom": 1.0,
+    "adequacy_pass": true,
+    "adequacy_reason": "PASS: exact identity and RMS 0.0194902531379 <= 1.0 meV/atom"
+  },
+  "lkt/Li_bcc": {
+    "accepted": true,
+    "reasons": [],
+    "v0_bracketed": true,
+    "bound_active": false,
+    "fit_rms_identity_pass": true,
+    "fit_rms_recomputed_Ha": 7.109148745580492e-07,
+    "fit_rms_recomputed_meV_per_atom": 0.009672489619808593,
+    "fit_rms_adequacy_threshold_meV_per_atom": 1.0,
+    "adequacy_pass": true,
+    "adequacy_reason": "PASS: exact identity and RMS 0.00967248961981 <= 1.0 meV/atom"
+  },
+  "lkt/Mg_fcc": {
+    "accepted": true,
+    "reasons": [],
+    "v0_bracketed": true,
+    "bound_active": false,
+    "fit_rms_identity_pass": true,
+    "fit_rms_recomputed_Ha": 2.021240226875865e-06,
+    "fit_rms_recomputed_meV_per_atom": 0.013750187127361894,
+    "fit_rms_adequacy_threshold_meV_per_atom": 1.0,
+    "adequacy_pass": true,
+    "adequacy_reason": "PASS: exact identity and RMS 0.0137501871274 <= 1.0 meV/atom"
+  },
+  "lkt/Si_diamond": {
+    "accepted": true,
+    "reasons": [],
+    "v0_bracketed": true,
+    "bound_active": false,
+    "fit_rms_identity_pass": true,
+    "fit_rms_recomputed_Ha": 3.365437681062104e-05,
+    "fit_rms_recomputed_meV_per_atom": 0.11447278078272886,
+    "fit_rms_adequacy_threshold_meV_per_atom": 1.0,
+    "adequacy_pass": true,
+    "adequacy_reason": "PASS: exact identity and RMS 0.114472780783 <= 1.0 meV/atom"
+  },
+  "synth_a/Al_fcc": {
+    "accepted": true,
+    "reasons": [],
+    "v0_bracketed": true,
+    "bound_active": false,
+    "fit_rms_identity_pass": true,
+    "fit_rms_recomputed_Ha": 1.3502970065150483e-05,
+    "fit_rms_recomputed_meV_per_atom": 0.09185863347770588,
+    "fit_rms_adequacy_threshold_meV_per_atom": 1.0,
+    "adequacy_pass": true,
+    "adequacy_reason": "PASS: exact identity and RMS 0.0918586334777 <= 1.0 meV/atom"
+  },
+  "synth_a/Li_bcc": {
+    "accepted": true,
+    "reasons": [],
+    "v0_bracketed": true,
+    "bound_active": false,
+    "fit_rms_identity_pass": true,
+    "fit_rms_recomputed_Ha": 3.656937517190581e-06,
+    "fit_rms_recomputed_meV_per_atom": 0.04975516962885864,
+    "fit_rms_adequacy_threshold_meV_per_atom": 1.0,
+    "adequacy_pass": true,
+    "adequacy_reason": "PASS: exact identity and RMS 0.0497551696289 <= 1.0 meV/atom"
+  },
+  "synth_a/Mg_fcc": {
+    "accepted": true,
+    "reasons": [],
+    "v0_bracketed": true,
+    "bound_active": false,
+    "fit_rms_identity_pass": true,
+    "fit_rms_recomputed_Ha": 1.3545972824530664e-05,
+    "fit_rms_recomputed_meV_per_atom": 0.09215117465149023,
+    "fit_rms_adequacy_threshold_meV_per_atom": 1.0,
+    "adequacy_pass": true,
+    "adequacy_reason": "PASS: exact identity and RMS 0.0921511746515 <= 1.0 meV/atom"
+  },
+  "synth_a/Si_diamond": {
+    "accepted": false,
+    "reasons": [
+      "RMS adequacy >1.0 meV/atom"
+    ],
+    "v0_bracketed": true,
+    "bound_active": false,
+    "fit_rms_identity_pass": true,
+    "fit_rms_recomputed_Ha": 0.0004284231310225063,
+    "fit_rms_recomputed_meV_per_atom": 1.457248411871118,
+    "fit_rms_adequacy_threshold_meV_per_atom": 1.0,
+    "adequacy_pass": false,
+    "adequacy_reason": "FAIL: identity=True, RMS 1.45724841187 > 1.0 meV/atom"
+  },
+  "WT/Al_fcc": {
+    "accepted": true,
+    "reasons": [],
+    "v0_bracketed": true,
+    "bound_active": false,
+    "fit_rms_identity_pass": true,
+    "fit_rms_recomputed_Ha": 6.753791231536619e-06,
+    "fit_rms_recomputed_meV_per_atom": 0.04594500545652748,
+    "fit_rms_adequacy_threshold_meV_per_atom": 1.0,
+    "adequacy_pass": true,
+    "adequacy_reason": "PASS: exact identity and RMS 0.0459450054565 <= 1.0 meV/atom"
+  },
+  "WT/Li_bcc": {
+    "accepted": true,
+    "reasons": [],
+    "v0_bracketed": true,
+    "bound_active": false,
+    "fit_rms_identity_pass": true,
+    "fit_rms_recomputed_Ha": 7.433634822183971e-07,
+    "fit_rms_recomputed_meV_per_atom": 0.010113975417903718,
+    "fit_rms_adequacy_threshold_meV_per_atom": 1.0,
+    "adequacy_pass": true,
+    "adequacy_reason": "PASS: exact identity and RMS 0.0101139754179 <= 1.0 meV/atom"
+  },
+  "WT/Mg_fcc": {
+    "accepted": true,
+    "reasons": [],
+    "v0_bracketed": true,
+    "bound_active": false,
+    "fit_rms_identity_pass": true,
+    "fit_rms_recomputed_Ha": 2.0099864681812212e-07,
+    "fit_rms_recomputed_meV_per_atom": 0.001367362953372212,
+    "fit_rms_adequacy_threshold_meV_per_atom": 1.0,
+    "adequacy_pass": true,
+    "adequacy_reason": "PASS: exact identity and RMS 0.00136736295337 <= 1.0 meV/atom"
+  },
+  "WT/Si_diamond": {
+    "accepted": false,
+    "reasons": [
+      "RMS adequacy >1.0 meV/atom",
+      "unbracketed V0",
+      "B' upper bound"
+    ],
+    "v0_bracketed": false,
+    "bound_active": true,
+    "fit_rms_identity_pass": true,
+    "fit_rms_recomputed_Ha": 0.00044825541138029517,
+    "fit_rms_recomputed_meV_per_atom": 1.524706391990432,
+    "fit_rms_adequacy_threshold_meV_per_atom": 1.0,
+    "adequacy_pass": false,
+    "adequacy_reason": "FAIL: identity=True, RMS 1.52470639199 > 1.0 meV/atom"
+  },
+  "LMGP/Al_fcc": {
+    "accepted": false,
+    "reasons": [
+      "eos_scf_not_converged"
+    ],
+    "v0_bracketed": false,
+    "bound_active": false,
+    "fit_rms_identity_pass": null,
+    "fit_rms_recomputed_Ha": null,
+    "fit_rms_recomputed_meV_per_atom": null,
+    "fit_rms_adequacy_threshold_meV_per_atom": 1.0,
+    "adequacy_pass": null,
+    "adequacy_reason": "not assessed: stored fit invalid or not fully converged"
+  },
+  "LMGP/Li_bcc": {
+    "accepted": true,
+    "reasons": [],
+    "v0_bracketed": true,
+    "bound_active": false,
+    "fit_rms_identity_pass": true,
+    "fit_rms_recomputed_Ha": 3.9413665572145625e-06,
+    "fit_rms_recomputed_meV_per_atom": 0.05362502386269271,
+    "fit_rms_adequacy_threshold_meV_per_atom": 1.0,
+    "adequacy_pass": true,
+    "adequacy_reason": "PASS: exact identity and RMS 0.0536250238627 <= 1.0 meV/atom"
+  },
+  "LMGP/Mg_fcc": {
+    "accepted": true,
+    "reasons": [],
+    "v0_bracketed": true,
+    "bound_active": false,
+    "fit_rms_identity_pass": true,
+    "fit_rms_recomputed_Ha": 2.5759838820148332e-05,
+    "fit_rms_recomputed_meV_per_atom": 0.17524023094236302,
+    "fit_rms_adequacy_threshold_meV_per_atom": 1.0,
+    "adequacy_pass": true,
+    "adequacy_reason": "PASS: exact identity and RMS 0.175240230942 <= 1.0 meV/atom"
+  },
+  "LMGP/Si_diamond": {
+    "accepted": false,
+    "reasons": [
+      "eos_scf_not_converged"
+    ],
+    "v0_bracketed": false,
+    "bound_active": false,
+    "fit_rms_identity_pass": null,
+    "fit_rms_recomputed_Ha": null,
+    "fit_rms_recomputed_meV_per_atom": null,
+    "fit_rms_adequacy_threshold_meV_per_atom": 1.0,
+    "adequacy_pass": null,
+    "adequacy_reason": "not assessed: stored fit invalid or not fully converged"
+  },
+  "MGP/Al_fcc": {
+    "accepted": true,
+    "reasons": [],
+    "v0_bracketed": true,
+    "bound_active": false,
+    "fit_rms_identity_pass": true,
+    "fit_rms_recomputed_Ha": 6.81364976712689e-06,
+    "fit_rms_recomputed_meV_per_atom": 0.046352213889544,
+    "fit_rms_adequacy_threshold_meV_per_atom": 1.0,
+    "adequacy_pass": true,
+    "adequacy_reason": "PASS: exact identity and RMS 0.0463522138895 <= 1.0 meV/atom"
+  },
+  "MGP/Li_bcc": {
+    "accepted": true,
+    "reasons": [],
+    "v0_bracketed": true,
+    "bound_active": false,
+    "fit_rms_identity_pass": true,
+    "fit_rms_recomputed_Ha": 7.044687763065077e-07,
+    "fit_rms_recomputed_meV_per_atom": 0.00958478598515745,
+    "fit_rms_adequacy_threshold_meV_per_atom": 1.0,
+    "adequacy_pass": true,
+    "adequacy_reason": "PASS: exact identity and RMS 0.00958478598516 <= 1.0 meV/atom"
+  },
+  "MGP/Mg_fcc": {
+    "accepted": true,
+    "reasons": [],
+    "v0_bracketed": true,
+    "bound_active": false,
+    "fit_rms_identity_pass": true,
+    "fit_rms_recomputed_Ha": 1.107331015067603e-06,
+    "fit_rms_recomputed_meV_per_atom": 0.007533002988291625,
+    "fit_rms_adequacy_threshold_meV_per_atom": 1.0,
+    "adequacy_pass": true,
+    "adequacy_reason": "PASS: exact identity and RMS 0.00753300298829 <= 1.0 meV/atom"
+  },
+  "MGP/Si_diamond": {
+    "accepted": false,
+    "reasons": [
+      "RMS adequacy >1.0 meV/atom",
+      "unbracketed V0",
+      "V0 upper bound"
+    ],
+    "v0_bracketed": false,
+    "bound_active": true,
+    "fit_rms_identity_pass": true,
+    "fit_rms_recomputed_Ha": 0.001055472066220806,
+    "fit_rms_recomputed_meV_per_atom": 3.590107258223172,
+    "fit_rms_adequacy_threshold_meV_per_atom": 1.0,
+    "adequacy_pass": false,
+    "adequacy_reason": "FAIL: identity=True, RMS 3.59010725822 > 1.0 meV/atom"
+  },
+  "HC/Al_fcc": {
+    "accepted": true,
+    "reasons": [],
+    "v0_bracketed": true,
+    "bound_active": false,
+    "fit_rms_identity_pass": true,
+    "fit_rms_recomputed_Ha": 1.0149830429841114e-05,
+    "fit_rms_recomputed_meV_per_atom": 0.06904773903942224,
+    "fit_rms_adequacy_threshold_meV_per_atom": 1.0,
+    "adequacy_pass": true,
+    "adequacy_reason": "PASS: exact identity and RMS 0.0690477390394 <= 1.0 meV/atom"
+  },
+  "HC/Li_bcc": {
+    "accepted": true,
+    "reasons": [],
+    "v0_bracketed": true,
+    "bound_active": false,
+    "fit_rms_identity_pass": true,
+    "fit_rms_recomputed_Ha": 9.23724350844179e-07,
+    "fit_rms_recomputed_meV_per_atom": 0.012567910047822744,
+    "fit_rms_adequacy_threshold_meV_per_atom": 1.0,
+    "adequacy_pass": true,
+    "adequacy_reason": "PASS: exact identity and RMS 0.0125679100478 <= 1.0 meV/atom"
+  },
+  "HC/Mg_fcc": {
+    "accepted": true,
+    "reasons": [],
+    "v0_bracketed": true,
+    "bound_active": false,
+    "fit_rms_identity_pass": true,
+    "fit_rms_recomputed_Ha": 2.8778488803965435e-05,
+    "fit_rms_recomputed_meV_per_atom": 0.19577564360513616,
+    "fit_rms_adequacy_threshold_meV_per_atom": 1.0,
+    "adequacy_pass": true,
+    "adequacy_reason": "PASS: exact identity and RMS 0.195775643605 <= 1.0 meV/atom"
+  },
+  "HC/Si_diamond": {
+    "accepted": false,
+    "reasons": [
+      "unbracketed V0"
+    ],
+    "v0_bracketed": false,
+    "bound_active": false,
+    "fit_rms_identity_pass": true,
+    "fit_rms_recomputed_Ha": 3.637793221399411e-05,
+    "fit_rms_recomputed_meV_per_atom": 0.12373674553817039,
+    "fit_rms_adequacy_threshold_meV_per_atom": 1.0,
+    "adequacy_pass": true,
+    "adequacy_reason": "PASS: exact identity and RMS 0.123736745538 <= 1.0 meV/atom"
+  }
+}

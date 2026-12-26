@@ -1,0 +1,269 @@
+\subsection{Background context and two attributed lemmas}\label{sec:background-obstructions}
+We distinguish the physical Pauli potential from the TF-excess potential used by the numerical return convention:
+\begin{equation}
+v_P^{\mathrm{phys}}=v_s-v_{\mathrm{vW}}=\frac{\delta \TP}{\delta\rho},
+\qquad v_P^{\mathrm{TFex}}=v_s-\vTF .
+\label{eq:two-potentials}
+\end{equation}
+On a UEG, $v_P^{\mathrm{phys}}=\vTF>0$ whereas $v_P^{\mathrm{TFex}}=0$. A positivity statement about one is not a positivity statement about the other.
+
+For the isotropic semilocal form
+\begin{equation}
+\begin{aligned}
+\TP[\rho]&=\int\rho^{5/3}G(p,q)\,\dd^3r,\\
+p&=\frac{|\grad\rho|^2}{4\CF\rho^{8/3}}, &
+q&=\frac{\nabla^2\rho}{4\CF\rho^{5/3}},
+\end{aligned}
+\label{eq:semilocal-pq}
+\end{equation}
+with $G(0,0)=\CTF$ and $G_p(0,0)=-4\CF/9$, the generalized-gradient-approximation (GGA) identity at any critical point $\grad\rho(\mathbf r_0)=0$ is
+\begin{equation}
+\begin{aligned}
+v_P^{\mathrm{phys}}(\mathbf r_0)&=\vTF(\rho(\mathbf r_0))
++\frac29\frac{\nabla^2\rho(\mathbf r_0)}{\rho(\mathbf r_0)},\\
+v_P^{\mathrm{TFex}}(\mathbf r_0)&=-\frac1{36}
+\frac{\nabla^2\rho(\mathbf r_0)}{\rho(\mathbf r_0)} .
+\end{aligned}
+\label{eq:gga-critical}
+\end{equation}
+Thus sufficiently sharp maxima make the physical potential negative, and sufficiently sharp minima make the TF-excess potential negative. This GGA behavior overlaps directly with analyses by Karasiev, Trickey, and coworkers of Kato cusps and smooth zero-gradient maxima \cite{Karasiev2009,KarasievTrickey2015,LuoLKT2018}; we use it as background, not as a new principal theorem.
+
+A second background lemma concerns the fixed bilinear kernel
+\begin{equation}
+\TP[\rho]=\iint \rho(\mathbf r)^aK(\mathbf r-\mathbf r')\rho(\mathbf r')^b
+\,\dd^3r\,\dd^3r',\qquad K\ge0 .
+\label{eq:fixed-kernel}
+\end{equation}
+Coordinate covariance forces $K$ to be homogeneous of degree $3(a+b)-8$, while the three-dimensional TF law forces $a+b=5/3$ and therefore degree $-3$. A nonzero nonnegative measurable kernel $K(\mathbf z)=|\mathbf z|^{-3}\Omega(\hat{\mathbf z})$ then produces logarithmic ultraviolet and infrared divergence. The only finite nonnegative homogeneous alternative supported at the origin is $c\delta_0$, which reduces Eq.~\eqref{eq:fixed-kernel} to local TF. The exponent sum rule is standard in two-point OF-DFT \cite{WangTeter1992,MiReview2023}; the present formulation is a positivity-by-construction corollary, distinct from the signed fixed-reference-density kernels whose nonlinear instability was analyzed by Blanc--Canc\`es \cite{BlancCances2005}.
+
+\subsection{The \texorpdfstring{$\mathbb R^3$}{R3} thermodynamic-limit packet no-go theorem}\label{sec:packet-theorem}
+Let $F=\TP=T_s-\TvW$, normalized by $F[0]=0$, on a specified cone $\calD$ of nonnegative densities on ordinary Euclidean space $\mathbb R^3$. No density is periodically identified. The cone contains zero, the packets and dilates below, the affine segments used in the majorization argument, and the uniform or smooth flat-top cube targets. Every operation used below is assumed to remain in $\calD$. Put $R=21$~bohr. The hypotheses are intentionally off-shell, not restricted to Kohn--Sham ground-state densities; positivity only on those densities is not Hypothesis A1.
+\begin{enumerate}
+\item[\textbf{A1}.] \textbf{Affine path regularity and potential positivity.} On every closed affine segment used below, $t\mapsto F[\sigma+t(\rho-\sigma)]$ is continuous, and in its interior it is G\^ateaux differentiable with derivative
+\begin{equation}
+\int_{\mathbb R^3}(\rho-\sigma)(x)\,v_P[(1-t)\sigma+t\rho](x)\,\dd x\ge0 .
+\label{eq:A1}
+\end{equation}
+Norm-$C^1$ regularity is not required.
+\item[\textbf{A2}.] \textbf{Two-electron singlet sector.} $F[2\psi^2]=0$ for every admissible normalized $\psi\in H^1(\mathbb R^3)$ representing one doubly occupied spatial orbital. The explicit majorants below have smooth, strictly positive $\psi$.
+\item[\textbf{A3}.] \textbf{Fixed-gap size consistency.} If $A,B\in\calD$ have compact supports and $\dist(\supp A,\supp B)\ge R$, then $F[A+B]=F[A]+F[B]$. The proof also works if equality is required only at gap exactly $R$.
+\item[\textbf{A4}.] \textbf{Exact coordinate scaling.} With $S_\lambda\rho(x)=\lambda^3\rho(\lambda x)$,
+\begin{equation}
+F[S_\lambda\rho]=\lambda^2F[\rho]\qquad(\lambda>0).
+\label{eq:A4}
+\end{equation}
+\item[\textbf{A5}.] \textbf{Thermodynamic TF law.} For the compact-cube targets $U_M$ below,
+\begin{equation}
+\frac{F[U_M]}{|\Omega_M|}\longrightarrow \CTF\rho_0^{5/3}>0\qquad(M\to\infty).
+\label{eq:A5}
+\end{equation}
+Only $F$, not a distributional vW energy of a sharp boundary, enters this statement; the vW energy vanishes in a uniform interior.
+\item[\textbf{A6}.] \textbf{Packetwise sequential lower semicontinuity.} For each fixed $M$, the explicit sequence $u_{\lambda,M}\to U_M$ constructed below satisfies
+\begin{equation}
+F[U_M]\le\liminf_{\lambda\to\infty}F[u_{\lambda,M}].
+\label{eq:A6}
+\end{equation}
+\end{enumerate}
+
+\begin{theorem}[Thermodynamic packet no-go]\label{thm:packet}
+Hypotheses A1--A6 are mutually incompatible. In particular, A1--A5 cannot hold together with $L^{5/3}$ continuity at the targets $U_M$, nor with Fr\'echet differentiability in $L^1\cap L^{5/3}$.
+\end{theorem}
+
+The proof uses three elementary steps followed by an explicit packet array.
+\begin{lemma}[Order monotonicity]\label{lem:monotonicity}
+If $0\le\sigma\le\rho$ and A1 applies to their joining segment, then $F[\sigma]\le F[\rho]$. In particular, $F[\rho]\ge0$.
+\end{lemma}
+\begin{proof}
+For $g(t)=F[\sigma+t(\rho-\sigma)]$, A1 gives $g'(t)\ge0$, and the one-dimensional mean-value theorem gives $g(1)\ge g(0)$. \qedhere
+\end{proof}
+
+\begin{lemma}[Compact low-mass zero sector]\label{lem:low-mass}
+If $\sigma\in\calD$ is smooth and compactly supported with $m=\int\sigma<2$, then A1--A2 imply $F[\sigma]=0$.
+\end{lemma}
+\begin{proof}
+Let $\phi(x)=\pi^{-3/2}e^{-|x|^2}$, $c=2-m$, and $Q=\sigma+c\phi$. Then $\int Q=2$, $Q>0$, and $\psi=\sqrt{Q/2}\in H^1(\mathbb R^3)$: on compact sets $Q$ is bounded below by a positive constant, and outside $\supp\sigma$ its square root has finite $H^1$ norm. Since $\sigma\le Q$, Lemma~\ref{lem:monotonicity} and A2 give $0\le F[\sigma]\le F[Q]=0$. \qedhere
+\end{proof}
+
+\begin{lemma}[Fixed-gap additivity and scaling imply any-gap additivity]\label{lem:any-gap}
+Assume A3--A4 and let $D_s\rho(x)=s^{-3}\rho(x/s)=S_{1/s}\rho(x)$. If compactly supported $A,B\in\calD$ have an arbitrary positive separation $\varepsilon$, then $F[A+B]=F[A]+F[B]$.
+\end{lemma}
+\begin{proof}
+Choose $s=R/\varepsilon$. The supports of $D_sA$ and $D_sB$ are separated by $R$, while $F[D_s\rho]=s^{-2}F[\rho]$. Applying A3 to the dilated pair and multiplying by $s^2$ proves the claim. Iteration gives finite-array additivity without periodic wraparound. \qedhere
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:packet}]
+Fix $\rho_0>0$, set $a=\rho_0^{-1/3}$, $\Omega_M=(0,Ma)^3$, and $U_M=\rho_0\mathbf1_{\Omega_M}$. Let $S(t)$ be the smooth rise which is zero for $t\le0$, one for $t\ge1$, and
+\begin{equation}
+S(t)=\frac{e^{-1/t}}{e^{-1/t}+e^{-1/(1-t)}},\qquad0<t<1 .
+\label{eq:smooth-rise}
+\end{equation}
+Index pitch cells $K_j=\prod_{\alpha=1}^3(j_\alpha a,(j_\alpha+1)a)$ by $j\in\{0,\ldots,M-1\}^3$, with centers $c_{j\alpha}=(j_\alpha+1/2)a$. For $\lambda>H/a$, where $H=R+2=23$, define
+\begin{align}
+\beta_{\lambda,j}(x)&=\prod_{\alpha=1}^3S\!\left(\lambda\left(\frac a2-|x_\alpha-c_{j\alpha}|\right)-\frac R2\right),\\
+b_{\lambda,M}&=\sum_j\beta_{\lambda,j},\qquad
+p_{\lambda,M}=\rho_0b_{\lambda,M},\\
+u_{\lambda,M}&=\rho_0b_{\lambda,M}^2 .
+\label{eq:packet-definition}
+\end{align}
+The packet supports are disjoint cubes of side $a-R/\lambda$, their flat cores have side $a-H/\lambda$, and adjacent supports have gap exactly $R/\lambda$. Moreover $0\le u_{\lambda,M}\le p_{\lambda,M}$.
+
+After expanding dilation by $D_\lambda$, the gap is $R$ and each majorant packet has mass at most $\rho_0(a-R/\lambda)^3<1<2$. Lemmas~\ref{lem:low-mass} and~\ref{lem:any-gap} give $F[D_\lambda p_{\lambda,M}]=0$; monotonicity then gives $F[D_\lambda u_{\lambda,M}]=0$. Scaling back yields the exact identity
+\begin{equation}
+F[u_{\lambda,M}]=\lambda^2F[D_\lambda u_{\lambda,M}]=0
+\qquad(\lambda>H/a).
+\label{eq:packet-zero}
+\end{equation}
+On the other hand, $u_{\lambda,M}=U_M$ on every flat core and $0\le u_{\lambda,M}\le U_M$. For every finite $r\ge1$,
+\begin{equation}
+\|U_M-u_{\lambda,M}\|_{L^r}^r
+\le \rho_0^rM^3\left[a^3-\left(a-\frac H\lambda\right)^3\right]\to0 .
+\label{eq:packet-Lr}
+\end{equation}
+A6 consequently forces $F[U_M]=0$ for every fixed $M$. Taking $M\to\infty$ contradicts A5. The limits are taken first as $\lambda\to\infty$ at fixed $M$, then as $M\to\infty$. \qedhere
+\end{proof}
+
+For a smooth kinetic domain, the sharp target can be replaced by $U_M=\rho_0h_M^2$ with a fixed-width smooth boundary profile. Setting $u_{\lambda,M}=U_Mb_{\lambda,M}^2$ gives the same mass and shell estimates; the vW boundary contribution is $O(M^2)$ and cannot alter the bulk TF density.
+
+\begin{corollary}[Topology and finite jets]\label{cor:packet-topology}
+The following scope statements hold.
+\begin{enumerate}
+\item A pointwise bound $0\le\tau_P[\rho]\le C\rho^{5/3}$ supplies a dominated majorant and proves the theorem if the energy densities converge almost everywhere, or weakly in $L^1$ to the correct limit, along the packet sequence. The upper bound alone does not imply that convergence.
+\item If $\tau_P[\rho](x)=f(\rho(x),\grad\rho(x),\ldots,D^k\rho(x))$ is a fixed Borel-measurable semilocal law with the same nonnegative bound, the flat packet cores force $f(\rho_0,0,\ldots,0)=0$. The contradiction follows without A6; for a smooth flat-top target, the fixed-width boundary term is only $O(M^2)$.
+\item The theorem does not exclude a functional differentiable only in a strong kinetic metric in which the packet sequence does not converge, nor a pure affine-G\^ateaux functional lacking A6 or an equivalent energy-density convergence statement.
+\end{enumerate}
+\end{corollary}
+
+The strong-kinetic escape is explicit. If $I_S=\int_0^1S'(t)^2\dd t>0$, then
+\begin{equation}
+\TvW[u_{\lambda,M}]
+\ge \rho_0M^3\lambda I_S\left(a-\frac{23}{\lambda}\right)^2
+\sim \rho_0M^3a^2I_S\,\lambda\to\infty .
+\label{eq:trench-divergence}
+\end{equation}
+Thus $\sqrt{u_{\lambda,M}}$ does not converge in $H^1$ to a finite-kinetic-energy target. Exact spin-unpolarized ensemble quantum mechanics also attains $\TP=0$ for $N\le2$ by occupying $\sqrt{\sigma/N}$ with total weight at most two, but it does not provide the unrestricted smooth cone assumed above. Kraisler--Schild prove a spatially uniform jump of the exact ensemble Pauli potential at integer electron-number crossings \cite{KraislerSchild2020}. Since A1 requires only interior-path differentiability, that jump alone does not negate A1; the precise escape is the combination of strong-kinetic topology, restricted ground-state representability, and integer discontinuity. Regularized exact formulations make different smoothness choices again \cite{Kvaal2014}.
+
+\subsection{Quartic Laplacian-level meta-generalized-gradient-approximation (meta-GGA) inflection obstruction}\label{sec:quartic}
+For Eq.~\eqref{eq:semilocal-pq} with $G\in C^2$ near $(0,0)$, compactly supported or periodic variations give
+\begin{equation}
+\begin{aligned}
+v_P^{\mathrm{phys}}={}&\rho^{2/3}\left[\frac53G-\frac83pG_p-\frac53qG_q\right]\\
+&-\grad\!\cdot\!\left[\frac{G_p}{2\CF\rho}\grad\rho\right]
++\frac1{4\CF}\nabla^2G_q .
+\end{aligned}
+\label{eq:meta-EL}
+\end{equation}
+Laplacian-level functionals and their fourth-derivative potential terms have been studied extensively \cite{PerdewConstantin2007,Laricchia2014,ConstantinDSLP2025}. The following local identity makes the sign consequence explicit.
+\begin{theorem}[Symmetric-inflection identity]\label{thm:quartic}
+Assume $G_{qq}(0,0)\ne0$. At a radially symmetric point where $\grad\rho(0)=0$ and $\nabla^2\rho(0)=0$,
+\begin{equation}
+v_P^{\mathrm{phys}}(0)=\vTF(\rho_0)
++\frac{G_{qq}(0,0)}{16\CF^2\rho_0^{5/3}}\nabla^4\rho(0)
++o(\nabla^4\rho(0)).
+\label{eq:quartic-inflection}
+\end{equation}
+Consequently $\inf_\rho v_P^{\mathrm{phys}}=-\infty$ over smooth positive densities whenever $G_{qq}(0,0)\ne0$. The same coefficient enters the TF-excess potential because $\vW=0$ at this point.
+\end{theorem}
+\begin{proof}
+At the stated point the radial Hessian vanishes, so $\grad p=\nabla^2p=\grad q=0$ and $\nabla^2q=\nabla^4\rho/(4\CF\rho_0^{5/3})$. Substitution into Eq.~\eqref{eq:meta-EL} yields Eq.~\eqref{eq:quartic-inflection}. An explicit family is
+\begin{equation}
+\rho_\sigma(\mathbf r)=\rho_0e^{-r^2}(1+r^2)
++\varepsilon\frac{r^4}{\sigma^4}e^{-r^2/\sigma^2},
+\label{eq:quartic-family}
+\end{equation}
+with fixed $|\varepsilon|$ small enough to preserve positivity. It has $\nabla^4\rho_\sigma(0)=-60\rho_0+120\varepsilon\sigma^{-4}$. Choosing $\sign(\varepsilon)=-\sign(G_{qq}(0,0))$ and $\sigma\to0$ gives the stated infimum.
+
+For completeness, positivity is not merely asserted. Take $\varepsilon<0$, $0<\sigma<1$, and $t=r/\sigma$. The requirement $\rho_\sigma>0$ is equivalent to
+\begin{equation}
+\frac{|\varepsilon|}{\rho_0}\frac{t^4e^{-(1-\sigma^2)t^2}}{1+\sigma^2t^2}<1 .
+\label{eq:quartic-positivity-condition}
+\end{equation}
+Since $1+\sigma^2t^2\ge1$, the left side is bounded by
+\begin{equation}
+\frac{|\varepsilon|}{\rho_0}t^4e^{-(1-\sigma^2)t^2}
+\le \frac{|\varepsilon|}{\rho_0}\frac{4e^{-2}}{(1-\sigma^2)^2},
+\label{eq:quartic-positivity-bound}
+\end{equation}
+where the maximum occurs at $t^2=2/(1-\sigma^2)$. For any fixed $|\varepsilon|/\rho_0<e^2/4$, sufficiently small $\sigma$ makes this bound strictly less than one, proving global positivity while retaining the required sign and growth of the quartic term. \qedhere
+\end{proof}
+Expanding $1/F_{\mathrm{L}}$ through fourth order gives the exact GEA4 value
+\begin{equation}
+G_{qq}(0,0)=\frac{8\pi^{4/3}}{45\,3^{1/3}}\approx0.567157 .
+\label{eq:gea4-gqq}
+\end{equation}
+Hence a smooth isotropic semilocal functional matching UEG, GEA2, and GEA4 cannot also have a globally nonnegative physical or TF-excess Pauli potential. This sharpens qualitative fourth-derivative observations; it does not assert that Laplacian-level approximations are useless for every targeted density or potential-only model \cite{Laricchia2014,ConstantinDSLP2025}.
+
+\subsection{Vacuum-regularized Helmholtz adjoint and variational-envelope obstructions}\label{sec:helmholtz-obstruction}
+Let
+\begin{equation}
+\begin{aligned}
+L_\ell&=1-\grad\!\cdot(\ell^2\grad), &u&=L_\ell^{-1}\rho>0,\\
+\Phi[\rho]&=C\int u^{5/3}\,\dd^3r . &&
+\end{aligned}
+\label{eq:helmholtz-energy}
+\end{equation}
+For a variation with $\delta\ell^2=\ell^2_\rho\delta\rho+\ell^2_{\grad\rho}\!\cdot\grad\delta\rho$,
+\begin{equation}
+L_\ell\delta u=\delta\rho+\grad\!\cdot(\delta\ell^2\grad u).
+\label{eq:helmholtz-variation}
+\end{equation}
+With $w=L_\ell^{-1}(\frac53Cu^{2/3})\ge0$, self-adjointness gives the exact adjoint identity
+\begin{equation}
+\begin{aligned}
+\delta\Phi&=\int w\,\delta\rho-\int\delta\ell^2\,\grad w\!\cdot\!\grad u,\\
+v_P&=w-\ell^2_\rho\grad w\!\cdot\!\grad u
++\grad\!\cdot\!\left[(\grad w\!\cdot\!\grad u)\ell^2_{\grad\rho}\right].
+\end{aligned}
+\label{eq:helmholtz-adjoint}
+\end{equation}
+A scale-covariant vacuum regularization is
+\begin{equation}
+\ell^{-2}=a\CF\rho^{2/3}+b\frac{|\grad\rho|^2}{\rho^2},\qquad a,b>0 .
+\label{eq:ell-vacuum}
+\end{equation}
+Both terms scale as $\lambda^2$, and $\ell\to0$ in vacuum regions where $|\grad\rho|/\rho$ diverges. Direct differentiation gives
+\begin{equation}
+\frac{\partial\ell^2}{\partial\rho}
+=\frac{2\rho(3b|\grad\rho|^2-a\CF\rho^{8/3})}
+{3(a\CF\rho^{8/3}+b|\grad\rho|^2)^2},
+\qquad
+\ell^2_\rho>0\iff p>\frac{a}{12b}.
+\label{eq:ell-sign}
+\end{equation}
+Bare TF screening $\ell^2\propto\rho^{-2/3}$ has $\ell^2_\rho<0$ but diverges in vacuum. The regularized form changes the sign of this screening-adjoint contribution in steep regions. A negative total $v_P$ additionally requires aligned $\grad w\!\cdot\!\grad u>0$ and no offsetting $w$ or divergence term; the threshold alone is not a total-potential negativity theorem. A genuine three-dimensional planar-periodic numerical example in the verification record uses $\rho_1(x)=1+6e^{-(x-\pi)^2/(2\cdot0.18^2)}$, $a=0.01$, and $b=1$, and gives $\min v_P=-4.7649$ at a point with $p=0.1461>a/(12b)$ and $\grad w\!\cdot\!\grad u>0$. This numerical pocket illustrates, but is not needed to prove, Eqs.~\eqref{eq:helmholtz-adjoint}--\eqref{eq:ell-sign}.
+
+The mechanism differs from real-space yGGA/Yukawa functionals, which use an asymmetric integral kernel with bare local $k_F(\mathbf r)$ rather than the self-adjoint divergence-form operator in Eq.~\eqref{eq:helmholtz-energy} \cite{Sarcinella2021,Sarcinella2023,Fabiano2022}. In vacuum their unregularized $k_F\to0$ removes exponential screening rather than providing the compact-support cutoff in Eq.~\eqref{eq:ell-vacuum}.
+
+If $\ell$ is fixed independently of $\rho$, Eq.~\eqref{eq:helmholtz-adjoint} reduces to $v_P=w\ge0$ by positivity preservation. More generally, an envelope over an independent screening parameter has the same derivative at a unique, interior, sufficiently regular optimizer: the optimizer chain rule vanishes by the envelope theorem. Three qualifications are essential.
+\begin{enumerate}
+\item \textbf{Localized infimum.} For $E=\inf_\ell[\Phi+\kappa\int\ell^{-2}\rho]$, a uniform density has $J=\TTF+\kappa\ell^{-2}N$, so TF is approached only as $\ell\to\infty$ and no finite uniform minimizer exists. In the constant-per-component subclass, positivity preservation and Jensen's inequality make both the energy and cost decrease with increasing $\ell$, leading to component homogenization $E_\infty=\CTF N^{5/3}V^{-2/3}$. Its TF-excess potential is negative wherever $\rho>\bar\rho$. The opposite supremum with a nonnegative cost vanishing at $\ell=0$ collapses to local TF.
+\item \textbf{TF-excess pinning.} Independently of the envelope, if $Q=T_s-\TTF$ is G\^ateaux $C^1$ with $\delta Q/\delta\rho\ge0$ and exact TF holds on every uniform density, then bounded positive periodic $m\le\rho\le M$ gives $0=Q[m]\le Q[\rho]\le Q[M]=0$. Global TF-excess positivity therefore pins $T_s$ to TF. This is distinct from physical Pauli positivity.
+\item \textbf{Right-sign localized supremum.} For
+\begin{equation}
+J[\rho,\ell]=\CTF\int u_\ell^{5/3}-\kappa\int\ell^{-5},\qquad E=\sup_{\ell>0}J,
+\label{eq:vsp-supremum}
+\end{equation}
+the variation with $q=\ell^2$ is
+\begin{equation}
+\delta J=\int w\,\delta\rho+
+\int\left[-\grad w\!\cdot\!\grad u+\frac{5\kappa}{2}\ell^{-7}\right]\delta q .
+\label{eq:vsp-variation}
+\end{equation}
+A regular interior maximizer must satisfy $\grad w\!\cdot\!\grad u=(5\kappa/2)\ell^{-7}>0$. A uniform density again has no finite maximizer. On a reflection-symmetric vacuum midplane, reflection-even $u,w$ have vanishing normal gradients, contradicting the strictly positive right-hand side for every finite $\ell$. Exact scalar-envelope two-packet nonadditivity is bounded below by $0.0829578262$~Ha; the archived scalar value is $0.0939422951$~Ha. The analytical midplane contradiction does not depend on optimizer success. By contrast, the archived variable-field additivity values and monotone midplane-refinement sequence are quarantined: a fresh byte-identical execution with the current operators returns 11/13 checks, failing the full-field additivity and midplane-refinement checks. We therefore report no variable-field numerical additivity or refinement values and make no claim about every non-attained, symmetry-broken, set-valued global supremum.
+\end{enumerate}
+Thus the adjoint sign is removed only at a regular attained optimizer, and the tested localized implementations do not simultaneously provide attainment, smoothness, and fixed-gap size consistency.
+
+\subsection{Discretization and shell-structure diagnostic notes}\label{sec:diagnostics}
+Two numerical results delimit the constructive search but are not continuum impossibility theorems. First, for the tested quadratic form $\TP=\CTF\int f\mathcal Kf$ with $f=\rho^{5/6}$,
+\begin{equation}
+\frac{K_s}{K_{\mathrm{TF}}}=3\eta^2-\frac14+\frac54\widehat{\mathcal K}(\eta).
+\label{eq:quadratic-symbol}
+\end{equation}
+Exact response at $\eta=1$ requires $\widehat{\mathcal K}(1)=-3/5$. A positive-semidefinite (PSD) kernel with mode floor $c_0>1/5$ instead has $K_s(1)/K_{\mathrm{TF}}>3$. In the development search this constraint was applied jointly with even-grid spectral-vW probes and finite-volume Helmholtz symbols
+\begin{equation}
+R_j^{\mathrm{poles}}(\mathbf q)=\left[1+\frac{\widetilde a_j}{4k_F^2}\sum_{\alpha=x,y,z}
+\frac{4\sin^2(q_\alpha h/2)}{h^2}\right]^{-1},
+\label{eq:fv-symbol}
+\end{equation}
+which remain nonzero on even-grid checkerboards. Here $\widetilde a_j$ is reserved for the multi-pole Nyquist analysis convention $\ell_{\mathrm{poles},j}^{-2}=(4/\widetilde a_j)k_F^2$; it is not the main-module $a_j=4/\alpha_j$ in $\ell_j^{-2}=a_jk_F^2$. The multi-pole moment equations use this same $\widetilde a_j$ convention. It is a scoped PSD/finite-discretization design obstruction, not a claim that every signed, nonlinear, or continuum KEDF is impossible.
+
+Second, the crossover-ratio functional \texttt{m3\_lindhard\_ratio10x93} attained a finite-grid Lindhard relative $L^2$ error of $0.0194927633$ (about $1.95\%$) and $K_s(1)/K_{\mathrm{TF}}=2.012039$ versus the exact $2$. Its converged Be and Ne radial SCF densities nevertheless had one principal maximum in $4\pi r^2\rho$: Be at $r=0.342127$~bohr and Ne at $r=0.156047$~bohr, rather than the two K/L maxima in the frozen KS references. Accurate UEG response, even including the $\eta=1$ crossover, therefore did not by itself reproduce atomic shell structure in that finite-grid diagnostic.

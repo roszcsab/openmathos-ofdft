@@ -1,0 +1,64 @@
+\begin{table*}[t]
+\centering
+\tiny
+\caption{Seven-point BM stored fits and independent fit review on the new-reference BLPS data. $E_0$ errors are in meV/atom; signed errors are followed by absolute errors in parentheses. Unbracketed, bound-active, or RMS-inadequate fits are diagnostic only.}
+\label{tab:eos}
+\begin{tabular}{lrrrrr}
+\toprule
+Functional & $V_0$ (bohr$^3$/atom) / err & $B_0$ (GPa) / err & $E_0$ signed (abs) err & Points; stored / fit review & Wall (s) \\
+\midrule
+\multicolumn{6}{l}{\textbf{Al fcc}} \\
+BLPS KS reference & 104.968 (ref.) & 84.385 (ref.) & -2.128010542~Ha/atom & 7/7 reference & -- \\
+synth\_nl\_a & 107.229 / +2.154\% & 105.659 / +25.210\% & +117.252 (117.252) & 7/7; PASS / accepted & 13.11 \\
+w2 & 108.451 / +3.318\% & 108.008 / +27.994\% & +76.415 (76.415) & 7/7; PASS / accepted & 14.29 \\
+w1 & 107.232 / +2.156\% & 105.660 / +25.211\% & +117.337 (117.337) & 7/7; PASS / accepted & 15.56 \\
+TF+vW/9 & 133.122 / +26.821\% & 29.456 / -65.093\% & -2669.593 (2669.593) & 7/7; PASS / unbracketed V0 & 1.38 \\
+LKT & 113.387 / +8.020\% & 89.959 / +6.605\% & -143.645 (143.645) & 7/7; PASS / accepted & 1.94 \\
+synth\_a & 108.091 / +2.975\% & 110.229 / +30.626\% & -119.830 (119.830) & 7/7; PASS / accepted & 2.39 \\
+WT & 106.782 / +1.728\% & 84.808 / +0.501\% & -28.207 (28.207) & 7/7; PASS / accepted & 1.72 \\
+LMGP & -- / --\% & -- / --\% & -- (--) & 6/7; FAIL / eos\_scf\_not\_converged & 140.10 \\
+MGP & 107.622 / +2.528\% & 76.264 / -9.625\% & +11.115 (11.115) & 7/7; PASS / accepted & 5.64 \\
+HC & 105.984 / +0.968\% & 81.428 / -3.504\% & -33.982 (33.982) & 7/7; PASS / accepted & 73.73 \\
+\midrule
+\multicolumn{6}{l}{\textbf{Li bcc}} \\
+BLPS KS reference & 125.441 (ref.) & 17.597 (ref.) & -0.277804219~Ha/atom & 7/7 reference & -- \\
+synth\_nl\_a & 128.414 / +2.370\% & 16.836 / -4.322\% & -26.296 (26.296) & 7/7; PASS / accepted & 18.28 \\
+w2 & 129.299 / +3.076\% & 16.772 / -4.685\% & -24.322 (24.322) & 7/7; PASS / accepted & 11.60 \\
+w1 & 128.415 / +2.371\% & 16.837 / -4.316\% & -26.293 (26.293) & 7/7; PASS / accepted & 22.05 \\
+TF+vW/9 & 108.616 / -13.412\% & 19.554 / +11.121\% & -362.856 (362.856) & 7/7; PASS / accepted & 1.52 \\
+LKT & 126.887 / +1.153\% & 16.991 / -3.443\% & -55.740 (55.740) & 7/7; PASS / accepted & 2.61 \\
+synth\_a & 125.979 / +0.429\% & 16.869 / -4.137\% & -70.982 (70.982) & 7/7; PASS / accepted & 3.06 \\
+WT & 126.821 / +1.100\% & 17.017 / -3.293\% & -35.876 (35.876) & 7/7; PASS / accepted & 1.87 \\
+LMGP & 126.790 / +1.076\% & 16.992 / -3.436\% & -34.760 (34.760) & 7/7; PASS / accepted & 168.92 \\
+MGP & 128.095 / +2.116\% & 16.723 / -4.966\% & -22.890 (22.890) & 7/7; PASS / accepted & 5.84 \\
+HC & 126.917 / +1.177\% & 16.985 / -3.479\% & -34.815 (34.815) & 7/7; PASS / accepted & 96.96 \\
+\midrule
+\multicolumn{6}{l}{\textbf{Mg fcc}} \\
+BLPS KS reference & 143.239 (ref.) & 38.426 (ref.) & -0.904295713~Ha/atom & 7/7 reference & -- \\
+synth\_nl\_a & 150.934 / +5.372\% & 38.053 / -0.969\% & +24.034 (24.034) & 7/7; PASS / accepted & 13.35 \\
+w2 & 151.761 / +5.950\% & 37.385 / -2.709\% & -2.710 (2.710) & 7/7; PASS / accepted & 10.34 \\
+w1 & 150.938 / +5.375\% & 38.053 / -0.970\% & +24.081 (24.081) & 7/7; PASS / accepted & 15.96 \\
+TF+vW/9 & 152.391 / +6.389\% & 20.670 / -46.209\% & -1363.098 (1363.098) & 7/7; PASS / accepted & 1.44 \\
+LKT & 156.331 / +9.140\% & 34.214 / -10.960\% & -67.890 (67.890) & 7/7; PASS / accepted & 1.98 \\
+synth\_a & 151.922 / +6.062\% & 36.415 / -5.233\% & -92.921 (92.921) & 7/7; PASS / accepted & 2.39 \\
+WT & 145.308 / +1.445\% & 36.444 / -5.157\% & -36.113 (36.113) & 7/7; PASS / accepted & 1.62 \\
+LMGP & 145.417 / +1.521\% & 37.585 / -2.190\% & -30.252 (30.252) & 7/7; PASS / accepted & 125.14 \\
+MGP & 148.241 / +3.492\% & 35.697 / -7.103\% & +0.625 (0.625) & 7/7; PASS / accepted & 5.47 \\
+HC & 145.398 / +1.507\% & 36.331 / -5.451\% & -33.020 (33.020) & 7/7; PASS / accepted & 68.71 \\
+\midrule
+\multicolumn{6}{l}{\textbf{Si dia.}} \\
+BLPS KS reference & 133.461 (ref.) & 97.020 (ref.) & -4.028786112~Ha/atom & 7/7 reference & -- \\
+synth\_nl\_a & 140.178 / +5.034\% & 89.089 / -8.175\% & +2107.486 (2107.486) & 7/7; PASS / accepted & 33.83 \\
+w2 & 151.841 / +13.772\% & 53.513 / -44.843\% & +2532.341 (2532.341) & 7/7; PASS / accepted & 27.33 \\
+w1 & 139.613 / +4.610\% & 91.250 / -5.947\% & +2124.891 (2124.891) & 7/7; PASS / accepted & 42.58 \\
+TF+vW/9 & 247.236 / +85.250\% & 1.079 / -98.887\% & -4407.301 (4407.301) & 7/7; PASS / unbracketed V0; B' upper bound & 1.86 \\
+LKT & 133.404 / -0.042\% & 96.877 / -0.148\% & +2531.248 (2531.248) & 7/7; PASS / accepted & 2.90 \\
+synth\_a & 143.426 / +7.467\% & 93.048 / -4.094\% & +2090.278 (2090.278) & 7/7; PASS / RMS fail & 4.57 \\
+WT & 192.052 / +43.902\% & 2.809 / -97.104\% & +655.061 (655.061) & 7/7; PASS / RMS fail; unbracketed V0; B' upper bound & 2.30 \\
+LMGP & -- / --\% & -- / --\% & -- (--) & 6/7; FAIL / eos\_scf\_not\_converged & 214.28 \\
+MGP & 276.899 / +107.476\% & 11.873 / -87.762\% & -3772.817 (3772.817) & 7/7; PASS / RMS fail; unbracketed V0; V0 upper bound & 8.06 \\
+HC & 160.400 / +20.185\% & 32.565 / -66.435\% & +311.091 (311.091) & 7/7; PASS / unbracketed V0 & 109.15 \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.98\textwidth}\vspace{2pt}\footnotesize $V_0$ and $B_0$ entries show the fitted value followed by the signed percentage error relative to the BLPS KS fit. Exact per-curve RMS values in meV/atom and `adequacy\_pass'/`adequacy\_reason' flags are recorded in \path{manuscript_prb/checks/bm_identity.json}. The declared numerical adequacy rule requires RMS at most 1.0~meV/atom; `RMS fail' in the review column excludes that curve from derived aggregates. For example, earlier synth\_a fails diamond Si at $1.457248$~meV/atom, while w2 passes at $0.181515$~meV/atom. This is a fit-quality screen, not an accuracy certification. The review also rejects unbracketed $V_0$ and active $V_0,B_0,B'$ bounds while preserving the stored status separately. All fits use stored $E_{\mathrm{tot}}$ under the unmatched-temperature internal-energy convention; smeared $\Delta F$ is context only. All reported times are scheduling diagnostics from two concurrent worker processes on a single host, not controlled cost measurements.\end{minipage}
+\end{table*}

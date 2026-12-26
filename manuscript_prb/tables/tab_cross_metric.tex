@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering
+\tiny
+\caption{Cross-metric summary with complete-group means only. Static and equilibrium $|\Delta E|$ entries and EOS $E_0$ entries are meV/atom where applicable; EOS $V_0/B_0$ entries are mean absolute percentage errors over all four curves.}
+\label{tab:cross}
+\begin{tabular}{lrrrrrrc}
+\toprule
+Functional & Static all-8 (\%) & Bulk $D_0$ (\%) & All-8 $|\Delta E|$ & EOS $V_0$ (\%) & EOS $B_0$ (\%) & EOS $E_0$ & Al/Si sign \\
+\midrule
+synth\_nl\_a & 2.412 & 2.319 & 603.564 & 3.732 & 9.669 & 568.767 & yes / NO \\
+w2 & 2.558 & 2.539 & 626.696 & 6.529 & 20.058 & 658.947 & yes / NO \\
+w1 & 4.100 & 2.330 & 1034.444 & 3.628 & 9.111 & 573.151 & yes / NO \\
+TF+vW/9 & 6.314 & 8.904 & 3312.066 & FAIL & FAIL & FAIL & NO / NO \\
+LKT & 6.302 & 2.998 & 1526.605 & 4.589 & 5.289 & 699.631 & yes / NO \\
+synth\_a & 5.384 & 2.650 & 1262.539 & FAIL & FAIL & FAIL & yes / NO \\
+WT & -- & 1.268 & -- & FAIL & FAIL & FAIL & yes / NO \\
+LMGP & 2.408 & -- & -- & FAIL & FAIL & FAIL & incomplete / incomplete \\
+MGP & 13.932 & 1.966 & 4805.531 & FAIL & FAIL & FAIL & yes / yes \\
+HC & 1.604 & 1.117 & -- & FAIL & FAIL & FAIL & yes / NO \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.98\textwidth}\vspace{2pt}\footnotesize An EOS aggregate is shown only when all four fits are converged, bracketed, free of active bounds, and have recomputed RMS at most 1.0~meV/atom; otherwise it is marked FAIL. TF+vW/9, WT, MGP, and HC therefore receive no four-EOS mean because their diamond-Si fits fail this review; earlier synth\_a fails the diamond-Si RMS rule, and LMGP lacks two valid curves. WT and HC also lack all-8 SCF aggregates. FAIL marks unsuccessful calculations or rejected fits; incomplete marks missing phase pairs from failed calculations; N/A is reserved for protocol exclusions. This table deliberately keeps frozen-KS, SCF, EOS, and phase metrics in separate columns.\end{minipage}
+\end{table*}

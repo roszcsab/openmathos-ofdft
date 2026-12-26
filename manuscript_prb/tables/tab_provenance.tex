@@ -1,0 +1,25 @@
+\begin{table*}[t]
+\centering
+\tiny
+\caption{Frozen SHA-256 ledger. The build script recomputes candidate, all seven response-report, manifest, runner-record, and reciprocal-space pseudopotential hashes and refuses to continue on any available-ledger mismatch. Six reports have archived report-file hashes; the crossover-ratio report ledger supplies only the report path and structural hash, so its recomputed file hash is recorded without claiming an archived report-hash comparison.}
+\label{tab:provenance}
+\begin{tabular}{p{0.16\textwidth}p{0.28\textwidth}p{0.46\textwidth}}
+\toprule
+Item & Frozen path & SHA-256 \\
+\midrule
+synth\_nl\_a & \path{round9_nonlocal_breakthrough/candidates/synth_nl_a.py} & \texttt{299e5c6df549be3c\allowbreak 15049476ea99969b\allowbreak e87348444c67e7fe\allowbreak 87395a5303c0d74f} \\
+w2 & \path{round9_nonlocal_breakthrough/candidates/w2_windowed_vw_reg.py} & \texttt{5ea07d657ab422c0\allowbreak c17fa52f67287246\allowbreak 0eaa6fd63c45777b\allowbreak 2a259da9addf2605} \\
+w1 & \path{round9_nonlocal_breakthrough/candidates/w1_coercive_q4_filteredconvex.py} & \texttt{6f6178b3f4a597a5\allowbreak ee5d6b77fbfd07b6\allowbreak 1605e55e3159b644\allowbreak 6bb754bab8f3c214} \\
+synth\_a & \path{round8_solids_v3/candidates/synth_a.py} & \texttt{e6508f618632c215\allowbreak fb85723e9eeaa34f\allowbreak 8936e82ea9660981\allowbreak d1115de6d2bcc381} \\
+TF+vW/9 & \path{verifier/controls/tf_vw9.py} & \texttt{19b18cd1e14f4321\allowbreak fb37241dd9541eff\allowbreak 484f87901828b1b0\allowbreak 88059396c3568200} \\
+LKT & \path{verifier/controls/lkt.py} & \texttt{80d340c9bbb19ec9\allowbreak 1d3d91fb3be6d875\allowbreak 902f6a733ae673c0\allowbreak afbf0c7478cc1a16} \\
+BLPS validation runner & \path{external_validation_blps/run_blps_validation.py} & \texttt{90ee0d779458e87e\allowbreak 78038bd24d9709b9\allowbreak a884999a7dfdb07e\allowbreak 89bc650c1eb8b965} \\
+BLPS reference manifest & \path{reference_data_blps/manifest.json} & \texttt{38e9c3a702b38d24\allowbreak 705cf2a313fef703\allowbreak d2d71f0d0926ff22\allowbreak d238b6ba72e9bad6} \\
+Al reciprocal-space BLPS & \path{reference_data_blps/pseudopotentials/recpot/al.lda.recpot} & \texttt{c2fd4300aa39aa24\allowbreak 66149a315e1c7cd8\allowbreak 7aac6615032db5de\allowbreak d8f237e9c40df803} \\
+Li reciprocal-space BLPS & \path{reference_data_blps/pseudopotentials/recpot/li.lda.recpot} & \texttt{0acfb560a8afbeef\allowbreak bc26faf694b5663c\allowbreak 8baf6ebfb6c4262e\allowbreak d978394dfe7565f9} \\
+Mg reciprocal-space BLPS & \path{reference_data_blps/pseudopotentials/recpot/mg.lda.recpot} & \texttt{ba2828392892d095\allowbreak 9d8e2570653e7eff\allowbreak 68ffc79f13cc89d6\allowbreak 3ae2843538b3264a} \\
+Si reciprocal-space BLPS & \path{reference_data_blps/pseudopotentials/recpot/si.lda.recpot} & \texttt{9ff34bdeb5fbce1c\allowbreak 0a1231c2f7dd3fdd\allowbreak efaace6499366501\allowbreak eea11ac7add98b50} \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.98\textwidth}\vspace{2pt}\footnotesize The Princeton BLPSLibrary commit is b3406622cd129478002ef16e53044e175321ad71; the byte-identical DFTpy \path{examples/DATA} recpot mirror commit is 35e39032db3d839cd813dfdf84e18ae24e810a08. This mirror commit does not identify the package-source release. The runner hash is recomputed from the frozen runner source. Full upstream commit identifiers and conversion conventions are in the archived provenance file.\end{minipage}
+\end{table*}

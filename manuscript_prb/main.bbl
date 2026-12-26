@@ -1,0 +1,177 @@
+\begin{thebibliography}{23}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Blanc and Canc{\`e}s(2005)]{BlancCances2005}
+X.~Blanc and E.~Canc{\`e}s.
+\newblock {Nonlinear instability of density-independent orbital-free
+  kinetic-energy functionals}.
+\newblock \emph{J. Chem. Phys.}, 122\penalty0 (21):\penalty0 214106, 2005.
+\newblock \doi{10.1063/1.1924595}.
+
+\bibitem[Constantin et~al.(2025)Constantin, Sarcinella, and
+  Della~Sala]{ConstantinDSLP2025}
+L.~A. Constantin, F.~Sarcinella, and F.~Della~Sala.
+\newblock {Semilocal Pauli kinetic potential for orbital-free density
+  functional theory, with an application to jellium clusters}.
+\newblock \emph{J. Chem. Phys.}, 163\penalty0 (8):\penalty0 084106, 2025.
+\newblock \doi{10.1063/5.0278570}.
+
+\bibitem[DFTpy()]{DFTpy220}
+DFTpy.
+\newblock {DFTpy: Python packages for Density Functional Theory, version
+  2.2.0}.
+\newblock \url{https://github.com/Quantum-MultiScale/DFTpy}, n.d.
+\newblock Package metadata and frozen execution record; examples/DATA recpot
+  mirror commit 35e39032db3d839cd813dfdf84e18ae24e810a08; not a package-source
+  release identifier.
+
+\bibitem[Fabiano et~al.(2022)Fabiano, Sarcinella, Constantin, and
+  Della~Sala]{Fabiano2022}
+E.~Fabiano, F.~Sarcinella, L.~A. Constantin, and F.~Della~Sala.
+\newblock {Kinetic Energy Density Functionals Based on a Generalized Screened
+  Coulomb Potential: Linear Response and Future Perspectives}.
+\newblock \emph{Computation}, 10\penalty0 (2):\penalty0 30, 2022.
+\newblock \doi{10.3390/computation10020030}.
+
+\bibitem[Huang and Carter(2008)]{HuangCarterBLPS2008}
+C.~Huang and E.~A. Carter.
+\newblock {Transferable local pseudopotentials for magnesium, aluminum and
+  silicon}.
+\newblock \emph{Phys. Chem. Chem. Phys.}, 10:\penalty0 7109--7120, 2008.
+\newblock \doi{10.1039/B810407G}.
+
+\bibitem[Huang and Carter(2010)]{HuangCarterHC2010}
+C.~Huang and E.~A. Carter.
+\newblock {Nonlocal orbital-free kinetic energy density functional for
+  semiconductors}.
+\newblock \emph{Phys. Rev. B}, 81\penalty0 (4):\penalty0 045206, 2010.
+\newblock \doi{10.1103/PhysRevB.81.045206}.
+
+\bibitem[Karasiev and Trickey(2015)]{KarasievTrickey2015}
+V.~V. Karasiev and S.~B. Trickey.
+\newblock {Frank Discussion of the Status of Ground-State Orbital-Free DFT}.
+\newblock \emph{Adv. Quantum Chem.}, 71:\penalty0 221--245, 2015.
+\newblock \doi{10.1016/bs.aiq.2015.02.004}.
+
+\bibitem[Karasiev et~al.(2009)Karasiev, Jones, Trickey, and
+  Harris]{Karasiev2009}
+V.~V. Karasiev, R.~S. Jones, S.~B. Trickey, and F.~E. Harris.
+\newblock {Properties of constraint-based single-point approximate kinetic
+  energy functionals}.
+\newblock \emph{Phys. Rev. B}, 80\penalty0 (24):\penalty0 245120, 2009.
+\newblock \doi{10.1103/PhysRevB.80.245120}.
+\newblock Erratum: Physical Review B 87, 239902 (2013).
+
+\bibitem[Kraisler and Schild(2020)]{KraislerSchild2020}
+E.~Kraisler and A.~Schild.
+\newblock {Discontinuous behavior of the Pauli potential in density functional
+  theory as a function of the electron number}.
+\newblock \emph{Phys. Rev. Research}, 2\penalty0 (1):\penalty0 013159, 2020.
+\newblock \doi{10.1103/PhysRevResearch.2.013159}.
+
+\bibitem[Kvaal et~al.(2014)Kvaal, Ekstr{\o}m, Teale, and Helgaker]{Kvaal2014}
+S.~Kvaal, U.~Ekstr{\o}m, A.~M. Teale, and T.~Helgaker.
+\newblock {Differentiable but exact formulation of density-functional theory}.
+\newblock \emph{J. Chem. Phys.}, 140\penalty0 (18):\penalty0 18A518, 2014.
+\newblock \doi{10.1063/1.4867005}.
+
+\bibitem[Laricchia et~al.(2014)Laricchia, Constantin, Fabiano, and
+  Della~Sala]{Laricchia2014}
+S.~Laricchia, L.~A. Constantin, E.~Fabiano, and F.~Della~Sala.
+\newblock {Laplacian-level kinetic energy approximations based on the
+  fourth-order gradient expansion: Global assessment and application to the
+  subsystem formulation of density functional theory}.
+\newblock \emph{J. Chem. Theory Comput.}, 10\penalty0 (1):\penalty0 164--179,
+  2014.
+\newblock \doi{10.1021/ct400836s}.
+
+\bibitem[Levy and Ou-Yang(1988)]{LevyOuYang1988}
+M.~Levy and H.~Ou-Yang.
+\newblock {Exact properties of the Pauli potential for the square root of the
+  electron density and the kinetic energy functional}.
+\newblock \emph{Phys. Rev. A}, 38\penalty0 (2):\penalty0 625--629, 1988.
+\newblock \doi{10.1103/PhysRevA.38.625}.
+
+\bibitem[Lieb(1983)]{Lieb1983}
+E.~H. Lieb.
+\newblock {Density functionals for coulomb systems}.
+\newblock \emph{Int. J. Quantum Chem.}, 24\penalty0 (3):\penalty0 243--277,
+  1983.
+\newblock \doi{10.1002/qua.560240302}.
+
+\bibitem[Luo et~al.(2018)Luo, Karasiev, and Trickey]{LuoLKT2018}
+K.~Luo, V.~V. Karasiev, and S.~B. Trickey.
+\newblock {A simple generalized gradient approximation for the noninteracting
+  kinetic energy density functional}.
+\newblock \emph{Phys. Rev. B}, 98\penalty0 (4):\penalty0 041111(R), 2018.
+\newblock \doi{10.1103/PhysRevB.98.041111}.
+
+\bibitem[Mi and Pavanello(2019)]{MiLMGP2019}
+W.~Mi and M.~Pavanello.
+\newblock {Orbital-free density functional theory correctly models quantum dots
+  when asymptotics, nonlocality, and nonhomogeneity are accounted for}.
+\newblock \emph{Phys. Rev. B}, 100\penalty0 (4):\penalty0 041105(R), 2019.
+\newblock \doi{10.1103/PhysRevB.100.041105}.
+
+\bibitem[Mi et~al.(2018)Mi, Genova, and Pavanello]{MiMGP2018}
+W.~Mi, A.~Genova, and M.~Pavanello.
+\newblock {Nonlocal kinetic energy functionals by functional integration}.
+\newblock \emph{J. Chem. Phys.}, 148\penalty0 (18):\penalty0 184107, 2018.
+\newblock \doi{10.1063/1.5023926}.
+
+\bibitem[Mi et~al.(2023)Mi, Luo, Trickey, and Pavanello]{MiReview2023}
+W.~Mi, K.~Luo, S.~B. Trickey, and M.~Pavanello.
+\newblock {Orbital-Free Density Functional Theory: An Attractive Electronic
+  Structure Method for Large-Scale First-Principles Simulations}.
+\newblock \emph{Chem. Rev.}, 123\penalty0 (21):\penalty0 12039--12104, 2023.
+\newblock \doi{10.1021/acs.chemrev.2c00758}.
+
+\bibitem[Perdew and Constantin(2007)]{PerdewConstantin2007}
+J.~P. Perdew and L.~A. Constantin.
+\newblock {Laplacian-level density functionals for the kinetic energy density
+  and exchange-correlation energy}.
+\newblock \emph{Phys. Rev. B}, 75\penalty0 (15):\penalty0 155109, 2007.
+\newblock \doi{10.1103/PhysRevB.75.155109}.
+
+\bibitem[{Princeton University Carter Group}(n.d.)]{BLPSLibrary}
+{Princeton University Carter Group}.
+\newblock {BLPSLibrary: Bulk local pseudopotentials}.
+\newblock \url{https://github.com/PrincetonUniversity/BLPSLibrary}, n.d.
+\newblock Commit b3406622cd129478002ef16e53044e175321ad71; Creative Commons
+  Attribution--NoDerivatives 4.0.
+
+\bibitem[Sarcinella et~al.(2021)Sarcinella, Fabiano, Constantin, and
+  Della~Sala]{Sarcinella2021}
+F.~Sarcinella, E.~Fabiano, L.~A. Constantin, and F.~Della~Sala.
+\newblock {Nonlocal kinetic energy functionals in real space using a
+  Yukawa-potential kernel: Properties, linear response, and model functionals}.
+\newblock \emph{Phys. Rev. B}, 103\penalty0 (15):\penalty0 155127, 2021.
+\newblock \doi{10.1103/PhysRevB.103.155127}.
+
+\bibitem[Sarcinella et~al.(2023)Sarcinella, {\'S}miga, Della~Sala, and
+  Fabiano]{Sarcinella2023}
+F.~Sarcinella, S.~{\'S}miga, F.~Della~Sala, and E.~Fabiano.
+\newblock {Gaussian expansion of Yukawa non-local kinetic energy functionals:
+  Application to metal clusters}.
+\newblock \emph{Int. J. Quantum Chem.}, 123\penalty0 (19):\penalty0 e27188,
+  2023.
+\newblock \doi{10.1002/qua.27188}.
+
+\bibitem[Wang and Teter(1992)]{WangTeter1992}
+L.-W. Wang and M.~P. Teter.
+\newblock {Kinetic-energy functional of the electron density}.
+\newblock \emph{Phys. Rev. B}, 45\penalty0 (23):\penalty0 13196--13220, 1992.
+\newblock \doi{10.1103/PhysRevB.45.13196}.
+
+\bibitem[Zhou et~al.(2004)Zhou, Wang, and Carter]{ZhouWangCarter2004}
+B.~Zhou, Y.~A. Wang, and E.~A. Carter.
+\newblock {Transferable local pseudopotentials derived via inversion of the
+  Kohn--Sham equations in a bulk environment}.
+\newblock \emph{Phys. Rev. B}, 69:\penalty0 125109, 2004.
+\newblock \doi{10.1103/PhysRevB.69.125109}.
+
+\end{thebibliography}

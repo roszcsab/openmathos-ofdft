@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering
+\scriptsize
+\caption{Frozen-KS static kinetic-energy and potential diagnostics on the external BLPS grids. The gradient columns are unweighted means of the reported $G_P$ values (stored as \texttt{vP\_grad\_L2}), recomputed here from per-system records.}
+\label{tab:static-summary}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Functional & Bulk static (\%) & All-8 static (\%) & All-8 Euler $L^2$ & Bulk $\overline{G_P}$ & All-8 $\overline{G_P}$ & Min $T_P$ (Ha) & vW coverage \\
+\midrule
+synth\_nl\_a & 2.256 & 2.412 & 4.476 & 4.754 & 5.912 & 0.227520 & 8/8 \\
+w2 & 2.430 & 2.558 & 5.437 & 19.135 & 20.407 & 0.228073 & 8/8 \\
+w1 & 2.274 & 4.100 & 4.507 & 4.767 & 5.707 & 0.227520 & 8/8 \\
+TF+vW/9 & 4.653 & 6.314 & 5.265 & 18.210 & 25.048 & 0.215215 & 8/8 \\
+LKT & 2.455 & 6.302 & 5.214 & 6.035 & 7.182 & 0.225293 & 8/8 \\
+synth\_a & 2.254 & 5.384 & 6.229 & 19.721 & 25.299 & 0.225305 & 8/8 \\
+WT & 0.730 & -- & -- & 2.502 & 2.502 & 0.226562 & 6/8 \\
+LMGP & 0.441 & 2.408 & 3.830 & 2.292 & 3.166 & 0.226658 & 8/8 \\
+MGP & 0.993 & 13.932 & 4.373 & 2.138 & 2.458 & -0.266465 & 8/8 \\
+HC & 0.532 & 1.604 & 3.683 & 2.277 & 2.820 & 0.226643 & 8/8 \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.98\textwidth}\vspace{2pt}\footnotesize Static $T_s$ errors are relative percentages. A mean is shown only for a complete aggregate already present in the result file; the vW coverage counts available evaluations, and `Min $T_P$' is the minimum over those evaluations. WT has no periodic-array evaluation by protocol. These static metrics are not self-consistent energy, equation-of-state curvature, or phase-stability metrics. \end{minipage}
+\end{table*}
