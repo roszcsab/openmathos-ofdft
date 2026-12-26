@@ -289,8 +289,9 @@ add('frontmatter_author_metadata',
     'author, affiliation, ORCID, and corresponding email populated')
 add('backmatter_data_availability',
     '\\section*{Data availability}' in main and 'build_tables_and_figs.py' in main and
-    'MANUAL_DOI_CHECKLIST.md' in main and 'not represented as human-inspected' in main,
-    'Data availability statement with scripts and DOI status')
+    'MANUAL_DOI_CHECKLIST.md' in main and 'manually inspected by the author' in main and
+    'marked \\textbf{OK}' in main,
+    'Data availability statement with scripts and manual DOI status')
 add('backmatter_acknowledgments',
     '\\section*{Acknowledgments}' in main and 'Open Math OS' in main and 'DFTpy 2.2.0' in main and
     '[Acknowledgments to be supplied by the authors.]' not in main,
@@ -301,12 +302,20 @@ add('backmatter_ai_statement',
     'neutral AI usage statement with human-verification boundary')
 add('backmatter_changelog',
     '\\section{Change log and remaining blockers}' in main and '5.06\\times10^{-16}' in main and
-    '21 DOI records' in main and '11/13' in main,
+    'reference_generator_scripts' in main and '11/13' in main,
     'Change log and remaining blockers present')
-add('doi_pending_count',
-    main.count('PENDING HUMAN') >= 1 and '21 DOI entries' in appendix_repro_text and
-    '**PENDING HUMAN**' in (OUT/'MANUAL_DOI_CHECKLIST.md').read_text(),
-    '21 DOI entries remain PENDING HUMAN')
+checklist = (OUT/'MANUAL_DOI_CHECKLIST.md').read_text()
+add('manual_doi_inspection_recorded',
+    '21 Digital Object Identifier (DOI) records' in main and
+    'marked \\textbf{OK}' in main and
+    'are marked \\textbf{OK}' in appendix_repro_text and
+    checklist.count('**OK**') == 21 and '**PENDING HUMAN**' not in checklist,
+    'all 21 DOI rows marked OK after manual inspection')
+add('generator_archive_recorded',
+    'reference_generator_scripts/generate_blps_ks_references.py' in protocol_text and
+    'reference_generator_scripts/generate_blps_ks_references.py' in appendix_repro_text and
+    'generator_sha256' in builder and 'generator_sha256' in (OUT/'checks/input_integrity.json').read_text(),
+    'archived generator source and hash verification recorded')
 add('rho0_free_notation',
     'po-free' not in all_sources.lower() and '\\rho_0$-free' in main and
     '\\texorpdfstring{$\\rho_0$}{rho0}-free' in main,

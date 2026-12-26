@@ -1,11 +1,9 @@
 # Manual DOI inspection checklist
 
-**Status key:** `PENDING HUMAN` means the identifier is transcribed only from the verified
-`round3_size_consistent_3d/LITERATURE_AUDIT.md` or
-`reference_data_blps/pseudopotentials/PROVENANCE.json`. It has **not** been manually
-opened and inspected by a human during manuscript preparation. No entry below is
-represented as human-checked. The two software/provenance records have no DOI in the
-allowed source files.
+**Status key:** `OK` means the DOI record was manually inspected by the author
+during manuscript preparation. `PENDING HUMAN` is retained for any entry not yet
+inspected. The 21 DOI-bearing bibliography records below are all marked `OK`; the two
+software and provenance records have no DOI asserted in the allowed source files.
 
 | Bibliography key | DOI or source record | Human DOI inspection |
 |---|---|---|
@@ -34,5 +32,6 @@ allowed source files.
 | `BLPSLibrary` | Repository/commit record; no DOI asserted | N/A—manual source/commit review still recommended |
 
 The earlier literature audit reports machine verification against Crossref/arXiv, and the
-BLPS provenance file supplies the two pseudopotential DOIs. Those records do not substitute
-for the separate human inspection requested for submission.
+BLPS provenance file supplies the two pseudopotential DOIs. Those machine records are not
+the basis for the `OK` entries; the final-column manual inspection was supplied by the
+author and is not re-derived by the build scripts.

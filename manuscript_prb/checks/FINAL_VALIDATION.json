@@ -1,6 +1,6 @@
 {
   "all_passed": true,
-  "check_count": 57,
+  "check_count": 60,
   "checks": {
     "file:main.tex": {
       "passed": true,
@@ -70,89 +70,89 @@
       "passed": true,
       "detail": "23 entries; uncited: []"
     },
-    "human DOI flag:MiMGP2018": {
-      "passed": true,
-      "detail": "flagged PENDING HUMAN"
-    },
-    "human DOI flag:KarasievTrickey2015": {
-      "passed": true,
-      "detail": "flagged PENDING HUMAN"
-    },
-    "human DOI flag:BlancCances2005": {
-      "passed": true,
-      "detail": "flagged PENDING HUMAN"
-    },
     "human DOI flag:ZhouWangCarter2004": {
       "passed": true,
-      "detail": "flagged PENDING HUMAN"
-    },
-    "human DOI flag:Karasiev2009": {
-      "passed": true,
-      "detail": "flagged PENDING HUMAN"
-    },
-    "human DOI flag:KraislerSchild2020": {
-      "passed": true,
-      "detail": "flagged PENDING HUMAN"
-    },
-    "human DOI flag:HuangCarterBLPS2008": {
-      "passed": true,
-      "detail": "flagged PENDING HUMAN"
+      "detail": "marked OK (manual inspection recorded)"
     },
     "human DOI flag:Fabiano2022": {
       "passed": true,
-      "detail": "flagged PENDING HUMAN"
-    },
-    "human DOI flag:PerdewConstantin2007": {
-      "passed": true,
-      "detail": "flagged PENDING HUMAN"
-    },
-    "human DOI flag:MiLMGP2019": {
-      "passed": true,
-      "detail": "flagged PENDING HUMAN"
-    },
-    "human DOI flag:WangTeter1992": {
-      "passed": true,
-      "detail": "flagged PENDING HUMAN"
-    },
-    "human DOI flag:Kvaal2014": {
-      "passed": true,
-      "detail": "flagged PENDING HUMAN"
-    },
-    "human DOI flag:Sarcinella2021": {
-      "passed": true,
-      "detail": "flagged PENDING HUMAN"
-    },
-    "human DOI flag:HuangCarterHC2010": {
-      "passed": true,
-      "detail": "flagged PENDING HUMAN"
-    },
-    "human DOI flag:LevyOuYang1988": {
-      "passed": true,
-      "detail": "flagged PENDING HUMAN"
-    },
-    "human DOI flag:MiReview2023": {
-      "passed": true,
-      "detail": "flagged PENDING HUMAN"
-    },
-    "human DOI flag:Laricchia2014": {
-      "passed": true,
-      "detail": "flagged PENDING HUMAN"
-    },
-    "human DOI flag:LuoLKT2018": {
-      "passed": true,
-      "detail": "flagged PENDING HUMAN"
-    },
-    "human DOI flag:Lieb1983": {
-      "passed": true,
-      "detail": "flagged PENDING HUMAN"
+      "detail": "marked OK (manual inspection recorded)"
     },
     "human DOI flag:Sarcinella2023": {
       "passed": true,
-      "detail": "flagged PENDING HUMAN"
+      "detail": "marked OK (manual inspection recorded)"
+    },
+    "human DOI flag:LuoLKT2018": {
+      "passed": true,
+      "detail": "marked OK (manual inspection recorded)"
+    },
+    "human DOI flag:MiMGP2018": {
+      "passed": true,
+      "detail": "marked OK (manual inspection recorded)"
     },
     "human DOI flag:ConstantinDSLP2025": {
       "passed": true,
-      "detail": "flagged PENDING HUMAN"
+      "detail": "marked OK (manual inspection recorded)"
+    },
+    "human DOI flag:MiReview2023": {
+      "passed": true,
+      "detail": "marked OK (manual inspection recorded)"
+    },
+    "human DOI flag:WangTeter1992": {
+      "passed": true,
+      "detail": "marked OK (manual inspection recorded)"
+    },
+    "human DOI flag:KraislerSchild2020": {
+      "passed": true,
+      "detail": "marked OK (manual inspection recorded)"
+    },
+    "human DOI flag:Laricchia2014": {
+      "passed": true,
+      "detail": "marked OK (manual inspection recorded)"
+    },
+    "human DOI flag:BlancCances2005": {
+      "passed": true,
+      "detail": "marked OK (manual inspection recorded)"
+    },
+    "human DOI flag:Lieb1983": {
+      "passed": true,
+      "detail": "marked OK (manual inspection recorded)"
+    },
+    "human DOI flag:HuangCarterBLPS2008": {
+      "passed": true,
+      "detail": "marked OK (manual inspection recorded)"
+    },
+    "human DOI flag:KarasievTrickey2015": {
+      "passed": true,
+      "detail": "marked OK (manual inspection recorded)"
+    },
+    "human DOI flag:Karasiev2009": {
+      "passed": true,
+      "detail": "marked OK (manual inspection recorded)"
+    },
+    "human DOI flag:Sarcinella2021": {
+      "passed": true,
+      "detail": "marked OK (manual inspection recorded)"
+    },
+    "human DOI flag:HuangCarterHC2010": {
+      "passed": true,
+      "detail": "marked OK (manual inspection recorded)"
+    },
+    "human DOI flag:Kvaal2014": {
+      "passed": true,
+      "detail": "marked OK (manual inspection recorded)"
+    },
+    "human DOI flag:LevyOuYang1988": {
+      "passed": true,
+      "detail": "marked OK (manual inspection recorded)"
+    },
+    "human DOI flag:MiLMGP2019": {
+      "passed": true,
+      "detail": "marked OK (manual inspection recorded)"
+    },
+    "human DOI flag:PerdewConstantin2007": {
+      "passed": true,
+      "detail": "marked OK (manual inspection recorded)"
     },
     "table fragments": {
       "passed": true,
@@ -221,9 +221,21 @@
       "passed": true,
       "detail": "3de97f6f8e79236aa6c14cacccd90968f0593227046c2018b544a5704bb866db"
     },
+    "input hash:reference_generator_scripts/generate_blps_ks_references.py": {
+      "passed": true,
+      "detail": "0d093d0817cee1fe5f02e5c5ab039e0aefdbcb9ede210c5412bf1fa11865800c"
+    },
+    "input hash:reference_generator_scripts/generate_lpp_ks_references.py": {
+      "passed": true,
+      "detail": "6e2cf6acc2463cc71223db24dc33d1cf4a3ee156b6c4b5647d386df30115a130"
+    },
+    "input hash:reference_generator_scripts/generate_ks_references (1).py": {
+      "passed": true,
+      "detail": "eff42e978ff9e5aadde377abdd76ac6ed64e9ee97547a5602e5659b97464497e"
+    },
     "final PDF hash": {
       "passed": true,
-      "detail": "8c99ee2ba87737ceb0b2575029b90ddf007924d9590336d8f2bfab2c513869fb"
+      "detail": "527fee2931650338d1ccc5eafe522c4e384d1237de7a0d5ac26555be4030a7d0"
     },
     "operator scope artifact": {
       "passed": true,
@@ -231,7 +243,7 @@
     },
     "strict numeric audit clean": {
       "passed": true,
-      "detail": "485 checks, 0 failures"
+      "detail": "489 checks, 0 failures"
     },
     "point-by-point response coverage": {
       "passed": true,

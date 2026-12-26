@@ -136,3 +136,12 @@ These outcomes are not an independent generalization test: model form was select
 4. **Verification.** Rebuilt all 12 tables and four vector figures, recompiled a 28-page PDF, and reran the numeric audit (`485/485`), journal-style checks (`344/344`), and final validation (`57/57`). All protected candidate/verifier/reference/external-validation trees remain unchanged.
 
 Final PDF SHA-256: `8c99ee2ba87737ceb0b2575029b90ddf007924d9590336d8f2bfab2c513869fb`.
+
+## Manual DOI check and archived generator integration
+
+1. **DOI status.** Updated `MANUAL_DOI_CHECKLIST.md`, Data availability, AI usage statement, Appendix B, and Appendix C to record that all 21 DOI records were manually inspected by the author and marked `OK`. The build and audit scripts verify the presence of the `OK` flags but do not re-derive the human inspection.
+2. **Archived generator sources.** Added `reference_generator_scripts/generate_blps_ks_references.py`, `reference_generator_scripts/generate_lpp_ks_references.py`, and `reference_generator_scripts/generate_ks_references (1).py`. The BLPS generator SHA-256 matches the `generator_sha256` entry in `reference_data_blps/manifest.json`; the LPP and gate manifests name their generators without recording source hashes. All three hashes are recomputed by the build and listed in Table XVI.
+3. **Scope wording.** Replaced "unavailable custom Kohn--Sham generator" with "archived but independently unvalidated custom Kohn--Sham generator" throughout the Abstract, Introduction, Protocol, Limitations, Conclusions, Appendix B, and Change Log. The remaining blocker is now independent validation (including a QE/ABINIT cross-check), not source availability.
+4. **Verification.** Regenerated 12 tables and four vector figures, recompiled a 28-page PDF, and reran the strict numeric audit (`489/489`), journal-style checks (`345/345`), and final validation (`60/60`). All protected candidate, verifier, reference, and external-validation values remain unchanged.
+
+Final PDF SHA-256: `527fee2931650338d1ccc5eafe522c4e384d1237de7a0d5ac26555be4030a7d0`.

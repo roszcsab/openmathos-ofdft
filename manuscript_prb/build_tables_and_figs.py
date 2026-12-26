@@ -31,6 +31,11 @@ SUMMARY_PATH = ROOT / "round9_nonlocal_breakthrough/summary_r9.csv"
 SUMMARY_R8_PATH = ROOT / "round8_solids_v3/summary_r8.csv"
 SUMMARY_R6_PATH = ROOT / "round6_constructive_3d/summary_r6.csv"
 PROVENANCE_PATH = ROOT / "reference_data_blps/pseudopotentials/PROVENANCE.json"
+GENERATOR_PATHS = {
+    "BLPS KS generator": ROOT / "reference_generator_scripts/generate_blps_ks_references.py",
+    "LPP KS generator": ROOT / "reference_generator_scripts/generate_lpp_ks_references.py",
+    "Gate KS generator": ROOT / "reference_generator_scripts/generate_ks_references (1).py",
+}
 D = json.loads(RESULTS_PATH.read_text())
 MANIFEST = json.loads(MANIFEST_PATH.read_text())
 PROVENANCE = json.loads(PROVENANCE_PATH.read_text())
@@ -201,7 +206,7 @@ assert MANIFEST["external"]["Al4_cluster_box"]["periodic_fft_box"] is True
 
 input_hashes = {
     str(path.relative_to(ROOT)): sha256(path)
-    for path in (RESULTS_PATH, MANIFEST_PATH, SUMMARY_PATH, PROVENANCE_PATH)
+    for path in (RESULTS_PATH, MANIFEST_PATH, SUMMARY_PATH, PROVENANCE_PATH, *GENERATOR_PATHS.values())
 }
 report_hashes = {}
 report_provenance = {}
@@ -252,6 +257,8 @@ for element, info in MANIFEST["pseudopotentials"].items():
     digest = sha256(path)
     assert digest == info["sha256"]
     recpot_hashes[element] = digest
+generator_hashes = {label: sha256(path) for label, path in GENERATOR_PATHS.items()}
+assert generator_hashes["BLPS KS generator"] == MANIFEST["generator_sha256"]
 
 S = sp.symbols("S", positive=True)
 window_argument = S**3 / (1 + S**2)**2
@@ -279,6 +286,7 @@ write(CHECKS / "input_integrity.json", json.dumps({
     "response_report_sha256": report_hashes,
     "response_report_provenance": report_provenance,
     "recpot_sha256": recpot_hashes,
+    "generator_sha256": generator_hashes,
     "candidate_sha256": candidate_hashes,
     "runner_sha256_actual": runner_actual_hash,
     "task_coverage": D["task_coverage"],
@@ -671,13 +679,15 @@ prov_items.extend([
 for element in ["Al", "Li", "Mg", "Si"]:
     info = MANIFEST["pseudopotentials"][element]
     prov_items.append((f"{element} reciprocal-space BLPS", f"reference_data_blps/{info['file']}", info["sha256"]))
+for label, path in GENERATOR_PATHS.items():
+    prov_items.append((label, str(path.relative_to(ROOT)), generator_hashes[label]))
 prov_rows = ["Item & Frozen path & SHA-256 \\\\", "\\midrule"]
 for item, path, digest in prov_items:
     prov_rows.append(f"{item.replace('_','\\_')} & \\path{{{path}}} & \\texttt{{{hashwrap(digest)}}} \\\\")
 write(TABLES / "tab_provenance.tex", table_environment(
-    "Frozen SHA-256 ledger. The build script recomputes candidate, all seven response-report, manifest, runner-record, and reciprocal-space pseudopotential hashes and refuses to continue on any available-ledger mismatch. Six reports have archived report-file hashes; one development-report ledger supplies only the report path and structural hash, so its recomputed file hash is recorded without claiming an archived report-hash comparison.",
+    "Frozen SHA-256 ledger. The build script recomputes candidate, all seven response-report, manifest, runner-record, reciprocal-space pseudopotential, and generator-source hashes and refuses to continue on any available-ledger mismatch. The BLPS generator hash is checked against the BLPS manifest; the LPP and gate manifests name their generator files without recording source hashes, so those computed source hashes are not presented as manifest comparisons. Six reports have archived report-file hashes; one development-report ledger supplies only the report path and structural hash, so its recomputed file hash is recorded without claiming an archived report-hash comparison.",
     "tab:provenance", "p{0.16\\textwidth}p{0.28\\textwidth}p{0.46\\textwidth}", prov_rows,
-    "The Princeton BLPSLibrary commit is b3406622cd129478002ef16e53044e175321ad71; the byte-identical DFTpy \\path{examples/DATA} recpot mirror commit is 35e39032db3d839cd813dfdf84e18ae24e810a08. This mirror commit does not identify the package-source release. The runner hash is recomputed from the frozen runner source. Full upstream commit identifiers and conversion conventions are in the archived provenance file.",
+    "The Princeton BLPSLibrary commit is b3406622cd129478002ef16e53044e175321ad71; the byte-identical DFTpy \\path{examples/DATA} recpot mirror commit is 35e39032db3d839cd813dfdf84e18ae24e810a08. This mirror commit does not identify the package-source release. The runner and generator hashes are recomputed from the archived sources. Full upstream commit identifiers and conversion conventions are in the archived provenance file.",
     font="\\tiny"))
 
 
