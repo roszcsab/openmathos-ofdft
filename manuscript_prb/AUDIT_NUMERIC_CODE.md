@@ -568,9 +568,9 @@ Every automated check is listed. `PASS` means the stated check passed; it does n
 | 461 | PASS | build_reproducibility | build_tables_tab_static_systems.tex_byte_identical | manuscript_prb/tables/tab_static_systems.tex |
 | 462 | PASS | build_reproducibility | build_figures_inventory | /workspace/nucleus/work/projects/p-c81752497e19498ca2c83c8c9e58eecd/repo/manuscript_prb/figures |
 | 463 | PASS | build_layout | tex_fresh_build_exit | isolated copy of manuscript_prb |
-| 464 | PASS | build_layout | tex_fresh_main_log:errors | .scratch/manuscript_tex_c1_kwwik/main.log |
-| 465 | PASS | build_layout | tex_fresh_main_log:undefined | .scratch/manuscript_tex_c1_kwwik/main.log |
-| 466 | PASS | build_layout | tex_fresh_main_log:overfull_hbox_gt10 | .scratch/manuscript_tex_c1_kwwik/main.log |
+| 464 | PASS | build_layout | tex_fresh_main_log:errors | .scratch/manuscript_tex_3jbxeuco/main.log |
+| 465 | PASS | build_layout | tex_fresh_main_log:undefined | .scratch/manuscript_tex_3jbxeuco/main.log |
+| 466 | PASS | build_layout | tex_fresh_main_log:overfull_hbox_gt10 | .scratch/manuscript_tex_3jbxeuco/main.log |
 | 467 | PASS | build_layout | tex_figure_present:fig1_ueg_response.pdf | sections/results.tex and figs/fig1_ueg_response.pdf |
 | 468 | PASS | build_layout | tex_figure_present:fig2_scf_metrics.pdf | sections/results.tex and figs/fig2_scf_metrics.pdf |
 | 469 | PASS | build_layout | tex_figure_present:fig3_eos_curves.pdf | sections/results.tex and figs/fig3_eos_curves.pdf |

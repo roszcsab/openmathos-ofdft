@@ -729,10 +729,9 @@ ax.plot(r9eta, r9values, color=COLORS["synth_nl_a"], lw=1.35, marker="s", ms=3.3
         label="w1 / w2 / synth_nl_a (coincident)")
 ax.axvline(1.0, color="#999999", lw=0.65, ls=":")
 ax.set(xlim=(0.1, 3.0), ylim=(0, 28), xlabel="$\\eta=q/(2k_F)$", ylabel="$K_s(\\eta)/K_{\\mathrm{TF}}$")
-ax.yaxis.set_label_coords(-0.005, 0.5)
 ax.grid(alpha=0.18, lw=0.45)
 ax.legend(loc="upper left", ncol=2, frameon=False, handlelength=2.5)
-inset = ax.inset_axes([0.48, 0.18, 0.48, 0.43])
+inset = ax.inset_axes([0.06, 0.29, 0.43, 0.36])
 inset.plot(eta_dense, 1/f_lind, color=COLORS["exact"], lw=1.4)
 for fun in ["tf_vw9", "lkt", "synth_a", "m3_lindhard_ratio10x93"]:
     waves = RESPONSE[fun]["wavevectors"]
