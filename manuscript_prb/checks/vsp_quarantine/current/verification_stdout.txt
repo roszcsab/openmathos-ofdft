@@ -1,0 +1,19 @@
+{
+  "checks_passed": 11,
+  "checks_total": 13,
+  "all_passed": false,
+  "output": "/workspace/nucleus/work/projects/p-c81752497e19498ca2c83c8c9e58eecd/repo/.ultramath/smy52ong4/m10/current/vsp_verification.json"
+}
+PASS sympy_cost_chain_rule
+PASS sympy_lambda2_covariance
+PASS sympy_large_ell_asymptotics
+PASS sympy_positive_cross_term
+PASS numeric_large_ell_B
+PASS numeric_finite_inhomogeneous_maximizer_and_UEG_nonattainment
+PASS numeric_optimized_lambda2_scaling
+PASS numeric_danskin_nonzero_mean_derivative
+PASS numeric_full_field_adjoint_chain_rule
+PASS numeric_21Bohr_scalar_supremum_size_consistency_obstruction
+PASS numeric_vacuum_midplane_EL_contradiction
+FAIL numeric_full_field_22Bohr_additivity_failure
+FAIL numeric_midplane_ell_growth_under_refinement

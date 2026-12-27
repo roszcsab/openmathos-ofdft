@@ -1,0 +1,351 @@
+{
+  "dftpy_version": "2.2.0",
+  "driver": {
+    "path": "external_validation_blps/benchmark_timing.py",
+    "sha256": "1de23aecd0b60aeb890dd78c58b34fbfd61468b2bc9e0ce97bce0328f74507bb"
+  },
+  "dry_run": false,
+  "execution": {
+    "concurrent_executor": false,
+    "measured_rounds": 3,
+    "order": "fixed task order; all warm-ups, then measured rounds",
+    "scientific_workers_at_once": 1,
+    "timeouts_seconds": {
+      "eos": 300,
+      "scf": 120
+    },
+    "warmups_per_task": 1
+  },
+  "host": {
+    "affinity_cpu_count": 4,
+    "affinity_cpus": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "cpu_model": "AMD EPYC Processor",
+    "initial_load": {
+      "getloadavg": [
+        14.65283203125,
+        14.16845703125,
+        13.349609375
+      ],
+      "proc_loadavg": "14.65 14.17 13.35 18/847 1302589",
+      "utc": "2026-12-27T00:39:53.877346+00:00"
+    },
+    "machine": "x86_64",
+    "nproc": "4",
+    "os_cpu_count": 4,
+    "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.43",
+    "python": "3.12.14 (main, Sep  2 2026, 23:27:36) [GCC 15.3.0]"
+  },
+  "integration_ready": true,
+  "plan": [
+    {
+      "functional": "synth_nl_a",
+      "kind": "scf",
+      "system": "Al_fcc"
+    },
+    {
+      "functional": "synth_nl_a",
+      "kind": "scf",
+      "system": "Al_bcc"
+    },
+    {
+      "functional": "synth_nl_a",
+      "kind": "scf",
+      "system": "Li_bcc"
+    },
+    {
+      "functional": "synth_nl_a",
+      "kind": "scf",
+      "system": "Mg_fcc"
+    },
+    {
+      "functional": "synth_nl_a",
+      "kind": "scf",
+      "system": "Si_diamond"
+    },
+    {
+      "functional": "synth_nl_a",
+      "kind": "scf",
+      "system": "Si_betaSn"
+    },
+    {
+      "functional": "synth_nl_a",
+      "kind": "scf",
+      "system": "Al4_cluster_box"
+    },
+    {
+      "functional": "synth_nl_a",
+      "kind": "scf",
+      "system": "Si2_dimer_box"
+    },
+    {
+      "functional": "w2_windowed_vw_reg",
+      "kind": "scf",
+      "system": "Al_fcc"
+    },
+    {
+      "functional": "w2_windowed_vw_reg",
+      "kind": "scf",
+      "system": "Al_bcc"
+    },
+    {
+      "functional": "w2_windowed_vw_reg",
+      "kind": "scf",
+      "system": "Li_bcc"
+    },
+    {
+      "functional": "w2_windowed_vw_reg",
+      "kind": "scf",
+      "system": "Mg_fcc"
+    },
+    {
+      "functional": "w2_windowed_vw_reg",
+      "kind": "scf",
+      "system": "Si_diamond"
+    },
+    {
+      "functional": "w2_windowed_vw_reg",
+      "kind": "scf",
+      "system": "Si_betaSn"
+    },
+    {
+      "functional": "w2_windowed_vw_reg",
+      "kind": "scf",
+      "system": "Al4_cluster_box"
+    },
+    {
+      "functional": "w2_windowed_vw_reg",
+      "kind": "scf",
+      "system": "Si2_dimer_box"
+    },
+    {
+      "functional": "w1_coercive_q4_filteredconvex",
+      "kind": "scf",
+      "system": "Al_fcc"
+    },
+    {
+      "functional": "w1_coercive_q4_filteredconvex",
+      "kind": "scf",
+      "system": "Al_bcc"
+    },
+    {
+      "functional": "w1_coercive_q4_filteredconvex",
+      "kind": "scf",
+      "system": "Li_bcc"
+    },
+    {
+      "functional": "w1_coercive_q4_filteredconvex",
+      "kind": "scf",
+      "system": "Mg_fcc"
+    },
+    {
+      "functional": "w1_coercive_q4_filteredconvex",
+      "kind": "scf",
+      "system": "Si_diamond"
+    },
+    {
+      "functional": "w1_coercive_q4_filteredconvex",
+      "kind": "scf",
+      "system": "Si_betaSn"
+    },
+    {
+      "functional": "w1_coercive_q4_filteredconvex",
+      "kind": "scf",
+      "system": "Al4_cluster_box"
+    },
+    {
+      "functional": "w1_coercive_q4_filteredconvex",
+      "kind": "scf",
+      "system": "Si2_dimer_box"
+    },
+    {
+      "functional": "lkt",
+      "kind": "scf",
+      "system": "Al_fcc"
+    },
+    {
+      "functional": "lkt",
+      "kind": "scf",
+      "system": "Al_bcc"
+    },
+    {
+      "functional": "lkt",
+      "kind": "scf",
+      "system": "Li_bcc"
+    },
+    {
+      "functional": "lkt",
+      "kind": "scf",
+      "system": "Mg_fcc"
+    },
+    {
+      "functional": "lkt",
+      "kind": "scf",
+      "system": "Si_diamond"
+    },
+    {
+      "functional": "lkt",
+      "kind": "scf",
+      "system": "Si_betaSn"
+    },
+    {
+      "functional": "lkt",
+      "kind": "scf",
+      "system": "Al4_cluster_box"
+    },
+    {
+      "functional": "lkt",
+      "kind": "scf",
+      "system": "Si2_dimer_box"
+    },
+    {
+      "functional": "synth_a",
+      "kind": "scf",
+      "system": "Al_fcc"
+    },
+    {
+      "functional": "synth_a",
+      "kind": "scf",
+      "system": "Al_bcc"
+    },
+    {
+      "functional": "synth_a",
+      "kind": "scf",
+      "system": "Li_bcc"
+    },
+    {
+      "functional": "synth_a",
+      "kind": "scf",
+      "system": "Mg_fcc"
+    },
+    {
+      "functional": "synth_a",
+      "kind": "scf",
+      "system": "Si_diamond"
+    },
+    {
+      "functional": "synth_a",
+      "kind": "scf",
+      "system": "Si_betaSn"
+    },
+    {
+      "functional": "synth_a",
+      "kind": "scf",
+      "system": "Al4_cluster_box"
+    },
+    {
+      "functional": "synth_a",
+      "kind": "scf",
+      "system": "Si2_dimer_box"
+    }
+  ],
+  "protected_input_sha256_before": {
+    "external_validation_blps/results_blps.json": "826da206d0a66cf51a024b28987b414258f97ce1bfd0efdbd59ce5bc65e10a87",
+    "external_validation_blps/run_blps_validation.py": "90ee0d779458e87e78038bd24d9709b9a884999a7dfdb07e89bc650c1eb8b965",
+    "reference_data_blps/Al4_cluster_box.npz": "2f8b447923f27e0e9d178e523e4e3df1914e0c2723a970afbf4cf4a30ad48721",
+    "reference_data_blps/Al_bcc.npz": "71ed83b02842dacf5e23613860d4aaea7535cbb1c2a79da343f4bf22dd32c6e4",
+    "reference_data_blps/Al_fcc_eos.json": "ae250e5d471e2ad8b79ba7e9c60d308bdd02165ec8edfe176269be6bef692b9a",
+    "reference_data_blps/Al_fcc_eq.npz": "8ca06c19f6aa89e0886b32128e45b6290a931f589bfda90f5d6f5f623aa01db0",
+    "reference_data_blps/Al_fcc_v0.850.npz": "494952787ca18d42800a726d09b5e847f25073da5eba5aaf210cccd2ad185e69",
+    "reference_data_blps/Al_fcc_v0.900.npz": "11bf01ccc415cd9d1bcf2d2105cc0bc23f9809885bf388e30495d693fa902ffc",
+    "reference_data_blps/Al_fcc_v0.950.npz": "78070fa30deb64a6b3b497645a0200973888fb6053c3b5b8710dd46569143f8e",
+    "reference_data_blps/Al_fcc_v1.000.npz": "2e7958e8ad40dd6f2048ec3e74dcb703dd889db5c1202cd9f12e4807c716a238",
+    "reference_data_blps/Al_fcc_v1.050.npz": "5003ed3c12fe59dbbb1ad768d2d6c68aedb3d918046b39d789804c0f11643714",
+    "reference_data_blps/Al_fcc_v1.100.npz": "e5b554c2a70c7a6ccf31a6045baa2eed0a2c0cca7e117aac1b6b1df5673ec579",
+    "reference_data_blps/Al_fcc_v1.150.npz": "9a4167659a4526c3b0b13631c6339269064c63f9c833ae5b5dba677aac31363c",
+    "reference_data_blps/Li_bcc_eos.json": "bb6841b9a786d9d8323bc3e61afbbe637d4a0f5e8b1574b2103d3f59d4efc655",
+    "reference_data_blps/Li_bcc_eq.npz": "8f0611645ec7a83dd2fab6474326bc73bd7e089affbf4334c844448e438ff6fe",
+    "reference_data_blps/Li_bcc_v0.850.npz": "305f54aac16c294f6d56635cc029ef594231fca94df8fdc7645974c39b18b758",
+    "reference_data_blps/Li_bcc_v0.900.npz": "51b4282a3bae0c59c90196c4cce5f90d37b5600acc8e692207bf8b00f00331f0",
+    "reference_data_blps/Li_bcc_v0.950.npz": "7365fe3f3b5ed3c2084f0e47c784826fc091f67f54f04babf7678d2dd7f11131",
+    "reference_data_blps/Li_bcc_v1.000.npz": "5d5eb13f8dd1216e111f5a3aa901e9499af0cb5f2c7d7193f8c6a49ad0d538a4",
+    "reference_data_blps/Li_bcc_v1.050.npz": "8e9cccb6b58a11f757d76b8b5950e6e021327afd5669b6d058fe23214533441c",
+    "reference_data_blps/Li_bcc_v1.100.npz": "36a3f2c32c6a8ab4a1c23677b2659207c12196fc98e05364f1ac2d57e0745196",
+    "reference_data_blps/Li_bcc_v1.150.npz": "0f7c34b58df692808f3af1399e87f6dcf1003b9805c0ee601ba3ce26f0978729",
+    "reference_data_blps/Mg_fcc_eos.json": "3569f43157e02d2081d92d5eff9b08f7ae7ec12ad09d73167167fdb870862ed3",
+    "reference_data_blps/Mg_fcc_eq.npz": "b2a27e12d29d681e1e9d23d8f8ed31fe2c4e5315275e50181a44f7d0e4e60ea8",
+    "reference_data_blps/Mg_fcc_v0.850.npz": "3ab1cb24edda4f07fd69cde9b7f2913347e566a738420ccb1ef25a9f29f7b99a",
+    "reference_data_blps/Mg_fcc_v0.900.npz": "257433020b0dbb02929152f8800360ded9924a021cff93e210995eb306836216",
+    "reference_data_blps/Mg_fcc_v0.950.npz": "63a959df2d08afe5400d08ff3dfc425984f7c0d032c19801c2fa067ee818caf0",
+    "reference_data_blps/Mg_fcc_v1.000.npz": "70b94544c860800e59532843122ecf94e59056dcc23cdb6395578bbe9c14d475",
+    "reference_data_blps/Mg_fcc_v1.050.npz": "b1280d2d2b33e456cf0198e4d88473f67075497dad75b7192c911c50cf764205",
+    "reference_data_blps/Mg_fcc_v1.100.npz": "6ecb7a9c0065afbf0386a8cf42eb40d0aafd73308dfd1ddbfc85bc89d9ba22c4",
+    "reference_data_blps/Mg_fcc_v1.150.npz": "a448619f18cee4327e716ba489fbc48f381e71e3fb6ce118cf58388f77525679",
+    "reference_data_blps/README.md": "c7db83fc1322a90fba1cb502e15d6113376b238d8e2bc4536f9c5b0436998400",
+    "reference_data_blps/Si2_dimer_box.npz": "69e7c3abc50a253640549fe15a9859e9e7de3b1cf918a661f498e47b21857bf7",
+    "reference_data_blps/Si_betaSn.npz": "585f8123c89bc41d092bf879bbec7be7544bbcab52f22ab840e8df5a5334882d",
+    "reference_data_blps/Si_diamond_eos.json": "ad2a1e915085e40850ee9c5b12528c9fbe8993c8ed1fe5637cfe852a1a1bd99a",
+    "reference_data_blps/Si_diamond_eq.npz": "b23b86a30caf3bcb2dd41c9e095791d8a2cc70187e3b8061d7b63252e39caede",
+    "reference_data_blps/Si_diamond_v0.850.npz": "abad6085d82b8ca9515214413c866cdf72ce8b3535c93b65d87d8917fcca1ea3",
+    "reference_data_blps/Si_diamond_v0.900.npz": "083e250ee00710eb2b0bfc1904d87e5a8ea30a92c5f2fc0053b8e16c180cc190",
+    "reference_data_blps/Si_diamond_v0.950.npz": "3986e0909ff6e49b5ddcbde84da229a02f6c9f033325ddee15d5fe58601689b1",
+    "reference_data_blps/Si_diamond_v1.000.npz": "63211714e10b067b0a101798b9e5ee45d926c548c330ea9a5c26298b505c43be",
+    "reference_data_blps/Si_diamond_v1.050.npz": "5ef0c570cc6480323cdbd31467bbad636440c0582bcd4be99c4822282d75a5c4",
+    "reference_data_blps/Si_diamond_v1.100.npz": "8c457ce5d34199e55d317529e792b5b1848a8a4c327db67268b7a10c9d389f25",
+    "reference_data_blps/Si_diamond_v1.150.npz": "0b74a2360d993571b72eba1cd949b1a0d1b262e76ab72ec32c73d1a3c0532f21",
+    "reference_data_blps/manifest.json": "38e9c3a702b38d24705cf2a313fef703d2d71f0d0926ff22d238b6ba72e9bad6",
+    "reference_data_blps/pseudopotentials/BLPSLibrary_LICENSE.md": "a790095a4bdbfb776d620051c06a97a406680878a91e3c269a88e39b115c562f",
+    "reference_data_blps/pseudopotentials/BLPSLibrary_README.md": "40012f2503f917a1f78487c24815a551a28adf6d337d49822233b551bc0625d3",
+    "reference_data_blps/pseudopotentials/OFPP_EAC_README.md": "ab975dea10d20714a7c8e189269f9082293547da64515e02a262f78bf49ef33e",
+    "reference_data_blps/pseudopotentials/PROVENANCE.json": "3de97f6f8e79236aa6c14cacccd90968f0593227046c2018b544a5704bb866db",
+    "reference_data_blps/pseudopotentials/README.md": "42efdf710dab7ed35ce2f0111ecec3fdbe032e572e8ce613b9294649eb3be2d9",
+    "reference_data_blps/pseudopotentials/real_lps/al.lda.lps": "c56cb5db5b738ad3307a5beea9d2210ca7cd2f36dfbe255aaf747dc8e94adffb",
+    "reference_data_blps/pseudopotentials/real_lps/li.lda.lps": "7d52e07a79b24e01d4b1ffbb11a170a01501811d7fad2228487c62158387db3f",
+    "reference_data_blps/pseudopotentials/real_lps/mg.lda.lps": "4b964580cfbd798708299bb0e0baef2f437983d29e6d7040f63b7532038b4259",
+    "reference_data_blps/pseudopotentials/real_lps/si.lda.lps": "e26b53025cdc2a062c2b4a38040278b92352932dd9c946994a003d6d87fb7218",
+    "reference_data_blps/pseudopotentials/recpot/al.lda.recpot": "c2fd4300aa39aa2466149a315e1c7cd87aac6615032db5ded8f237e9c40df803",
+    "reference_data_blps/pseudopotentials/recpot/li.lda.recpot": "0acfb560a8afbeefbc26faf694b5663c8baf6ebfb6c4262ed978394dfe7565f9",
+    "reference_data_blps/pseudopotentials/recpot/mg.lda.recpot": "ba2828392892d0959d8e2570653e7eff68ffc79f13cc89d63ae2843538b3264a",
+    "reference_data_blps/pseudopotentials/recpot/si.lda.recpot": "9ff34bdeb5fbce1c0a1231c2f7dd3fddefaace6499366501eea11ac7add98b50",
+    "reference_data_blps/pseudopotentials/upf_ofpp/al.lda.upf": "131133eba0ac16f6a6194f5a4f8bde2f621fd0abc7a736cb8623d0fb2e0364bb",
+    "reference_data_blps/pseudopotentials/upf_ofpp/li.lda.upf": "161135bf724fdbda310b4d70f1281716b1655826e5dc5a34d46a0e2df42cf553",
+    "reference_data_blps/pseudopotentials/upf_ofpp/mg.lda.upf": "2ba74ef1971247c353feeb16963e387e1200c34c46ae1411ceeea4dcb2423fd7",
+    "reference_data_blps/pseudopotentials/upf_ofpp/si.lda.upf": "9932970a53595f95adedfe2b411715d56fb293dffeaeefce7c1ee7153fac1824",
+    "round8_solids_v3/candidates/synth_a.py": "e6508f618632c215fb85723e9eeaa34f8936e82ea9660981d1115de6d2bcc381",
+    "round9_nonlocal_breakthrough/candidates/synth_nl_a.py": "299e5c6df549be3c15049476ea99969be87348444c67e7fe87395a5303c0d74f",
+    "round9_nonlocal_breakthrough/candidates/w1_coercive_q4_filteredconvex.py": "6f6178b3f4a597a5ee5d6b77fbfd07b61605e55e3159b6446bb754bab8f3c214",
+    "round9_nonlocal_breakthrough/candidates/w2_windowed_vw_reg.py": "5ea07d657ab422c0c17fa52f672872460eaa6fd63c45777b2a259da9addf2605",
+    "verifier/__init__.py": "eb18de5bcfbc946a2a80f80c66be946a368b6e15826a989289ca6dc91cf673c4",
+    "verifier/controls/lkt.py": "80d340c9bbb19ec91d3d91fb3be6d875902f6a733ae673c0afbf0c7478cc1a16",
+    "verifier/controls/ntf_r2_control.py": "ba282de516e9c8f3d7788bed3130dd9ef5630208306ad4fcfc17cac43e2e31dd",
+    "verifier/controls/tf_vw9.py": "19b18cd1e14f4321fb37241dd9541eff484f87901828b1b088059396c3568200",
+    "verifier/controls/wt_bulk_ceiling.py": "5bdd1309da3ae4e42908a18faaddbb6449de209074aa5784f5570008a08a7e06",
+    "verifier/evaluate_candidate.py": "232c745d3a9349b379ff26ea0893a5d4367ed6697dd87040c38bc0c5cf735486",
+    "verifier/gate0_exact_laws.py": "edc33ee79b3dec6b4cf8c74cac8e4c5a9182714c1695b4b809a7add4b8bb23ec",
+    "verifier/gate1_lpp_static.py": "18a042fde1ca3f0e90c7b84cb71207880e7dbc5bada76f539a9cf1c06aad56c5",
+    "verifier/gate1_radial_atoms.py": "821ac4b509114cb9a8f134f3dc2845564f45c7ebcbb7562ac7f03ce053f04c72",
+    "verifier/gate2_frozen_ks.py": "b8410fcc282e942bce2b39457770d8f5a001ba81e7c29269a89634691065b072",
+    "verifier/gate2_lpp_scf.py": "0e0a4e0144711208b6269e264193df4167344051e9212189306c64cce9ebf888",
+    "verifier/gate3_lpp_eos.py": "ecfa3e4fcf1ffa540ecb79653e2a4b7f69c7534b8937517a1822efff7c2829fc",
+    "verifier/gate3_ofdft_scf.py": "09d87de2f3054ea88601033e652fd0d898a712b3b9f85d55934211d03e344b22",
+    "verifier/lpp_common.py": "9811d619d4288121aa0d0dcde3f108bbd51a13417ccd0f73e768644fd3afc7f2",
+    "verifier/operators.py": "173e168c3af8c024c7f57b9177ee0764b02e5b83fed7bde95c69bce7f64ca359",
+    "verifier/schema.py": "003c19c37c8a463c0a16f0d2c1bd4056ded9cfb3be9ca2fca241219473d41f6d"
+  },
+  "protocol_complete": true,
+  "runner": {
+    "path": "external_validation_blps/run_blps_validation.py",
+    "sha256": "90ee0d779458e87e78038bd24d9709b9a884999a7dfdb07e89bc650c1eb8b965"
+  },
+  "schema": "blps-controlled-timing-1.0",
+  "scope": "scf_complete5",
+  "started_utc": "2026-12-27T00:39:53.860718+00:00",
+  "summary": "external_validation_blps/timing_controlled/prb_v1/summary.json",
+  "thread_environment": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "wall_time_definition": {
+    "primary": "parent wall time around one fresh worker process, including startup, input, setup, solve, final evaluation, and result JSON",
+    "secondary": "runner-internal elapsed_seconds; outside_worker_elapsed_seconds=primary-secondary",
+    "timeout_rule": "120/300 s outcomes are right-censored and are not completed-cost measurements"
+  }
+}

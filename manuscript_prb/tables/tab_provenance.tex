@@ -1,7 +1,7 @@
 \begin{table*}[t]
 \centering
 \tiny
-\caption{Frozen SHA-256 ledger. The build script recomputes candidate, all seven response-report, manifest, runner-record, reciprocal-space pseudopotential, and generator-source hashes and refuses to continue on any available-ledger mismatch. The BLPS generator hash is checked against the BLPS manifest; the LPP and gate manifests name their generator files without recording source hashes, so those computed source hashes are not presented as manifest comparisons. Six reports have archived report-file hashes; one development-report ledger supplies only the report path and structural hash, so its recomputed file hash is recorded without claiming an archived report-hash comparison.}
+\caption{Frozen file-byte SHA-256 ledger. The build script recomputes the printed candidate-file, all seven response-report-file, manifest, runner-record, reciprocal-space pseudopotential, and generator-source hashes and refuses to continue on any available-ledger mismatch. These checks establish byte-identity and archived-record consistency, not semantic validation of symbolic expressions. The BLPS generator hash is checked against the BLPS manifest; the LPP and gate manifests name their generator files without recording source hashes, so those computed source hashes are not presented as manifest comparisons. Six reports have archived report-file hashes; one development-report ledger supplies only the report path and structural hash, so its recomputed file hash is recorded without claiming an archived report-hash comparison.}
 \label{tab:provenance}
 \begin{tabular}{p{0.15\textwidth}p{0.37\textwidth}p{0.38\textwidth}}
 \toprule
@@ -9,7 +9,7 @@ Item & Frozen path & SHA-256 \\
 \midrule
 synth\_nl\_a & \path{round9_nonlocal_breakthrough/candidates/synth_nl_a.py} & \texttt{299e5c6df549be3c\allowbreak 15049476ea99969b\allowbreak e87348444c67e7fe\allowbreak 87395a5303c0d74f} \\
 w2 & \path{round9_nonlocal_breakthrough/candidates/w2_windowed_vw_reg.py} & \texttt{5ea07d657ab422c0\allowbreak c17fa52f67287246\allowbreak 0eaa6fd63c45777b\allowbreak 2a259da9addf2605} \\
-w1 & \path{round9_nonlocal_breakthrough/candidates/w1_coercive_q4_filteredconvex.py} & \texttt{6f6178b3f4a597a5\allowbreak ee5d6b77fbfd07b6\allowbreak 1605e55e3159b644\allowbreak 6bb754bab8f3c214} \\
+w1 (file bytes only) & \path{round9_nonlocal_breakthrough/candidates/w1_coercive_q4_filteredconvex.py} & \texttt{6f6178b3f4a597a5\allowbreak ee5d6b77fbfd07b6\allowbreak 1605e55e3159b644\allowbreak 6bb754bab8f3c214} \\
 synth\_a & \path{round8_solids_v3/candidates/synth_a.py} & \texttt{e6508f618632c215\allowbreak fb85723e9eeaa34f\allowbreak 8936e82ea9660981\allowbreak d1115de6d2bcc381} \\
 TF+vW/9 & \path{verifier/controls/tf_vw9.py} & \texttt{19b18cd1e14f4321\allowbreak fb37241dd9541eff\allowbreak 484f87901828b1b0\allowbreak 88059396c3568200} \\
 LKT & \path{verifier/controls/lkt.py} & \texttt{80d340c9bbb19ec9\allowbreak 1d3d91fb3be6d875\allowbreak 902f6a733ae673c0\allowbreak afbf0c7478cc1a16} \\
@@ -24,5 +24,5 @@ LPP KS generator & \path{reference_generator_scripts/generate_lpp_ks_references.
 Gate KS generator & \path{reference_generator_scripts/generate_ks_references.py} & \texttt{eff42e978ff9e5aa\allowbreak dde377abdd76ac6e\allowbreak d64e9ee97547a560\allowbreak 2e5659b97464497e} \\
 \bottomrule
 \end{tabular}
-\begin{minipage}{0.98\textwidth}\vspace{2pt}\footnotesize The Princeton BLPSLibrary commit is b3406622cd129478002ef16e53044e175321ad71; the byte-identical DFTpy \path{examples/DATA} recpot mirror commit is 35e39032db3d839cd813dfdf84e18ae24e810a08. This mirror commit does not identify the package-source release. The runner and generator hashes are recomputed from the archived sources. Full upstream commit identifiers and conversion conventions are in the archived provenance file.\end{minipage}
+\begin{minipage}{0.98\textwidth}\vspace{2pt}\footnotesize The w1 row is file-byte identity only. Its archived exact/structural symbolic hashes are quarantined because the frozen helper's $Z$ differs from executed \texttt{\_core}; they are not canonical-identity or deduplication evidence (Appendix~\ref{app:provenance-caveats}; \path{manuscript_prb/checks/W1_SYMBOLIC_PROVENANCE.md}). The numerical \texttt{\_core} outputs are not declared wrong by this metadata mismatch alone. The Princeton BLPSLibrary commit is b3406622cd129478002ef16e53044e175321ad71; the byte-identical DFTpy \path{examples/DATA} recpot mirror commit is 35e39032db3d839cd813dfdf84e18ae24e810a08. This mirror commit does not identify the package-source release. The runner and generator hashes are recomputed from the archived sources. Full upstream commit identifiers and conversion conventions are in the archived provenance file.\end{minipage}
 \end{table*}

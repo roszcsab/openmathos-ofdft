@@ -1,0 +1,196 @@
+{
+  "schema": "vsp_operator_controls_1",
+  "script_sha256": "57af4bfa86aa1177c5e4cf525401c8ece87853c06d9d52e1668b70c50f938f54",
+  "archived_json_sha256": "d5bb2f398968ee8415347dec34c368fb465ac73f82ceb405b9d794cacb8c8229",
+  "v2_commit": "5368f4178bd529a6a184b1a9723f9258f45f561f",
+  "v3_1_commit": "5a9c88aeb7821334689b6807172dde18d623b4b9",
+  "archive_publish_commit": "1ae9039698b9e7347bff9722b7a26659f276a24f",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.43"
+  },
+  "thread_environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "current_repeat_json_byte_identical": true,
+  "v2_control_json_byte_identical_to_archive": true,
+  "controls": [
+    {
+      "name": "archived_v2_control",
+      "exit_code": 0,
+      "checks_passed": 13,
+      "checks_total": 13,
+      "all_passed": true,
+      "failed_checks": [],
+      "operator_hashes": {
+        "module": "ecf3edaee00e4ffff51b1ed17f548b1aee5663742ccf3115ec404746444371d2",
+        "scalar": "ecf3edaee00e4ffff51b1ed17f548b1aee5663742ccf3115ec404746444371d2",
+        "variable_field": "ecf3edaee00e4ffff51b1ed17f548b1aee5663742ccf3115ec404746444371d2"
+      },
+      "schema_sha256": "edd3444784d0ed75b9ee6e7da850a995c63a93f652ae263b87e84396a9711255",
+      "c_kernel_sha256": null,
+      "note": "Byte-frozen script with v2 operators from git commit 5368f4178bd529a6a184b1a9723f9258f45f561f; output JSON is byte-identical to the archived JSON.",
+      "output": {
+        "path": "manuscript_prb/checks/vsp_quarantine/v2_control/vsp_verification.json",
+        "sha256": "d5bb2f398968ee8415347dec34c368fb465ac73f82ceb405b9d794cacb8c8229",
+        "bytes": 12018
+      },
+      "stdout": {
+        "path": "manuscript_prb/checks/vsp_quarantine/v2_control/verification_stdout.txt",
+        "sha256": "e379d2224d63037143cf8a9dcdd7b11f9a88428394efe888cbed8bce32a2f0c2",
+        "bytes": 766
+      }
+    },
+    {
+      "name": "current_default_c",
+      "exit_code": 1,
+      "checks_passed": 11,
+      "checks_total": 13,
+      "all_passed": false,
+      "failed_checks": [
+        "numeric_full_field_22Bohr_additivity_failure",
+        "numeric_midplane_ell_growth_under_refinement"
+      ],
+      "operator_hashes": {
+        "module": "173e168c3af8c024c7f57b9177ee0764b02e5b83fed7bde95c69bce7f64ca359",
+        "scalar": "173e168c3af8c024c7f57b9177ee0764b02e5b83fed7bde95c69bce7f64ca359",
+        "variable_field": "173e168c3af8c024c7f57b9177ee0764b02e5b83fed7bde95c69bce7f64ca359"
+      },
+      "schema_sha256": "003c19c37c8a463c0a16f0d2c1bd4056ded9cfb3be9ca2fca241219473d41f6d",
+      "c_kernel_sha256": "195118d5298857f6384e7eec42866efc48d659d580d238b6ade5a4b219d4e545",
+      "note": "Byte-frozen script with current v3.1 operators and the default C multigrid-PCG kernel.",
+      "output": {
+        "path": "manuscript_prb/checks/vsp_quarantine/current/vsp_verification.json",
+        "sha256": "5ba5eb9f2e014e2505bf8bea3da298d9c551d84385e1a0a9eb874030f1c44b3b",
+        "bytes": 12182
+      },
+      "stdout": {
+        "path": "manuscript_prb/checks/vsp_quarantine/current/verification_stdout.txt",
+        "sha256": "c4a257d775c5dc7f2c1084046f8e8973ece7eecaffc5bd1cffa6cc073d532bcd",
+        "bytes": 764
+      }
+    },
+    {
+      "name": "current_default_c_repeat",
+      "exit_code": 1,
+      "checks_passed": 11,
+      "checks_total": 13,
+      "all_passed": false,
+      "failed_checks": [
+        "numeric_full_field_22Bohr_additivity_failure",
+        "numeric_midplane_ell_growth_under_refinement"
+      ],
+      "operator_hashes": {
+        "module": "173e168c3af8c024c7f57b9177ee0764b02e5b83fed7bde95c69bce7f64ca359",
+        "scalar": "173e168c3af8c024c7f57b9177ee0764b02e5b83fed7bde95c69bce7f64ca359",
+        "variable_field": "173e168c3af8c024c7f57b9177ee0764b02e5b83fed7bde95c69bce7f64ca359"
+      },
+      "schema_sha256": "003c19c37c8a463c0a16f0d2c1bd4056ded9cfb3be9ca2fca241219473d41f6d",
+      "c_kernel_sha256": "195118d5298857f6384e7eec42866efc48d659d580d238b6ade5a4b219d4e545",
+      "note": "Independent repeat of current_default_c; JSON bytes identical to current_default_c.",
+      "output": {
+        "path": "manuscript_prb/checks/vsp_quarantine/current_repeat/vsp_verification.json",
+        "sha256": "5ba5eb9f2e014e2505bf8bea3da298d9c551d84385e1a0a9eb874030f1c44b3b",
+        "bytes": 12182
+      },
+      "stdout": {
+        "path": "manuscript_prb/checks/vsp_quarantine/current_repeat/verification_stdout.txt",
+        "sha256": "3cae41a3dbe6365c2f112ab446f5cf90be343104a435f77853ba7116db0f53d0",
+        "bytes": 771
+      }
+    },
+    {
+      "name": "current_python_fallback",
+      "exit_code": 1,
+      "checks_passed": 11,
+      "checks_total": 13,
+      "all_passed": false,
+      "failed_checks": [
+        "numeric_full_field_22Bohr_additivity_failure",
+        "numeric_midplane_ell_growth_under_refinement"
+      ],
+      "operator_hashes": {
+        "module": "173e168c3af8c024c7f57b9177ee0764b02e5b83fed7bde95c69bce7f64ca359",
+        "scalar": "173e168c3af8c024c7f57b9177ee0764b02e5b83fed7bde95c69bce7f64ca359",
+        "variable_field": "173e168c3af8c024c7f57b9177ee0764b02e5b83fed7bde95c69bce7f64ca359"
+      },
+      "schema_sha256": "003c19c37c8a463c0a16f0d2c1bd4056ded9cfb3be9ca2fca241219473d41f6d",
+      "c_kernel_sha256": "195118d5298857f6384e7eec42866efc48d659d580d238b6ade5a4b219d4e545",
+      "note": "Current v3.1 operators with _load_helmholtz_c_lib monkeypatched to None in a new wrapper; the frozen script and C binary were not changed.",
+      "output": {
+        "path": "manuscript_prb/checks/vsp_quarantine/current_python_fallback/vsp_verification.json",
+        "sha256": "c242d299a5cc3c6a017fe60a68edf6ab445da31ebaaca69c113b7898105fec8c",
+        "bytes": 12100
+      },
+      "stdout": {
+        "path": "manuscript_prb/checks/vsp_quarantine/current_python_fallback/verification_stdout.txt",
+        "sha256": "6378fa77315140aa0b2e50cbfbb3c9989c320cb0c36972bdfe1c461f22584295",
+        "bytes": 771
+      }
+    },
+    {
+      "name": "hybrid_v2scalar_currentfield",
+      "exit_code": 1,
+      "checks_passed": 11,
+      "checks_total": 13,
+      "all_passed": false,
+      "failed_checks": [
+        "numeric_full_field_22Bohr_additivity_failure",
+        "numeric_midplane_ell_growth_under_refinement"
+      ],
+      "operator_hashes": {
+        "scalar": "ecf3edaee00e4ffff51b1ed17f548b1aee5663742ccf3115ec404746444371d2",
+        "variable_field": "173e168c3af8c024c7f57b9177ee0764b02e5b83fed7bde95c69bce7f64ca359",
+        "module": "173e168c3af8c024c7f57b9177ee0764b02e5b83fed7bde95c69bce7f64ca359"
+      },
+      "schema_sha256": "003c19c37c8a463c0a16f0d2c1bd4056ded9cfb3be9ca2fca241219473d41f6d",
+      "c_kernel_sha256": null,
+      "note": "v2 scalar periodic solve dispatch and current variable-field solve dispatch; isolates the variable-field solver change.",
+      "output": {
+        "path": "manuscript_prb/checks/vsp_quarantine/hybrid_v2scalar_currentfield/vsp_verification.json",
+        "sha256": "45bec731033302c08c13343aa35cdb6be8f3493ca7a42bf59a745b44b2d85bdf",
+        "bytes": 12113
+      },
+      "stdout": {
+        "path": "manuscript_prb/checks/vsp_quarantine/hybrid_v2scalar_currentfield/verification_stdout.txt",
+        "sha256": "0e9a490f30fd28e542942afb80dc9016d0726f96eaf0f6d6daa2b6da2d77e14c",
+        "bytes": 785
+      }
+    },
+    {
+      "name": "hybrid_currentscalar_v2field",
+      "exit_code": 1,
+      "checks_passed": 12,
+      "checks_total": 13,
+      "all_passed": false,
+      "failed_checks": [
+        "numeric_full_field_22Bohr_additivity_failure"
+      ],
+      "operator_hashes": {
+        "scalar": "173e168c3af8c024c7f57b9177ee0764b02e5b83fed7bde95c69bce7f64ca359",
+        "variable_field": "ecf3edaee00e4ffff51b1ed17f548b1aee5663742ccf3115ec404746444371d2",
+        "module": "173e168c3af8c024c7f57b9177ee0764b02e5b83fed7bde95c69bce7f64ca359"
+      },
+      "schema_sha256": "003c19c37c8a463c0a16f0d2c1bd4056ded9cfb3be9ca2fca241219473d41f6d",
+      "c_kernel_sha256": "195118d5298857f6384e7eec42866efc48d659d580d238b6ade5a4b219d4e545",
+      "note": "Current scalar periodic solve dispatch and v2 variable-field solve dispatch; isolates the scalar solver change.",
+      "output": {
+        "path": "manuscript_prb/checks/vsp_quarantine/hybrid_currentscalar_v2field/vsp_verification.json",
+        "sha256": "e0aeb5165e968fb8ce2f4bcaf6a637ddbb5961c9ad8ab6b0e918c6ec49e4aa50",
+        "bytes": 12052
+      },
+      "stdout": {
+        "path": "manuscript_prb/checks/vsp_quarantine/hybrid_currentscalar_v2field/verification_stdout.txt",
+        "sha256": "3f643953f06c2994d00f21a0e65363f5a46cb2e5e66d219e7f08e6339d664757",
+        "bytes": 785
+      }
+    }
+  ]
+}

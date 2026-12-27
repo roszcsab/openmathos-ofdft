@@ -1,0 +1,171 @@
+{
+  "checks": [
+    {
+      "detail": "blps-controlled-timing-1.0",
+      "id": "schema",
+      "pass": true
+    },
+    {
+      "detail": null,
+      "id": "not_dry_run",
+      "pass": true
+    },
+    {
+      "detail": null,
+      "id": "not_marked_synthetic",
+      "pass": true
+    },
+    {
+      "detail": null,
+      "id": "complete",
+      "pass": true
+    },
+    {
+      "detail": "scf_complete5",
+      "id": "scope_declared",
+      "pass": true
+    },
+    {
+      "detail": null,
+      "id": "scope_coverage",
+      "pass": true
+    },
+    {
+      "detail": null,
+      "id": "full_default_coverage_consistent",
+      "pass": true
+    },
+    {
+      "detail": null,
+      "id": "integration_ready_flag",
+      "pass": true
+    },
+    {
+      "detail": null,
+      "id": "one_worker",
+      "pass": true
+    },
+    {
+      "detail": null,
+      "id": "no_concurrent_executor",
+      "pass": true
+    },
+    {
+      "detail": null,
+      "id": "three_measured_rounds",
+      "pass": true
+    },
+    {
+      "detail": null,
+      "id": "one_warmup",
+      "pass": true
+    },
+    {
+      "detail": null,
+      "id": "fixed_order",
+      "pass": true
+    },
+    {
+      "detail": {
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "VECLIB_MAXIMUM_THREADS": "1"
+      },
+      "id": "thread_environment",
+      "pass": true
+    },
+    {
+      "detail": "AMD EPYC Processor",
+      "id": "host_cpu_model",
+      "pass": true
+    },
+    {
+      "detail": "4",
+      "id": "host_nproc",
+      "pass": true
+    },
+    {
+      "detail": null,
+      "id": "host_load_recorded",
+      "pass": true
+    },
+    {
+      "detail": "2.2.0",
+      "id": "dftpy_2_2_0",
+      "pass": true
+    },
+    {
+      "detail": "90ee0d779458e87e78038bd24d9709b9a884999a7dfdb07e89bc650c1eb8b965",
+      "id": "runner_current_hash",
+      "pass": true
+    },
+    {
+      "detail": null,
+      "id": "driver_current_hash",
+      "pass": true
+    },
+    {
+      "detail": {
+        "planned": 40,
+        "required": 40,
+        "scope": "scf_complete5"
+      },
+      "id": "planned_tasks_exact",
+      "pass": true
+    },
+    {
+      "detail": null,
+      "id": "per_trial_protocol",
+      "pass": true
+    },
+    {
+      "detail": null,
+      "id": "raw_result_hashes_and_identities",
+      "pass": true
+    },
+    {
+      "detail": null,
+      "id": "archived_outcomes_reproduced",
+      "pass": true
+    },
+    {
+      "detail": null,
+      "id": "per_system_statistics_recomputed",
+      "pass": true
+    },
+    {
+      "detail": null,
+      "id": "aggregate_statistics_recomputed",
+      "pass": true
+    },
+    {
+      "detail": null,
+      "id": "protected_before_after",
+      "pass": true
+    },
+    {
+      "detail": {
+        "files": 81
+      },
+      "id": "protected_unchanged_at_verification",
+      "pass": true
+    },
+    {
+      "detail": [],
+      "id": "no_integration_exclusions",
+      "pass": true
+    },
+    {
+      "detail": null,
+      "id": "human_report_current",
+      "pass": true
+    }
+  ],
+  "clean": true,
+  "schema": "blps-controlled-timing-verification-1.0",
+  "summary": "/workspace/nucleus/work/projects/p-c81752497e19498ca2c83c8c9e58eecd/repo/external_validation_blps/timing_controlled/prb_v1/summary.json",
+  "summary_sha256": "b2f672a30111af6fd0ea57c4c3cc4be89a8e3c5ac846cd7f503ae9cc6bb96ffb"
+}

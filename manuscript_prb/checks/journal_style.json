@@ -1,13 +1,13 @@
 {
   "all_passed": true,
-  "check_count": 355,
+  "check_count": 366,
   "failures": [],
-  "abstract_words": 236,
+  "abstract_words": 249,
   "checks": [
     {
       "id": "abstract_word_count_le_250",
       "passed": true,
-      "detail": "236 words"
+      "detail": "249 words"
     },
     {
       "id": "abstract_no_citations",
@@ -457,7 +457,22 @@
     {
       "id": "timing_legacy_scope_removed",
       "passed": true,
-      "detail": "no one-VM, one computer, or two-worker wording"
+      "detail": "no concurrent/one-shot timing wording"
+    },
+    {
+      "id": "controlled_timing_record",
+      "passed": true,
+      "detail": "complete non-dry isolated one-worker three-round timing record"
+    },
+    {
+      "id": "controlled_timing_protocol_details",
+      "passed": true,
+      "detail": "protocol defines scheduling, warm-up, repetitions, wall metric, spread, and censoring"
+    },
+    {
+      "id": "timing_placeholders_resolved",
+      "passed": true,
+      "detail": "all controlled timing prose placeholders replaced by verified numbers"
     },
     {
       "id": "solver_single_host_scope",
@@ -630,6 +645,11 @@
       "detail": "expected $\\beta$-Sn--diamond"
     },
     {
+      "id": "crossref_mid_short:main.tex:101:Sec.",
+      "passed": true,
+      "detail": "The temperature/entropy item is resolved for this revision by the explicit mixed-occupation diagnostic framing above; no matched-ensemble or converged zero-temperature claim is mad"
+    },
+    {
       "id": "crossref_mid_short:appendix_adjoints.tex:26:Eq.",
       "passed": true,
       "detail": "Every screening variation below uses Eq.~\\eqref{app:generic-variation} with periodic boundaries. The direct small-grid check in \\texttt{checks/operator\\_scope.json} verifies this c"
@@ -640,14 +660,14 @@
       "detail": "For comparison, w1 omits Eqs.~\\eqref{app:jreg}--\\eqref{app:chi-adjoint} and the last flux in Eq.~\\eqref{app:synth-vp}, and splits $W$ into a bulk pole-1 solve and a separate $R_1j_"
     },
     {
-      "id": "crossref_mid_short:appendix_repro.tex:22:Sec.",
+      "id": "crossref_mid_short:appendix_repro.tex:31:Sec.",
       "passed": true,
       "detail": "The manifest's named BLPS KS generator is archived at \\path{reference_generator_scripts/generate_blps_ks_references.py}, and its SHA-256 matches the \\texttt{generator\\_sha256} entr"
     },
     {
       "id": "crossref_mid_short:conclusions.tex:5:Sec.",
       "passed": true,
-      "detail": "The external BLPS results remain mixed by metric and follow the unmatched-temperature internal-energy convention of Sec.~\\ref{sec:blps-protocol}. \\texttt{synth\\_nl\\_a} has lower al"
+      "detail": "The external BLPS results remain mixed by metric and use the unmatched-temperature internal-energy convention of Sec.~\\ref{sec:blps-protocol}: seven systems are smeared with nonzer"
     },
     {
       "id": "crossref_mid_short:constructions.tex:55:Eq.",
@@ -710,6 +730,11 @@
       "detail": "\\item \\textbf{External benchmark scope and reference convention.} The BLPS confirmation set repeats systems used after earlier model-form selection and is therefore not an independ"
     },
     {
+      "id": "crossref_mid_short:limitations.tex:7:Sec.",
+      "passed": true,
+      "detail": "\\item \\textbf{Metric-specific outcomes and cost diagnostics.} The Results section reports metric-specific trade-offs: a shared Al fcc curvature error, a wrong Si $\\beta$-Sn--diamon"
+    },
+    {
       "id": "crossref_mid_short:obstructions.tex:37:Eq.",
       "passed": true,
       "detail": "Coordinate covariance forces $K$ to be homogeneous of degree $3(a+b)-8$, while the three-dimensional TF law forces $a+b=5/3$ and therefore degree $-3$. A nonzero nonnegative measur"
@@ -735,17 +760,17 @@
       "detail": "If $\\ell$ is fixed independently of $\\rho$, Eq.~\\eqref{eq:helmholtz-adjoint} reduces to $v_P=w\\ge0$ by positivity preservation. More generally, an envelope over an independent scre"
     },
     {
-      "id": "crossref_mid_short:protocol.tex:31:Ref.",
+      "id": "crossref_mid_short:protocol.tex:33:Ref.",
       "passed": true,
       "detail": "The built-in controls are used without material-specific tuning. WT uses $x=y=1$, $\\alpha=\\beta=5/6$, and the density mean $\\rho_0$ at each evaluation \\cite{WangTeter1992}. LMGP us"
     },
     {
-      "id": "crossref_mid_short:protocol.tex:53:Sec.",
+      "id": "crossref_mid_short:protocol.tex:55:Sec.",
       "passed": true,
       "detail": "Stored validity is not accepted as sufficient evidence of a physical minimum. The independent review requires (i) all seven points converged and the stored fit valid, (ii) exact re"
     },
     {
-      "id": "crossref_mid_short:protocol.tex:55:Sec.",
+      "id": "crossref_mid_short:protocol.tex:57:Sec.",
       "passed": true,
       "detail": "The EOS panels in Sec.~\\ref{sec:results-eos} plot only computed points, connected in volume order, using common $V/V_{0,\\mathrm{KS}}$ and $E-E_{0,\\mathrm{KS}}$ axes. Every point is"
     },
@@ -757,22 +782,37 @@
     {
       "id": "crossref_mid_short:results.tex:16:Sec.",
       "passed": true,
+      "detail": "Static $T_s$ errors compare zero-temperature OF-DFT functionals on archived densities with occupation-weighted KS $T_s$; seven grids are smeared and diamond Si alone is zero-smeari"
+    },
+    {
+      "id": "crossref_mid_short:results.tex:18:Sec.",
+      "passed": true,
       "detail": "On all eight external frozen-KS grids, \\texttt{synth\\_nl\\_a} has mean static error $2.412\\%$, compared with $2.558\\%$ for w2, $4.100\\%$ for w1, $6.302\\%$ for LKT, $5.384\\%$ for ear"
     },
     {
-      "id": "crossref_mid_short:results.tex:41:Sec.",
+      "id": "crossref_mid_short:results.tex:24:Sec.",
+      "passed": true,
+      "detail": "\\caption{External equilibrium SCF metrics on all six bulk solids and two periodic arrays. For Al$_4$, $D_0$ is $4.134\\%$ for \\texttt{synth\\_nl\\_a}, $5.783\\%$ for w1, $6.758\\%$ for "
+    },
+    {
+      "id": "crossref_mid_short:results.tex:29:Sec.",
+      "passed": true,
+      "detail": "Except for separately labeled stored-$F$ context, all energy differences below use the unmatched-temperature internal-energy convention of Sec.~\\ref{sec:blps-protocol}. Seven of th"
+    },
+    {
+      "id": "crossref_mid_short:results.tex:45:Sec.",
       "passed": true,
       "detail": "\\caption{Seven-point BM curves normalized by common KS reference values: stored seven-point EOS data on common $V/V_{0,\\mathrm{KS}}$ and $E-E_{0,\\mathrm{KS}}$ axes, using stored $E"
     },
     {
-      "id": "crossref_mid_short:results.tex:57:Sec.",
+      "id": "crossref_mid_short:results.tex:55:Sec.",
       "passed": true,
-      "detail": "\\caption{Accuracy and one-shot wall time on complete bulk and periodic-array groups. One-shot all-eight mean wall time is $15.22$~s for \\texttt{synth\\_nl\\_a}, $13.41$~s for w2, $20"
+      "detail": "The four-EOS aggregates combine three smeared-metal fits (Al, Li, Mg) with the zero-smearing diamond-Si fit. They are stored-$E_{\\mathrm{total}}$ fit diagnostics under Sec.~\\ref{se"
     },
     {
-      "id": "crossref_mid_short:results.tex:61:Sec.",
+      "id": "crossref_mid_short:results.tex:65:Sec.",
       "passed": true,
-      "detail": "The six-solve merge reduces the \\texttt{synth\\_nl\\_a} one-schedule mean wall time relative to seven-solve w1. As defined in Sec.~\\ref{sec:executed-options}, times are one-shot sche"
+      "detail": "\\caption{Accuracy and controlled fresh-process wall time on complete bulk and periodic-array groups. The median over three rounds of the all-eight per-round mean wall time is $16.7"
     },
     {
       "id": "crossref_mid_short:tab_axiom_exit.tex:15:Sec.",
@@ -792,7 +832,17 @@
     {
       "id": "crossref_mid_short:tab_phase.tex:23:Sec.",
       "passed": true,
-      "detail": "\\begin{minipage}{0.98\\textwidth}\\vspace{2pt}\\footnotesize Reference energies follow the unmatched-temperature internal-energy convention of Sec.~\\ref{sec:blps-protocol}. Smeared $\\"
+      "detail": "\\begin{minipage}{0.98\\textwidth}\\vspace{2pt}\\footnotesize Reference energies follow the unmatched-temperature internal-energy convention of Sec.~\\ref{sec:blps-protocol}. Seven benc"
+    },
+    {
+      "id": "crossref_mid_short:tab_scf_summary.tex:24:Sec.",
+      "passed": true,
+      "detail": "\\begin{minipage}{0.98\\textwidth}\\vspace{2pt}\\footnotesize Controlled wall entries give the median [minimum,maximum] over three rounds of the per-round all-8 arithmetic mean of fres"
+    },
+    {
+      "id": "crossref_mid_short:tab_static_summary.tex:22:Sec.",
+      "passed": true,
+      "detail": "\\begin{minipage}{0.98\\textwidth}\\vspace{2pt}\\footnotesize Static $T_s$ errors are relative percentages. A mean is shown only for a complete aggregate already present in the result "
     },
     {
       "id": "crossref_table_not_tab",
@@ -812,7 +862,7 @@
     {
       "id": "table_inputs_ascending",
       "passed": true,
-      "detail": "[('tab_axiom_exit', 37465), ('tab_response', 51653), ('tab_gate0', 51681), ('tab_static_summary', 52385), ('tab_static_systems', 52419), ('tab_scf_summary', 54329), ('tab_scf_details', 56491), ('tab_scf_details', 56491), ('tab_scf_details', 56491), ('tab_scf_details', 56491), ('tab_scf_details', 56491), ('tab_failures', 56533), ('tab_phase', 57627), ('tab_eos', 57652), ('tab_cross_metric', 59650), ('tab_provenance', 93591)]"
+      "detail": "[('tab_axiom_exit', 38662), ('tab_response', 55352), ('tab_gate0', 55380), ('tab_static_summary', 56084), ('tab_static_systems', 56118), ('tab_scf_summary', 58508), ('tab_scf_details', 61101), ('tab_scf_details', 61101), ('tab_scf_details', 61101), ('tab_scf_details', 61101), ('tab_scf_details', 61101), ('tab_failures', 61143), ('tab_phase', 62360), ('tab_eos', 62385), ('tab_cross_metric', 65127), ('tab_provenance', 106367)]"
     },
     {
       "id": "unit_forbidden:main.tex:Bohr",
@@ -1703,6 +1753,11 @@
       "id": "backmatter_changelog",
       "passed": true,
       "detail": "Change log and remaining blockers present"
+    },
+    {
+      "id": "vsp_archive_formally_retired",
+      "passed": true,
+      "detail": "archive retirement, exact failed IDs, evidence path, and primary-TeX scan; unretired=[]"
     },
     {
       "id": "manual_doi_inspection_recorded",

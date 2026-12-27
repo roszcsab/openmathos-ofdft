@@ -1,0 +1,3053 @@
+{
+  "all_checks_passed": true,
+  "benchmark_reference_rows": [
+    {
+      "E_total_Ha": -8.154712289742832,
+      "TS_Ha": 0.057070806413046384,
+      "TS_meV_per_atom": 388.2439391688535,
+      "base_system": "Al4_cluster_box",
+      "file": "Al4_cluster_box.npz",
+      "fixed_occupations": false,
+      "free_energy_Ha": -8.211783096155878,
+      "results_record_matches_npz": true,
+      "smearing_Ha": 0.01
+    },
+    {
+      "E_total_Ha": -4.249806141376109,
+      "TS_Ha": 0.006714618114867525,
+      "TS_meV_per_atom": 91.35703350898402,
+      "base_system": "Al_bcc",
+      "file": "Al_bcc.npz",
+      "fixed_occupations": false,
+      "free_energy_Ha": -4.256520759490976,
+      "results_record_matches_npz": true,
+      "smearing_Ha": 0.01
+    },
+    {
+      "E_total_Ha": -8.512045750923372,
+      "TS_Ha": 0.012835689668208746,
+      "TS_meV_per_atom": 87.31922732381643,
+      "base_system": "Al_fcc",
+      "file": "Al_fcc_eq.npz",
+      "fixed_occupations": false,
+      "free_energy_Ha": -8.524881440591582,
+      "results_record_matches_npz": true,
+      "smearing_Ha": 0.01
+    },
+    {
+      "E_total_Ha": -0.5556074821885467,
+      "TS_Ha": 0.005436262112744235,
+      "TS_meV_per_atom": 73.96411404215706,
+      "base_system": "Li_bcc",
+      "file": "Li_bcc_eq.npz",
+      "fixed_occupations": false,
+      "free_energy_Ha": -0.561043744301291,
+      "results_record_matches_npz": true,
+      "smearing_Ha": 0.01
+    },
+    {
+      "E_total_Ha": -3.617183034732464,
+      "TS_Ha": 0.014832192726654803,
+      "TS_meV_per_atom": 100.90113128998445,
+      "base_system": "Mg_fcc",
+      "file": "Mg_fcc_eq.npz",
+      "fixed_occupations": false,
+      "free_energy_Ha": -3.6320152274591186,
+      "results_record_matches_npz": true,
+      "smearing_Ha": 0.01
+    },
+    {
+      "E_total_Ha": -7.818775350481173,
+      "TS_Ha": 0.03815245493643004,
+      "TS_meV_per_atom": 519.0905937539247,
+      "base_system": "Si2_dimer_box",
+      "file": "Si2_dimer_box.npz",
+      "fixed_occupations": false,
+      "free_energy_Ha": -7.856927805417603,
+      "results_record_matches_npz": true,
+      "smearing_Ha": 0.01
+    },
+    {
+      "E_total_Ha": -16.08612148978212,
+      "TS_Ha": 0.009888027236632402,
+      "TS_meV_per_atom": 67.26673208671342,
+      "base_system": "Si_betaSn",
+      "file": "Si_betaSn.npz",
+      "fixed_occupations": false,
+      "free_energy_Ha": -16.09600951701875,
+      "results_record_matches_npz": true,
+      "smearing_Ha": 0.01
+    },
+    {
+      "E_total_Ha": -32.230358058952916,
+      "TS_Ha": 0.0,
+      "TS_meV_per_atom": 0.0,
+      "base_system": "Si_diamond",
+      "file": "Si_diamond_eq.npz",
+      "fixed_occupations": true,
+      "free_energy_Ha": -32.230358058952916,
+      "results_record_matches_npz": true,
+      "smearing_Ha": 0.0
+    }
+  ],
+  "by_base_system": {
+    "Al4_cluster_box": {
+      "TS_meV_per_atom_min_max": [
+        388.2439391688535,
+        388.2439391688535
+      ],
+      "distinct_smearing_count": 1,
+      "entropy_kB_min_max": [
+        5.707080641304638,
+        5.707080641304638
+      ],
+      "file_count": 1,
+      "fixed_occupation_values": [
+        false
+      ],
+      "has_zero_smearing_counterpart": false,
+      "minimum_positive_gap_Ha": null,
+      "smearing_values_Ha": [
+        0.01
+      ]
+    },
+    "Al_bcc": {
+      "TS_meV_per_atom_min_max": [
+        91.35703350898402,
+        91.35703350898402
+      ],
+      "distinct_smearing_count": 1,
+      "entropy_kB_min_max": [
+        0.6714618114867524,
+        0.6714618114867524
+      ],
+      "file_count": 1,
+      "fixed_occupation_values": [
+        false
+      ],
+      "has_zero_smearing_counterpart": false,
+      "minimum_positive_gap_Ha": null,
+      "smearing_values_Ha": [
+        0.01
+      ]
+    },
+    "Al_fcc": {
+      "TS_meV_per_atom_min_max": [
+        75.22122685541534,
+        96.41814365523422
+      ],
+      "distinct_smearing_count": 1,
+      "entropy_kB_min_max": [
+        1.105731640063076,
+        1.4173205699059148
+      ],
+      "file_count": 8,
+      "fixed_occupation_values": [
+        false
+      ],
+      "has_zero_smearing_counterpart": false,
+      "minimum_positive_gap_Ha": null,
+      "smearing_values_Ha": [
+        0.01
+      ]
+    },
+    "Li_bcc": {
+      "TS_meV_per_atom_min_max": [
+        67.35441996520491,
+        80.3771263443189
+      ],
+      "distinct_smearing_count": 1,
+      "entropy_kB_min_max": [
+        0.49504585585113675,
+        0.5907609823161403
+      ],
+      "file_count": 8,
+      "fixed_occupation_values": [
+        false
+      ],
+      "has_zero_smearing_counterpart": false,
+      "minimum_positive_gap_Ha": null,
+      "smearing_values_Ha": [
+        0.01
+      ]
+    },
+    "Mg_fcc": {
+      "TS_meV_per_atom_min_max": [
+        90.77312411353954,
+        110.3958563742235
+      ],
+      "distinct_smearing_count": 1,
+      "entropy_kB_min_max": [
+        1.3343403131756726,
+        1.6227891571014699
+      ],
+      "file_count": 8,
+      "fixed_occupation_values": [
+        false
+      ],
+      "has_zero_smearing_counterpart": false,
+      "minimum_positive_gap_Ha": null,
+      "smearing_values_Ha": [
+        0.01
+      ]
+    },
+    "Si2_dimer_box": {
+      "TS_meV_per_atom_min_max": [
+        519.0905937539247,
+        519.0905937539247
+      ],
+      "distinct_smearing_count": 1,
+      "entropy_kB_min_max": [
+        3.815245493643004,
+        3.815245493643004
+      ],
+      "file_count": 1,
+      "fixed_occupation_values": [
+        false
+      ],
+      "has_zero_smearing_counterpart": false,
+      "minimum_positive_gap_Ha": null,
+      "smearing_values_Ha": [
+        0.01
+      ]
+    },
+    "Si_betaSn": {
+      "TS_meV_per_atom_min_max": [
+        67.26673208671342,
+        67.26673208671342
+      ],
+      "distinct_smearing_count": 1,
+      "entropy_kB_min_max": [
+        0.9888027236632402,
+        0.9888027236632402
+      ],
+      "file_count": 1,
+      "fixed_occupation_values": [
+        false
+      ],
+      "has_zero_smearing_counterpart": false,
+      "minimum_positive_gap_Ha": null,
+      "smearing_values_Ha": [
+        0.01
+      ]
+    },
+    "Si_diamond": {
+      "TS_meV_per_atom_min_max": [
+        0.0,
+        0.0
+      ],
+      "distinct_smearing_count": 1,
+      "entropy_kB_min_max": [
+        0.0,
+        0.0
+      ],
+      "file_count": 8,
+      "fixed_occupation_values": [
+        true
+      ],
+      "has_zero_smearing_counterpart": true,
+      "minimum_positive_gap_Ha": 0.009765446122160404,
+      "smearing_values_Ha": [
+        0.0
+      ]
+    }
+  },
+  "checks": [
+    {
+      "detail": {
+        "checked": 58,
+        "failures": []
+      },
+      "name": "manifest_payload_hashes",
+      "passed": true
+    },
+    {
+      "detail": 36,
+      "name": "npz_count_36",
+      "passed": true
+    },
+    {
+      "detail": [],
+      "name": "required_fields:Al4_cluster_box.npz",
+      "passed": true
+    },
+    {
+      "detail": {
+        "TS_Ha": 0.057070806413046384,
+        "entropy_kB": 5.707080641304638,
+        "fractional": 10
+      },
+      "name": "smeared_occupation_entropy:Al4_cluster_box.npz",
+      "passed": true
+    },
+    {
+      "detail": [],
+      "name": "required_fields:Al_bcc.npz",
+      "passed": true
+    },
+    {
+      "detail": {
+        "TS_Ha": 0.006714618114867525,
+        "entropy_kB": 0.6714618114867524,
+        "fractional": 114
+      },
+      "name": "smeared_occupation_entropy:Al_bcc.npz",
+      "passed": true
+    },
+    {
+      "detail": [],
+      "name": "required_fields:Al_fcc_eq.npz",
+      "passed": true
+    },
+    {
+      "detail": {
+        "TS_Ha": 0.012835689668208746,
+        "entropy_kB": 1.2835689668208745,
+        "fractional": 155
+      },
+      "name": "smeared_occupation_entropy:Al_fcc_eq.npz",
+      "passed": true
+    },
+    {
+      "detail": [],
+      "name": "required_fields:Al_fcc_v0.850.npz",
+      "passed": true
+    },
+    {
+      "detail": {
+        "TS_Ha": 0.011057316400630759,
+        "entropy_kB": 1.105731640063076,
+        "fractional": 145
+      },
+      "name": "smeared_occupation_entropy:Al_fcc_v0.850.npz",
+      "passed": true
+    },
+    {
+      "detail": [],
+      "name": "required_fields:Al_fcc_v0.900.npz",
+      "passed": true
+    },
+    {
+      "detail": {
+        "TS_Ha": 0.011725352486748703,
+        "entropy_kB": 1.1725352486748704,
+        "fractional": 148
+      },
+      "name": "smeared_occupation_entropy:Al_fcc_v0.900.npz",
+      "passed": true
+    },
+    {
+      "detail": [],
+      "name": "required_fields:Al_fcc_v0.950.npz",
+      "passed": true
+    },
+    {
+      "detail": {
+        "TS_Ha": 0.012325195467581079,
+        "entropy_kB": 1.2325195467581078,
+        "fractional": 153
+      },
+      "name": "smeared_occupation_entropy:Al_fcc_v0.950.npz",
+      "passed": true
+    },
+    {
+      "detail": [],
+      "name": "required_fields:Al_fcc_v1.000.npz",
+      "passed": true
+    },
+    {
+      "detail": {
+        "TS_Ha": 0.012859818211219889,
+        "entropy_kB": 1.2859818211219889,
+        "fractional": 155
+      },
+      "name": "smeared_occupation_entropy:Al_fcc_v1.000.npz",
+      "passed": true
+    },
+    {
+      "detail": [],
+      "name": "required_fields:Al_fcc_v1.050.npz",
+      "passed": true
+    },
+    {
+      "detail": {
+        "TS_Ha": 0.013338597509433598,
+        "entropy_kB": 1.3338597509433598,
+        "fractional": 156
+      },
+      "name": "smeared_occupation_entropy:Al_fcc_v1.050.npz",
+      "passed": true
+    },
+    {
+      "detail": [],
+      "name": "required_fields:Al_fcc_v1.100.npz",
+      "passed": true
+    },
+    {
+      "detail": {
+        "TS_Ha": 0.013772818555851399,
+        "entropy_kB": 1.3772818555851398,
+        "fractional": 157
+      },
+      "name": "smeared_occupation_entropy:Al_fcc_v1.100.npz",
+      "passed": true
+    },
+    {
+      "detail": [],
+      "name": "required_fields:Al_fcc_v1.150.npz",
+      "passed": true
+    },
+    {
+      "detail": {
+        "TS_Ha": 0.014173205699059149,
+        "entropy_kB": 1.4173205699059148,
+        "fractional": 159
+      },
+      "name": "smeared_occupation_entropy:Al_fcc_v1.150.npz",
+      "passed": true
+    },
+    {
+      "detail": [],
+      "name": "required_fields:Li_bcc_eq.npz",
+      "passed": true
+    },
+    {
+      "detail": {
+        "TS_Ha": 0.005436262112744235,
+        "entropy_kB": 0.5436262112744235,
+        "fractional": 76
+      },
+      "name": "smeared_occupation_entropy:Li_bcc_eq.npz",
+      "passed": true
+    },
+    {
+      "detail": [],
+      "name": "required_fields:Li_bcc_v0.850.npz",
+      "passed": true
+    },
+    {
+      "detail": {
+        "TS_Ha": 0.004950458558511368,
+        "entropy_kB": 0.49504585585113675,
+        "fractional": 73
+      },
+      "name": "smeared_occupation_entropy:Li_bcc_v0.850.npz",
+      "passed": true
+    },
+    {
+      "detail": [],
+      "name": "required_fields:Li_bcc_v0.900.npz",
+      "passed": true
+    },
+    {
+      "detail": {
+        "TS_Ha": 0.005117387304186809,
+        "entropy_kB": 0.5117387304186809,
+        "fractional": 73
+      },
+      "name": "smeared_occupation_entropy:Li_bcc_v0.900.npz",
+      "passed": true
+    },
+    {
+      "detail": [],
+      "name": "required_fields:Li_bcc_v0.950.npz",
+      "passed": true
+    },
+    {
+      "detail": {
+        "TS_Ha": 0.005281046184180486,
+        "entropy_kB": 0.5281046184180486,
+        "fractional": 73
+      },
+      "name": "smeared_occupation_entropy:Li_bcc_v0.950.npz",
+      "passed": true
+    },
+    {
+      "detail": [],
+      "name": "required_fields:Li_bcc_v1.000.npz",
+      "passed": true
+    },
+    {
+      "detail": {
+        "TS_Ha": 0.005441692704111878,
+        "entropy_kB": 0.5441692704111878,
+        "fractional": 76
+      },
+      "name": "smeared_occupation_entropy:Li_bcc_v1.000.npz",
+      "passed": true
+    },
+    {
+      "detail": [],
+      "name": "required_fields:Li_bcc_v1.050.npz",
+      "passed": true
+    },
+    {
+      "detail": {
+        "TS_Ha": 0.005599545533463757,
+        "entropy_kB": 0.5599545533463757,
+        "fractional": 82
+      },
+      "name": "smeared_occupation_entropy:Li_bcc_v1.050.npz",
+      "passed": true
+    },
+    {
+      "detail": [],
+      "name": "required_fields:Li_bcc_v1.100.npz",
+      "passed": true
+    },
+    {
+      "detail": {
+        "TS_Ha": 0.005754794939486281,
+        "entropy_kB": 0.5754794939486281,
+        "fractional": 82
+      },
+      "name": "smeared_occupation_entropy:Li_bcc_v1.100.npz",
+      "passed": true
+    },
+    {
+      "detail": [],
+      "name": "required_fields:Li_bcc_v1.150.npz",
+      "passed": true
+    },
+    {
+      "detail": {
+        "TS_Ha": 0.005907609823161403,
+        "entropy_kB": 0.5907609823161403,
+        "fractional": 85
+      },
+      "name": "smeared_occupation_entropy:Li_bcc_v1.150.npz",
+      "passed": true
+    },
+    {
+      "detail": [],
+      "name": "required_fields:Mg_fcc_eq.npz",
+      "passed": true
+    },
+    {
+      "detail": {
+        "TS_Ha": 0.014832192726654803,
+        "entropy_kB": 1.4832192726654803,
+        "fractional": 177
+      },
+      "name": "smeared_occupation_entropy:Mg_fcc_eq.npz",
+      "passed": true
+    },
+    {
+      "detail": [],
+      "name": "required_fields:Mg_fcc_v0.850.npz",
+      "passed": true
+    },
+    {
+      "detail": {
+        "TS_Ha": 0.013343403131756726,
+        "entropy_kB": 1.3343403131756726,
+        "fractional": 173
+      },
+      "name": "smeared_occupation_entropy:Mg_fcc_v0.850.npz",
+      "passed": true
+    },
+    {
+      "detail": [],
+      "name": "required_fields:Mg_fcc_v0.900.npz",
+      "passed": true
+    },
+    {
+      "detail": {
+        "TS_Ha": 0.013863543641632605,
+        "entropy_kB": 1.3863543641632605,
+        "fractional": 174
+      },
+      "name": "smeared_occupation_entropy:Mg_fcc_v0.900.npz",
+      "passed": true
+    },
+    {
+      "detail": [],
+      "name": "required_fields:Mg_fcc_v0.950.npz",
+      "passed": true
+    },
+    {
+      "detail": {
+        "TS_Ha": 0.014365467885207607,
+        "entropy_kB": 1.4365467885207606,
+        "fractional": 175
+      },
+      "name": "smeared_occupation_entropy:Mg_fcc_v0.950.npz",
+      "passed": true
+    },
+    {
+      "detail": [],
+      "name": "required_fields:Mg_fcc_v1.000.npz",
+      "passed": true
+    },
+    {
+      "detail": {
+        "TS_Ha": 0.014851327672863826,
+        "entropy_kB": 1.4851327672863825,
+        "fractional": 177
+      },
+      "name": "smeared_occupation_entropy:Mg_fcc_v1.000.npz",
+      "passed": true
+    },
+    {
+      "detail": [],
+      "name": "required_fields:Mg_fcc_v1.050.npz",
+      "passed": true
+    },
+    {
+      "detail": {
+        "TS_Ha": 0.01532281112238801,
+        "entropy_kB": 1.532281112238801,
+        "fractional": 177
+      },
+      "name": "smeared_occupation_entropy:Mg_fcc_v1.050.npz",
+      "passed": true
+    },
+    {
+      "detail": [],
+      "name": "required_fields:Mg_fcc_v1.100.npz",
+      "passed": true
+    },
+    {
+      "detail": {
+        "TS_Ha": 0.015781285147095873,
+        "entropy_kB": 1.5781285147095874,
+        "fractional": 177
+      },
+      "name": "smeared_occupation_entropy:Mg_fcc_v1.100.npz",
+      "passed": true
+    },
+    {
+      "detail": [],
+      "name": "required_fields:Mg_fcc_v1.150.npz",
+      "passed": true
+    },
+    {
+      "detail": {
+        "TS_Ha": 0.0162278915710147,
+        "entropy_kB": 1.6227891571014699,
+        "fractional": 178
+      },
+      "name": "smeared_occupation_entropy:Mg_fcc_v1.150.npz",
+      "passed": true
+    },
+    {
+      "detail": [],
+      "name": "required_fields:Si2_dimer_box.npz",
+      "passed": true
+    },
+    {
+      "detail": {
+        "TS_Ha": 0.03815245493643004,
+        "entropy_kB": 3.815245493643004,
+        "fractional": 8
+      },
+      "name": "smeared_occupation_entropy:Si2_dimer_box.npz",
+      "passed": true
+    },
+    {
+      "detail": [],
+      "name": "required_fields:Si_betaSn.npz",
+      "passed": true
+    },
+    {
+      "detail": {
+        "TS_Ha": 0.009888027236632402,
+        "entropy_kB": 0.9888027236632402,
+        "fractional": 355
+      },
+      "name": "smeared_occupation_entropy:Si_betaSn.npz",
+      "passed": true
+    },
+    {
+      "detail": [],
+      "name": "required_fields:Si_diamond_eq.npz",
+      "passed": true
+    },
+    {
+      "detail": {
+        "base": "Si_diamond",
+        "binary": true,
+        "entropy_kB": 0.0,
+        "fixed": true,
+        "gap_Ha": 0.021817784236950216
+      },
+      "name": "zero_smearing_diamond:Si_diamond_eq.npz",
+      "passed": true
+    },
+    {
+      "detail": [],
+      "name": "required_fields:Si_diamond_v0.850.npz",
+      "passed": true
+    },
+    {
+      "detail": {
+        "base": "Si_diamond",
+        "binary": true,
+        "entropy_kB": 0.0,
+        "fixed": true,
+        "gap_Ha": 0.009765446122160404
+      },
+      "name": "zero_smearing_diamond:Si_diamond_v0.850.npz",
+      "passed": true
+    },
+    {
+      "detail": [],
+      "name": "required_fields:Si_diamond_v0.900.npz",
+      "passed": true
+    },
+    {
+      "detail": {
+        "base": "Si_diamond",
+        "binary": true,
+        "entropy_kB": 0.0,
+        "fixed": true,
+        "gap_Ha": 0.014602359554608813
+      },
+      "name": "zero_smearing_diamond:Si_diamond_v0.900.npz",
+      "passed": true
+    },
+    {
+      "detail": [],
+      "name": "required_fields:Si_diamond_v0.950.npz",
+      "passed": true
+    },
+    {
+      "detail": {
+        "base": "Si_diamond",
+        "binary": true,
+        "entropy_kB": 0.0,
+        "fixed": true,
+        "gap_Ha": 0.018622629515222255
+      },
+      "name": "zero_smearing_diamond:Si_diamond_v0.950.npz",
+      "passed": true
+    },
+    {
+      "detail": [],
+      "name": "required_fields:Si_diamond_v1.000.npz",
+      "passed": true
+    },
+    {
+      "detail": {
+        "base": "Si_diamond",
+        "binary": true,
+        "entropy_kB": 0.0,
+        "fixed": true,
+        "gap_Ha": 0.021957583427179933
+      },
+      "name": "zero_smearing_diamond:Si_diamond_v1.000.npz",
+      "passed": true
+    },
+    {
+      "detail": [],
+      "name": "required_fields:Si_diamond_v1.050.npz",
+      "passed": true
+    },
+    {
+      "detail": {
+        "base": "Si_diamond",
+        "binary": true,
+        "entropy_kB": 0.0,
+        "fixed": true,
+        "gap_Ha": 0.020626513813788716
+      },
+      "name": "zero_smearing_diamond:Si_diamond_v1.050.npz",
+      "passed": true
+    },
+    {
+      "detail": [],
+      "name": "required_fields:Si_diamond_v1.100.npz",
+      "passed": true
+    },
+    {
+      "detail": {
+        "base": "Si_diamond",
+        "binary": true,
+        "entropy_kB": 0.0,
+        "fixed": true,
+        "gap_Ha": 0.015005313247582364
+      },
+      "name": "zero_smearing_diamond:Si_diamond_v1.100.npz",
+      "passed": true
+    },
+    {
+      "detail": [],
+      "name": "required_fields:Si_diamond_v1.150.npz",
+      "passed": true
+    },
+    {
+      "detail": {
+        "base": "Si_diamond",
+        "binary": true,
+        "entropy_kB": 0.0,
+        "fixed": true,
+        "gap_Ha": 0.009831074318677718
+      },
+      "name": "zero_smearing_diamond:Si_diamond_v1.150.npz",
+      "passed": true
+    },
+    {
+      "detail": 1.7763568394002505e-15,
+      "name": "energy_decomposition_identities",
+      "passed": true
+    },
+    {
+      "detail": 0.0,
+      "name": "free_energy_identities",
+      "passed": true
+    },
+    {
+      "detail": {
+        "TS_identity_Ha": 6.938893903907228e-18,
+        "entropy_recompute_kB": 4.440892098500626e-16
+      },
+      "name": "entropy_and_TS_identities",
+      "passed": true
+    },
+    {
+      "detail": 3.707785520117606e-18,
+      "name": "fermi_occupation_identities",
+      "passed": true
+    },
+    {
+      "detail": 3.2152058793144533e-13,
+      "name": "occupation_electron_counts",
+      "passed": true
+    },
+    {
+      "detail": 3.552713678800501e-15,
+      "name": "orbital_kinetic_identities",
+      "passed": true
+    },
+    {
+      "detail": {
+        "smeared": 28,
+        "zero_smearing": 8
+      },
+      "name": "smeared_zero_counts_28_8",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "all_zero_smearing_files_are_diamond",
+      "passed": true
+    },
+    {
+      "detail": {
+        "note": "Archived flags only; not independent solver or discretization validation."
+      },
+      "name": "all_files_marked_scf_converged",
+      "passed": true
+    },
+    {
+      "detail": {
+        "Al4_cluster_box": {
+          "TS_meV_per_atom_min_max": [
+            388.2439391688535,
+            388.2439391688535
+          ],
+          "distinct_smearing_count": 1,
+          "entropy_kB_min_max": [
+            5.707080641304638,
+            5.707080641304638
+          ],
+          "file_count": 1,
+          "fixed_occupation_values": [
+            false
+          ],
+          "has_zero_smearing_counterpart": false,
+          "minimum_positive_gap_Ha": null,
+          "smearing_values_Ha": [
+            0.01
+          ]
+        },
+        "Al_bcc": {
+          "TS_meV_per_atom_min_max": [
+            91.35703350898402,
+            91.35703350898402
+          ],
+          "distinct_smearing_count": 1,
+          "entropy_kB_min_max": [
+            0.6714618114867524,
+            0.6714618114867524
+          ],
+          "file_count": 1,
+          "fixed_occupation_values": [
+            false
+          ],
+          "has_zero_smearing_counterpart": false,
+          "minimum_positive_gap_Ha": null,
+          "smearing_values_Ha": [
+            0.01
+          ]
+        },
+        "Al_fcc": {
+          "TS_meV_per_atom_min_max": [
+            75.22122685541534,
+            96.41814365523422
+          ],
+          "distinct_smearing_count": 1,
+          "entropy_kB_min_max": [
+            1.105731640063076,
+            1.4173205699059148
+          ],
+          "file_count": 8,
+          "fixed_occupation_values": [
+            false
+          ],
+          "has_zero_smearing_counterpart": false,
+          "minimum_positive_gap_Ha": null,
+          "smearing_values_Ha": [
+            0.01
+          ]
+        },
+        "Li_bcc": {
+          "TS_meV_per_atom_min_max": [
+            67.35441996520491,
+            80.3771263443189
+          ],
+          "distinct_smearing_count": 1,
+          "entropy_kB_min_max": [
+            0.49504585585113675,
+            0.5907609823161403
+          ],
+          "file_count": 8,
+          "fixed_occupation_values": [
+            false
+          ],
+          "has_zero_smearing_counterpart": false,
+          "minimum_positive_gap_Ha": null,
+          "smearing_values_Ha": [
+            0.01
+          ]
+        },
+        "Mg_fcc": {
+          "TS_meV_per_atom_min_max": [
+            90.77312411353954,
+            110.3958563742235
+          ],
+          "distinct_smearing_count": 1,
+          "entropy_kB_min_max": [
+            1.3343403131756726,
+            1.6227891571014699
+          ],
+          "file_count": 8,
+          "fixed_occupation_values": [
+            false
+          ],
+          "has_zero_smearing_counterpart": false,
+          "minimum_positive_gap_Ha": null,
+          "smearing_values_Ha": [
+            0.01
+          ]
+        },
+        "Si2_dimer_box": {
+          "TS_meV_per_atom_min_max": [
+            519.0905937539247,
+            519.0905937539247
+          ],
+          "distinct_smearing_count": 1,
+          "entropy_kB_min_max": [
+            3.815245493643004,
+            3.815245493643004
+          ],
+          "file_count": 1,
+          "fixed_occupation_values": [
+            false
+          ],
+          "has_zero_smearing_counterpart": false,
+          "minimum_positive_gap_Ha": null,
+          "smearing_values_Ha": [
+            0.01
+          ]
+        },
+        "Si_betaSn": {
+          "TS_meV_per_atom_min_max": [
+            67.26673208671342,
+            67.26673208671342
+          ],
+          "distinct_smearing_count": 1,
+          "entropy_kB_min_max": [
+            0.9888027236632402,
+            0.9888027236632402
+          ],
+          "file_count": 1,
+          "fixed_occupation_values": [
+            false
+          ],
+          "has_zero_smearing_counterpart": false,
+          "minimum_positive_gap_Ha": null,
+          "smearing_values_Ha": [
+            0.01
+          ]
+        },
+        "Si_diamond": {
+          "TS_meV_per_atom_min_max": [
+            0.0,
+            0.0
+          ],
+          "distinct_smearing_count": 1,
+          "entropy_kB_min_max": [
+            0.0,
+            0.0
+          ],
+          "file_count": 8,
+          "fixed_occupation_values": [
+            true
+          ],
+          "has_zero_smearing_counterpart": true,
+          "minimum_positive_gap_Ha": 0.009765446122160404,
+          "smearing_values_Ha": [
+            0.0
+          ]
+        }
+      },
+      "name": "one_smearing_per_smeared_base_system",
+      "passed": true
+    },
+    {
+      "detail": [
+        "Al4_cluster_box",
+        "Al_bcc",
+        "Al_fcc",
+        "Li_bcc",
+        "Mg_fcc",
+        "Si2_dimer_box",
+        "Si_betaSn"
+      ],
+      "name": "no_zero_smearing_counterpart_for_smeared_base",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "eos_uses_E_total:Al_fcc_eos.json",
+      "passed": true
+    },
+    {
+      "detail": 0.0,
+      "name": "eos_E_free_identities:Al_fcc_eos.json",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "eos_uses_E_total:Li_bcc_eos.json",
+      "passed": true
+    },
+    {
+      "detail": 0.0,
+      "name": "eos_E_free_identities:Li_bcc_eos.json",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "eos_uses_E_total:Mg_fcc_eos.json",
+      "passed": true
+    },
+    {
+      "detail": 0.0,
+      "name": "eos_E_free_identities:Mg_fcc_eos.json",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "eos_uses_E_total:Si_diamond_eos.json",
+      "passed": true
+    },
+    {
+      "detail": 0.0,
+      "name": "eos_E_free_identities:Si_diamond_eos.json",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "eight_benchmark_reference_records_match",
+      "passed": true
+    },
+    {
+      "detail": {
+        "fields": [],
+        "records": 80
+      },
+      "name": "of_scf_has_no_entropy_or_smearing_output_fields",
+      "passed": true
+    },
+    {
+      "detail": {
+        "exact_expression_present": true,
+        "token_counts": {
+          "entropy": 0,
+          "free_energy": 0,
+          "smearing": 0,
+          "temperature": 0,
+          "ts_ha": 0
+        }
+      },
+      "name": "of_scf_energy_expr_has_no_entropy_term",
+      "passed": true
+    },
+    {
+      "detail": {
+        "label_occurrences": [
+          {
+            "path": "provenance.phase_reference.Al_bcc_minus_fcc.stable_phase_at_0K",
+            "value": "fcc"
+          },
+          {
+            "path": "provenance.phase_reference.Si_betaSn_minus_diamond.stable_phase_at_0K",
+            "value": "diamond"
+          },
+          {
+            "path": "phase_ordering.reference.Al_bcc_minus_fcc.stable_phase_at_0K",
+            "value": "fcc"
+          },
+          {
+            "path": "phase_ordering.reference.Si_betaSn_minus_diamond.stable_phase_at_0K",
+            "value": "diamond"
+          }
+        ],
+        "phase_reference": {
+          "Al_bcc_minus_fcc": {
+            "dE_meV_per_atom": 84.5829761956233,
+            "dF_meV_per_atom": 80.54517001046312,
+            "smearing_Ha": [
+              0.01,
+              0.01
+            ],
+            "stable_phase_at_0K": "fcc"
+          },
+          "Si_betaSn_minus_diamond": {
+            "dE_meV_per_atom": 197.67398399519587,
+            "dF_meV_per_atom": 130.40725190849304,
+            "smearing_Ha": [
+              0.0,
+              0.01
+            ],
+            "stable_phase_at_0K": "diamond"
+          }
+        },
+        "reason": "The Si label mixes zero- and finite-smearing internal/free energies; it is not a validated common-zero-T phase certificate."
+      },
+      "name": "stable_phase_at_0K_labels_quarantined",
+      "passed": true
+    }
+  ],
+  "counts": {
+    "base_systems": 8,
+    "benchmark_base_systems": 8,
+    "npz": 36,
+    "of_scf_records": 80,
+    "smeared_base_systems": [
+      "Al4_cluster_box",
+      "Al_bcc",
+      "Al_fcc",
+      "Li_bcc",
+      "Mg_fcc",
+      "Si2_dimer_box",
+      "Si_betaSn"
+    ],
+    "smeared_npz": 28,
+    "zero_smearing_npz": 8
+  },
+  "decision": {
+    "archive_only_dataset_width_converged_zero_T_study_feasible": false,
+    "archive_only_matched_ensemble_alignment_feasible": false,
+    "archive_only_zero_T_extrapolation_for_smeared_systems_feasible": false,
+    "diamond_subset_is_discretization_converged_zero_T_certificate": false,
+    "diamond_zero_smearing_fixed_occupation_subset_description_supported": true,
+    "reasons": [
+      "Twenty-eight NPZs use one nonzero Fermi-Dirac smearing and have fractional occupations and nonzero entropy; the executed OF SCF records have no entropy/smearing fields and run_scf forms E_total without TS.",
+      "Stored free_energy_Ha (NPZ) / E_free (EOS point JSON) satisfies F=E-TS, but substituting it does not supply a finite-temperature OF kinetic functional, entropy, or minimized finite-T OF density.",
+      "Each smeared base system has only one smearing value and no zero-smearing counterpart; volumes are not a temperature series, so no zero-T extrapolation or self-consistent zero-T density can be recovered.",
+      "Eight diamond-Si NPZs support only a zero-smearing, fixed-integer-occupation, archived-SCF-flag subset statement with positive stored gaps. Grid/k-mesh/band convergence and independent solver validation are absent.",
+      "A same-T comparison could in principle be developed with a new finite-T OF kinetic/entropy treatment and new OF minimizations using existing finite-T KS references, but no such treatment or outputs are archived; that is not an archive-only relabeling."
+    ]
+  },
+  "eos_records": [
+    {
+      "file": "Al_fcc_eos.json",
+      "maximum_E_free_identity_residual_Ha": 0.0,
+      "per_atom_energies_consistent": true,
+      "point_count": 7,
+      "point_field_names": [
+        "E_H",
+        "E_ewald",
+        "E_free",
+        "E_loc",
+        "E_total",
+        "E_xc",
+        "TS_Ha",
+        "T_s",
+        "T_s_grid",
+        "V0_bohr3",
+        "band_identity_error",
+        "base_system_name",
+        "converged",
+        "davidson_residual_max",
+        "ecutwfc_Ry_grid_max",
+        "ecutwfc_Ry_min",
+        "energy_decomposition_error",
+        "entropy_kB",
+        "euler_max_abs",
+        "euler_weighted_rms",
+        "file",
+        "fixed_occ_gap_Ha",
+        "grid_shape",
+        "kmesh",
+        "mu",
+        "n_atoms",
+        "nelec_abs_error",
+        "scf_density_residual",
+        "scf_energy_residual_Ha",
+        "scf_iterations",
+        "scf_potential_residual_Ha",
+        "split",
+        "system_name",
+        "tau_identity_max_abs",
+        "ts_grid_abs_error",
+        "volume_bohr3"
+      ],
+      "sha256": "ae250e5d471e2ad8b79ba7e9c60d308bdd02165ec8edfe176269be6bef692b9a",
+      "top_level_energies_equal_point_E_total": true,
+      "top_level_fit_energy_field": "energies"
+    },
+    {
+      "file": "Li_bcc_eos.json",
+      "maximum_E_free_identity_residual_Ha": 0.0,
+      "per_atom_energies_consistent": true,
+      "point_count": 7,
+      "point_field_names": [
+        "E_H",
+        "E_ewald",
+        "E_free",
+        "E_loc",
+        "E_total",
+        "E_xc",
+        "TS_Ha",
+        "T_s",
+        "T_s_grid",
+        "V0_bohr3",
+        "band_identity_error",
+        "base_system_name",
+        "converged",
+        "davidson_residual_max",
+        "ecutwfc_Ry_grid_max",
+        "ecutwfc_Ry_min",
+        "energy_decomposition_error",
+        "entropy_kB",
+        "euler_max_abs",
+        "euler_weighted_rms",
+        "file",
+        "fixed_occ_gap_Ha",
+        "grid_shape",
+        "kmesh",
+        "mu",
+        "n_atoms",
+        "nelec_abs_error",
+        "scf_density_residual",
+        "scf_energy_residual_Ha",
+        "scf_iterations",
+        "scf_potential_residual_Ha",
+        "split",
+        "system_name",
+        "tau_identity_max_abs",
+        "ts_grid_abs_error",
+        "volume_bohr3"
+      ],
+      "sha256": "bb6841b9a786d9d8323bc3e61afbbe637d4a0f5e8b1574b2103d3f59d4efc655",
+      "top_level_energies_equal_point_E_total": true,
+      "top_level_fit_energy_field": "energies"
+    },
+    {
+      "file": "Mg_fcc_eos.json",
+      "maximum_E_free_identity_residual_Ha": 0.0,
+      "per_atom_energies_consistent": true,
+      "point_count": 7,
+      "point_field_names": [
+        "E_H",
+        "E_ewald",
+        "E_free",
+        "E_loc",
+        "E_total",
+        "E_xc",
+        "TS_Ha",
+        "T_s",
+        "T_s_grid",
+        "V0_bohr3",
+        "band_identity_error",
+        "base_system_name",
+        "converged",
+        "davidson_residual_max",
+        "ecutwfc_Ry_grid_max",
+        "ecutwfc_Ry_min",
+        "energy_decomposition_error",
+        "entropy_kB",
+        "euler_max_abs",
+        "euler_weighted_rms",
+        "file",
+        "fixed_occ_gap_Ha",
+        "grid_shape",
+        "kmesh",
+        "mu",
+        "n_atoms",
+        "nelec_abs_error",
+        "scf_density_residual",
+        "scf_energy_residual_Ha",
+        "scf_iterations",
+        "scf_potential_residual_Ha",
+        "split",
+        "system_name",
+        "tau_identity_max_abs",
+        "ts_grid_abs_error",
+        "volume_bohr3"
+      ],
+      "sha256": "3569f43157e02d2081d92d5eff9b08f7ae7ec12ad09d73167167fdb870862ed3",
+      "top_level_energies_equal_point_E_total": true,
+      "top_level_fit_energy_field": "energies"
+    },
+    {
+      "file": "Si_diamond_eos.json",
+      "maximum_E_free_identity_residual_Ha": 0.0,
+      "per_atom_energies_consistent": true,
+      "point_count": 7,
+      "point_field_names": [
+        "E_H",
+        "E_ewald",
+        "E_free",
+        "E_loc",
+        "E_total",
+        "E_xc",
+        "TS_Ha",
+        "T_s",
+        "T_s_grid",
+        "V0_bohr3",
+        "band_identity_error",
+        "base_system_name",
+        "converged",
+        "davidson_residual_max",
+        "ecutwfc_Ry_grid_max",
+        "ecutwfc_Ry_min",
+        "energy_decomposition_error",
+        "entropy_kB",
+        "euler_max_abs",
+        "euler_weighted_rms",
+        "file",
+        "fixed_occ_gap_Ha",
+        "grid_shape",
+        "kmesh",
+        "mu",
+        "n_atoms",
+        "nelec_abs_error",
+        "scf_density_residual",
+        "scf_energy_residual_Ha",
+        "scf_iterations",
+        "scf_potential_residual_Ha",
+        "split",
+        "system_name",
+        "tau_identity_max_abs",
+        "ts_grid_abs_error",
+        "volume_bohr3"
+      ],
+      "sha256": "ad2a1e915085e40850ee9c5b12528c9fbe8993c8ed1fe5637cfe852a1a1bd99a",
+      "top_level_energies_equal_point_E_total": true,
+      "top_level_fit_energy_field": "energies"
+    }
+  ],
+  "failed_checks": [],
+  "field_conventions": {
+    "entropy": "entropy_kB (dimensionless S in atomic units)",
+    "entropy_energy": "TS_Ha = smearing_Ha * entropy_kB for smeared files",
+    "eos_point_free_energy": "E_free",
+    "eos_point_internal_energy": "E_total",
+    "npz_E_free_present_in_any_file": false,
+    "npz_free_energy": "free_energy_Ha",
+    "npz_internal_energy": "E_total",
+    "occupation_convention": "occs are per-spin f in [0,1], with explicit spin degeneracy two in electron/kinetic sums",
+    "smearing_temperature_convention": "Fermi function uses (evals-mu)/smearing_Ha and TS=smearing_Ha*S, hence k_B T=smearing_Ha in atomic units"
+  },
+  "input_sha256": {
+    "external_validation_blps/results_blps.json": "826da206d0a66cf51a024b28987b414258f97ce1bfd0efdbd59ce5bc65e10a87",
+    "external_validation_blps/run_blps_validation.py": "90ee0d779458e87e78038bd24d9709b9a884999a7dfdb07e89bc650c1eb8b965",
+    "reference_data_blps/README.md": "c7db83fc1322a90fba1cb502e15d6113376b238d8e2bc4536f9c5b0436998400",
+    "reference_data_blps/manifest.json": "38e9c3a702b38d24705cf2a313fef703d2d71f0d0926ff22d238b6ba72e9bad6",
+    "reference_generator_scripts/generate_blps_ks_references.py": "0d093d0817cee1fe5f02e5c5ab039e0aefdbcb9ede210c5412bf1fa11865800c"
+  },
+  "manifest_payload_hashes": [
+    {
+      "actual": "2f8b447923f27e0e9d178e523e4e3df1914e0c2723a970afbf4cf4a30ad48721",
+      "expected": "2f8b447923f27e0e9d178e523e4e3df1914e0c2723a970afbf4cf4a30ad48721",
+      "file": "Al4_cluster_box.npz",
+      "matches": true
+    },
+    {
+      "actual": "71ed83b02842dacf5e23613860d4aaea7535cbb1c2a79da343f4bf22dd32c6e4",
+      "expected": "71ed83b02842dacf5e23613860d4aaea7535cbb1c2a79da343f4bf22dd32c6e4",
+      "file": "Al_bcc.npz",
+      "matches": true
+    },
+    {
+      "actual": "ae250e5d471e2ad8b79ba7e9c60d308bdd02165ec8edfe176269be6bef692b9a",
+      "expected": "ae250e5d471e2ad8b79ba7e9c60d308bdd02165ec8edfe176269be6bef692b9a",
+      "file": "Al_fcc_eos.json",
+      "matches": true
+    },
+    {
+      "actual": "8ca06c19f6aa89e0886b32128e45b6290a931f589bfda90f5d6f5f623aa01db0",
+      "expected": "8ca06c19f6aa89e0886b32128e45b6290a931f589bfda90f5d6f5f623aa01db0",
+      "file": "Al_fcc_eq.npz",
+      "matches": true
+    },
+    {
+      "actual": "494952787ca18d42800a726d09b5e847f25073da5eba5aaf210cccd2ad185e69",
+      "expected": "494952787ca18d42800a726d09b5e847f25073da5eba5aaf210cccd2ad185e69",
+      "file": "Al_fcc_v0.850.npz",
+      "matches": true
+    },
+    {
+      "actual": "11bf01ccc415cd9d1bcf2d2105cc0bc23f9809885bf388e30495d693fa902ffc",
+      "expected": "11bf01ccc415cd9d1bcf2d2105cc0bc23f9809885bf388e30495d693fa902ffc",
+      "file": "Al_fcc_v0.900.npz",
+      "matches": true
+    },
+    {
+      "actual": "78070fa30deb64a6b3b497645a0200973888fb6053c3b5b8710dd46569143f8e",
+      "expected": "78070fa30deb64a6b3b497645a0200973888fb6053c3b5b8710dd46569143f8e",
+      "file": "Al_fcc_v0.950.npz",
+      "matches": true
+    },
+    {
+      "actual": "2e7958e8ad40dd6f2048ec3e74dcb703dd889db5c1202cd9f12e4807c716a238",
+      "expected": "2e7958e8ad40dd6f2048ec3e74dcb703dd889db5c1202cd9f12e4807c716a238",
+      "file": "Al_fcc_v1.000.npz",
+      "matches": true
+    },
+    {
+      "actual": "5003ed3c12fe59dbbb1ad768d2d6c68aedb3d918046b39d789804c0f11643714",
+      "expected": "5003ed3c12fe59dbbb1ad768d2d6c68aedb3d918046b39d789804c0f11643714",
+      "file": "Al_fcc_v1.050.npz",
+      "matches": true
+    },
+    {
+      "actual": "e5b554c2a70c7a6ccf31a6045baa2eed0a2c0cca7e117aac1b6b1df5673ec579",
+      "expected": "e5b554c2a70c7a6ccf31a6045baa2eed0a2c0cca7e117aac1b6b1df5673ec579",
+      "file": "Al_fcc_v1.100.npz",
+      "matches": true
+    },
+    {
+      "actual": "9a4167659a4526c3b0b13631c6339269064c63f9c833ae5b5dba677aac31363c",
+      "expected": "9a4167659a4526c3b0b13631c6339269064c63f9c833ae5b5dba677aac31363c",
+      "file": "Al_fcc_v1.150.npz",
+      "matches": true
+    },
+    {
+      "actual": "bb6841b9a786d9d8323bc3e61afbbe637d4a0f5e8b1574b2103d3f59d4efc655",
+      "expected": "bb6841b9a786d9d8323bc3e61afbbe637d4a0f5e8b1574b2103d3f59d4efc655",
+      "file": "Li_bcc_eos.json",
+      "matches": true
+    },
+    {
+      "actual": "8f0611645ec7a83dd2fab6474326bc73bd7e089affbf4334c844448e438ff6fe",
+      "expected": "8f0611645ec7a83dd2fab6474326bc73bd7e089affbf4334c844448e438ff6fe",
+      "file": "Li_bcc_eq.npz",
+      "matches": true
+    },
+    {
+      "actual": "305f54aac16c294f6d56635cc029ef594231fca94df8fdc7645974c39b18b758",
+      "expected": "305f54aac16c294f6d56635cc029ef594231fca94df8fdc7645974c39b18b758",
+      "file": "Li_bcc_v0.850.npz",
+      "matches": true
+    },
+    {
+      "actual": "51b4282a3bae0c59c90196c4cce5f90d37b5600acc8e692207bf8b00f00331f0",
+      "expected": "51b4282a3bae0c59c90196c4cce5f90d37b5600acc8e692207bf8b00f00331f0",
+      "file": "Li_bcc_v0.900.npz",
+      "matches": true
+    },
+    {
+      "actual": "7365fe3f3b5ed3c2084f0e47c784826fc091f67f54f04babf7678d2dd7f11131",
+      "expected": "7365fe3f3b5ed3c2084f0e47c784826fc091f67f54f04babf7678d2dd7f11131",
+      "file": "Li_bcc_v0.950.npz",
+      "matches": true
+    },
+    {
+      "actual": "5d5eb13f8dd1216e111f5a3aa901e9499af0cb5f2c7d7193f8c6a49ad0d538a4",
+      "expected": "5d5eb13f8dd1216e111f5a3aa901e9499af0cb5f2c7d7193f8c6a49ad0d538a4",
+      "file": "Li_bcc_v1.000.npz",
+      "matches": true
+    },
+    {
+      "actual": "8e9cccb6b58a11f757d76b8b5950e6e021327afd5669b6d058fe23214533441c",
+      "expected": "8e9cccb6b58a11f757d76b8b5950e6e021327afd5669b6d058fe23214533441c",
+      "file": "Li_bcc_v1.050.npz",
+      "matches": true
+    },
+    {
+      "actual": "36a3f2c32c6a8ab4a1c23677b2659207c12196fc98e05364f1ac2d57e0745196",
+      "expected": "36a3f2c32c6a8ab4a1c23677b2659207c12196fc98e05364f1ac2d57e0745196",
+      "file": "Li_bcc_v1.100.npz",
+      "matches": true
+    },
+    {
+      "actual": "0f7c34b58df692808f3af1399e87f6dcf1003b9805c0ee601ba3ce26f0978729",
+      "expected": "0f7c34b58df692808f3af1399e87f6dcf1003b9805c0ee601ba3ce26f0978729",
+      "file": "Li_bcc_v1.150.npz",
+      "matches": true
+    },
+    {
+      "actual": "3569f43157e02d2081d92d5eff9b08f7ae7ec12ad09d73167167fdb870862ed3",
+      "expected": "3569f43157e02d2081d92d5eff9b08f7ae7ec12ad09d73167167fdb870862ed3",
+      "file": "Mg_fcc_eos.json",
+      "matches": true
+    },
+    {
+      "actual": "b2a27e12d29d681e1e9d23d8f8ed31fe2c4e5315275e50181a44f7d0e4e60ea8",
+      "expected": "b2a27e12d29d681e1e9d23d8f8ed31fe2c4e5315275e50181a44f7d0e4e60ea8",
+      "file": "Mg_fcc_eq.npz",
+      "matches": true
+    },
+    {
+      "actual": "3ab1cb24edda4f07fd69cde9b7f2913347e566a738420ccb1ef25a9f29f7b99a",
+      "expected": "3ab1cb24edda4f07fd69cde9b7f2913347e566a738420ccb1ef25a9f29f7b99a",
+      "file": "Mg_fcc_v0.850.npz",
+      "matches": true
+    },
+    {
+      "actual": "257433020b0dbb02929152f8800360ded9924a021cff93e210995eb306836216",
+      "expected": "257433020b0dbb02929152f8800360ded9924a021cff93e210995eb306836216",
+      "file": "Mg_fcc_v0.900.npz",
+      "matches": true
+    },
+    {
+      "actual": "63a959df2d08afe5400d08ff3dfc425984f7c0d032c19801c2fa067ee818caf0",
+      "expected": "63a959df2d08afe5400d08ff3dfc425984f7c0d032c19801c2fa067ee818caf0",
+      "file": "Mg_fcc_v0.950.npz",
+      "matches": true
+    },
+    {
+      "actual": "70b94544c860800e59532843122ecf94e59056dcc23cdb6395578bbe9c14d475",
+      "expected": "70b94544c860800e59532843122ecf94e59056dcc23cdb6395578bbe9c14d475",
+      "file": "Mg_fcc_v1.000.npz",
+      "matches": true
+    },
+    {
+      "actual": "b1280d2d2b33e456cf0198e4d88473f67075497dad75b7192c911c50cf764205",
+      "expected": "b1280d2d2b33e456cf0198e4d88473f67075497dad75b7192c911c50cf764205",
+      "file": "Mg_fcc_v1.050.npz",
+      "matches": true
+    },
+    {
+      "actual": "6ecb7a9c0065afbf0386a8cf42eb40d0aafd73308dfd1ddbfc85bc89d9ba22c4",
+      "expected": "6ecb7a9c0065afbf0386a8cf42eb40d0aafd73308dfd1ddbfc85bc89d9ba22c4",
+      "file": "Mg_fcc_v1.100.npz",
+      "matches": true
+    },
+    {
+      "actual": "a448619f18cee4327e716ba489fbc48f381e71e3fb6ce118cf58388f77525679",
+      "expected": "a448619f18cee4327e716ba489fbc48f381e71e3fb6ce118cf58388f77525679",
+      "file": "Mg_fcc_v1.150.npz",
+      "matches": true
+    },
+    {
+      "actual": "c7db83fc1322a90fba1cb502e15d6113376b238d8e2bc4536f9c5b0436998400",
+      "expected": "c7db83fc1322a90fba1cb502e15d6113376b238d8e2bc4536f9c5b0436998400",
+      "file": "README.md",
+      "matches": true
+    },
+    {
+      "actual": "69e7c3abc50a253640549fe15a9859e9e7de3b1cf918a661f498e47b21857bf7",
+      "expected": "69e7c3abc50a253640549fe15a9859e9e7de3b1cf918a661f498e47b21857bf7",
+      "file": "Si2_dimer_box.npz",
+      "matches": true
+    },
+    {
+      "actual": "585f8123c89bc41d092bf879bbec7be7544bbcab52f22ab840e8df5a5334882d",
+      "expected": "585f8123c89bc41d092bf879bbec7be7544bbcab52f22ab840e8df5a5334882d",
+      "file": "Si_betaSn.npz",
+      "matches": true
+    },
+    {
+      "actual": "ad2a1e915085e40850ee9c5b12528c9fbe8993c8ed1fe5637cfe852a1a1bd99a",
+      "expected": "ad2a1e915085e40850ee9c5b12528c9fbe8993c8ed1fe5637cfe852a1a1bd99a",
+      "file": "Si_diamond_eos.json",
+      "matches": true
+    },
+    {
+      "actual": "b23b86a30caf3bcb2dd41c9e095791d8a2cc70187e3b8061d7b63252e39caede",
+      "expected": "b23b86a30caf3bcb2dd41c9e095791d8a2cc70187e3b8061d7b63252e39caede",
+      "file": "Si_diamond_eq.npz",
+      "matches": true
+    },
+    {
+      "actual": "abad6085d82b8ca9515214413c866cdf72ce8b3535c93b65d87d8917fcca1ea3",
+      "expected": "abad6085d82b8ca9515214413c866cdf72ce8b3535c93b65d87d8917fcca1ea3",
+      "file": "Si_diamond_v0.850.npz",
+      "matches": true
+    },
+    {
+      "actual": "083e250ee00710eb2b0bfc1904d87e5a8ea30a92c5f2fc0053b8e16c180cc190",
+      "expected": "083e250ee00710eb2b0bfc1904d87e5a8ea30a92c5f2fc0053b8e16c180cc190",
+      "file": "Si_diamond_v0.900.npz",
+      "matches": true
+    },
+    {
+      "actual": "3986e0909ff6e49b5ddcbde84da229a02f6c9f033325ddee15d5fe58601689b1",
+      "expected": "3986e0909ff6e49b5ddcbde84da229a02f6c9f033325ddee15d5fe58601689b1",
+      "file": "Si_diamond_v0.950.npz",
+      "matches": true
+    },
+    {
+      "actual": "63211714e10b067b0a101798b9e5ee45d926c548c330ea9a5c26298b505c43be",
+      "expected": "63211714e10b067b0a101798b9e5ee45d926c548c330ea9a5c26298b505c43be",
+      "file": "Si_diamond_v1.000.npz",
+      "matches": true
+    },
+    {
+      "actual": "5ef0c570cc6480323cdbd31467bbad636440c0582bcd4be99c4822282d75a5c4",
+      "expected": "5ef0c570cc6480323cdbd31467bbad636440c0582bcd4be99c4822282d75a5c4",
+      "file": "Si_diamond_v1.050.npz",
+      "matches": true
+    },
+    {
+      "actual": "8c457ce5d34199e55d317529e792b5b1848a8a4c327db67268b7a10c9d389f25",
+      "expected": "8c457ce5d34199e55d317529e792b5b1848a8a4c327db67268b7a10c9d389f25",
+      "file": "Si_diamond_v1.100.npz",
+      "matches": true
+    },
+    {
+      "actual": "0b74a2360d993571b72eba1cd949b1a0d1b262e76ab72ec32c73d1a3c0532f21",
+      "expected": "0b74a2360d993571b72eba1cd949b1a0d1b262e76ab72ec32c73d1a3c0532f21",
+      "file": "Si_diamond_v1.150.npz",
+      "matches": true
+    },
+    {
+      "actual": "a790095a4bdbfb776d620051c06a97a406680878a91e3c269a88e39b115c562f",
+      "expected": "a790095a4bdbfb776d620051c06a97a406680878a91e3c269a88e39b115c562f",
+      "file": "pseudopotentials/BLPSLibrary_LICENSE.md",
+      "matches": true
+    },
+    {
+      "actual": "40012f2503f917a1f78487c24815a551a28adf6d337d49822233b551bc0625d3",
+      "expected": "40012f2503f917a1f78487c24815a551a28adf6d337d49822233b551bc0625d3",
+      "file": "pseudopotentials/BLPSLibrary_README.md",
+      "matches": true
+    },
+    {
+      "actual": "ab975dea10d20714a7c8e189269f9082293547da64515e02a262f78bf49ef33e",
+      "expected": "ab975dea10d20714a7c8e189269f9082293547da64515e02a262f78bf49ef33e",
+      "file": "pseudopotentials/OFPP_EAC_README.md",
+      "matches": true
+    },
+    {
+      "actual": "3de97f6f8e79236aa6c14cacccd90968f0593227046c2018b544a5704bb866db",
+      "expected": "3de97f6f8e79236aa6c14cacccd90968f0593227046c2018b544a5704bb866db",
+      "file": "pseudopotentials/PROVENANCE.json",
+      "matches": true
+    },
+    {
+      "actual": "42efdf710dab7ed35ce2f0111ecec3fdbe032e572e8ce613b9294649eb3be2d9",
+      "expected": "42efdf710dab7ed35ce2f0111ecec3fdbe032e572e8ce613b9294649eb3be2d9",
+      "file": "pseudopotentials/README.md",
+      "matches": true
+    },
+    {
+      "actual": "c56cb5db5b738ad3307a5beea9d2210ca7cd2f36dfbe255aaf747dc8e94adffb",
+      "expected": "c56cb5db5b738ad3307a5beea9d2210ca7cd2f36dfbe255aaf747dc8e94adffb",
+      "file": "pseudopotentials/real_lps/al.lda.lps",
+      "matches": true
+    },
+    {
+      "actual": "7d52e07a79b24e01d4b1ffbb11a170a01501811d7fad2228487c62158387db3f",
+      "expected": "7d52e07a79b24e01d4b1ffbb11a170a01501811d7fad2228487c62158387db3f",
+      "file": "pseudopotentials/real_lps/li.lda.lps",
+      "matches": true
+    },
+    {
+      "actual": "4b964580cfbd798708299bb0e0baef2f437983d29e6d7040f63b7532038b4259",
+      "expected": "4b964580cfbd798708299bb0e0baef2f437983d29e6d7040f63b7532038b4259",
+      "file": "pseudopotentials/real_lps/mg.lda.lps",
+      "matches": true
+    },
+    {
+      "actual": "e26b53025cdc2a062c2b4a38040278b92352932dd9c946994a003d6d87fb7218",
+      "expected": "e26b53025cdc2a062c2b4a38040278b92352932dd9c946994a003d6d87fb7218",
+      "file": "pseudopotentials/real_lps/si.lda.lps",
+      "matches": true
+    },
+    {
+      "actual": "c2fd4300aa39aa2466149a315e1c7cd87aac6615032db5ded8f237e9c40df803",
+      "expected": "c2fd4300aa39aa2466149a315e1c7cd87aac6615032db5ded8f237e9c40df803",
+      "file": "pseudopotentials/recpot/al.lda.recpot",
+      "matches": true
+    },
+    {
+      "actual": "0acfb560a8afbeefbc26faf694b5663c8baf6ebfb6c4262ed978394dfe7565f9",
+      "expected": "0acfb560a8afbeefbc26faf694b5663c8baf6ebfb6c4262ed978394dfe7565f9",
+      "file": "pseudopotentials/recpot/li.lda.recpot",
+      "matches": true
+    },
+    {
+      "actual": "ba2828392892d0959d8e2570653e7eff68ffc79f13cc89d63ae2843538b3264a",
+      "expected": "ba2828392892d0959d8e2570653e7eff68ffc79f13cc89d63ae2843538b3264a",
+      "file": "pseudopotentials/recpot/mg.lda.recpot",
+      "matches": true
+    },
+    {
+      "actual": "9ff34bdeb5fbce1c0a1231c2f7dd3fddefaace6499366501eea11ac7add98b50",
+      "expected": "9ff34bdeb5fbce1c0a1231c2f7dd3fddefaace6499366501eea11ac7add98b50",
+      "file": "pseudopotentials/recpot/si.lda.recpot",
+      "matches": true
+    },
+    {
+      "actual": "131133eba0ac16f6a6194f5a4f8bde2f621fd0abc7a736cb8623d0fb2e0364bb",
+      "expected": "131133eba0ac16f6a6194f5a4f8bde2f621fd0abc7a736cb8623d0fb2e0364bb",
+      "file": "pseudopotentials/upf_ofpp/al.lda.upf",
+      "matches": true
+    },
+    {
+      "actual": "161135bf724fdbda310b4d70f1281716b1655826e5dc5a34d46a0e2df42cf553",
+      "expected": "161135bf724fdbda310b4d70f1281716b1655826e5dc5a34d46a0e2df42cf553",
+      "file": "pseudopotentials/upf_ofpp/li.lda.upf",
+      "matches": true
+    },
+    {
+      "actual": "2ba74ef1971247c353feeb16963e387e1200c34c46ae1411ceeea4dcb2423fd7",
+      "expected": "2ba74ef1971247c353feeb16963e387e1200c34c46ae1411ceeea4dcb2423fd7",
+      "file": "pseudopotentials/upf_ofpp/mg.lda.upf",
+      "matches": true
+    },
+    {
+      "actual": "9932970a53595f95adedfe2b411715d56fb293dffeaeefce7c1ee7153fac1824",
+      "expected": "9932970a53595f95adedfe2b411715d56fb293dffeaeefce7c1ee7153fac1824",
+      "file": "pseudopotentials/upf_ofpp/si.lda.upf",
+      "matches": true
+    }
+  ],
+  "maximum_absolute_residuals": {
+    "TS_identity_Ha": 6.938893903907228e-18,
+    "energy_decomposition_Ha": 1.7763568394002505e-15,
+    "entropy_recompute_kB": 4.440892098500626e-16,
+    "fermi_occupation_recompute": 3.707785520117606e-18,
+    "free_energy_identity_Ha": 0.0,
+    "occupation_electron_count": 3.2152058793144533e-13,
+    "orbital_kinetic_Ha": 3.552713678800501e-15
+  },
+  "npz_records": [
+    {
+      "E_free_field_present": false,
+      "E_total_Ha": -8.154712289742832,
+      "TS_Ha": 0.057070806413046384,
+      "TS_meV_per_atom": 388.2439391688535,
+      "base_system": "Al4_cluster_box",
+      "converged_flag": true,
+      "davidson_converged_flag": false,
+      "entropy_kB": 5.707080641304638,
+      "file": "Al4_cluster_box.npz",
+      "fixed_occ_gap_Ha": -1.0,
+      "fixed_occupations": false,
+      "fractional_occupation_count_above_1e-12": 10,
+      "free_energy_Ha": -8.211783096155878,
+      "kind": "vacuum_cluster",
+      "kmesh": [
+        1,
+        1,
+        1
+      ],
+      "n_atoms": 4,
+      "occupations_exactly_binary": false,
+      "residuals": {
+        "TS_identity_Ha": 0.0,
+        "energy_decomposition_Ha": 0.0,
+        "entropy_recompute_kB": 0.0,
+        "fermi_occupation_recompute": 0.0,
+        "free_energy_identity_Ha": 0.0,
+        "occupation_electron_count": 1.7763568394002505e-15,
+        "orbital_kinetic_Ha": 0.0
+      },
+      "scf_converged_flag": true,
+      "sha256": "2f8b447923f27e0e9d178e523e4e3df1914e0c2723a970afbf4cf4a30ad48721",
+      "smearing_Ha": 0.01
+    },
+    {
+      "E_free_field_present": false,
+      "E_total_Ha": -4.249806141376109,
+      "TS_Ha": 0.006714618114867525,
+      "TS_meV_per_atom": 91.35703350898402,
+      "base_system": "Al_bcc",
+      "converged_flag": true,
+      "davidson_converged_flag": false,
+      "entropy_kB": 0.6714618114867524,
+      "file": "Al_bcc.npz",
+      "fixed_occ_gap_Ha": -1.0,
+      "fixed_occupations": false,
+      "fractional_occupation_count_above_1e-12": 114,
+      "free_energy_Ha": -4.256520759490976,
+      "kind": "periodic_solid",
+      "kmesh": [
+        8,
+        8,
+        8
+      ],
+      "n_atoms": 2,
+      "occupations_exactly_binary": false,
+      "residuals": {
+        "TS_identity_Ha": 8.673617379884035e-19,
+        "energy_decomposition_Ha": 0.0,
+        "entropy_recompute_kB": 1.1102230246251565e-16,
+        "fermi_occupation_recompute": 2.7551910241265966e-18,
+        "free_energy_identity_Ha": 0.0,
+        "occupation_electron_count": 8.881784197001252e-16,
+        "orbital_kinetic_Ha": 0.0
+      },
+      "scf_converged_flag": true,
+      "sha256": "71ed83b02842dacf5e23613860d4aaea7535cbb1c2a79da343f4bf22dd32c6e4",
+      "smearing_Ha": 0.01
+    },
+    {
+      "E_free_field_present": false,
+      "E_total_Ha": -8.512045750923372,
+      "TS_Ha": 0.012835689668208746,
+      "TS_meV_per_atom": 87.31922732381643,
+      "base_system": "Al_fcc",
+      "converged_flag": true,
+      "davidson_converged_flag": false,
+      "entropy_kB": 1.2835689668208745,
+      "file": "Al_fcc_eq.npz",
+      "fixed_occ_gap_Ha": -1.0,
+      "fixed_occupations": false,
+      "fractional_occupation_count_above_1e-12": 155,
+      "free_energy_Ha": -8.524881440591582,
+      "kind": "periodic_solid",
+      "kmesh": [
+        8,
+        8,
+        8
+      ],
+      "n_atoms": 4,
+      "occupations_exactly_binary": false,
+      "residuals": {
+        "TS_identity_Ha": 3.469446951953614e-18,
+        "energy_decomposition_Ha": 0.0,
+        "entropy_recompute_kB": 2.220446049250313e-16,
+        "fermi_occupation_recompute": 3.020984069839305e-18,
+        "free_energy_identity_Ha": 0.0,
+        "occupation_electron_count": 0.0,
+        "orbital_kinetic_Ha": 4.440892098500626e-16
+      },
+      "scf_converged_flag": true,
+      "sha256": "8ca06c19f6aa89e0886b32128e45b6290a931f589bfda90f5d6f5f623aa01db0",
+      "smearing_Ha": 0.01
+    },
+    {
+      "E_free_field_present": false,
+      "E_total_Ha": -8.49399810834571,
+      "TS_Ha": 0.011057316400630759,
+      "TS_meV_per_atom": 75.22122685541534,
+      "base_system": "Al_fcc",
+      "converged_flag": true,
+      "davidson_converged_flag": false,
+      "entropy_kB": 1.105731640063076,
+      "file": "Al_fcc_v0.850.npz",
+      "fixed_occ_gap_Ha": -1.0,
+      "fixed_occupations": false,
+      "fractional_occupation_count_above_1e-12": 145,
+      "free_energy_Ha": -8.505055424746342,
+      "kind": "periodic_solid",
+      "kmesh": [
+        8,
+        8,
+        8
+      ],
+      "n_atoms": 4,
+      "occupations_exactly_binary": false,
+      "residuals": {
+        "TS_identity_Ha": 0.0,
+        "energy_decomposition_Ha": 0.0,
+        "entropy_recompute_kB": 0.0,
+        "fermi_occupation_recompute": 2.088989148461228e-20,
+        "free_energy_identity_Ha": 0.0,
+        "occupation_electron_count": 0.0,
+        "orbital_kinetic_Ha": 8.881784197001252e-16
+      },
+      "scf_converged_flag": true,
+      "sha256": "494952787ca18d42800a726d09b5e847f25073da5eba5aaf210cccd2ad185e69",
+      "smearing_Ha": 0.01
+    },
+    {
+      "E_free_field_present": false,
+      "E_total_Ha": -8.504983255185396,
+      "TS_Ha": 0.011725352486748703,
+      "TS_meV_per_atom": 79.76577384681872,
+      "base_system": "Al_fcc",
+      "converged_flag": true,
+      "davidson_converged_flag": false,
+      "entropy_kB": 1.1725352486748704,
+      "file": "Al_fcc_v0.900.npz",
+      "fixed_occ_gap_Ha": -1.0,
+      "fixed_occupations": false,
+      "fractional_occupation_count_above_1e-12": 148,
+      "free_energy_Ha": -8.516708607672145,
+      "kind": "periodic_solid",
+      "kmesh": [
+        8,
+        8,
+        8
+      ],
+      "n_atoms": 4,
+      "occupations_exactly_binary": false,
+      "residuals": {
+        "TS_identity_Ha": 0.0,
+        "energy_decomposition_Ha": 0.0,
+        "entropy_recompute_kB": 0.0,
+        "fermi_occupation_recompute": 1.24039498307179e-19,
+        "free_energy_identity_Ha": 0.0,
+        "occupation_electron_count": 0.0,
+        "orbital_kinetic_Ha": 4.440892098500626e-16
+      },
+      "scf_converged_flag": true,
+      "sha256": "11bf01ccc415cd9d1bcf2d2105cc0bc23f9809885bf388e30495d693fa902ffc",
+      "smearing_Ha": 0.01
+    },
+    {
+      "E_free_field_present": false,
+      "E_total_Ha": -8.510534624866102,
+      "TS_Ha": 0.012325195467581079,
+      "TS_meV_per_atom": 83.84641360641236,
+      "base_system": "Al_fcc",
+      "converged_flag": true,
+      "davidson_converged_flag": false,
+      "entropy_kB": 1.2325195467581078,
+      "file": "Al_fcc_v0.950.npz",
+      "fixed_occ_gap_Ha": -1.0,
+      "fixed_occupations": false,
+      "fractional_occupation_count_above_1e-12": 153,
+      "free_energy_Ha": -8.522859820333682,
+      "kind": "periodic_solid",
+      "kmesh": [
+        8,
+        8,
+        8
+      ],
+      "n_atoms": 4,
+      "occupations_exactly_binary": false,
+      "residuals": {
+        "TS_identity_Ha": 1.734723475976807e-18,
+        "energy_decomposition_Ha": 0.0,
+        "entropy_recompute_kB": 2.220446049250313e-16,
+        "fermi_occupation_recompute": 6.657282638390198e-19,
+        "free_energy_identity_Ha": 0.0,
+        "occupation_electron_count": 1.7763568394002505e-15,
+        "orbital_kinetic_Ha": 1.3322676295501878e-15
+      },
+      "scf_converged_flag": true,
+      "sha256": "78070fa30deb64a6b3b497645a0200973888fb6053c3b5b8710dd46569143f8e",
+      "smearing_Ha": 0.01
+    },
+    {
+      "E_free_field_present": false,
+      "E_total_Ha": -8.512042224727589,
+      "TS_Ha": 0.012859818211219889,
+      "TS_meV_per_atom": 87.48337009967372,
+      "base_system": "Al_fcc",
+      "converged_flag": true,
+      "davidson_converged_flag": false,
+      "entropy_kB": 1.2859818211219889,
+      "file": "Al_fcc_v1.000.npz",
+      "fixed_occ_gap_Ha": -1.0,
+      "fixed_occupations": false,
+      "fractional_occupation_count_above_1e-12": 155,
+      "free_energy_Ha": -8.524902042938809,
+      "kind": "periodic_solid",
+      "kmesh": [
+        8,
+        8,
+        8
+      ],
+      "n_atoms": 4,
+      "occupations_exactly_binary": false,
+      "residuals": {
+        "TS_identity_Ha": 1.734723475976807e-18,
+        "energy_decomposition_Ha": 0.0,
+        "entropy_recompute_kB": 2.220446049250313e-16,
+        "fermi_occupation_recompute": 3.2514668749638717e-18,
+        "free_energy_identity_Ha": 0.0,
+        "occupation_electron_count": 1.7763568394002505e-15,
+        "orbital_kinetic_Ha": 4.440892098500626e-16
+      },
+      "scf_converged_flag": true,
+      "sha256": "2e7958e8ad40dd6f2048ec3e74dcb703dd889db5c1202cd9f12e4807c716a238",
+      "smearing_Ha": 0.01
+    },
+    {
+      "E_free_field_present": false,
+      "E_total_Ha": -8.510539380835688,
+      "TS_Ha": 0.013338597509433598,
+      "TS_meV_per_atom": 90.7404322022428,
+      "base_system": "Al_fcc",
+      "converged_flag": true,
+      "davidson_converged_flag": false,
+      "entropy_kB": 1.3338597509433598,
+      "file": "Al_fcc_v1.050.npz",
+      "fixed_occ_gap_Ha": -1.0,
+      "fixed_occupations": false,
+      "fractional_occupation_count_above_1e-12": 156,
+      "free_energy_Ha": -8.523877978345121,
+      "kind": "periodic_solid",
+      "kmesh": [
+        8,
+        8,
+        8
+      ],
+      "n_atoms": 4,
+      "occupations_exactly_binary": false,
+      "residuals": {
+        "TS_identity_Ha": 1.734723475976807e-18,
+        "energy_decomposition_Ha": 1.7763568394002505e-15,
+        "entropy_recompute_kB": 2.220446049250313e-16,
+        "fermi_occupation_recompute": 0.0,
+        "free_energy_identity_Ha": 0.0,
+        "occupation_electron_count": 0.0,
+        "orbital_kinetic_Ha": 0.0
+      },
+      "scf_converged_flag": true,
+      "sha256": "5003ed3c12fe59dbbb1ad768d2d6c68aedb3d918046b39d789804c0f11643714",
+      "smearing_Ha": 0.01
+    },
+    {
+      "E_free_field_present": false,
+      "E_total_Ha": -8.506800386264704,
+      "TS_Ha": 0.013772818555851399,
+      "TS_meV_per_atom": 93.69437135479576,
+      "base_system": "Al_fcc",
+      "converged_flag": true,
+      "davidson_converged_flag": false,
+      "entropy_kB": 1.3772818555851398,
+      "file": "Al_fcc_v1.100.npz",
+      "fixed_occ_gap_Ha": -1.0,
+      "fixed_occupations": false,
+      "fractional_occupation_count_above_1e-12": 157,
+      "free_energy_Ha": -8.520573204820556,
+      "kind": "periodic_solid",
+      "kmesh": [
+        8,
+        8,
+        8
+      ],
+      "n_atoms": 4,
+      "occupations_exactly_binary": false,
+      "residuals": {
+        "TS_identity_Ha": 1.734723475976807e-18,
+        "energy_decomposition_Ha": 0.0,
+        "entropy_recompute_kB": 2.220446049250313e-16,
+        "fermi_occupation_recompute": 0.0,
+        "free_energy_identity_Ha": 0.0,
+        "occupation_electron_count": 1.7763568394002505e-15,
+        "orbital_kinetic_Ha": 4.440892098500626e-16
+      },
+      "scf_converged_flag": true,
+      "sha256": "e5b554c2a70c7a6ccf31a6045baa2eed0a2c0cca7e117aac1b6b1df5673ec579",
+      "smearing_Ha": 0.01
+    },
+    {
+      "E_free_field_present": false,
+      "E_total_Ha": -8.501408239504373,
+      "TS_Ha": 0.014173205699059149,
+      "TS_meV_per_atom": 96.41814365523422,
+      "base_system": "Al_fcc",
+      "converged_flag": true,
+      "davidson_converged_flag": false,
+      "entropy_kB": 1.4173205699059148,
+      "file": "Al_fcc_v1.150.npz",
+      "fixed_occ_gap_Ha": -1.0,
+      "fixed_occupations": false,
+      "fractional_occupation_count_above_1e-12": 159,
+      "free_energy_Ha": -8.515581445203432,
+      "kind": "periodic_solid",
+      "kmesh": [
+        8,
+        8,
+        8
+      ],
+      "n_atoms": 4,
+      "occupations_exactly_binary": false,
+      "residuals": {
+        "TS_identity_Ha": 1.734723475976807e-18,
+        "energy_decomposition_Ha": 0.0,
+        "entropy_recompute_kB": 2.220446049250313e-16,
+        "fermi_occupation_recompute": 0.0,
+        "free_energy_identity_Ha": 0.0,
+        "occupation_electron_count": 0.0,
+        "orbital_kinetic_Ha": 4.440892098500626e-16
+      },
+      "scf_converged_flag": true,
+      "sha256": "9a4167659a4526c3b0b13631c6339269064c63f9c833ae5b5dba677aac31363c",
+      "smearing_Ha": 0.01
+    },
+    {
+      "E_free_field_present": false,
+      "E_total_Ha": -0.5556074821885467,
+      "TS_Ha": 0.005436262112744235,
+      "TS_meV_per_atom": 73.96411404215706,
+      "base_system": "Li_bcc",
+      "converged_flag": true,
+      "davidson_converged_flag": false,
+      "entropy_kB": 0.5436262112744235,
+      "file": "Li_bcc_eq.npz",
+      "fixed_occ_gap_Ha": -1.0,
+      "fixed_occupations": false,
+      "fractional_occupation_count_above_1e-12": 76,
+      "free_energy_Ha": -0.561043744301291,
+      "kind": "periodic_solid",
+      "kmesh": [
+        8,
+        8,
+        8
+      ],
+      "n_atoms": 2,
+      "occupations_exactly_binary": false,
+      "residuals": {
+        "TS_identity_Ha": 8.673617379884035e-19,
+        "energy_decomposition_Ha": 0.0,
+        "entropy_recompute_kB": 1.1102230246251565e-16,
+        "fermi_occupation_recompute": 2.9445106491779373e-18,
+        "free_energy_identity_Ha": 0.0,
+        "occupation_electron_count": 1.3322676295501878e-15,
+        "orbital_kinetic_Ha": 0.0
+      },
+      "scf_converged_flag": true,
+      "sha256": "8f0611645ec7a83dd2fab6474326bc73bd7e089affbf4334c844448e438ff6fe",
+      "smearing_Ha": 0.01
+    },
+    {
+      "E_free_field_present": false,
+      "E_total_Ha": -0.5535313342772938,
+      "TS_Ha": 0.004950458558511368,
+      "TS_meV_per_atom": 67.35441996520491,
+      "base_system": "Li_bcc",
+      "converged_flag": true,
+      "davidson_converged_flag": false,
+      "entropy_kB": 0.49504585585113675,
+      "file": "Li_bcc_v0.850.npz",
+      "fixed_occ_gap_Ha": -1.0,
+      "fixed_occupations": false,
+      "fractional_occupation_count_above_1e-12": 73,
+      "free_energy_Ha": -0.5584817928358052,
+      "kind": "periodic_solid",
+      "kmesh": [
+        8,
+        8,
+        8
+      ],
+      "n_atoms": 2,
+      "occupations_exactly_binary": false,
+      "residuals": {
+        "TS_identity_Ha": 1.734723475976807e-18,
+        "energy_decomposition_Ha": 0.0,
+        "entropy_recompute_kB": 1.1102230246251565e-16,
+        "fermi_occupation_recompute": 3.3944981547374922e-18,
+        "free_energy_identity_Ha": 0.0,
+        "occupation_electron_count": 4.440892098500626e-16,
+        "orbital_kinetic_Ha": 0.0
+      },
+      "scf_converged_flag": true,
+      "sha256": "305f54aac16c294f6d56635cc029ef594231fca94df8fdc7645974c39b18b758",
+      "smearing_Ha": 0.01
+    },
+    {
+      "E_free_field_present": false,
+      "E_total_Ha": -0.5547669885776825,
+      "TS_Ha": 0.005117387304186809,
+      "TS_meV_per_atom": 69.62560125227127,
+      "base_system": "Li_bcc",
+      "converged_flag": true,
+      "davidson_converged_flag": false,
+      "entropy_kB": 0.5117387304186809,
+      "file": "Li_bcc_v0.900.npz",
+      "fixed_occ_gap_Ha": -1.0,
+      "fixed_occupations": false,
+      "fractional_occupation_count_above_1e-12": 73,
+      "free_energy_Ha": -0.5598843758818692,
+      "kind": "periodic_solid",
+      "kmesh": [
+        8,
+        8,
+        8
+      ],
+      "n_atoms": 2,
+      "occupations_exactly_binary": false,
+      "residuals": {
+        "TS_identity_Ha": 0.0,
+        "energy_decomposition_Ha": 1.1102230246251565e-16,
+        "entropy_recompute_kB": 0.0,
+        "fermi_occupation_recompute": 8.6387340436737865e-19,
+        "free_energy_identity_Ha": 0.0,
+        "occupation_electron_count": 0.0,
+        "orbital_kinetic_Ha": 5.551115123125783e-17
+      },
+      "scf_converged_flag": true,
+      "sha256": "51b4282a3bae0c59c90196c4cce5f90d37b5600acc8e692207bf8b00f00331f0",
+      "smearing_Ha": 0.01
+    },
+    {
+      "E_free_field_present": false,
+      "E_total_Ha": -0.5554194471379634,
+      "TS_Ha": 0.005281046184180486,
+      "TS_meV_per_atom": 71.85229375031814,
+      "base_system": "Li_bcc",
+      "converged_flag": true,
+      "davidson_converged_flag": false,
+      "entropy_kB": 0.5281046184180486,
+      "file": "Li_bcc_v0.950.npz",
+      "fixed_occ_gap_Ha": -1.0,
+      "fixed_occupations": false,
+      "fractional_occupation_count_above_1e-12": 73,
+      "free_energy_Ha": -0.5607004933221439,
+      "kind": "periodic_solid",
+      "kmesh": [
+        8,
+        8,
+        8
+      ],
+      "n_atoms": 2,
+      "occupations_exactly_binary": false,
+      "residuals": {
+        "TS_identity_Ha": 8.673617379884035e-19,
+        "energy_decomposition_Ha": 0.0,
+        "entropy_recompute_kB": 1.1102230246251565e-16,
+        "fermi_occupation_recompute": 3.544417950595522e-18,
+        "free_energy_identity_Ha": 0.0,
+        "occupation_electron_count": 4.440892098500626e-16,
+        "orbital_kinetic_Ha": 5.551115123125783e-17
+      },
+      "scf_converged_flag": true,
+      "sha256": "7365fe3f3b5ed3c2084f0e47c784826fc091f67f54f04babf7678d2dd7f11131",
+      "smearing_Ha": 0.01
+    },
+    {
+      "E_free_field_present": false,
+      "E_total_Ha": -0.5556072809393489,
+      "TS_Ha": 0.005441692704111878,
+      "TS_meV_per_atom": 74.0380010017816,
+      "base_system": "Li_bcc",
+      "converged_flag": true,
+      "davidson_converged_flag": false,
+      "entropy_kB": 0.5441692704111878,
+      "file": "Li_bcc_v1.000.npz",
+      "fixed_occ_gap_Ha": -1.0,
+      "fixed_occupations": false,
+      "fractional_occupation_count_above_1e-12": 76,
+      "free_energy_Ha": -0.5610489736434607,
+      "kind": "periodic_solid",
+      "kmesh": [
+        8,
+        8,
+        8
+      ],
+      "n_atoms": 2,
+      "occupations_exactly_binary": false,
+      "residuals": {
+        "TS_identity_Ha": 8.673617379884035e-19,
+        "energy_decomposition_Ha": 0.0,
+        "entropy_recompute_kB": 1.1102230246251565e-16,
+        "fermi_occupation_recompute": 3.0884337917781554e-18,
+        "free_energy_identity_Ha": 0.0,
+        "occupation_electron_count": 8.881784197001252e-16,
+        "orbital_kinetic_Ha": 5.551115123125783e-17
+      },
+      "scf_converged_flag": true,
+      "sha256": "5d5eb13f8dd1216e111f5a3aa901e9499af0cb5f2c7d7193f8c6a49ad0d538a4",
+      "smearing_Ha": 0.01
+    },
+    {
+      "E_free_field_present": false,
+      "E_total_Ha": -0.5554214969549258,
+      "TS_Ha": 0.005599545533463757,
+      "TS_meV_per_atom": 76.1856981565396,
+      "base_system": "Li_bcc",
+      "converged_flag": true,
+      "davidson_converged_flag": false,
+      "entropy_kB": 0.5599545533463757,
+      "file": "Li_bcc_v1.050.npz",
+      "fixed_occ_gap_Ha": -1.0,
+      "fixed_occupations": false,
+      "fractional_occupation_count_above_1e-12": 82,
+      "free_energy_Ha": -0.5610210424883896,
+      "kind": "periodic_solid",
+      "kmesh": [
+        8,
+        8,
+        8
+      ],
+      "n_atoms": 2,
+      "occupations_exactly_binary": false,
+      "residuals": {
+        "TS_identity_Ha": 0.0,
+        "energy_decomposition_Ha": 1.1102230246251565e-16,
+        "entropy_recompute_kB": 0.0,
+        "fermi_occupation_recompute": 3.707785520117606e-18,
+        "free_energy_identity_Ha": 0.0,
+        "occupation_electron_count": 1.5987211554602254e-14,
+        "orbital_kinetic_Ha": 2.7755575615628914e-17
+      },
+      "scf_converged_flag": true,
+      "sha256": "8e9cccb6b58a11f757d76b8b5950e6e021327afd5669b6d058fe23214533441c",
+      "smearing_Ha": 0.01
+    },
+    {
+      "E_free_field_present": false,
+      "E_total_Ha": -0.5549329527987735,
+      "TS_Ha": 0.005754794939486281,
+      "TS_meV_per_atom": 78.29797393240916,
+      "base_system": "Li_bcc",
+      "converged_flag": true,
+      "davidson_converged_flag": false,
+      "entropy_kB": 0.5754794939486281,
+      "file": "Li_bcc_v1.100.npz",
+      "fixed_occ_gap_Ha": -1.0,
+      "fixed_occupations": false,
+      "fractional_occupation_count_above_1e-12": 82,
+      "free_energy_Ha": -0.5606877477382598,
+      "kind": "periodic_solid",
+      "kmesh": [
+        8,
+        8,
+        8
+      ],
+      "n_atoms": 2,
+      "occupations_exactly_binary": false,
+      "residuals": {
+        "TS_identity_Ha": 8.673617379884035e-19,
+        "energy_decomposition_Ha": 0.0,
+        "entropy_recompute_kB": 1.1102230246251565e-16,
+        "fermi_occupation_recompute": 2.0119753564253086e-18,
+        "free_energy_identity_Ha": 0.0,
+        "occupation_electron_count": 0.0,
+        "orbital_kinetic_Ha": 0.0
+      },
+      "scf_converged_flag": true,
+      "sha256": "36a3f2c32c6a8ab4a1c23677b2659207c12196fc98e05364f1ac2d57e0745196",
+      "smearing_Ha": 0.01
+    },
+    {
+      "E_free_field_present": false,
+      "E_total_Ha": -0.5541975789333133,
+      "TS_Ha": 0.005907609823161403,
+      "TS_meV_per_atom": 80.3771263443189,
+      "base_system": "Li_bcc",
+      "converged_flag": true,
+      "davidson_converged_flag": false,
+      "entropy_kB": 0.5907609823161403,
+      "file": "Li_bcc_v1.150.npz",
+      "fixed_occ_gap_Ha": -1.0,
+      "fixed_occupations": false,
+      "fractional_occupation_count_above_1e-12": 85,
+      "free_energy_Ha": -0.5601051887564747,
+      "kind": "periodic_solid",
+      "kmesh": [
+        8,
+        8,
+        8
+      ],
+      "n_atoms": 2,
+      "occupations_exactly_binary": false,
+      "residuals": {
+        "TS_identity_Ha": 8.673617379884035e-19,
+        "energy_decomposition_Ha": 0.0,
+        "entropy_recompute_kB": 1.1102230246251565e-16,
+        "fermi_occupation_recompute": 1.8843134279614825e-18,
+        "free_energy_identity_Ha": 0.0,
+        "occupation_electron_count": 1.5987211554602254e-14,
+        "orbital_kinetic_Ha": 0.0
+      },
+      "scf_converged_flag": true,
+      "sha256": "0f7c34b58df692808f3af1399e87f6dcf1003b9805c0ee601ba3ce26f0978729",
+      "smearing_Ha": 0.01
+    },
+    {
+      "E_free_field_present": false,
+      "E_total_Ha": -3.617183034732464,
+      "TS_Ha": 0.014832192726654803,
+      "TS_meV_per_atom": 100.90113128998445,
+      "base_system": "Mg_fcc",
+      "converged_flag": true,
+      "davidson_converged_flag": false,
+      "entropy_kB": 1.4832192726654803,
+      "file": "Mg_fcc_eq.npz",
+      "fixed_occ_gap_Ha": -1.0,
+      "fixed_occupations": false,
+      "fractional_occupation_count_above_1e-12": 177,
+      "free_energy_Ha": -3.6320152274591186,
+      "kind": "periodic_solid",
+      "kmesh": [
+        8,
+        8,
+        8
+      ],
+      "n_atoms": 4,
+      "occupations_exactly_binary": false,
+      "residuals": {
+        "TS_identity_Ha": 0.0,
+        "energy_decomposition_Ha": 0.0,
+        "entropy_recompute_kB": 0.0,
+        "fermi_occupation_recompute": 6.063983884752974e-19,
+        "free_energy_identity_Ha": 0.0,
+        "occupation_electron_count": 5.3290705182007514e-14,
+        "orbital_kinetic_Ha": 0.0
+      },
+      "scf_converged_flag": true,
+      "sha256": "b2a27e12d29d681e1e9d23d8f8ed31fe2c4e5315275e50181a44f7d0e4e60ea8",
+      "smearing_Ha": 0.01
+    },
+    {
+      "E_free_field_present": false,
+      "E_total_Ha": -3.6065030728815755,
+      "TS_Ha": 0.013343403131756726,
+      "TS_meV_per_atom": 90.77312411353954,
+      "base_system": "Mg_fcc",
+      "converged_flag": true,
+      "davidson_converged_flag": false,
+      "entropy_kB": 1.3343403131756726,
+      "file": "Mg_fcc_v0.850.npz",
+      "fixed_occ_gap_Ha": -1.0,
+      "fixed_occupations": false,
+      "fractional_occupation_count_above_1e-12": 173,
+      "free_energy_Ha": -3.619846476013332,
+      "kind": "periodic_solid",
+      "kmesh": [
+        8,
+        8,
+        8
+      ],
+      "n_atoms": 4,
+      "occupations_exactly_binary": false,
+      "residuals": {
+        "TS_identity_Ha": 0.0,
+        "energy_decomposition_Ha": 0.0,
+        "entropy_recompute_kB": 0.0,
+        "fermi_occupation_recompute": 5.847804481281632e-21,
+        "free_energy_identity_Ha": 0.0,
+        "occupation_electron_count": 0.0,
+        "orbital_kinetic_Ha": 2.220446049250313e-16
+      },
+      "scf_converged_flag": true,
+      "sha256": "3ab1cb24edda4f07fd69cde9b7f2913347e566a738420ccb1ef25a9f29f7b99a",
+      "smearing_Ha": 0.01
+    },
+    {
+      "E_free_field_present": false,
+      "E_total_Ha": -3.6129139876294873,
+      "TS_Ha": 0.013863543641632605,
+      "TS_meV_per_atom": 94.31156019264397,
+      "base_system": "Mg_fcc",
+      "converged_flag": true,
+      "davidson_converged_flag": false,
+      "entropy_kB": 1.3863543641632605,
+      "file": "Mg_fcc_v0.900.npz",
+      "fixed_occ_gap_Ha": -1.0,
+      "fixed_occupations": false,
+      "fractional_occupation_count_above_1e-12": 174,
+      "free_energy_Ha": -3.62677753127112,
+      "kind": "periodic_solid",
+      "kmesh": [
+        8,
+        8,
+        8
+      ],
+      "n_atoms": 4,
+      "occupations_exactly_binary": false,
+      "residuals": {
+        "TS_identity_Ha": 1.734723475976807e-18,
+        "energy_decomposition_Ha": 0.0,
+        "entropy_recompute_kB": 2.220446049250313e-16,
+        "fermi_occupation_recompute": 3.124251196581973e-20,
+        "free_energy_identity_Ha": 0.0,
+        "occupation_electron_count": 1.7763568394002505e-15,
+        "orbital_kinetic_Ha": 0.0
+      },
+      "scf_converged_flag": true,
+      "sha256": "257433020b0dbb02929152f8800360ded9924a021cff93e210995eb306836216",
+      "smearing_Ha": 0.01
+    },
+    {
+      "E_free_field_present": false,
+      "E_total_Ha": -3.6162445176427336,
+      "TS_Ha": 0.014365467885207607,
+      "TS_meV_per_atom": 97.72607380718014,
+      "base_system": "Mg_fcc",
+      "converged_flag": true,
+      "davidson_converged_flag": false,
+      "entropy_kB": 1.4365467885207606,
+      "file": "Mg_fcc_v0.950.npz",
+      "fixed_occ_gap_Ha": -1.0,
+      "fixed_occupations": false,
+      "fractional_occupation_count_above_1e-12": 175,
+      "free_energy_Ha": -3.6306099855279412,
+      "kind": "periodic_solid",
+      "kmesh": [
+        8,
+        8,
+        8
+      ],
+      "n_atoms": 4,
+      "occupations_exactly_binary": false,
+      "residuals": {
+        "TS_identity_Ha": 1.734723475976807e-18,
+        "energy_decomposition_Ha": 4.440892098500626e-16,
+        "entropy_recompute_kB": 2.220446049250313e-16,
+        "fermi_occupation_recompute": 1.4882641713456966e-19,
+        "free_energy_identity_Ha": 0.0,
+        "occupation_electron_count": 0.0,
+        "orbital_kinetic_Ha": 2.220446049250313e-16
+      },
+      "scf_converged_flag": true,
+      "sha256": "63a959df2d08afe5400d08ff3dfc425984f7c0d032c19801c2fa067ee818caf0",
+      "smearing_Ha": 0.01
+    },
+    {
+      "E_free_field_present": false,
+      "E_total_Ha": -3.6171815589818888,
+      "TS_Ha": 0.014851327672863826,
+      "TS_meV_per_atom": 101.03130339300692,
+      "base_system": "Mg_fcc",
+      "converged_flag": true,
+      "davidson_converged_flag": false,
+      "entropy_kB": 1.4851327672863825,
+      "file": "Mg_fcc_v1.000.npz",
+      "fixed_occ_gap_Ha": -1.0,
+      "fixed_occupations": false,
+      "fractional_occupation_count_above_1e-12": 177,
+      "free_energy_Ha": -3.6320328866547524,
+      "kind": "periodic_solid",
+      "kmesh": [
+        8,
+        8,
+        8
+      ],
+      "n_atoms": 4,
+      "occupations_exactly_binary": false,
+      "residuals": {
+        "TS_identity_Ha": 0.0,
+        "energy_decomposition_Ha": 4.440892098500626e-16,
+        "entropy_recompute_kB": 0.0,
+        "fermi_occupation_recompute": 6.417488089267491e-19,
+        "free_energy_identity_Ha": 0.0,
+        "occupation_electron_count": 6.039613253960852e-14,
+        "orbital_kinetic_Ha": 2.220446049250313e-16
+      },
+      "scf_converged_flag": true,
+      "sha256": "70b94544c860800e59532843122ecf94e59056dcc23cdb6395578bbe9c14d475",
+      "smearing_Ha": 0.01
+    },
+    {
+      "E_free_field_present": false,
+      "E_total_Ha": -3.616248394022665,
+      "TS_Ha": 0.01532281112238801,
+      "TS_meV_per_atom": 104.23873295640526,
+      "base_system": "Mg_fcc",
+      "converged_flag": true,
+      "davidson_converged_flag": false,
+      "entropy_kB": 1.532281112238801,
+      "file": "Mg_fcc_v1.050.npz",
+      "fixed_occ_gap_Ha": -1.0,
+      "fixed_occupations": false,
+      "fractional_occupation_count_above_1e-12": 177,
+      "free_energy_Ha": -3.631571205145053,
+      "kind": "periodic_solid",
+      "kmesh": [
+        8,
+        8,
+        8
+      ],
+      "n_atoms": 4,
+      "occupations_exactly_binary": false,
+      "residuals": {
+        "TS_identity_Ha": 1.734723475976807e-18,
+        "energy_decomposition_Ha": 0.0,
+        "entropy_recompute_kB": 2.220446049250313e-16,
+        "fermi_occupation_recompute": 2.5340468294026516e-18,
+        "free_energy_identity_Ha": 0.0,
+        "occupation_electron_count": 6.927791673660977e-14,
+        "orbital_kinetic_Ha": 2.220446049250313e-16
+      },
+      "scf_converged_flag": true,
+      "sha256": "b1280d2d2b33e456cf0198e4d88473f67075497dad75b7192c911c50cf764205",
+      "smearing_Ha": 0.01
+    },
+    {
+      "E_free_field_present": false,
+      "E_total_Ha": -3.6138504429063407,
+      "TS_Ha": 0.015781285147095873,
+      "TS_meV_per_atom": 107.35766139892483,
+      "base_system": "Mg_fcc",
+      "converged_flag": true,
+      "davidson_converged_flag": false,
+      "entropy_kB": 1.5781285147095874,
+      "file": "Mg_fcc_v1.100.npz",
+      "fixed_occ_gap_Ha": -1.0,
+      "fixed_occupations": false,
+      "fractional_occupation_count_above_1e-12": 177,
+      "free_energy_Ha": -3.6296317280534365,
+      "kind": "periodic_solid",
+      "kmesh": [
+        8,
+        8,
+        8
+      ],
+      "n_atoms": 4,
+      "occupations_exactly_binary": false,
+      "residuals": {
+        "TS_identity_Ha": 6.938893903907228e-18,
+        "energy_decomposition_Ha": 4.440892098500626e-16,
+        "entropy_recompute_kB": 4.440892098500626e-16,
+        "fermi_occupation_recompute": 0.0,
+        "free_energy_identity_Ha": 0.0,
+        "occupation_electron_count": 1.7763568394002505e-14,
+        "orbital_kinetic_Ha": 0.0
+      },
+      "scf_converged_flag": true,
+      "sha256": "6ecb7a9c0065afbf0386a8cf42eb40d0aafd73308dfd1ddbfc85bc89d9ba22c4",
+      "smearing_Ha": 0.01
+    },
+    {
+      "E_free_field_present": false,
+      "E_total_Ha": -3.610306069965861,
+      "TS_Ha": 0.0162278915710147,
+      "TS_meV_per_atom": 110.3958563742235,
+      "base_system": "Mg_fcc",
+      "converged_flag": true,
+      "davidson_converged_flag": false,
+      "entropy_kB": 1.6227891571014699,
+      "file": "Mg_fcc_v1.150.npz",
+      "fixed_occ_gap_Ha": -1.0,
+      "fixed_occupations": false,
+      "fractional_occupation_count_above_1e-12": 178,
+      "free_energy_Ha": -3.6265339615368757,
+      "kind": "periodic_solid",
+      "kmesh": [
+        8,
+        8,
+        8
+      ],
+      "n_atoms": 4,
+      "occupations_exactly_binary": false,
+      "residuals": {
+        "TS_identity_Ha": 3.469446951953614e-18,
+        "energy_decomposition_Ha": 4.440892098500626e-16,
+        "entropy_recompute_kB": 2.220446049250313e-16,
+        "fermi_occupation_recompute": 0.0,
+        "free_energy_identity_Ha": 0.0,
+        "occupation_electron_count": 1.7763568394002505e-15,
+        "orbital_kinetic_Ha": 2.220446049250313e-16
+      },
+      "scf_converged_flag": true,
+      "sha256": "a448619f18cee4327e716ba489fbc48f381e71e3fb6ce118cf58388f77525679",
+      "smearing_Ha": 0.01
+    },
+    {
+      "E_free_field_present": false,
+      "E_total_Ha": -7.818775350481173,
+      "TS_Ha": 0.03815245493643004,
+      "TS_meV_per_atom": 519.0905937539247,
+      "base_system": "Si2_dimer_box",
+      "converged_flag": true,
+      "davidson_converged_flag": false,
+      "entropy_kB": 3.815245493643004,
+      "file": "Si2_dimer_box.npz",
+      "fixed_occ_gap_Ha": -1.0,
+      "fixed_occupations": false,
+      "fractional_occupation_count_above_1e-12": 8,
+      "free_energy_Ha": -7.856927805417603,
+      "kind": "vacuum_cluster",
+      "kmesh": [
+        1,
+        1,
+        1
+      ],
+      "n_atoms": 2,
+      "occupations_exactly_binary": false,
+      "residuals": {
+        "TS_identity_Ha": 0.0,
+        "energy_decomposition_Ha": 0.0,
+        "entropy_recompute_kB": 0.0,
+        "fermi_occupation_recompute": 0.0,
+        "free_energy_identity_Ha": 0.0,
+        "occupation_electron_count": 3.2152058793144533e-13,
+        "orbital_kinetic_Ha": 0.0
+      },
+      "scf_converged_flag": true,
+      "sha256": "69e7c3abc50a253640549fe15a9859e9e7de3b1cf918a661f498e47b21857bf7",
+      "smearing_Ha": 0.01
+    },
+    {
+      "E_free_field_present": false,
+      "E_total_Ha": -16.08612148978212,
+      "TS_Ha": 0.009888027236632402,
+      "TS_meV_per_atom": 67.26673208671342,
+      "base_system": "Si_betaSn",
+      "converged_flag": true,
+      "davidson_converged_flag": false,
+      "entropy_kB": 0.9888027236632402,
+      "file": "Si_betaSn.npz",
+      "fixed_occ_gap_Ha": -1.0,
+      "fixed_occupations": false,
+      "fractional_occupation_count_above_1e-12": 355,
+      "free_energy_Ha": -16.09600951701875,
+      "kind": "periodic_solid",
+      "kmesh": [
+        8,
+        8,
+        8
+      ],
+      "n_atoms": 4,
+      "occupations_exactly_binary": false,
+      "residuals": {
+        "TS_identity_Ha": 1.734723475976807e-18,
+        "energy_decomposition_Ha": 0.0,
+        "entropy_recompute_kB": 1.1102230246251565e-16,
+        "fermi_occupation_recompute": 0.0,
+        "free_energy_identity_Ha": 0.0,
+        "occupation_electron_count": 1.7763568394002505e-15,
+        "orbital_kinetic_Ha": 1.7763568394002505e-15
+      },
+      "scf_converged_flag": true,
+      "sha256": "585f8123c89bc41d092bf879bbec7be7544bbcab52f22ab840e8df5a5334882d",
+      "smearing_Ha": 0.01
+    },
+    {
+      "E_free_field_present": false,
+      "E_total_Ha": -32.230358058952916,
+      "TS_Ha": 0.0,
+      "TS_meV_per_atom": 0.0,
+      "base_system": "Si_diamond",
+      "converged_flag": true,
+      "davidson_converged_flag": false,
+      "entropy_kB": 0.0,
+      "file": "Si_diamond_eq.npz",
+      "fixed_occ_gap_Ha": 0.021817784236950216,
+      "fixed_occupations": true,
+      "fractional_occupation_count_above_1e-12": 0,
+      "free_energy_Ha": -32.230358058952916,
+      "kind": "periodic_solid",
+      "kmesh": [
+        6,
+        6,
+        6
+      ],
+      "n_atoms": 8,
+      "occupations_exactly_binary": true,
+      "residuals": {
+        "TS_identity_Ha": 0.0,
+        "energy_decomposition_Ha": 0.0,
+        "entropy_recompute_kB": 0.0,
+        "fermi_occupation_recompute": 0.0,
+        "free_energy_identity_Ha": 0.0,
+        "occupation_electron_count": 3.552713678800501e-15,
+        "orbital_kinetic_Ha": 1.7763568394002505e-15
+      },
+      "scf_converged_flag": true,
+      "sha256": "b23b86a30caf3bcb2dd41c9e095791d8a2cc70187e3b8061d7b63252e39caede",
+      "smearing_Ha": 0.0
+    },
+    {
+      "E_free_field_present": false,
+      "E_total_Ha": -32.17723277876608,
+      "TS_Ha": 0.0,
+      "TS_meV_per_atom": 0.0,
+      "base_system": "Si_diamond",
+      "converged_flag": true,
+      "davidson_converged_flag": false,
+      "entropy_kB": 0.0,
+      "file": "Si_diamond_v0.850.npz",
+      "fixed_occ_gap_Ha": 0.009765446122160404,
+      "fixed_occupations": true,
+      "fractional_occupation_count_above_1e-12": 0,
+      "free_energy_Ha": -32.17723277876608,
+      "kind": "periodic_solid",
+      "kmesh": [
+        6,
+        6,
+        6
+      ],
+      "n_atoms": 8,
+      "occupations_exactly_binary": true,
+      "residuals": {
+        "TS_identity_Ha": 0.0,
+        "energy_decomposition_Ha": 0.0,
+        "entropy_recompute_kB": 0.0,
+        "fermi_occupation_recompute": 0.0,
+        "free_energy_identity_Ha": 0.0,
+        "occupation_electron_count": 3.552713678800501e-15,
+        "orbital_kinetic_Ha": 3.552713678800501e-15
+      },
+      "scf_converged_flag": true,
+      "sha256": "abad6085d82b8ca9515214413c866cdf72ce8b3535c93b65d87d8917fcca1ea3",
+      "smearing_Ha": 0.0
+    },
+    {
+      "E_free_field_present": false,
+      "E_total_Ha": -32.20947407045081,
+      "TS_Ha": 0.0,
+      "TS_meV_per_atom": 0.0,
+      "base_system": "Si_diamond",
+      "converged_flag": true,
+      "davidson_converged_flag": false,
+      "entropy_kB": 0.0,
+      "file": "Si_diamond_v0.900.npz",
+      "fixed_occ_gap_Ha": 0.014602359554608813,
+      "fixed_occupations": true,
+      "fractional_occupation_count_above_1e-12": 0,
+      "free_energy_Ha": -32.20947407045081,
+      "kind": "periodic_solid",
+      "kmesh": [
+        6,
+        6,
+        6
+      ],
+      "n_atoms": 8,
+      "occupations_exactly_binary": true,
+      "residuals": {
+        "TS_identity_Ha": 0.0,
+        "energy_decomposition_Ha": 0.0,
+        "entropy_recompute_kB": 0.0,
+        "fermi_occupation_recompute": 0.0,
+        "free_energy_identity_Ha": 0.0,
+        "occupation_electron_count": 3.552713678800501e-15,
+        "orbital_kinetic_Ha": 1.7763568394002505e-15
+      },
+      "scf_converged_flag": true,
+      "sha256": "083e250ee00710eb2b0bfc1904d87e5a8ea30a92c5f2fc0053b8e16c180cc190",
+      "smearing_Ha": 0.0
+    },
+    {
+      "E_free_field_present": false,
+      "E_total_Ha": -32.22589568565662,
+      "TS_Ha": 0.0,
+      "TS_meV_per_atom": 0.0,
+      "base_system": "Si_diamond",
+      "converged_flag": true,
+      "davidson_converged_flag": false,
+      "entropy_kB": 0.0,
+      "file": "Si_diamond_v0.950.npz",
+      "fixed_occ_gap_Ha": 0.018622629515222255,
+      "fixed_occupations": true,
+      "fractional_occupation_count_above_1e-12": 0,
+      "free_energy_Ha": -32.22589568565662,
+      "kind": "periodic_solid",
+      "kmesh": [
+        6,
+        6,
+        6
+      ],
+      "n_atoms": 8,
+      "occupations_exactly_binary": true,
+      "residuals": {
+        "TS_identity_Ha": 0.0,
+        "energy_decomposition_Ha": 0.0,
+        "entropy_recompute_kB": 0.0,
+        "fermi_occupation_recompute": 0.0,
+        "free_energy_identity_Ha": 0.0,
+        "occupation_electron_count": 3.552713678800501e-15,
+        "orbital_kinetic_Ha": 1.7763568394002505e-15
+      },
+      "scf_converged_flag": true,
+      "sha256": "3986e0909ff6e49b5ddcbde84da229a02f6c9f033325ddee15d5fe58601689b1",
+      "smearing_Ha": 0.0
+    },
+    {
+      "E_free_field_present": false,
+      "E_total_Ha": -32.23034671011952,
+      "TS_Ha": 0.0,
+      "TS_meV_per_atom": 0.0,
+      "base_system": "Si_diamond",
+      "converged_flag": true,
+      "davidson_converged_flag": false,
+      "entropy_kB": 0.0,
+      "file": "Si_diamond_v1.000.npz",
+      "fixed_occ_gap_Ha": 0.021957583427179933,
+      "fixed_occupations": true,
+      "fractional_occupation_count_above_1e-12": 0,
+      "free_energy_Ha": -32.23034671011952,
+      "kind": "periodic_solid",
+      "kmesh": [
+        6,
+        6,
+        6
+      ],
+      "n_atoms": 8,
+      "occupations_exactly_binary": true,
+      "residuals": {
+        "TS_identity_Ha": 0.0,
+        "energy_decomposition_Ha": 0.0,
+        "entropy_recompute_kB": 0.0,
+        "fermi_occupation_recompute": 0.0,
+        "free_energy_identity_Ha": 0.0,
+        "occupation_electron_count": 3.552713678800501e-15,
+        "orbital_kinetic_Ha": 0.0
+      },
+      "scf_converged_flag": true,
+      "sha256": "63211714e10b067b0a101798b9e5ee45d926c548c330ea9a5c26298b505c43be",
+      "smearing_Ha": 0.0
+    },
+    {
+      "E_free_field_present": false,
+      "E_total_Ha": -32.225900655383995,
+      "TS_Ha": 0.0,
+      "TS_meV_per_atom": 0.0,
+      "base_system": "Si_diamond",
+      "converged_flag": true,
+      "davidson_converged_flag": false,
+      "entropy_kB": 0.0,
+      "file": "Si_diamond_v1.050.npz",
+      "fixed_occ_gap_Ha": 0.020626513813788716,
+      "fixed_occupations": true,
+      "fractional_occupation_count_above_1e-12": 0,
+      "free_energy_Ha": -32.225900655383995,
+      "kind": "periodic_solid",
+      "kmesh": [
+        6,
+        6,
+        6
+      ],
+      "n_atoms": 8,
+      "occupations_exactly_binary": true,
+      "residuals": {
+        "TS_identity_Ha": 0.0,
+        "energy_decomposition_Ha": 0.0,
+        "entropy_recompute_kB": 0.0,
+        "fermi_occupation_recompute": 0.0,
+        "free_energy_identity_Ha": 0.0,
+        "occupation_electron_count": 3.552713678800501e-15,
+        "orbital_kinetic_Ha": 0.0
+      },
+      "scf_converged_flag": true,
+      "sha256": "5ef0c570cc6480323cdbd31467bbad636440c0582bcd4be99c4822282d75a5c4",
+      "smearing_Ha": 0.0
+    },
+    {
+      "E_free_field_present": false,
+      "E_total_Ha": -32.214971581993765,
+      "TS_Ha": 0.0,
+      "TS_meV_per_atom": 0.0,
+      "base_system": "Si_diamond",
+      "converged_flag": true,
+      "davidson_converged_flag": false,
+      "entropy_kB": 0.0,
+      "file": "Si_diamond_v1.100.npz",
+      "fixed_occ_gap_Ha": 0.015005313247582364,
+      "fixed_occupations": true,
+      "fractional_occupation_count_above_1e-12": 0,
+      "free_energy_Ha": -32.214971581993765,
+      "kind": "periodic_solid",
+      "kmesh": [
+        6,
+        6,
+        6
+      ],
+      "n_atoms": 8,
+      "occupations_exactly_binary": true,
+      "residuals": {
+        "TS_identity_Ha": 0.0,
+        "energy_decomposition_Ha": 0.0,
+        "entropy_recompute_kB": 0.0,
+        "fermi_occupation_recompute": 0.0,
+        "free_energy_identity_Ha": 0.0,
+        "occupation_electron_count": 3.552713678800501e-15,
+        "orbital_kinetic_Ha": 3.552713678800501e-15
+      },
+      "scf_converged_flag": true,
+      "sha256": "8c457ce5d34199e55d317529e792b5b1848a8a4c327db67268b7a10c9d389f25",
+      "smearing_Ha": 0.0
+    },
+    {
+      "E_free_field_present": false,
+      "E_total_Ha": -32.19940760302914,
+      "TS_Ha": 0.0,
+      "TS_meV_per_atom": 0.0,
+      "base_system": "Si_diamond",
+      "converged_flag": true,
+      "davidson_converged_flag": false,
+      "entropy_kB": 0.0,
+      "file": "Si_diamond_v1.150.npz",
+      "fixed_occ_gap_Ha": 0.009831074318677718,
+      "fixed_occupations": true,
+      "fractional_occupation_count_above_1e-12": 0,
+      "free_energy_Ha": -32.19940760302914,
+      "kind": "periodic_solid",
+      "kmesh": [
+        6,
+        6,
+        6
+      ],
+      "n_atoms": 8,
+      "occupations_exactly_binary": true,
+      "residuals": {
+        "TS_identity_Ha": 0.0,
+        "energy_decomposition_Ha": 0.0,
+        "entropy_recompute_kB": 0.0,
+        "fermi_occupation_recompute": 0.0,
+        "free_energy_identity_Ha": 0.0,
+        "occupation_electron_count": 3.552713678800501e-15,
+        "orbital_kinetic_Ha": 0.0
+      },
+      "scf_converged_flag": true,
+      "sha256": "0b74a2360d993571b72eba1cd949b1a0d1b262e76ab72ec32c73d1a3c0532f21",
+      "smearing_Ha": 0.0
+    }
+  ],
+  "of_execution_evidence": {
+    "entropy_related_output_keys": [],
+    "exact_energy_expression_present": true,
+    "run_scf_token_counts": {
+      "entropy": 0,
+      "free_energy": 0,
+      "smearing": 0,
+      "temperature": 0,
+      "ts_ha": 0
+    }
+  },
+  "repo_root": "/workspace/nucleus/work/projects/p-c81752497e19498ca2c83c8c9e58eecd/repo",
+  "schema": "blps-temperature-entropy-audit-1.0",
+  "scope": "Read-only algebraic/metadata audit; no KS or OF-DFT calculation executed.",
+  "stable_phase_at_0K_occurrences": [
+    {
+      "path": "provenance.phase_reference.Al_bcc_minus_fcc.stable_phase_at_0K",
+      "value": "fcc"
+    },
+    {
+      "path": "provenance.phase_reference.Si_betaSn_minus_diamond.stable_phase_at_0K",
+      "value": "diamond"
+    },
+    {
+      "path": "phase_ordering.reference.Al_bcc_minus_fcc.stable_phase_at_0K",
+      "value": "fcc"
+    },
+    {
+      "path": "phase_ordering.reference.Si_betaSn_minus_diamond.stable_phase_at_0K",
+      "value": "diamond"
+    }
+  ],
+  "stale_zero_K_claims_outside_manuscript": [
+    {
+      "file": "external_validation_blps/build_blps_report.py",
+      "file_sha256": "68d5bda306e9274c23cf6ed8350949e6d533ab6e7881b328e5ac4cc82bc37c47",
+      "line": 92,
+      "text": "\"**Energy convention.** Every OF-DFT total energy is compared with the KS internal 0 K quantity `E_total`, never with `free_energy_Ha`. The references satisfy $E_{\\\\rm total}=T_s+E_{\\\\rm loc}+E_H+E_{\\\\rm xc}+E_{\\\\rm ewald}$. KS Fermi\u2013Dirac smearing is reported separately through $\\\\Delta F$ in the phase table. Clusters are spin-unpolarized, Gamma-only calculations in an 18-bohr periodic FFT box, not isolated-cluster experiments.\","
+    },
+    {
+      "file": "external_validation_blps/build_blps_report.py",
+      "file_sha256": "68d5bda306e9274c23cf6ed8350949e6d533ab6e7881b328e5ac4cc82bc37c47",
+      "line": 209,
+      "text": "L += [\"## 5. Seven-point Birch\u2013Murnaghan EOS\", \"\", \"Each fit uses exactly the seven supplied volume points and converged 0 K total energies. $V_0$ is reported per atom; $B_0$ is in GPa; $E_0$ entries are signed errors in meV/atom with absolute error in parentheses. A fit is N/A if any point failed or the BM fit was invalid. KS values come directly from the supplied BLPS EOS JSON.\", \"\"]"
+    },
+    {
+      "file": "external_validation_blps/REPORT_BLPS_EXTERNAL.md",
+      "file_sha256": "a9179c94da0d2947b2be4c0a7d59ccf9578a9d5e3976c8bc269059b63b3cc4ac",
+      "line": 5,
+      "text": "**Energy convention.** Every OF-DFT total energy is compared with the KS internal 0 K quantity `E_total`, never with `free_energy_Ha`. The references satisfy $E_{\\rm total}=T_s+E_{\\rm loc}+E_H+E_{\\rm xc}+E_{\\rm ewald}$. KS Fermi\u2013Dirac smearing is reported separately through $\\Delta F$ in the phase table. Clusters are spin-unpolarized, Gamma-only calculations in an 18-bohr periodic FFT box, not isolated-cluster experiments."
+    },
+    {
+      "file": "external_validation_blps/REPORT_BLPS_EXTERNAL.md",
+      "file_sha256": "a9179c94da0d2947b2be4c0a7d59ccf9578a9d5e3976c8bc269059b63b3cc4ac",
+      "line": 281,
+      "text": "Each fit uses exactly the seven supplied volume points and converged 0 K total energies. $V_0$ is reported per atom; $B_0$ is in GPa; $E_0$ entries are signed errors in meV/atom with absolute error in parentheses. A fit is N/A if any point failed or the BM fit was invalid. KS values come directly from the supplied BLPS EOS JSON."
+    }
+  ]
+}

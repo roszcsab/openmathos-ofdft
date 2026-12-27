@@ -21,4 +21,8 @@ abstract: >-
   generator scripts, external-validation records, and reproducible build and
   audit scripts for the study of globally positive orbital-free kinetic
   functionals and nonlocal Helmholtz constructions on bulk-derived local
-  pseudopotentials.
+  pseudopotentials. Provenance caveat: for w1_coercive_q4_filteredconvex,
+  archived exact and structural symbolic hashes identify an erroneous frozen
+  helper string, not the executed Z formula; they are quarantined as semantic
+  and deduplication evidence. File-byte hashes remain valid. See
+  manuscript_prb/checks/W1_SYMBOLIC_PROVENANCE.md.

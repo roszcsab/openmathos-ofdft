@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Build all manuscript tables and vector figures from frozen result files.
+"""Build manuscript tables and vector figures from frozen science and controlled timing.
 
-Read-only inputs: verifier reports, reference manifests, and external BLPS results.
+Read-only inputs: verifier reports, reference manifests, archived results, and controlled timing.
 Outputs are confined to manuscript_prb/{tables,figs,checks}.
 """
 from __future__ import annotations
@@ -26,6 +26,7 @@ for directory in (TABLES, FIGS, CHECKS):
     directory.mkdir(parents=True, exist_ok=True)
 
 RESULTS_PATH = ROOT / "external_validation_blps/results_blps.json"
+TIMING_PATH = ROOT / "external_validation_blps/timing_controlled/prb_v1/summary.json"
 MANIFEST_PATH = ROOT / "reference_data_blps/manifest.json"
 SUMMARY_PATH = ROOT / "round9_nonlocal_breakthrough/summary_r9.csv"
 SUMMARY_R8_PATH = ROOT / "round8_solids_v3/summary_r8.csv"
@@ -37,6 +38,7 @@ GENERATOR_PATHS = {
     "Gate KS generator": ROOT / "reference_generator_scripts/generate_ks_references.py",
 }
 D = json.loads(RESULTS_PATH.read_text())
+T = json.loads(TIMING_PATH.read_text())
 MANIFEST = json.loads(MANIFEST_PATH.read_text())
 PROVENANCE = json.loads(PROVENANCE_PATH.read_text())
 HA_TO_MEV = 27211.386245988  # frozen validation runner conversion
@@ -129,6 +131,39 @@ def fnum(value, digits=3, signed=False):
     return f"{float(value):+.{digits}f}" if signed else f"{float(value):.{digits}f}"
 
 
+def timing_entry(kind, functional, system):
+    return T["tasks"][kind].get(functional, {}).get(system)
+
+
+def timing_stats_text(summary, digits=2):
+    if summary["n"] == 0:
+        return "--"
+    return (rf"${fnum(summary['median_seconds'], digits)}\,"
+            f"[{fnum(summary['min_seconds'], digits)},{fnum(summary['max_seconds'], digits)}]$")
+
+
+def task_time_text(kind, functional, system):
+    entry = timing_entry(kind, functional, system)
+    if entry is None:
+        return "--"
+    if entry["any_timeout"]:
+        return "TO"
+    return timing_stats_text(entry["parent_wall_seconds"])
+
+
+def aggregate_time_stats(functional, group, available=False):
+    aggregate = T["aggregates"]["scf"].get(functional, {}).get(group)
+    if aggregate is None:
+        return {"n": 0, "values_seconds": [], "median_seconds": None,
+                "min_seconds": None, "max_seconds": None,
+                "spread_min_max_seconds": None, "mad_seconds": None}
+    return aggregate["available" if available else "complete"]
+
+
+def aggregate_time_text(functional, group="all_8", available=False):
+    return timing_stats_text(aggregate_time_stats(functional, group, available))
+
+
 def sci(value, digits=2):
     if value is None:
         return "--"
@@ -201,12 +236,21 @@ assert D["complete"] is True
 assert D["task_coverage"]["expected"] == D["task_coverage"]["cached"] == 197
 assert D["provenance"]["ok"] is True
 assert D["provenance"]["protected_trees_and_candidates_unchanged"] is True
+assert T["schema"] == "blps-controlled-timing-1.0"
+assert T["protocol_complete"] is True and T["integration_ready"] is True
+assert T.get("scope_coverage") is True and T.get("scope") in ("full", "scf_complete5")
+assert T["protected_inputs_unchanged"] is True
+assert T["dry_run"] is False and T.get("synthetic_test_only") is not True
+assert T["execution"]["scientific_workers_at_once"] == 1
+assert T["execution"]["concurrent_executor"] is False
+assert T["execution"]["measured_rounds"] == 3 and T["execution"]["warmups_per_task"] == 1
+assert T["dftpy_version"] == D["runner"]["dftpy_version"] == "2.2.0"
 assert MANIFEST["gates_passed"] is True
 assert MANIFEST["external"]["Al4_cluster_box"]["periodic_fft_box"] is True
 
 input_hashes = {
     str(path.relative_to(ROOT)): sha256(path)
-    for path in (RESULTS_PATH, MANIFEST_PATH, SUMMARY_PATH, PROVENANCE_PATH, *GENERATOR_PATHS.values())
+    for path in (RESULTS_PATH, TIMING_PATH, MANIFEST_PATH, SUMMARY_PATH, PROVENANCE_PATH, *GENERATOR_PATHS.values())
 }
 report_hashes = {}
 report_provenance = {}
@@ -248,9 +292,13 @@ for name in FUNCTIONALS:
     if name in SUMMARY:
         assert candidate_hashes[name] == SUMMARY[name]["candidate_file_sha256"]
     if name in FUNCTIONALS[:3]:
+        # Archived-record equality only. For w1 this comparison includes
+        # symbolic digests of a helper string that differs from _core; it is
+        # not semantic validation. See checks/W1_SYMBOLIC_PROVENANCE.md.
         assert D["provenance"]["candidates"][name]["matches_frozen_summary"] is True
 runner_actual_hash = sha256(ROOT / D["runner"]["path"])
 assert runner_actual_hash == D["runner"]["sha256"]
+assert T["runner"]["sha256"] == runner_actual_hash
 recpot_hashes = {}
 for element, info in MANIFEST["pseudopotentials"].items():
     path = ROOT / "reference_data_blps" / info["file"]
@@ -289,6 +337,9 @@ write(CHECKS / "input_integrity.json", json.dumps({
     "generator_sha256": generator_hashes,
     "candidate_sha256": candidate_hashes,
     "runner_sha256_actual": runner_actual_hash,
+    "controlled_timing": {"path": str(TIMING_PATH.relative_to(ROOT)),
+                          "host": T["host"], "execution": T["execution"],
+                          "dftpy_version": T["dftpy_version"]},
     "task_coverage": D["task_coverage"],
     "manifest_sha256_recorded": D["provenance"]["manifest_sha256"],
     "manifest_sha256_actual": sha256(MANIFEST_PATH),
@@ -353,7 +404,7 @@ for fun in FUNCTIONALS:
 write(TABLES / "tab_static_summary.tex", table_environment(
     "Frozen-KS static kinetic-energy and potential diagnostics on the external BLPS grids. The gradient columns are unweighted means of the reported $G_P$ values (stored as \\texttt{vP\\_grad\\_L2}), recomputed here from per-system records.",
     "tab:static-summary", "lrrrrrrr", static_summary_rows,
-    "Static $T_s$ errors are relative percentages. A mean is shown only for a complete aggregate already present in the result file; the vW coverage counts available evaluations, and `Min $T_P$' is the minimum over those evaluations. WT has no periodic-array evaluation by protocol. These static metrics are not self-consistent energy, equation-of-state curvature, or phase-stability metrics. "))
+    "Static $T_s$ errors are relative percentages. A mean is shown only for a complete aggregate already present in the result file; the vW coverage counts available evaluations, and `Min $T_P$' is the minimum over those evaluations. WT has no periodic-array evaluation by protocol. These static metrics are not self-consistent energy, equation-of-state curvature, or phase-stability metrics. Static $T_s$ errors also use archived densities under the mixed-occupation convention of Sec.~\\ref{sec:blps-protocol}; seven grids are smeared and diamond Si alone is zero-smearing. "))
 
 static_system_rows = [
     "Functional & " + " & ".join(SYS_LABEL[s] for s in SYSTEMS) + " \\\\", "\\midrule"
@@ -376,7 +427,7 @@ write(TABLES / "tab_static_systems.tex", table_environment(
 
 # ---------- SCF tables ----------
 scf_summary_rows = [
-    "Functional & \\multicolumn{2}{c}{Bulk mean} & \\multicolumn{2}{c}{All-8 mean} & Converged & All-8 wall \\\\",
+    "Functional & \\multicolumn{2}{c}{Bulk mean} & \\multicolumn{2}{c}{All-8 mean} & Converged & All-8 wall median [range] \\\\",
     "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}",
     "& $D_0$ (\\%) & $|\\Delta E|$ & $D_0$ (\\%) & $|\\Delta E|$ & bulk; all & (s) \\\\",
     "\\midrule",
@@ -387,17 +438,17 @@ for fun in FUNCTIONALS:
     scf_summary_rows.append(
         f"{SHORT[fun]} & {fnum(b['mean_D0_percent'])} & {fnum(b['mean_abs_dE_meV_per_atom'],1)} & "
         f"{fnum(a['mean_D0_percent'])} & {fnum(a['mean_abs_dE_meV_per_atom'],1)} & "
-        f"{b['converged_systems']}/6; {a['converged_systems']}/8 & {fnum(a['mean_wall_seconds'],2)} \\\\"
+        f"{b['converged_systems']}/6; {a['converged_systems']}/8 & {aggregate_time_text(fun)} \\\\"
     )
 write(TABLES / "tab_scf_summary.tex", table_environment(
     "Equilibrium self-consistent BLPS results. Energy errors are in meV/atom. Means are reported only when every member of the group converged, preventing success-only aggregates from being mistaken for full coverage.",
     "tab:scf-summary", "lrrrrrr", scf_summary_rows,
-    "The all-8 wall-time mean is shown only for a complete all-8 group. `Converged' counts DFTpy-converged, monotone, finite, normalized calculations. Finite values from nonconverged LMGP rows remain in the detailed table but are excluded from complete means. $D_0$ is density distance and $\\Delta E$ the total-energy difference per atom."))
+    "Controlled wall entries give the median [minimum,maximum] over three rounds of the per-round all-8 arithmetic mean of fresh-process parent wall times for the five measured complete all-eight groups under the protocol of Sec.~\\ref{sec:executed-options}; -- marks groups not benchmarked. `Converged' counts DFTpy-converged, monotone, finite, normalized calculations. Finite values from nonconverged LMGP rows remain in the detailed table but are excluded from complete means. $D_0$ is density distance and $\\Delta E$ the total-energy difference per atom. Energy and density errors use the mixed-occupation convention of Sec.~\\ref{sec:blps-protocol}; seven systems are smeared and diamond Si alone is zero-smearing, so all-eight means are not matched-ensemble or converged zero-temperature errors."))
 
 scf_detail_parts = []
 for pair_start in range(0, len(FUNCTIONALS), 2):
     pair = FUNCTIONALS[pair_start:pair_start+2]
-    rows = ["System & $D_0$ (\\%) & signed $\\Delta E$ & $|\\Delta E|$ & Iter. & Mono. & Wall (s) & Status \\\\", "\\midrule"]
+    rows = ["System & $D_0$ (\\%) & signed $\\Delta E$ & $|\\Delta E|$ & Iter. & Mono. & Wall median [range] (s) & Status \\\\", "\\midrule"]
     for fun in pair:
         rows.append(f"\\multicolumn{{8}}{{l}}{{\\textbf{{{SHORT[fun]}}}}} \\\\")
         for system in SYSTEMS:
@@ -407,17 +458,17 @@ for pair_start in range(0, len(FUNCTIONALS), 2):
                 continue
             iterations = row.get("iterations")
             monotone = row.get("monotone")
-            wall = row.get("elapsed_seconds", row.get("parent_elapsed_seconds"))
+            wall = task_time_text("scf", fun, system)
             rows.append(
                 f"{SYS_LABEL[system]} & {fnum(row.get('D0_percent'))} & {fnum(row.get('dE_total_meV_per_atom'),3,True)} & "
                 f"{fnum(row.get('abs_dE_total_meV_per_atom'),3)} & {iterations if iterations is not None else '--'} & "
-                f"{('yes' if monotone else 'no') if monotone is not None else '--'} & {fnum(wall,2)} & {status_text(row)} \\\\"
+                f"{('yes' if monotone else 'no') if monotone is not None else '--'} & {wall} & {status_text(row)} \\\\"
             )
         if fun != pair[-1]:
             rows.append("\\midrule")
     caption = (f"Detailed equilibrium SCF ledger for {SHORT[pair[0]]}" +
                (f" and {SHORT[pair[1]]}" if len(pair) > 1 else "") +
-               ". Energies are meV/atom. Protocol exclusions, nonconverged outcomes, and time limits are reported explicitly; finite nonconverged values are diagnostic only. $D_0$ is density distance, $\\Delta E$ total-energy difference per atom, Iter. iterations, and Mono. monotonicity.")
+               ". Energies are meV/atom under the protocol's mixed-occupation stored-internal-energy convention. Protocol exclusions, nonconverged outcomes, and time limits are reported explicitly; finite nonconverged values are diagnostic only. Wall entries are fresh-process median [minimum,maximum] times over three measured rounds for measured systems; -- marks systems not benchmarked under the controlled protocol; TO marks right-censored timeouts. $D_0$ is density distance, $\\Delta E$ total-energy difference per atom, Iter. iterations, and Mono. monotonicity.")
     scf_detail_parts.append(table_environment(caption, f"tab:scf-detail-{pair_start//2+1}",
         "lrrrrrll", rows, font="\\scriptsize"))
 write(TABLES / "tab_scf_details.tex", "\n".join(scf_detail_parts))
@@ -462,7 +513,7 @@ for fun in FUNCTIONALS:
 write(TABLES / "tab_phase.tex", table_environment(
     "Phase-energy ordering at the supplied geometries, in meV/atom. Positive $\\Delta E$ means fcc Al is more stable than bcc Al, and diamond Si more stable than Si $\\beta$-Sn.",
     "tab:phase", "lrrcrrc", phase_rows,
-    "Reference energies follow the unmatched-temperature internal-energy convention of Sec.~\\ref{sec:blps-protocol}. Smeared $\\Delta F$ values are contextual only and are not used as the OF-DFT target. LMGP is incomplete because required SCF calculations failed in each pair; this is not a protocol exclusion."))
+    "Reference energies follow the unmatched-temperature internal-energy convention of Sec.~\\ref{sec:blps-protocol}. Seven benchmark systems are smeared; diamond Si alone has fixed occupations and zero smearing. Al compares two smeared internal energies, whereas Si mixes zero-smearing diamond with smeared $\\beta$-Sn. Smeared $\\Delta F$ values are contextual only and are not used as the OF-DFT target; the archived \\texttt{stable\\_phase\\_at\\_0K} labels are not zero-$T$ evidence. LMGP is incomplete because required SCF calculations failed in each pair; this is not a protocol exclusion."))
 
 
 # ---------- EOS and cross-metric tables ----------
@@ -578,16 +629,16 @@ def review_text(fun, system):
 
 
 eos_rows = [
-    "Functional & $V_0$ (bohr$^3$/atom) / err & $B_0$ (GPa) / err & $E_0$ signed (abs) err & Pts; fit review & Wall (s) \\\\",
+    "Functional & $V_0$ (bohr$^3$/atom) / err & $B_0$ (GPa) / err & $E_0$ signed (abs) err & Pts; fit review \\\\",
     "\\midrule",
 ]
 for system in EOS_SYSTEMS:
-    eos_rows.append(f"\\multicolumn{{6}}{{l}}{{\\textbf{{{SYS_LABEL[system]}}}}} \\\\")
+    eos_rows.append(f"\\multicolumn{{5}}{{l}}{{\\textbf{{{SYS_LABEL[system]}}}}} \\\\")
     reference = D["eos"][FUNCTIONALS[0]][system]["reference"]
     nat = D["eos"][FUNCTIONALS[0]][system]["n_atoms"]
     eos_rows.append(
         f"BLPS KS reference & {fnum(reference['V0_bohr3']/nat,3)} (ref.) & {fnum(reference['B0_GPa'],3)} (ref.) & "
-        f"{fnum(reference['E0_Ha']/nat,9)}~Ha/atom & 7/7 reference & -- \\\\"
+        f"{fnum(reference['E0_Ha']/nat,9)}~Ha/atom & 7/7 reference \\\\"
     )
     for fun in FUNCTIONALS:
         row = D["eos"][fun][system]
@@ -597,14 +648,14 @@ for system in EOS_SYSTEMS:
             f"{SHORT[fun]} & {fnum(met.get('V0_per_atom_bohr3'),3)} / {fnum(met.get('V0_signed_error_percent'),3,True)}\\% & "
             f"{fnum(met.get('B0_GPa'),3)} / {fnum(met.get('B0_signed_error_percent'),3,True)}\\% & "
             f"{fnum(met.get('E0_signed_error_meV_per_atom'),3,True)} ({fnum(met.get('E0_abs_error_meV_per_atom'),3)}) & "
-            f"{points}/7; {review_text(fun, system)} & {fnum(row.get('elapsed_seconds'),2)} \\\\"
+            f"{points}/7; {review_text(fun, system)} \\\\"
         )
     if system != EOS_SYSTEMS[-1]:
         eos_rows.append("\\midrule")
 write(TABLES / "tab_eos.tex", table_environment(
     "Seven-point BM stored fits and independent fit review on the new-reference BLPS data. $E_0$ errors are in meV/atom; signed errors are followed by absolute errors in parentheses. Unbracketed, bound-active, or RMS-inadequate fits are diagnostic only.",
-    "tab:eos", "lrrrrr", eos_rows,
-    "$V_0$ and $B_0$ entries show the fitted value followed by the signed percentage error relative to the BLPS KS fit. Exact per-curve RMS values in meV/atom, stored validity, and review flags are recorded in \\path{manuscript_prb/checks/bm_identity.json}. The declared numerical adequacy rule requires RMS at most 1.0~meV/atom; `RMS > 1.0' excludes that curve from derived aggregates. Rejected fits remain diagnostic only and are not accuracy certifications. The review also rejects unbracketed $V_0$ and active $V_0,B_0,B'$ bounds while preserving stored status separately. All fits use stored $E_{\\mathrm{tot}}$ under the unmatched-temperature convention of Sec.~\\ref{sec:blps-protocol}. Times are one-shot scheduling diagnostics (Sec.~\\ref{sec:executed-options}).",
+    "tab:eos", "lrrrr", eos_rows,
+    "$V_0$ and $B_0$ entries show the fitted value followed by the signed percentage error relative to the BLPS KS fit. Exact per-curve RMS values in meV/atom, stored validity, and review flags are recorded in \\path{manuscript_prb/checks/bm_identity.json}. The declared numerical adequacy rule requires RMS at most 1.0~meV/atom; `RMS > 1.0' excludes that curve from derived aggregates. Rejected fits remain diagnostic only and are not accuracy certifications. The review also rejects unbracketed $V_0$ and active $V_0,B_0,B'$ bounds while preserving stored status separately. All fits use stored $E_{\\mathrm{tot}}$ under the unmatched-temperature convention of Sec.~\\ref{sec:blps-protocol}. Three EOS panels use smeared-metal references and diamond Si uses zero smearing; four-EOS aggregates mix these conventions and are not common-ensemble zero-temperature errors. EOS wall times are not reported under the controlled SCF timing protocol; archived EOS scheduling diagnostics are superseded and omitted.",
     font="\\tiny"))
 
 cross_rows = [
@@ -625,7 +676,7 @@ for fun in FUNCTIONALS:
 write(TABLES / "tab_cross_metric.tex", table_environment(
     "Cross-metric summary with complete-group means only. Static and equilibrium $|\\Delta E|$ entries and EOS $E_0$ entries are meV/atom where applicable; EOS $V_0/B_0$ entries are mean absolute percentage errors over all four curves.",
     "tab:cross", "lrrrrrrc", cross_rows,
-    "An EOS aggregate is shown only when all four fits are converged, bracketed, free of active bounds, and have recomputed RMS at most 1.0~meV/atom; otherwise it is marked excluded. TF+vW/9, WT, MGP, and HC therefore receive no four-EOS mean because their diamond-Si fits fail this review; earlier synth\\_a fails the diamond-Si RMS rule, and LMGP lacks two valid curves. WT and HC also lack all-8 SCF aggregates. `incomplete' marks missing phase pairs from failed calculations; `not evaluated' is reserved for protocol exclusions. This table deliberately keeps frozen-KS, SCF, EOS, and phase metrics in separate columns.",
+    "An EOS aggregate is shown only when all four fits are converged, bracketed, free of active bounds, and have recomputed RMS at most 1.0~meV/atom; otherwise it is marked excluded. TF+vW/9, WT, MGP, and HC therefore receive no four-EOS mean because their diamond-Si fits fail this review; earlier synth\\_a fails the diamond-Si RMS rule, and LMGP lacks two valid curves. WT and HC also lack all-8 SCF aggregates. `incomplete' marks missing phase pairs from failed calculations; `not evaluated' is reserved for protocol exclusions. This table deliberately keeps frozen-KS, SCF, EOS, and phase metrics in separate columns. All columns use the mixed-occupation reference convention defined in the protocol; all-eight and four-EOS means are not matched-ensemble or converged zero-temperature errors.",
     font="\\tiny"))
 
 
@@ -671,7 +722,10 @@ write(TABLES / "tab_axiom_exit.tex", table_environment(
 prov_items = []
 for fun in FUNCTIONALS[:3] + ["synth_a", "tf_vw9", "lkt"]:
     info = D["provenance"]["candidates"][fun]
-    prov_items.append((LABEL[fun], info["path"], info["file_sha256"]))
+    label = LABEL[fun]
+    if fun == "w1_coercive_q4_filteredconvex":
+        label += " (file bytes only)"
+    prov_items.append((label, info["path"], info["file_sha256"]))
 prov_items.extend([
     ("BLPS validation runner", D["runner"]["path"], D["runner"]["sha256"]),
     ("BLPS reference manifest", "reference_data_blps/manifest.json", D["provenance"]["manifest_sha256"]),
@@ -685,9 +739,9 @@ prov_rows = ["Item & Frozen path & SHA-256 \\\\", "\\midrule"]
 for item, path, digest in prov_items:
     prov_rows.append(f"{item.replace('_','\\_')} & \\path{{{path}}} & \\texttt{{{hashwrap(digest)}}} \\\\")
 write(TABLES / "tab_provenance.tex", table_environment(
-    "Frozen SHA-256 ledger. The build script recomputes candidate, all seven response-report, manifest, runner-record, reciprocal-space pseudopotential, and generator-source hashes and refuses to continue on any available-ledger mismatch. The BLPS generator hash is checked against the BLPS manifest; the LPP and gate manifests name their generator files without recording source hashes, so those computed source hashes are not presented as manifest comparisons. Six reports have archived report-file hashes; one development-report ledger supplies only the report path and structural hash, so its recomputed file hash is recorded without claiming an archived report-hash comparison.",
+    "Frozen file-byte SHA-256 ledger. The build script recomputes the printed candidate-file, all seven response-report-file, manifest, runner-record, reciprocal-space pseudopotential, and generator-source hashes and refuses to continue on any available-ledger mismatch. These checks establish byte-identity and archived-record consistency, not semantic validation of symbolic expressions. The BLPS generator hash is checked against the BLPS manifest; the LPP and gate manifests name their generator files without recording source hashes, so those computed source hashes are not presented as manifest comparisons. Six reports have archived report-file hashes; one development-report ledger supplies only the report path and structural hash, so its recomputed file hash is recorded without claiming an archived report-hash comparison.",
     "tab:provenance", "p{0.15\\textwidth}p{0.37\\textwidth}p{0.38\\textwidth}", prov_rows,
-    "The Princeton BLPSLibrary commit is b3406622cd129478002ef16e53044e175321ad71; the byte-identical DFTpy \\path{examples/DATA} recpot mirror commit is 35e39032db3d839cd813dfdf84e18ae24e810a08. This mirror commit does not identify the package-source release. The runner and generator hashes are recomputed from the archived sources. Full upstream commit identifiers and conversion conventions are in the archived provenance file.",
+    "The w1 row is file-byte identity only. Its archived exact/structural symbolic hashes are quarantined because the frozen helper's $Z$ differs from executed \\texttt{\\_core}; they are not canonical-identity or deduplication evidence (Appendix~\\ref{app:provenance-caveats}; \\path{manuscript_prb/checks/W1_SYMBOLIC_PROVENANCE.md}). The numerical \\texttt{\\_core} outputs are not declared wrong by this metadata mismatch alone. The Princeton BLPSLibrary commit is b3406622cd129478002ef16e53044e175321ad71; the byte-identical DFTpy \\path{examples/DATA} recpot mirror commit is 35e39032db3d839cd813dfdf84e18ae24e810a08. This mirror commit does not identify the package-source release. The runner and generator hashes are recomputed from the archived sources. Full upstream commit identifiers and conversion conventions are in the archived provenance file.",
     font="\\tiny"))
 
 
@@ -850,13 +904,17 @@ fig.subplots_adjust(left=0.09, right=0.985, bottom=0.17, top=0.79, wspace=0.28, 
 
 def scf_point(fun, systems, metric):
     rows = [D["scf"][fun][s] for s in systems if D["scf"][fun].get(s)]
-    usable = [r for r in rows if r.get("status") == "PASS" and r.get("converged") is True and r.get(metric) is not None and r.get("elapsed_seconds") is not None]
+    usable = [r for r in rows if r.get("status") == "PASS" and r.get("converged") is True and r.get(metric) is not None]
     if not usable:
         return None
-    x = float(np.mean([r["elapsed_seconds"] for r in usable]))
     y = float(np.mean([r[metric] for r in usable]))
     complete = len(usable) == len(systems) and all(r.get("status") == "PASS" for r in usable)
-    return x, y, complete
+    group = "bulk_6" if systems == BULK else "periodic_array_2"
+    timing = aggregate_time_stats(fun, group, available=not complete)
+    if timing["n"] != 3:
+        return None
+    x = timing["median_seconds"]
+    return x, y, complete, timing["min_seconds"], timing["max_seconds"]
 
 panels = [
     (axes[0, 0], BULK, "D0_percent", "(a) Bulk: $D_0$ vs wall time", "$D_0$ (%)", False),
@@ -869,17 +927,18 @@ for ax, systems, metric, title, ylabel, logy in panels:
         point = scf_point(fun, systems, metric)
         if point is None:
             continue
-        x, y, complete = point
-        ax.plot(x, y, marker=MARKERS[fun], ms=6.0, ls="none", color=COLORS[fun],
-                markerfacecolor=COLORS[fun] if complete else "white", markeredgewidth=1.3,
-                label=f"{LABEL[fun]}" + ("" if complete else " (converged-only; incomplete)"))
+        x, y, complete, xmin, xmax = point
+        ax.errorbar(x, y, xerr=[[x-xmin], [xmax-x]], marker=MARKERS[fun], ms=6.0,
+                    ls="none", capsize=2.5, elinewidth=0.8, color=COLORS[fun],
+                    markerfacecolor=COLORS[fun] if complete else "white", markeredgewidth=1.3,
+                    label=f"{LABEL[fun]}" + ("" if complete else " (converged-only; incomplete)"))
     from matplotlib.ticker import LogLocator, NullLocator
     ax.set_xscale("log")
     ax.xaxis.set_major_locator(LogLocator(base=10.0, numticks=3))
     ax.xaxis.set_minor_locator(NullLocator())
     if logy:
         ax.set_yscale("log")
-    ax.set(xlabel="One-shot mean wall time per evaluated system (s)", ylabel=ylabel)
+    ax.set(xlabel="Median fresh-process wall time per evaluated system (s)", ylabel=ylabel)
     ax.set_title(title, loc="left")
     ax.grid(alpha=0.2, lw=0.45, which="both")
 axes[0, 1].text(0.03, 0.97, "WT: not evaluated; HC and LMGP: both periodic-array SCFs timed out",

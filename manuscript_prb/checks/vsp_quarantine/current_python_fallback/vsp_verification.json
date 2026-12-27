@@ -1,0 +1,332 @@
+{
+  "schema": "round5_vsp_verification_1",
+  "kappa": 1.0,
+  "TF_C3": 2.871234000188191,
+  "checks_passed": 11,
+  "checks_total": 13,
+  "all_passed": false,
+  "blind_data_accessed": false,
+  "results": [
+    {
+      "name": "sympy_cost_chain_rule",
+      "status": "PASS",
+      "d_cost_dq": "5*kappa/(2*ell**7)",
+      "d_cost_dell": "5*kappa/ell**6"
+    },
+    {
+      "name": "sympy_lambda2_covariance",
+      "status": "PASS",
+      "ratios": {
+        "u": "1",
+        "TF": "1",
+        "ell_cost": "1",
+        "w": "1"
+      }
+    },
+    {
+      "name": "sympy_large_ell_asymptotics",
+      "status": "PASS",
+      "H": "C*V*rho0**(5/3)",
+      "integral_eta2": "V*a**2/(2*k**4)",
+      "B_derived": "5*C*V*a**2/(18*k**4*rho0**(1/3))",
+      "B": "5*C*V*a**2/(18*k**4*rho0**(1/3))",
+      "J": "5*C*V*a**2/(18*ell**4*k**4*rho0**(1/3)) + C*V*rho0**(5/3) - V*kappa/ell**5",
+      "dJ_dell": "-10*C*V*a**2/(9*ell**5*k**4*rho0**(1/3)) + 5*V*kappa/ell**6",
+      "interpretation": "B>0 for a nonuniform mode; J>H for all sufficiently large finite ell, while uniform B=0 gives J=T_TF-kappa*V*ell^-5."
+    },
+    {
+      "name": "sympy_positive_cross_term",
+      "status": "PASS",
+      "equal_amplitudes_residual": "0",
+      "factor_2_power_minus_2": 1.1748021039363992
+    },
+    {
+      "name": "numeric_large_ell_B",
+      "status": "PASS",
+      "trials": [
+        {
+          "ell": 30.0,
+          "B_numeric": 0.03597565045865281,
+          "B_exact": 0.03605564170860622,
+          "relative_error": 0.00221855016754064,
+          "Phi_minus_H": 4.441438328228742e-08,
+          "cost": 5.741903088944411e-08
+        },
+        {
+          "ell": 100.0,
+          "B_numeric": 0.03604840870252701,
+          "B_exact": 0.03605564170860622,
+          "relative_error": 0.00020060677709370618,
+          "Phi_minus_H": 3.6048408702527013e-10,
+          "cost": 1.395282450613492e-10
+        },
+        {
+          "ell": 300.0,
+          "B_numeric": 0.036057556940249924,
+          "B_exact": 0.03605564170860622,
+          "relative_error": 5.311877844751365e-05,
+          "Phi_minus_H": 4.451550239537028e-12,
+          "cost": 5.741903088944411e-13
+        }
+      ]
+    },
+    {
+      "name": "numeric_finite_inhomogeneous_maximizer_and_UEG_nonattainment",
+      "status": "PASS",
+      "inhomogeneous": {
+        "ell": 48.43554951725071,
+        "Phi": 4.006182418612909,
+        "cost": 5.234087459905938e-09,
+        "log_ell": 3.880234038271834,
+        "objective": 4.006182413378821,
+        "optimizer_success": true
+      },
+      "H_large_ell": 4.006182412067358,
+      "uniform_log_ell": [
+        -2.0,
+        0.0,
+        2.0,
+        4.0,
+        8.0
+      ],
+      "uniform_objectives": [
+        -30729.134990120092,
+        2.610899961453866,
+        4.006119066342102,
+        4.006182409191466,
+        4.006182412067358
+      ],
+      "uniform_TTF": 4.006182412067358,
+      "uniform_limit_identity_max_abs_error": 1.0913936421275139e-11,
+      "uniform_maximizer": "not attained; ell -> infinity"
+    },
+    {
+      "name": "numeric_optimized_lambda2_scaling",
+      "status": "PASS",
+      "trials": [
+        {
+          "lambda": 0.55,
+          "E_scaled": 1.211870180047093,
+          "lambda2_E": 1.2118701800470935,
+          "relative_error": 3.664494903511903e-16,
+          "ell_scaled_over_ell_base": 1.818425343309683,
+          "expected_ell_ratio": 1.8181818181818181
+        },
+        {
+          "lambda": 1.37,
+          "E_scaled": 7.5192037716707105,
+          "lambda2_E": 7.51920377167071,
+          "relative_error": 1.1812133926286437e-16,
+          "ell_scaled_over_ell_base": 0.7299390785854598,
+          "expected_ell_ratio": 0.7299270072992701
+        },
+        {
+          "lambda": 2.0,
+          "E_scaled": 16.024729653515287,
+          "lambda2_E": 16.024729653515283,
+          "relative_error": 2.2170194166247015e-16,
+          "ell_scaled_over_ell_base": 0.4999223033421562,
+          "expected_ell_ratio": 0.5
+        }
+      ]
+    },
+    {
+      "name": "numeric_danskin_nonzero_mean_derivative",
+      "status": "PASS",
+      "FD4": 2.3369397505238845,
+      "adjoint_integral": 2.3369397505182166,
+      "relative_error": 2.4253558886341605e-12,
+      "min_w": 4.78538989450085,
+      "epsilon": 0.0002
+    },
+    {
+      "name": "numeric_full_field_adjoint_chain_rule",
+      "status": "PASS",
+      "FD2": 0.0934775900240936,
+      "adjoint": 0.0934775900022838,
+      "relative_error": 2.3331585631596926e-10,
+      "J0": 4.006182413405787
+    },
+    {
+      "name": "numeric_21Bohr_scalar_supremum_size_consistency_obstruction",
+      "status": "PASS",
+      "vacuum_gap_Bohr": 22.0,
+      "particle_mass_each": 1.2,
+      "ell_A_star": 4.2826499449604265,
+      "E_A_scalar": 0.36822793023859496,
+      "E_AB_scalar": 0.8303981555761378,
+      "additivity_error_optimized": 0.09394229509894791,
+      "rigorous_positive_lower_bound": 0.08295782617764982,
+      "lower_bound_formula": "J_AB(ell_A*)-2 E_A = C_TF*Integral[(u_A+u_B)^(5/3)-u_A^(5/3)-u_B^(5/3)] + kappa*V*ell_A*^(-5)",
+      "cross_energy": 0.029344875065325588,
+      "min_u_A": 0.0001936519000550474,
+      "min_u_B": 0.0001936519000550474,
+      "min_cross_density_where_both_positive": 5.972025446110418e-05,
+      "large_ell_H_A": 0.21452715048876056,
+      "large_ell_H_AB": 0.6810812487231976,
+      "large_ell_additivity_error": 0.2520269477456765,
+      "large_ell_factor_error": 0.2520269477456764,
+      "interpretation": "Adding exactly additive T_vW does not cancel this positive Pauli-envelope error."
+    },
+    {
+      "name": "numeric_vacuum_midplane_EL_contradiction",
+      "status": "PASS",
+      "midplane_x": 0.0,
+      "max_abs_gradw_dot_gradu_at_midplane": 3.676746125519499e-33,
+      "min_EL_RHS_at_midplane": 0.9980177734490542,
+      "max_EL_RHS_at_midplane": 0.9980177734490542,
+      "ell_midplane_range": [
+        1.140175425099138,
+        1.140175425099138
+      ],
+      "equation": "0 = grad(w).grad(u) = (5*kappa/2)*ell^(-7) > 0 for every finite ell"
+    },
+    {
+      "name": "numeric_full_field_22Bohr_additivity_failure",
+      "status": "FAIL",
+      "vacuum_gap_Bohr": 22.0,
+      "grid_x_points": 64,
+      "E_A": 0.07818144153097051,
+      "E_B": 0.07818144154030371,
+      "E_AB_best_boundary_sequence": 0.20971407813242415,
+      "additivity_error_best": 0.053351195061149936,
+      "symmetric_local_additivity_error": 0.05344636848426004,
+      "A": {
+        "objective": 0.07818144153097051,
+        "constant_FV_trial": 0.0736837482883531,
+        "spectral_scalar_objective": 0.07423411982413569,
+        "iterations": 478,
+        "optimizer_success": true,
+        "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "gradient_inf": 2.6868287588086037e-09,
+        "u_mass_rel_error": 1.8503717077085943e-16,
+        "w_mass_rel_error": 3.631956759758484e-16,
+        "ell_midplane": 9.316789272883145,
+        "ell_min": 6.740634716488067,
+        "ell_max": 74.19646822054959,
+        "ell_argmax_x": 13.0,
+        "reflection_log_ell_max_error": 1.7023130621698281
+      },
+      "B": {
+        "objective": 0.07818144154030371,
+        "constant_FV_trial": 0.0736837482883531,
+        "spectral_scalar_objective": 0.07423411982413569,
+        "iterations": 555,
+        "optimizer_success": true,
+        "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "gradient_inf": 1.0085632905797225e-08,
+        "u_mass_rel_error": 0.0,
+        "w_mass_rel_error": 0.0,
+        "ell_midplane": 9.316779174639777,
+        "ell_min": 6.740635585478486,
+        "ell_max": 74.79993639092959,
+        "ell_argmax_x": -13.0,
+        "reflection_log_ell_max_error": 1.7104127144868864
+      },
+      "symmetric_local_AB": {
+        "objective": 0.20980925155553426,
+        "constant_FV_trial": 0.20571898054326362,
+        "spectral_scalar_objective": 0.2073769944717739,
+        "iterations": 314,
+        "optimizer_success": false,
+        "optimizer_message": "ABNORMAL: ",
+        "gradient_inf": 1.0049671842934352e-08,
+        "u_mass_rel_error": 6.763108591674912e-13,
+        "w_mass_rel_error": 8.108097177710562e-14,
+        "ell_midplane": 22026.465794806718,
+        "ell_min": 6.923063446392261,
+        "ell_max": 22026.465794806718,
+        "ell_argmax_x": -12.1875,
+        "reflection_log_ell_max_error": 4.749632621963126
+      },
+      "asymmetric_AB_boundary_sequences": [
+        {
+          "objective": 0.20971409023448637,
+          "constant_FV_trial": 0.20571898054326362,
+          "spectral_scalar_objective": 0.2073769944717739,
+          "iterations": 496,
+          "optimizer_success": false,
+          "optimizer_message": "ABNORMAL: ",
+          "gradient_inf": 1.684861743327257e-08,
+          "u_mass_rel_error": 5.725050063650391e-13,
+          "w_mass_rel_error": 2.807583658028986e-13,
+          "ell_midplane": 21990.8406980487,
+          "ell_min": 6.866529299730797,
+          "ell_max": 22026.465794806718,
+          "ell_argmax_x": -26.0,
+          "reflection_log_ell_max_error": 6.818169603049264
+        },
+        {
+          "objective": 0.20966590893369902,
+          "constant_FV_trial": 0.20571898054326362,
+          "spectral_scalar_objective": 0.2073769944717739,
+          "iterations": 578,
+          "optimizer_success": true,
+          "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "gradient_inf": 1.0029032856338002e-08,
+          "u_mass_rel_error": 7.679042586990667e-14,
+          "w_mass_rel_error": 2.5399714791065663e-13,
+          "ell_midplane": 22001.41216598645,
+          "ell_min": 6.848345084450352,
+          "ell_max": 22026.465794806718,
+          "ell_argmax_x": -26.0,
+          "reflection_log_ell_max_error": 7.122620769339787
+        }
+      ],
+      "larger_bound_continuation": {
+        "objective": 0.20971407813242415,
+        "constant_FV_trial": 0.20571898054326362,
+        "spectral_scalar_objective": 0.2073769944717739,
+        "iterations": 299,
+        "optimizer_success": true,
+        "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "gradient_inf": 9.836783958836994e-08,
+        "u_mass_rel_error": 3.9753570805582214e-11,
+        "w_mass_rel_error": 1.4324928899270872e-11,
+        "ell_midplane": 1202179.141028672,
+        "ell_min": 6.866537145356765,
+        "ell_max": 1202604.2841647768,
+        "ell_argmax_x": -26.0,
+        "reflection_log_ell_max_error": 11.296058975941097
+      },
+      "scope": "A, B and symmetric AB are converged local maxima. Reflection-odd runs find higher boundary-seeking sequences with small adjoint gradients, not attained maxima; this is numerical evidence, not a continuum global-supremum proof."
+    },
+    {
+      "name": "numeric_midplane_ell_growth_under_refinement",
+      "status": "FAIL",
+      "trials": [
+        {
+          "n_x": 32,
+          "h_x": 1.625,
+          "ell_midplane": 30.29124719162542,
+          "objective": 0.20664788001127957,
+          "optimizer_success": true,
+          "iterations": 27,
+          "gradient_inf": 1.0961808826794717e-09,
+          "reflection_log_ell_max_error": 1.802085285440569e-07
+        },
+        {
+          "n_x": 64,
+          "h_x": 0.8125,
+          "ell_midplane": 22026.465794806718,
+          "objective": 0.20980925155553426,
+          "optimizer_success": false,
+          "iterations": 314,
+          "gradient_inf": 1.0049671842934352e-08,
+          "reflection_log_ell_max_error": 4.749632621963126
+        },
+        {
+          "n_x": 128,
+          "h_x": 0.40625,
+          "ell_midplane": 22026.465794806718,
+          "objective": 0.2099956604089453,
+          "optimizer_success": false,
+          "iterations": 600,
+          "gradient_inf": 2.082295044067599e-08,
+          "reflection_log_ell_max_error": 2.834982080290147
+        }
+      ],
+      "interpretation": "The regularized discrete ell_mid increases as h decreases, in agreement with the exact continuum EL non-attainment at a reflection-symmetric vacuum midplane."
+    }
+  ]
+}

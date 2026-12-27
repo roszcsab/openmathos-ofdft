@@ -7,6 +7,9 @@ Repository: <https://github.com/roszcsab/openmathos-ofdft>
 From the project root:
 
 ```bash
+# Run the next two commands only on an otherwise idle host when refreshing timings:
+python3 -B external_validation_blps/benchmark_timing.py --scope scf_complete5 --output-dir external_validation_blps/timing_controlled/prb_v1
+python3 -B external_validation_blps/verify_timing_summary.py external_validation_blps/timing_controlled/prb_v1/summary.json
 python3 -B manuscript_prb/build_tables_and_figs.py
 python3 -B manuscript_prb/check_operator_scope.py
 cd manuscript_prb
@@ -53,14 +56,22 @@ the corresponding audit anchors.
    or `B'` bounds. Rejected fits remain visible as stored diagnostics but receive no
    four-EOS aggregate. Figure 3 uses common KS normalization, shows every computed
    point, and draws no extrapolated dense curves.
-2. **Reference domain.** Stored `E_total` entries with finite-smearing occupations
-   are not zero-temperature or matched finite-temperature targets. The unavailable
-   custom KS generator is disclosed. The two small systems are restricted-spin
-   periodic arrays, not isolated clusters, and BLPS is a new-reference confirmation
-   set rather than an independent generalization test after earlier model selection.
+2. **Reference domain.** The archive mixes 28 smeared NPZs (fractional occupations,
+   nonzero entropy) with eight zero-smearing, fixed-occupation diamond-Si NPZs.
+   Stored `E_total`/`free_energy_Ha` (NPZ) and `E_total`/`E_free` (EOS points)
+   satisfy their internal identities, but the executed OF-DFT records have no
+   matching entropy or finite-temperature kinetic term. They are unmatched-ensemble
+   diagnostics, not zero-temperature or matched finite-temperature targets; one
+   smearing per smeared system permits no zero-T extrapolation. The custom KS
+   generator is archived and hash-matched but independently unvalidated. The two
+   small systems are restricted-spin periodic arrays, not isolated clusters, and
+   BLPS is a new-reference confirmation set rather than an independent generalization
+   test after earlier model selection.
 3. **DFTpy options and controls.** The actual 199-iteration cap, unenforced `maxfun`
-   and `ftol`, energy-only convergence check, and one concurrent two-process schedule
-   are documented. Default HC is explicitly gradient-free (`params=None`,
+   and `ftol`, and energy-only convergence check are documented. Controlled timings
+   use `external_validation_blps/benchmark_timing.py`: one idle-host worker at a time,
+   fixed single-thread environment, one warm-up and three measured rounds, with
+   median/range reporting and full host/load/version metadata. Default HC is explicitly gradient-free (`params=None`,
    `hc_lambda=0`) and is not identified with the published gradient-dependent HC
    model (`HuangCarterHC2010`).
 4. **Adjoint domains.** Exact-adjoint claims are restricted to consistent periodic
@@ -73,15 +84,33 @@ the corresponding audit anchors.
    disclosed as value- and derivative-changing operations. The strict w2 bound uses
    `max (40/27) S^3/(1+S^2)^2 = 5 sqrt(3)/18 < 1/2`, with positive integrated
    positive part required.
-6. **VSP and symbolic provenance.** The archived 13/13 VSP certificate is reported
-   beside the fresh 11/13 result, and all affected variable-field values are
-   quarantined. w1's frozen symbolic string is inconsistent with execution; its
-   exact/structural symbolic hashes are not treated as semantically valid, and only
-   its file-byte SHA-256 is asserted.
-7. **Timing and aggregation.** LMGP timing points use converged rows only. The all-eight
+6. **VSP and symbolic provenance.** The archived 13/13 variable-field certificate is
+   formally retired as current evidence: the byte-identical script returns 11/13
+   with current operators, the failure is traced to unpinned v2-to-v3.1 operator
+   implementations plus optimizer branch sensitivity, and all affected
+   variable-field values are quarantined in `checks/vsp_quarantine/`. For w1, executed `_core` uses `Z=w_vw/(TF_C3*U^(5/3))` on
+   `U_active`, with local `w_vw=|grad sqrt(rho)|^2/2` and first-pole `U=R1 rho`;
+   frozen `sympy_expression()` instead declares `Z=S1(tau_vW)/S1(tau_TF)` and
+   `U=u1`. Archived exact symbolic SHA-256
+   `51079a2b0182d0cc94fc94b888c9054c1543d6787b883bbaab2e925434031a8b` and
+   structural SHA-256
+   `c94282f2a68a5547487a2edae1dbca9436a6b7d1c388295e82abf6b338f75bd6`
+   reproducibly hash that erroneous helper string. They are quarantined as
+   semantic canonical-identity and deduplication evidence. Candidate file SHA-256
+   `6f6178b3f4a597a5ee5d6b77fbfd07b61605e55e3159b6446bb754bab8f3c214`
+   and report file SHA-256
+   `a01c7afd0897882b46ff864b2ce0b07e4db09877122425b1253db22ce636d793`
+   remain byte identities only. `_core` never calls the helper, so this mismatch
+   alone does not invalidate its numerical outputs. W1 Gate 3 is
+   `SKIPPED_DISABLED`, the current budget ledger has no W1 entry, and no Gate-3
+   outcome change is demonstrated. See `checks/W1_SYMBOLIC_PROVENANCE.md` and
+   `checks/W1_SYMBOLIC_PROVENANCE.json`. Frozen records are unchanged and no
+   replacement symbolic hashes are issued.
+7. **Timing and aggregation.** Controlled timing covers the five complete all-eight SCF groups; incomplete or timed-out controls are not timed or plotted. The all-eight
    energy advantage is explicitly decomposed into bulk and periodic-array
-   contributions and is entirely array-driven. All times are one-host scheduling
-   diagnostics, not controlled speed benchmarks.
+   contributions and is entirely array-driven. All BLPS wall times are controlled but host-specific fresh-process medians with
+   minimum--maximum spreads; they are not general scaling laws or pure solve-count
+   measurements.
 
 ## Figure inspection
 
@@ -92,8 +121,8 @@ vector artwork; PNGs are inspection artifacts only.
 
 ## Final verification
 
-`audit_manuscript.py --strict` reports **CLEAN, 489 checks, 0 failures**;
-`check_journal_style.py` reports **355/355 checks passed**; and
-`validate_manuscript.py` reports **62/62 checks passed** on the 28-page PDF.
-The response letter is `REFEREE_RESPONSE_R1.md`, with exact revised
+After refreshing controlled timings, `audit_manuscript.py --strict`,
+`check_journal_style.py`, and `validate_manuscript.py` must all report zero
+failures on the freshly rebuilt PDF; their generated records contain the current
+check counts. The response letter is `REFEREE_RESPONSE_R1.md`, with exact revised
 file/line/equation locations for every audit and referee item.

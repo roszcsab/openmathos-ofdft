@@ -1,6 +1,7 @@
 {
   "input_sha256": {
     "external_validation_blps/results_blps.json": "826da206d0a66cf51a024b28987b414258f97ce1bfd0efdbd59ce5bc65e10a87",
+    "external_validation_blps/timing_controlled/prb_v1/summary.json": "b2f672a30111af6fd0ea57c4c3cc4be89a8e3c5ac846cd7f503ae9cc6bb96ffb",
     "reference_data_blps/manifest.json": "38e9c3a702b38d24705cf2a313fef703d2d71f0d0926ff22d238b6ba72e9bad6",
     "round9_nonlocal_breakthrough/summary_r9.csv": "8f2f48046c919350f936fb4354e6d314dec543ade2f8dadb4cb897b0f9f07447",
     "reference_data_blps/pseudopotentials/PROVENANCE.json": "3de97f6f8e79236aa6c14cacccd90968f0593227046c2018b544a5704bb866db",
@@ -76,6 +77,45 @@
     "synth_a": "e6508f618632c215fb85723e9eeaa34f8936e82ea9660981d1115de6d2bcc381"
   },
   "runner_sha256_actual": "90ee0d779458e87e78038bd24d9709b9a884999a7dfdb07e89bc650c1eb8b965",
+  "controlled_timing": {
+    "path": "external_validation_blps/timing_controlled/prb_v1/summary.json",
+    "host": {
+      "affinity_cpu_count": 4,
+      "affinity_cpus": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cpu_model": "AMD EPYC Processor",
+      "initial_load": {
+        "getloadavg": [
+          14.65283203125,
+          14.16845703125,
+          13.349609375
+        ],
+        "proc_loadavg": "14.65 14.17 13.35 18/847 1302589",
+        "utc": "2026-12-27T00:39:53.877346+00:00"
+      },
+      "machine": "x86_64",
+      "nproc": "4",
+      "os_cpu_count": 4,
+      "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.43",
+      "python": "3.12.14 (main, Sep  2 2026, 23:27:36) [GCC 15.3.0]"
+    },
+    "execution": {
+      "concurrent_executor": false,
+      "measured_rounds": 3,
+      "order": "fixed task order; all warm-ups, then measured rounds",
+      "scientific_workers_at_once": 1,
+      "timeouts_seconds": {
+        "eos": 300,
+        "scf": 120
+      },
+      "warmups_per_task": 1
+    },
+    "dftpy_version": "2.2.0"
+  },
   "task_coverage": {
     "expected": 197,
     "cached": 197

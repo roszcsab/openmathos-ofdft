@@ -1,0 +1,75 @@
+{
+  "output": "temperature_convention_evidence.json",
+  "all_checks_passed": true,
+  "check_count": 97,
+  "failed_checks": [],
+  "counts": {
+    "npz": 36,
+    "smeared_npz": 28,
+    "zero_smearing_npz": 8,
+    "base_systems": 8,
+    "smeared_base_systems": [
+      "Al4_cluster_box",
+      "Al_bcc",
+      "Al_fcc",
+      "Li_bcc",
+      "Mg_fcc",
+      "Si2_dimer_box",
+      "Si_betaSn"
+    ],
+    "benchmark_base_systems": 8,
+    "of_scf_records": 80
+  },
+  "maximum_absolute_residuals": {
+    "energy_decomposition_Ha": 1.7763568394002505e-15,
+    "free_energy_identity_Ha": 0.0,
+    "TS_identity_Ha": 6.938893903907228e-18,
+    "entropy_recompute_kB": 4.440892098500626e-16,
+    "fermi_occupation_recompute": 3.707785520117606e-18,
+    "occupation_electron_count": 3.2152058793144533e-13,
+    "orbital_kinetic_Ha": 3.552713678800501e-15
+  },
+  "decision": {
+    "archive_only_matched_ensemble_alignment_feasible": false,
+    "archive_only_dataset_width_converged_zero_T_study_feasible": false,
+    "archive_only_zero_T_extrapolation_for_smeared_systems_feasible": false,
+    "diamond_zero_smearing_fixed_occupation_subset_description_supported": true,
+    "diamond_subset_is_discretization_converged_zero_T_certificate": false,
+    "reasons": [
+      "Twenty-eight NPZs use one nonzero Fermi-Dirac smearing and have fractional occupations and nonzero entropy; the executed OF SCF records have no entropy/smearing fields and run_scf forms E_total without TS.",
+      "Stored free_energy_Ha (NPZ) / E_free (EOS point JSON) satisfies F=E-TS, but substituting it does not supply a finite-temperature OF kinetic functional, entropy, or minimized finite-T OF density.",
+      "Each smeared base system has only one smearing value and no zero-smearing counterpart; volumes are not a temperature series, so no zero-T extrapolation or self-consistent zero-T density can be recovered.",
+      "Eight diamond-Si NPZs support only a zero-smearing, fixed-integer-occupation, archived-SCF-flag subset statement with positive stored gaps. Grid/k-mesh/band convergence and independent solver validation are absent.",
+      "A same-T comparison could in principle be developed with a new finite-T OF kinetic/entropy treatment and new OF minimizations using existing finite-T KS references, but no such treatment or outputs are archived; that is not an archive-only relabeling."
+    ]
+  },
+  "benchmark_TS_meV_per_atom": {
+    "Al4_cluster_box": 388.2439391688535,
+    "Al_bcc": 91.35703350898402,
+    "Al_fcc": 87.31922732381643,
+    "Li_bcc": 73.96411404215706,
+    "Mg_fcc": 100.90113128998445,
+    "Si2_dimer_box": 519.0905937539247,
+    "Si_betaSn": 67.26673208671342,
+    "Si_diamond": 0.0
+  },
+  "stable_phase_at_0K_occurrences": 4,
+  "stale_zero_K_claims": [
+    {
+      "file": "external_validation_blps/build_blps_report.py",
+      "line": 92
+    },
+    {
+      "file": "external_validation_blps/build_blps_report.py",
+      "line": 209
+    },
+    {
+      "file": "external_validation_blps/REPORT_BLPS_EXTERNAL.md",
+      "line": 5
+    },
+    {
+      "file": "external_validation_blps/REPORT_BLPS_EXTERNAL.md",
+      "line": 281
+    }
+  ]
+}

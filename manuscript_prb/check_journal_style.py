@@ -118,7 +118,7 @@ add('standalone_OF_removed', not re.search(r'(?<![A-Za-z])OF(?![A-Za-z])(?!-DFT)
     'standalone OF removed; OF-DFT used instead')
 add('standalone_VM_removed', not re.search(r'(?<![A-Za-z])VM(?![A-Za-z])', all_sources), 'no standalone VM')
 
-TIMING_STATEMENT = 'All reported times are scheduling diagnostics from two concurrent worker processes on a single host, not controlled cost measurements.'
+TIMING_STATEMENT = 'These are controlled host-specific wall times, not a complexity law or a pure solve-count comparison.'
 add('timing_exact_once_protocol', protocol_text.count(TIMING_STATEMENT) == 1,
     f'{protocol_text.count(TIMING_STATEMENT)} occurrences in protocol; expected 1')
 for name, text in [('limitations', limitations_text), ('results', results_text),
@@ -126,8 +126,27 @@ for name, text in [('limitations', limitations_text), ('results', results_text),
     add(f'timing_de_duplicated:{name}', TIMING_STATEMENT not in text,
         f'{text.count(TIMING_STATEMENT)} full repeats; expected 0')
 add('timing_legacy_scope_removed',
-    not re.search(r'one-VM|one computer|two-worker', all_sources + builder),
-    'no one-VM, one computer, or two-worker wording')
+    not re.search(r'one-VM|one computer|two-worker|one-shot mean|one-shot wall|one-shot scheduling|one-schedule|ThreadPoolExecutor|jobs=2', all_sources + builder),
+    'no concurrent/one-shot timing wording')
+timing_summary_path = ROOT/'external_validation_blps/timing_controlled/prb_v1/summary.json'
+timing_summary = json.loads(timing_summary_path.read_text()) if timing_summary_path.is_file() else {}
+add('controlled_timing_record',
+    timing_summary.get('schema') == 'blps-controlled-timing-1.0' and
+    timing_summary.get('integration_ready') is True and
+    timing_summary.get('scope_coverage') is True and
+    timing_summary.get('scope') in ('full', 'scf_complete5') and
+    timing_summary.get('dry_run') is False and
+    timing_summary.get('synthetic_test_only') is not True and
+    timing_summary.get('execution', {}).get('scientific_workers_at_once') == 1 and
+    timing_summary.get('execution', {}).get('measured_rounds') == 3 and
+    timing_summary.get('execution', {}).get('warmups_per_task') == 1,
+    'complete non-dry isolated one-worker three-round timing record')
+add('controlled_timing_protocol_details',
+    all(token in protocol_text for token in ('one scientific worker process at a time', 'One warm-up',
+        'three measured rounds', 'parent wall time', 'median [minimum,maximum]', 'right-censored')),
+    'protocol defines scheduling, warm-up, repetitions, wall metric, spread, and censoring')
+add('timing_placeholders_resolved', '@@AGG/' not in all_sources and '@@SYS/' not in all_sources,
+    'all controlled timing prose placeholders replaced by verified numbers')
 add('solver_single_host_scope',
     'one grid and one screening field on a single host' in appendix_repro_text,
     'solver check uses single-host scope without inventing worker parallelism')
@@ -306,6 +325,23 @@ add('backmatter_changelog',
     '\\section{Change log and remaining blockers}' in main and '5.06\\times10^{-16}' in main and
     'reference_generator_scripts' in main and '11/13' in main,
     'Change log and remaining blockers present')
+vsp_q_path = OUT/'checks/vsp_quarantine/quarantine.json'
+vsp_q = json.loads(vsp_q_path.read_text()) if vsp_q_path.is_file() else {}
+vsp_primary = [OUT/'main.tex', *sorted((OUT/'sections').glob('*.tex')), *sorted((OUT/'tables').glob('*.tex'))]
+vsp_unretired = [f'{p.relative_to(ROOT)}:{i}' for p in vsp_primary
+                 for i, line in enumerate(p.read_text().splitlines(), 1)
+                 if '13/13' in line and 'retired' not in line.lower()]
+vsp_failed_ids = {'numeric_full_field_22Bohr_additivity_failure',
+                  'numeric_midplane_ell_growth_under_refinement'}
+add('vsp_archive_formally_retired',
+    vsp_q.get('status') == 'RETIRED_AS_CURRENT_EVIDENCE__VALUES_QUARANTINED' and
+    vsp_q.get('archived_13_of_13_valid_current_evidence') is False and
+    set(vsp_q.get('failed_check_ids', [])) == vsp_failed_ids and
+    all(name.replace('_', r'\_') in appendix_repro_text for name in vsp_failed_ids) and
+    '11/13' in main and 'retired' in main.lower() and
+    'retired' in appendix_repro_text.lower() and
+    r'checks/vsp\_quarantine/' in appendix_repro_text and not vsp_unretired,
+    f'archive retirement, exact failed IDs, evidence path, and primary-TeX scan; unretired={vsp_unretired}')
 checklist = (OUT/'MANUAL_DOI_CHECKLIST.md').read_text()
 add('manual_doi_inspection_recorded',
     '21 Digital Object Identifier (DOI) records' in main and

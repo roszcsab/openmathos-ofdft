@@ -8,6 +8,7 @@ removed automatically.  It writes only AUDIT_NUMERIC_CODE.md when run.
 from __future__ import annotations
 
 import argparse
+import ast
 import csv
 import hashlib
 import importlib.util
@@ -346,6 +347,112 @@ def bm_runner(v, e0, v0, b0, bp):
     return e0 + (9.0 * v0 * b0 / 16.0) * (eta**3 * bp + eta**2 * (6.0 - 4.0 * ratio))
 
 
+def check_w1_symbolic_quarantine(a: Audit, summary: dict):
+    """Reproduce the bad W1 digests while enforcing their semantic quarantine."""
+    name = "w1_coercive_q4_filteredconvex"
+    rel = CANDIDATES[name]
+    text = (ROOT / rel).read_text()
+    tree = ast.parse(text)
+    fn = next(n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef) and n.name == "sympy_expression")
+    ret = next(n for n in fn.body if isinstance(n, ast.Return))
+    raw = ast.literal_eval(ret.value)
+    exact = hashlib.sha256(raw.encode("utf-8")).hexdigest()
+    structure = re.sub(r"\s+", " ", raw.strip())
+    structure = re.sub(r"(?<![A-Za-z_])[-+]?(?:\d+\.\d*|\.\d+|\d+)(?:[eE][-+]?\d+)?", "NUM", structure)
+    structural = hashlib.sha256(("kedf-structure-v1:" + structure).encode("utf-8")).hexdigest()
+    expected_exact = "51079a2b0182d0cc94fc94b888c9054c1543d6787b883bbaab2e925434031a8b"
+    expected_structural = "c94282f2a68a5547487a2edae1dbca9436a6b7d1c388295e82abf6b338f75bd6"
+    report = load_json(REPORTS[name])
+    digest_ok = (
+        exact == expected_exact == report["symbolic"]["exact_sha256"] == report["gates"]["gate0"]["symbolic"]["exact_sha256"]
+        and structural == expected_structural == report["symbolic"]["structural_sha256"] == report["gates"]["gate0"]["symbolic"]["structural_sha256"]
+        and summary[name]["exact_sha256"] == expected_exact
+        and summary[name]["structural_sha256"] == expected_structural
+    )
+    a.add("w1_archived_digests_reproduced_but_quarantined", digest_ok, "provenance_hashes",
+          f"{rel}:68-77,154-158; {REPORTS[name]}; round9_nonlocal_breakthrough/summary_r9.csv",
+          "archived digests reproduce the erroneous helper; this is not semantic validation",
+          {"exact": exact, "structural": structural},
+          "independent AST/string hash reproduction",
+          "PASS means archived-record consistency only; exact/structural symbolic provenance remains quarantined")
+
+    sidecar_path = OUT / "checks/W1_SYMBOLIC_PROVENANCE.md"
+    json_path = OUT / "checks/W1_SYMBOLIC_PROVENANCE.json"
+    sidecar = sidecar_path.read_text() if sidecar_path.is_file() else ""
+    sidecar_tokens = [expected_exact, expected_structural, summary[name]["candidate_file_sha256"],
+                      summary[name]["report_sha256"], "not semantically valid", "no replacement symbolic hashes"]
+    try:
+        sidecar_json = json.loads(json_path.read_text())
+        json_ok = (sidecar_json["consequences"]["exact_and_structural_hashes_semantically_valid"] is False
+                   and sidecar_json["consequences"]["exact_and_structural_hashes_valid_deduplication_evidence"] is False
+                   and sidecar_json["consequences"]["replacement_hashes_issued"] is False)
+    except (OSError, KeyError, ValueError, TypeError):
+        json_ok = False
+    a.add("w1_symbolic_quarantine_sidecars_complete",
+          sidecar_path.is_file() and json_path.is_file() and json_ok and all(t in sidecar for t in sidecar_tokens),
+          "provenance_hashes", "manuscript_prb/checks/W1_SYMBOLIC_PROVENANCE.{md,json}",
+          "full hashes, byte identities, semantic/dedup quarantine, and no replacement hashes",
+          {"markdown_tokens_missing": [t for t in sidecar_tokens if t not in sidecar], "json_ok": json_ok},
+          "new non-frozen sidecars")
+
+    appendix = (OUT / "sections/appendix_repro.tex").read_text()
+    limitations = (OUT / "sections/limitations.tex").read_text()
+    constructions = (OUT / "sections/constructions.tex").read_text()
+    code_tokens = ["Z=S1(tau_vW)/S1(tau_TF);Q=1-rho/U;U=u1;",
+                   "U53 = TF_C3 * np.maximum(U, 0.0) ** (5.0 / 3.0)",
+                   "Z = np.where(U_active, w_vw / U53_safe, 0.0)", "U, ell1 = u, ell"]
+    prose_ok = (
+        all(t in text for t in code_tokens)
+        and "The executed w1 formula on active cells" in appendix
+        and "quarantined as semantic canonical-identity and deduplication evidence" in appendix
+        and "does not invalidate" in appendix
+        and r"Z=S_1(\tau_{\mathrm{vW}})/S_1(\tau_{\mathrm{TF}})" in constructions
+        and "exact/structural symbolic hashes are quarantined" in limitations
+        and "does not invalidate" in limitations
+    )
+    a.add("w1_symbolic_vs_executed_code_and_prose", prose_ok, "provenance_hashes",
+          "W1 candidate; sections/constructions.tex; sections/appendix_repro.tex; sections/limitations.tex",
+          "declared and executed Z distinguished; numerical non-overclaim explicit", prose_ok,
+          "static source anchors", "The helper is not called by _core; mismatch alone does not invalidate numerical outputs")
+
+    builder = (OUT / "build_tables_and_figs.py").read_text()
+    table = (OUT / "tables/tab_provenance.tex").read_text()
+    table_ok = (
+        "byte-identity" in builder and "not semantic" in builder
+        and "Frozen file-byte SHA-256 ledger" in table
+        and "w1 (file bytes only)" in table
+        and "not canonical-identity or deduplication evidence" in table
+    )
+    a.add("w1_provenance_table_byte_identity_only", table_ok, "provenance_hashes",
+          "build_tables_and_figs.py provenance caption/rows; tables/tab_provenance.tex",
+          "file-byte identity and archived consistency, not semantic symbolic validation", table_ok,
+          "generated table must be rebuilt from the builder")
+
+    citation = (ROOT / "CITATION.cff").read_text()
+    main = (OUT / "main.tex").read_text()
+    citation_ok = (
+        "W1_SYMBOLIC_PROVENANCE.md" in citation and "quarantined" in citation
+        and "symbolic provenance is quarantined" in main
+        and "W1_SYMBOLIC_PROVENANCE.md" in main
+        and "correction or quarantine of the frozen" not in main
+    )
+    a.add("w1_citation_and_change_log_quarantine", citation_ok, "provenance_hashes",
+          "CITATION.cff abstract; manuscript_prb/main.tex Change Log",
+          "citation metadata and Change Log record completed quarantine", citation_ok,
+          "repository citation metadata + manuscript Change Log")
+
+    budget = load_json("runs/round9/gate3_budget.json")
+    no_w1_entry = all(e.get("candidate") != name for e in budget["entries"])
+    gate3_ok = (summary[name]["gate3_status"] == "SKIPPED_DISABLED" and not summary[name]["gate3_budget_slot"]
+                and no_w1_entry and "no structural-evaluation budget or outcome change is demonstrated" in appendix)
+    a.add("w1_gate3_no_outcome_change_overclaim", gate3_ok, "archived_verification",
+          "runs/round9/gate3_budget.json; summary_r9.csv; sections/appendix_repro.tex",
+          "W1 not Gate-3 evaluated; no outcome-change claim", {
+              "status": summary[name]["gate3_status"], "slot": summary[name]["gate3_budget_slot"],
+              "current_w1_entry": not no_w1_entry,
+          }, "frozen Gate-3 ledger and manuscript qualification")
+
+
 def check_aggregates(a: Audit, D, M):
     # SCF complete-group and PASS-only available means, independently recomputed.
     for fun in FUNCTIONALS:
@@ -476,15 +583,42 @@ def two_pole(eta):
 
 
 def prose_checks(a: Audit, D, M, summary):
+    T = load_json("external_validation_blps/timing_controlled/prb_v1/summary.json")
+    def t_agg(functional, group="all_8"):
+        return T["aggregates"]["scf"][functional][group]["complete"]
+    def t_sys(functional, system, kind="scf"):
+        return T["tasks"][kind][functional][system]["parent_wall_seconds"]
+    controlled_record = (
+        T.get("schema") == "blps-controlled-timing-1.0"
+        and T.get("protocol_complete") is True and T.get("integration_ready") is True
+        and T.get("scope_coverage") is True and T.get("scope") in ("full", "scf_complete5")
+        and T.get("dry_run") is False
+        and T.get("synthetic_test_only") is not True
+        and T.get("protected_inputs_unchanged") is True
+        and T.get("execution", {}).get("scientific_workers_at_once") == 1
+        and T.get("execution", {}).get("concurrent_executor") is False
+        and T.get("execution", {}).get("warmups_per_task") == 1
+        and T.get("execution", {}).get("measured_rounds") == 3
+        and T.get("thread_environment", {}).get("OMP_NUM_THREADS") == "1"
+        and T.get("thread_environment", {}).get("OPENBLAS_NUM_THREADS") == "1"
+        and T.get("thread_environment", {}).get("MKL_NUM_THREADS") == "1"
+        and T.get("host", {}).get("cpu_model") and T.get("host", {}).get("nproc")
+        and T.get("dftpy_version") == "2.2.0"
+    )
+    a.add("controlled_timing_record", bool(controlled_record), "numeric_prose",
+          "external_validation_blps/timing_controlled/prb_v1/summary.json",
+          "complete isolated one-worker, one-warmup, three-round record with host/load/version and unchanged protected inputs",
+          {"integration_ready": T.get("integration_ready"), "host": T.get("host"), "execution": T.get("execution")},
+          "verify_timing_summary.py plus independent metadata check")
     # Abstract and conclusion: all headline values, in their printed precision.
     a.claim("prose_abstract", "manuscript_prb/main.tex", "We prove obstructions to globally positive",
             [fnum(D["aggregates"]["static"][f]["all_8"]["mean_static_T_relative_error_percent"], 3) for f in ROUND9] +
             [fnum(D["aggregates"]["scf"][f]["bulk_6"]["mean_D0_percent"], 3) for f in ROUND9] +
             [fnum(D["aggregates"]["scf"][f]["bulk_6"]["mean_abs_dE_meV_per_atom"], 3) for f in ROUND9] +
             [fnum(D["aggregates"]["scf"]["synth_nl_a"]["all_8"]["mean_abs_dE_meV_per_atom"], 3),
-             fnum(D["aggregates"]["scf"]["synth_nl_a"]["all_8"]["mean_wall_seconds"], 2),
+             fnum(t_agg("synth_nl_a")["median_seconds"], 2),
              fnum(D["aggregates"]["scf"]["lkt"]["all_8"]["mean_abs_dE_meV_per_atom"], 3),
-             fnum(D["aggregates"]["scf"]["lkt"]["all_8"]["mean_wall_seconds"], 2),
+             fnum(t_agg("lkt")["median_seconds"], 2),
              fnum(D["aggregates"]["scf"]["lkt"]["bulk_6"]["mean_abs_dE_meV_per_atom"], 3),
              fnum(D["eos"]["synth_nl_a"]["Al_fcc"]["metrics"]["B0_signed_error_percent"], 3, True),
              fnum(D["eos"]["lkt"]["Al_fcc"]["metrics"]["B0_signed_error_percent"], 3, True),
@@ -506,7 +640,8 @@ def prose_checks(a: Audit, D, M, summary):
     a.claim("prose_repro_render", "manuscript_prb/sections/appendix_repro.tex", "The first command also checks",
             ["150"], "manuscript_prb/README.md figure inspection record", literals=("150 dpi",))
     a.claim("prose_repro_certificates", "manuscript_prb/sections/appendix_repro.tex", "The analytical text distinguishes proof",
-            ["22", "47", "9", "13"], "archived verification JSON files", literals=("22 SymPy", "47/47", "9/9", "13/13"))
+            ["22", "47", "9", "11"], "archived verification JSON files plus checks/vsp_quarantine/quarantine.json; archived 13/13 is retired historical evidence only",
+            literals=("22 SymPy", "47/47", "9/9", "11/13", "retired"))
     a.claim("prose_repro_gate0", "manuscript_prb/sections/appendix_repro.tex", "For the three Round-9 modules",
             ["5.06", "2.26", "1.65", "21"], "summary_r9.csv gate0 columns",
             literals=(r"5.06\times10^{-16}", r"2.26\times10^{-11}", r"1.65\times10^{-12}", "21~bohr", "seven-point"))
@@ -666,33 +801,49 @@ def prose_checks(a: Audit, D, M, summary):
              fnum(eos_means["w1_coercive_q4_filteredconvex"]["V0_rel_error_percent"], 3),
              fnum(eos_means["w1_coercive_q4_filteredconvex"]["B0_rel_error_percent"], 3),
              fnum(D["aggregates"]["scf"]["w1_coercive_q4_filteredconvex"]["all_8"]["mean_abs_dE_meV_per_atom"], 3),
-             fnum(D["aggregates"]["scf"]["w1_coercive_q4_filteredconvex"]["all_8"]["mean_wall_seconds"], 2),
-             fnum(D["aggregates"]["scf"]["synth_nl_a"]["all_8"]["mean_wall_seconds"], 2),
+             fnum(t_agg("w1_coercive_q4_filteredconvex")["median_seconds"], 2),
+             fnum(t_agg("synth_nl_a")["median_seconds"], 2),
              fnum(eos_means["w2_windowed_vw_reg"]["V0_rel_error_percent"], 3), fnum(eos_means["w2_windowed_vw_reg"]["B0_rel_error_percent"], 3),
              fnum(eos_means["w2_windowed_vw_reg"]["E0_abs_error_meV_per_atom"], 3)],
             "results_blps.json EOS metrics recomputed over four complete curves")
-    a.claim("prose_time_caption", "manuscript_prb/sections/results.tex", "Accuracy and one-shot wall time on complete",
-            [fnum(D["aggregates"]["scf"][f]["all_8"]["mean_wall_seconds"], 2) for f in
+    a.claim("prose_time_caption", "manuscript_prb/sections/results.tex", "Accuracy and controlled fresh-process wall time on complete",
+            [fnum(t_agg(f)["median_seconds"], 2) for f in
              ["synth_nl_a", "w2_windowed_vw_reg", "w1_coercive_q4_filteredconvex", "lkt", "synth_a"]] +
-            [fnum(max(D["scf"]["synth_nl_a"][s]["elapsed_seconds"] for s in SYSTEMS), 2),
-             fnum(D["scf"]["synth_nl_a"]["Si2_dimer_box"]["elapsed_seconds"], 2),
-             fnum(D["scf"]["lkt"]["Si2_dimer_box"]["elapsed_seconds"], 2)],
-            "results_blps.json SCF wall times")
-    a.claim("prose_time_results", "manuscript_prb/sections/results.tex", "The six-solve merge reduces",
-            [fnum(D["aggregates"]["scf"]["synth_nl_a"]["all_8"]["mean_wall_seconds"], 2),
-             fnum(D["aggregates"]["scf"]["w1_coercive_q4_filteredconvex"]["all_8"]["mean_wall_seconds"], 2),
-             fnum(D["aggregates"]["scf"]["w2_windowed_vw_reg"]["all_8"]["mean_wall_seconds"], 2),
-             fnum(D["aggregates"]["scf"]["lkt"]["all_8"]["mean_wall_seconds"], 2),
-             fnum(D["scf"]["w1_coercive_q4_filteredconvex"]["Si2_dimer_box"]["elapsed_seconds"], 2),
-             fnum(D["scf"]["w2_windowed_vw_reg"]["Si2_dimer_box"]["elapsed_seconds"], 2),
-             fnum(D["scf"]["synth_nl_a"]["Si2_dimer_box"]["elapsed_seconds"], 2),
+            [fnum(max(t_sys("synth_nl_a", s)["median_seconds"] for s in SYSTEMS), 2),
+             fnum(t_sys("synth_nl_a", "Si2_dimer_box")["median_seconds"], 2),
+             fnum(t_sys("lkt", "Si2_dimer_box")["median_seconds"], 2)],
+            "controlled timing summary SCF parent-wall medians")
+    a.claim("prose_time_results", "manuscript_prb/sections/results.tex", "The controlled median all-eight per-round mean wall time",
+            [fnum(t_agg("synth_nl_a")["median_seconds"], 2),
+             fnum(t_agg("w1_coercive_q4_filteredconvex")["median_seconds"], 2),
+             fnum(t_agg("w2_windowed_vw_reg")["median_seconds"], 2),
+             fnum(t_agg("lkt")["median_seconds"], 2),
+             fnum(t_sys("w1_coercive_q4_filteredconvex", "Si2_dimer_box")["median_seconds"], 2),
+             fnum(t_sys("w2_windowed_vw_reg", "Si2_dimer_box")["median_seconds"], 2),
+             fnum(t_sys("synth_nl_a", "Si2_dimer_box")["median_seconds"], 2),
              fnum(D["aggregates"]["scf"]["lkt"]["all_8"]["mean_abs_dE_meV_per_atom"], 3),
              fnum(D["aggregates"]["scf"]["synth_a"]["all_8"]["mean_abs_dE_meV_per_atom"], 3),
              fnum(D["aggregates"]["scf"]["synth_nl_a"]["all_8"]["mean_abs_dE_meV_per_atom"], 3),
              fnum(D["aggregates"]["scf"]["WT"]["bulk_6"]["mean_abs_dE_meV_per_atom"], 3),
              fnum(D["aggregates"]["scf"]["HC"]["bulk_6"]["mean_abs_dE_meV_per_atom"], 3)],
-            "results_blps.json SCF wall times and energy aggregates")
+            "controlled timing summary SCF parent-wall medians and frozen energy aggregates")
     # Section VI now points to the Results and Appendix for repeated details; check its concise scope claims.
+    protocol_text = (OUT / "sections/protocol.tex").read_text()
+    a.claim("prose_protocol_controlled_timing", "manuscript_prb/sections/protocol.tex",
+            "The controlled timing record is generated", ["2.2.0", "120", "300"],
+            "controlled timing summary and frozen runner settings",
+            literals=("one scientific worker process at a time", "One warm-up", "three measured rounds",
+                      "parent wall time", "median [minimum,maximum]", "right-censored"))
+    slowest = max(SYSTEMS, key=lambda s: t_sys("synth_nl_a", s)["median_seconds"])
+    a.add("controlled_timing_slowest_synth", slowest == "Si2_dimer_box", "numeric_prose",
+          "sections/results.tex:Accuracy--time caption", "Si2 is the slowest synth_nl_a system by controlled median",
+          slowest, "controlled per-system parent-wall medians")
+    ordering = (t_agg("w1_coercive_q4_filteredconvex")["median_seconds"]
+                > t_agg("synth_nl_a")["median_seconds"] > t_agg("lkt")["median_seconds"])
+    a.add("controlled_timing_comparative_ordering", ordering, "numeric_prose",
+          "sections/results.tex and sections/conclusions.tex", "w1 > synth_nl_a > LKT for all-8 controlled median",
+          {f: t_agg(f)["median_seconds"] for f in ("w1_coercive_q4_filteredconvex", "synth_nl_a", "lkt")},
+          "controlled aggregate parent-wall medians")
     a.claim("prose_limitations_response", "manuscript_prb/sections/limitations.tex", "The PSD crossover statement",
             [fnum(gate0(REPORTS["m3_lindhard_ratio10x93"], "ueg_lindhard_response")["lindhard_rel_L2_error"] * 100, 3)],
             "Round-6 machine report", literals=("finite-grid diagnostics", "remains unimodal"))
@@ -702,9 +853,9 @@ def prose_checks(a: Audit, D, M, summary):
             [], "Results section phase-ordering scope")
     a.claim("prose_limitations_bulk", "manuscript_prb/sections/limitations.tex", "smaller bulk errors for WT and default HC",
             [], "Results section bulk benchmark scope", literals=("without complete all-eight coverage",))
-    a.claim("prose_limitations_cost", "manuscript_prb/sections/limitations.tex", "All reported times come from one concurrent two-process schedule",
+    a.claim("prose_limitations_cost", "manuscript_prb/sections/limitations.tex", "All reported BLPS wall times use the controlled sequential fresh-process protocol",
             ["199"], "results_blps.json optimizer and timing metadata",
-            literals=("one sample per task", "No Euler-stationarity or alternative-optimizer conclusion"))
+            literals=("three measured rounds", "No Euler-stationarity or alternative-optimizer conclusion"))
     a.claim("prose_limitations_discretization", "manuscript_prb/sections/limitations.tex", "Discretization and potential scope",
             ["700", "1.949"], "operator-scope record and Round-6 response report",
             literals=("masked vacuum cells", "No exact-derivative claim is made for those paths"))
@@ -725,14 +876,39 @@ def prose_checks(a: Audit, D, M, summary):
             literals=(r"a/(12b)", r"\grad w\!\cdot\!\grad u>0"))
     vsp = load_json("round5_closing/worker1_vsp/vsp_verification.json")
     scalar = next(r for r in vsp["results"] if r["name"] == "numeric_21Bohr_scalar_supremum_size_consistency_obstruction")
-    full = next(r for r in vsp["results"] if r["name"] == "numeric_full_field_22Bohr_additivity_failure")
+    vspq = load_json("manuscript_prb/checks/vsp_quarantine/quarantine.json")
     a.claim("prose_envelope_values", "manuscript_prb/sections/obstructions.tex", "Exact scalar-envelope two-packet nonadditivity",
-            [fnum(scalar["rigorous_positive_lower_bound"], 10), fnum(scalar["additivity_error_optimized"], 10), "11/13"],
-            "round5_closing/worker1_vsp/vsp_verification.json plus fresh rerun; variable-field values quarantined")
-    obstruction_text = (OUT / "sections/obstructions.tex").read_text()
-    quarantined_absent = all(token not in obstruction_text for token in ["0.0503922621", "0.0533030221", "30.291", "47.789", "77.430"])
-    a.add("prose_vsp_quarantine", quarantined_absent, "archived_verification", "manuscript_prb/sections/obstructions.tex",
-          "failed variable-field numerical values absent", "quarantined values removed", "fresh 11/13 rerun and manuscript scope")
+            [fnum(scalar["rigorous_positive_lower_bound"], 10), fnum(scalar["additivity_error_optimized"], 10)],
+            "scalar archived JSON plus checks/vsp_quarantine/quarantine.json; failed variable-field values quarantined",
+            literals=("11/13",))
+    primary_tex = [OUT / "main.tex", *sorted((OUT / "sections").glob("*.tex")), *sorted((OUT / "tables").glob("*.tex"))]
+    quarantined_tokens = ["0.0781814415", "0.2067551451", "0.2096659052", "0.2096616850",
+                          "0.2096616909", "0.0503922621", "0.0533030221", "30.2909780",
+                          "47.7885723", "77.4298548", "30.291", "47.789", "77.430",
+                          "289.327", "265.689", "0.2098295759", "0.2097454641",
+                          "0.0534666930", "0.0533825812", "10.884"]
+    quarantined_hits = [f"{p.relative_to(ROOT)}:{i}:{token}" for p in primary_tex
+                        for i, line in enumerate(p.read_text().splitlines(), 1)
+                        for token in quarantined_tokens if token in line]
+    unretired_13 = [f"{p.relative_to(ROOT)}:{i}" for p in primary_tex
+                    for i, line in enumerate(p.read_text().splitlines(), 1)
+                    if "13/13" in line and "retired" not in line.lower()]
+    retirement_prose_ok = all("retired" in (OUT / rel).read_text().lower() for rel in
+                              ["main.tex", "sections/appendix_repro.tex", "sections/obstructions.tex",
+                               "sections/limitations.tex", "sections/conclusions.tex"])
+    quarantine_record_ok = (vspq.get("status") == "RETIRED_AS_CURRENT_EVIDENCE__VALUES_QUARANTINED" and
+                            vspq.get("archived_13_of_13_valid_current_evidence") is False and
+                            set(vspq.get("failed_check_ids", [])) == {
+                                "numeric_full_field_22Bohr_additivity_failure",
+                                "numeric_midplane_ell_growth_under_refinement"})
+    quarantined_absent = not quarantined_hits and not unretired_13 and retirement_prose_ok and quarantine_record_ok
+    a.add("prose_vsp_quarantine", quarantined_absent, "quarantine",
+          "manuscript_prb primary TeX plus checks/vsp_quarantine/quarantine.json",
+          "retired archive; no failed-check values or unretired 13/13 in primary TeX",
+          {"quarantined_value_hits": quarantined_hits, "unretired_13/13": unretired_13,
+           "retirement_prose": retirement_prose_ok, "record": quarantine_record_ok},
+          "new quarantine record and primary manuscript scan",
+          "PASS verifies quarantine, not the retired VSP certificate.")
     r6 = load_json(REPORTS["m3_lindhard_ratio10x93"])
     shell = load_json("round6_constructive_3d/m3_shell_analysis.json")
     a.claim("prose_round6_diagnostic", "manuscript_prb/sections/obstructions.tex", "Second, the crossover-ratio functional",
@@ -990,7 +1166,7 @@ def check_frozen_code(a: Audit):
 
 def check_figure4(a: Audit, D):
     rows = [D["scf"]["LMGP"][s] for s in BULK]
-    usable = [r for r in rows if r.get("D0_percent") is not None and r.get("elapsed_seconds") is not None]
+    usable = [r for r in rows if r.get("D0_percent") is not None and r.get("abs_dE_total_meV_per_atom") is not None]
     figure_d0 = float(np.mean([r["D0_percent"] for r in usable]))
     figure_de = float(np.mean([r["abs_dE_total_meV_per_atom"] for r in usable]))
     json_d0 = D["aggregates"]["scf"]["LMGP"]["bulk_6"]["available_mean_D0_percent"]
@@ -1006,6 +1182,11 @@ def check_figure4(a: Audit, D):
           f"figure uses {len(usable)} rows including {failed}; D0={figure_d0:.12f}% vs JSON PASS-only {json_d0:.12f}%; |dE|={figure_de:.12f} vs {json_de:.12f} meV/atom",
           "raw LMGP SCF rows + isolated figure regeneration",
           "Filter usable rows to status=PASS/converged=True, or label the open markers as including flag-1 nonconverged diagnostics. The current 'available only' caption does not disclose this inclusion.")
+    a.add("figure4_controlled_timing_source", 'aggregate_time_stats(fun, group, available=not complete)' in build_text
+          and 'xerr=[[x-xmin], [xmax-x]]' in build_text and 'r["elapsed_seconds"]' not in body,
+          "numeric_aggregates", "build_tables_and_figs.py:scf_point and figs/fig4_accuracy_time.pdf",
+          "Figure 4 uses controlled per-round medians and min-max bars", "controlled aggregate and error bars present",
+          "builder source plus controlled timing summary")
     # The unsupported per-system superiority statement is checked independently of its correct rounded numbers.
     lower = [s for s in SYSTEMS if D["scf"]["w2_windowed_vw_reg"][s]["abs_dE_total_meV_per_atom"] < D["scf"]["synth_nl_a"][s]["abs_dE_total_meV_per_atom"]]
     results_text = (OUT / "sections/results.tex").read_text()
@@ -1276,9 +1457,29 @@ def check_certificates(a: Audit):
           "archived_verification", "round5_closing/worker2_theorem/VERIFICATION_R5.json", "47/47 PASS",
           f"count={r5.get('check_count')}; all={r5.get('all_checks_pass')}", "archived machine record")
     vsp = load_json("round5_closing/worker1_vsp/vsp_verification.json")
-    a.add("certificate:round5_vsp_record", vsp.get("checks_passed") == vsp.get("checks_total") == 13 and vsp.get("all_passed") is True,
-          "archived_verification", "round5_closing/worker1_vsp/vsp_verification.json", "13/13 PASS",
-          f"passed={vsp.get('checks_passed')}; total={vsp.get('checks_total')}; all={vsp.get('all_passed')}", "archived machine record")
+    vspq = load_json("manuscript_prb/checks/vsp_quarantine/quarantine.json")
+    stored_vsp = load_json("manuscript_prb/checks/vsp_quarantine/current/vsp_verification.json")
+    expected_vsp_failures = {"numeric_full_field_22Bohr_additivity_failure",
+                             "numeric_midplane_ell_growth_under_refinement"}
+    stored_failed = {r.get("name") for r in stored_vsp.get("results", []) if r.get("status") != "PASS"}
+    archive_retired = (
+          sha256(ROOT / "round5_closing/worker1_vsp/vsp_verification.json") ==
+              "d5bb2f398968ee8415347dec34c368fb465ac73f82ceb405b9d794cacb8c8229" and
+          sha256(ROOT / "round5_closing/worker1_vsp/verify_vsp_r5.py") ==
+              "57af4bfa86aa1177c5e4cf525401c8ece87853c06d9d52e1668b70c50f938f54" and
+          vspq.get("status") == "RETIRED_AS_CURRENT_EVIDENCE__VALUES_QUARANTINED" and
+          vspq.get("archived_13_of_13_valid_current_evidence") is False and
+          set(vspq.get("failed_check_ids", [])) == expected_vsp_failures and
+          stored_vsp.get("checks_passed") == 11 and stored_vsp.get("checks_total") == 13 and
+          stored_vsp.get("all_passed") is False and stored_failed == expected_vsp_failures and
+          sha256(ROOT / "manuscript_prb/checks/vsp_quarantine/current/vsp_verification.json") ==
+              vspq.get("current_record", {}).get("sha256"))
+    a.add("quarantine:round5_vsp_archive", archive_retired, "quarantine",
+          "round5_closing/worker1_vsp/vsp_verification.json plus checks/vsp_quarantine/quarantine.json",
+          "hash-matched archive explicitly retired; stored current output 11/13 with exact failed IDs",
+          f"historical={vsp.get('checks_passed')}/{vsp.get('checks_total')}; stored={stored_vsp.get('checks_passed')}/{stored_vsp.get('checks_total')}; failed={sorted(stored_failed)}; retired={archive_retired}",
+          "frozen archive plus new quarantine record",
+          "PASS verifies retirement only; archived 13/13 is not valid current evidence.")
     r6text = (ROOT / "round6_constructive_3d/REPORT_R6.md").read_text()
     a.add("certificate:round6_report_values", all(x in r6text for x in ["0.01949", "2.012", "0.342", "0.156"]),
           "archived_verification", "round6_constructive_3d/REPORT_R6.md", "R6 response and shell values present",
@@ -1291,7 +1492,9 @@ def check_certificates(a: Audit):
         (temp / "vsp/worker1_vsp").mkdir(parents=True)
         shutil.copy2(ROOT / "round4_targeted_3d/worker2_danskin/m2_verify_danskin.py", temp / "m2/worker2_danskin/m2_verify_danskin.py")
         shutil.copy2(ROOT / "round5_closing/worker1_vsp/verify_vsp_r5.py", temp / "vsp/worker1_vsp/verify_vsp_r5.py")
-        env = {**os.environ, "PYTHONPATH": str(ROOT), "PYTHONDONTWRITEBYTECODE": "1"}
+        env = {**os.environ, "PYTHONPATH": str(ROOT), "PYTHONDONTWRITEBYTECODE": "1",
+               "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1",
+               "NUMEXPR_NUM_THREADS": "1"}
         m2proc = subprocess.run(["python3", "-B", str(temp / "m2/worker2_danskin/m2_verify_danskin.py")],
                                 cwd=ROOT, env=env, text=True, capture_output=True, timeout=180)
         m2path = temp / "m2/worker2_danskin/m2_verification.json"
@@ -1306,16 +1509,18 @@ def check_certificates(a: Audit):
         vspfresh = json.loads(vspath.read_text()) if vspath.is_file() else {}
         failed_names = [r.get("name") for r in vspfresh.get("results", []) if r.get("status") != "PASS"]
         quarantine_documented = (vspproc.returncode == 1 and vspfresh.get("checks_passed") == 11 and
-              vspfresh.get("checks_total") == 13 and set(failed_names) == {
-                  "numeric_full_field_22Bohr_additivity_failure", "numeric_midplane_ell_growth_under_refinement"} and
-              "quarantine" in (OUT / "sections/obstructions.tex").read_text() and
+              vspfresh.get("checks_total") == 13 and set(failed_names) == expected_vsp_failures and
+              stored_failed == expected_vsp_failures and
+              vspq.get("status") == "RETIRED_AS_CURRENT_EVIDENCE__VALUES_QUARANTINED" and
+              "retired" in (OUT / "sections/obstructions.tex").read_text().lower() and
+              "retired" in (OUT / "sections/appendix_repro.tex").read_text().lower() and
               "11/13" in (OUT / "sections/appendix_repro.tex").read_text())
-        a.add("certificate:fresh_round5_vsp", quarantine_documented,
-              "archived_verification", "manuscript_prb/sections/appendix_repro.tex:14; round5_closing/worker1_vsp/verify_vsp_r5.py:419-420,467-468 (fresh scratch rerun)",
-              "fresh 11/13 with current verifier; discrepancy published and affected values quarantined",
+        a.add("quarantine:fresh_round5_vsp_current", quarantine_documented,
+              "quarantine", "fresh scratch rerun of round5_closing/worker1_vsp/verify_vsp_r5.py plus checks/vsp_quarantine/",
+              "current-operator 11/13 with exact failed IDs; archive retired and values quarantined",
               f"exit={vspproc.returncode}; passed={vspfresh.get('checks_passed')}; total={vspfresh.get('checks_total')}; all={vspfresh.get('all_passed')}; failed={failed_names}; stderr={vspproc.stderr[-500:]}",
               f"current verifier/operators.py sha256={sha256(ROOT / 'verifier/operators.py')}",
-              "The archived 13/13 record is not reproduced. The manuscript must publish the fresh 11/13 discrepancy and quarantine all affected numerical values.")
+              "PASS verifies the fresh discrepancy and quarantine only; neither archived 13/13 nor failed variable-field values are accepted as evidence.")
     # Round-9 maxima used in the reproducibility appendix.
     summary = {row["candidate"]: row for row in csv.DictReader((ROOT / "round9_nonlocal_breakthrough/summary_r9.csv").open())}
     rows = [summary[name] for name in ROUND9]
@@ -1368,6 +1573,7 @@ def main(argv=None):
         summary = {row["candidate"]: row for row in csv.DictReader((ROOT / "round9_nonlocal_breakthrough/summary_r9.csv").open())}
         check_inventory(a)
         check_hashes(a, D, M, P, summary)
+        check_w1_symbolic_quarantine(a, summary)
         check_aggregates(a, D, M)
         prose_checks(a, D, M, summary)
         check_symbolic(a)

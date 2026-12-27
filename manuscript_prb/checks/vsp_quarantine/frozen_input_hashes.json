@@ -1,0 +1,38 @@
+{
+  "round5_closing/worker1_vsp/verify_vsp_r5.py": {
+    "sha256": "57af4bfa86aa1177c5e4cf525401c8ece87853c06d9d52e1668b70c50f938f54",
+    "bytes": 21258
+  },
+  "round5_closing/worker1_vsp/vsp_verification.json": {
+    "sha256": "d5bb2f398968ee8415347dec34c368fb465ac73f82ceb405b9d794cacb8c8229",
+    "bytes": 12018
+  },
+  "round5_closing/worker1_vsp/verification_stdout.txt": {
+    "sha256": "28770f16470057c292c3cf54826d6be6e62c67b667f9b6b8ad430e8170af4f78",
+    "bytes": 754
+  },
+  "round5_closing/worker1_vsp/REPORT_WORKER1_R5.md": {
+    "sha256": "7bcaca2888d550809ac1259b88f9c55802b411015aae0b444f9dbbfb503fe622",
+    "bytes": 13499
+  },
+  "round5_closing/REPORT_R5.md": {
+    "sha256": "4c5e3a337cb3f880259e6feb50bf0866d26438e72fe476df95274d9dae7a1e77",
+    "bytes": 10130
+  },
+  "verifier/operators.py": {
+    "sha256": "173e168c3af8c024c7f57b9177ee0764b02e5b83fed7bde95c69bce7f64ca359",
+    "bytes": 37991
+  },
+  "verifier/schema.py": {
+    "sha256": "003c19c37c8a463c0a16f0d2c1bd4056ded9cfb3be9ca2fca241219473d41f6d",
+    "bytes": 23034
+  },
+  "verifier/_helmholtz_mg.c": {
+    "sha256": "6a8cf7983e0421f2eaddca1d8d34c9e39a203267e167b66c57ebfce8ef237ab9",
+    "bytes": 25224
+  },
+  "verifier/_helmholtz_mg.so": {
+    "sha256": "195118d5298857f6384e7eec42866efc48d659d580d238b6ade5a4b219d4e545",
+    "bytes": 36776
+  }
+}

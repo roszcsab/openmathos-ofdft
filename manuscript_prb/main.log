@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.10.2)  27 DEC 2026 00:15
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.10.2)  27 DEC 2026 01:12
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -641,8 +641,11 @@ Underfull \hbox (badness 1072) in paragraph at lines 1--2
 al
  []
 
-[1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf/fonts/en
-c/dvips/lm/lm-ec.enc}
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf/fonts/e
+nc/dvips/lm/lm-ec.enc}
 
 
 {/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/share/texmf/fonts/enc/
@@ -658,7 +661,7 @@ Underfull \hbox (badness 1418) in paragraph at lines 1--1
  []
 
 
-Underfull \vbox (badness 1308) has occurred while \output is active []
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [2]
 [3]
@@ -677,7 +680,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 145--145
 \T1/lmr/bx/n/12 (+20) generalized-gradient-approximation
  []
 
-[4])
+[4] [5])
 Underfull \hbox (badness 10000) in paragraph at lines 269--70
 []\T1/lmr/m/n/10 (+20) Second, the crossover-ratio func-tional
  []
@@ -691,13 +694,10 @@ grid Lind-
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <14.4> on input line 70.
 (./sections/constructions.tex
-Underfull \vbox (badness 5756) has occurred while \output is active []
-
- [5]
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <12> not available
 (Font)              Font shape `T1/lmtt/b/n' tried instead on input line 57.
-
-[6] [7] (./tables/tab_axiom_exit.tex)) (./sections/protocol.tex
+ [6] [7] (./tables/tab_axiom_exit.tex))
+(./sections/protocol.tex
 Underfull \hbox (badness 7030) in paragraph at lines 6--6
 []\T1/lmr/bx/n/12 (+20) Reference prove-nance, in-de-pen-
  []
@@ -724,7 +724,7 @@ Underfull \hbox (badness 1596) in paragraph at lines 7--8
 810a08\T1/lmr/m/n/10 (+20) .
  []
 
-
+[8]
 Underfull \hbox (badness 4144) in paragraph at lines 15--16
 []\T1/lmr/m/n/10 (+20) Manifest names []
  []
@@ -740,167 +740,212 @@ Underfull \hbox (badness 1342) in paragraph at lines 15--16
 \T1/lmr/m/n/10 (+20) archived electron-number, energy-decomposition, and
  []
 
-[8]
-Underfull \hbox (badness 3668) in paragraph at lines 26--26
+
+Underfull \hbox (badness 3668) in paragraph at lines 28--28
 []\T1/lmr/bx/n/12 (+20) Executed OF-DFT op-tions and
  []
 
 
-Underfull \vbox (badness 3612) has occurred while \output is active []
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [9])
-(./sections/results.tex
-<figs/fig1_ueg_response.pdf, id=389, 514.32103pt x 333.64601pt>
+ [9]
+Underfull \hbox (badness 8094) in paragraph at lines 31--32
+[]\T1/lmr/m/n/10 (+20) The con-trolled tim-ing record is gen-er-ated by
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 31--32
+\T1/lmtt/m/n/10 external _ validation _ blps / benchmark _ timing . py$
+ []
+
+
+Underfull \hbox (badness 2818) in paragraph at lines 31--32
+\T1/lmtt/m/n/10 blps / verify _ timing _ summary . py$\T1/lmr/m/n/10 (+20) . Th
+e co-or-di-na-tor
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 31--32
+\T1/lmtt/m/n/10 OPENBLAS_NUM_THREADS=1\T1/lmr/m/n/10 (+20) , and \T1/lmtt/m/n/1
+0 MKL_NUM_THREADS=1\T1/lmr/m/n/10 (+20) ;
+ []
+
+
+Underfull \hbox (badness 4595) in paragraph at lines 31--32
+\T1/lmr/m/n/10 (+20) the record also fixes \T1/lmtt/m/n/10 NUMEXPR_NUM_THREADS=
+1 \T1/lmr/m/n/10 (+20) and
+ []
+
+) [10] (./sections/results.tex
+<figs/fig1_ueg_response.pdf, id=396, 514.32103pt x 333.64601pt>
 File: figs/fig1_ueg_response.pdf Graphic file (type pdf)
 <use figs/fig1_ueg_response.pdf>
 Package pdftex.def Info: figs/fig1_ueg_response.pdf  used on input line 4.
 (pdftex.def)             Requested size: 499.53459pt x 324.0537pt.
- (./tables/tab_response.tex) (./tables/tab_gate0.tex)
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-(./tables/tab_static_summary.tex) (./tables/tab_static_systems.tex)
-<figs/fig2_scf_metrics.pdf, id=395, 514.20291pt x 446.18109pt>
+ (./tables/tab_response.tex)
+(./tables/tab_gate0.tex) (./tables/tab_static_summary.tex)
+(./tables/tab_static_systems.tex)
+<figs/fig2_scf_metrics.pdf, id=404, 514.20291pt x 446.18109pt>
 File: figs/fig2_scf_metrics.pdf Graphic file (type pdf)
 <use figs/fig2_scf_metrics.pdf>
-Package pdftex.def Info: figs/fig2_scf_metrics.pdf  used on input line 21.
+Package pdftex.def Info: figs/fig2_scf_metrics.pdf  used on input line 23.
 (pdftex.def)             Requested size: 509.93576pt x 442.48996pt.
-
-(./tables/tab_scf_summary.tex) [10]
-Underfull \hbox (badness 4927) in paragraph at lines 31--32
+ (./tables/tab_scf_summary.tex)
+Underfull \hbox (badness 4927) in paragraph at lines 35--36
 \T1/lmr/m/n/10 (+20) com-pare with $\OT1/lmr/m/n/10 (+20) 1\OML/lmm/m/it/10 :\O
 T1/lmr/m/n/10 (+20) 268%\OML/lmm/m/it/10 =\OT1/lmr/m/n/10 (+20) 169\OML/lmm/m/i
 t/10 :\OT1/lmr/m/n/10 (+20) 215$ \T1/lmr/m/n/10 (+20) meV/atom for WT
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 31--32
+Underfull \hbox (badness 10000) in paragraph at lines 35--36
 \T1/lmr/m/n/10 (+20) and $\OT1/lmr/m/n/10 (+20) 1\OML/lmm/m/it/10 :\OT1/lmr/m/n
 /10 (+20) 117%\OML/lmm/m/it/10 =\OT1/lmr/m/n/10 (+20) 113\OML/lmm/m/it/10 :\OT1
 /lmr/m/n/10 (+20) 309$ \T1/lmr/m/n/10 (+20) meV/atom for HC. MGP
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 31--32
+Underfull \hbox (badness 10000) in paragraph at lines 35--36
 \T1/lmr/m/n/10 (+20) gives $\OT1/lmr/m/n/10 (+20) 1\OML/lmm/m/it/10 :\OT1/lmr/m
 /n/10 (+20) 966%\OML/lmm/m/it/10 =\OT1/lmr/m/n/10 (+20) 477\OML/lmm/m/it/10 :\O
 T1/lmr/m/n/10 (+20) 642$ \T1/lmr/m/n/10 (+20) meV/atom on bulk but
  []
 
-(./tables/tab_scf_details.tex) [11
-
- <./figs/fig1_ueg_response.pdf>] [12]
-[13 <./figs/fig2_scf_metrics.pdf>] [14] [15] (./tables/tab_failures.tex)
-<figs/fig3_eos_curves.pdf, id=481, 514.32103pt x 405.66531pt>
+(./tables/tab_scf_details.tex) [11] [12 <./figs/fig1_ueg_response.pdf>]
+[13] [14 <./figs/fig2_scf_metrics.pdf>] [15] [16] [17]
+(./tables/tab_failures.tex)
+<figs/fig3_eos_curves.pdf, id=497, 514.32103pt x 405.66531pt>
 File: figs/fig3_eos_curves.pdf Graphic file (type pdf)
 <use figs/fig3_eos_curves.pdf>
-Package pdftex.def Info: figs/fig3_eos_curves.pdf  used on input line 40.
+Package pdftex.def Info: figs/fig3_eos_curves.pdf  used on input line 44.
 (pdftex.def)             Requested size: 499.53459pt x 394.00244pt.
+ (./tables/tab_phase.tex) (./tables/tab_eos.tex)
+Underfull \hbox (badness 1320) in paragraph at lines 51--52
+\T1/lmr/m/n/10 (+20) These phase signs are stored-$\OML/lmm/m/it/10 E[]$ \T1/lm
+r/m/n/10 (+20) di-ag-nos-tics, not
+ []
 
-(./tables/tab_phase.tex) (./tables/tab_eos.tex) (./tables/tab_cross_metric.tex)
-<figs/fig4_accuracy_time.pdf, id=489, 496.1998pt x 446.61858pt>
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+(./tables/tab_cross_metric.tex)
+<figs/fig4_accuracy_time.pdf, id=505, 511.65755pt x 446.61858pt>
 File: figs/fig4_accuracy_time.pdf Graphic file (type pdf)
 <use figs/fig4_accuracy_time.pdf>
-Package pdftex.def Info: figs/fig4_accuracy_time.pdf  used on input line 56.
-(pdftex.def)             Requested size: 504.73517pt x 454.30461pt.
-) (./sections/limitations.tex
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [16
-
+Package pdftex.def Info: figs/fig4_accuracy_time.pdf  used on input line 64.
+(pdftex.def)             Requested size: 504.73517pt x 440.57271pt.
+) (./sections/limitations.tex [18
 
 ]
-[17]) (./sections/conclusions.tex [18 <./figs/fig3_eos_curves.pdf>]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
-)
-Underfull \vbox (badness 2384) has occurred while \output is active []
-
  [19]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [20])
+(./sections/conclusions.tex [21])
 Underfull \hbox (badness 2368) in paragraph at lines 82--83
 \T1/lmr/m/n/10 (+20) All nu-mer-i-cal ta-bles and fig-ures are gen-er-ated by
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 82--83
-\T1/lmtt/m/n/10 manuscript _ prb / build _ tables _ and _ figs . py$ \T1/lmr/m/
-n/10 (+20) from
+\T1/lmtt/m/n/10 manuscript _ prb / audit _ manuscript . py$\T1/lmr/m/n/10 (+20)
+ , $\T1/lmtt/m/n/10 manuscript _
  []
 
 
-Underfull \hbox (badness 2828) in paragraph at lines 82--83
-\T1/lmr/m/n/10 (+20) the frozen out-puts de-scribed in Ap-pendix [][]B[][]; the
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 82--83
-\T1/lmr/m/n/10 (+20) in-de-pen-dent checks are $\T1/lmtt/m/n/10 manuscript _ pr
-b / audit _
+Underfull \hbox (badness 2662) in paragraph at lines 82--83
+\T1/lmtt/m/n/10 operator _ scope . py$\T1/lmr/m/n/10 (+20) , and $\T1/lmtt/m/n/
+10 manuscript _ prb / validate _
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 82--83
-\T1/lmtt/m/n/10 manuscript . py$\T1/lmr/m/n/10 (+20) , $\T1/lmtt/m/n/10 manuscr
-ipt _ prb / check _ journal _
+\T1/lmtt/m/n/10 external _ validation _ blps / timing _ controlled / prb _
  []
 
 
-Underfull \hbox (badness 2073) in paragraph at lines 82--83
-\T1/lmr/m/n/10 (+20) com-plete code, frozen ref-er-ence datasets, gen-er-a-tor
+Underfull \hbox (badness 1286) in paragraph at lines 82--83
+\T1/lmr/m/n/10 (+20) ledger pro-ce-dures are sum-ma-rized in Ap-pen-dices [][]B
+[][]
  []
 
+[22] [23 <./figs/fig3_eos_curves.pdf>] [24 <./figs/fig4_accuracy_time.pdf>]
+(./sections/appendix_adjoints.tex [25
 
-Underfull \hbox (badness 1881) in paragraph at lines 82--83
-\T1/lmr/m/n/10 (+20) sources, external-validation records, and manuscript
- []
-
-[20] [21 <./figs/fig4_accuracy_time.pdf>] (./sections/appendix_adjoints.tex
-[22
-
-]) [23] (./sections/appendix_repro.tex
-Underfull \hbox (badness 1237) in paragraph at lines 2--3
+]) [26] (./sections/appendix_repro.tex
+Underfull \hbox (badness 2073) in paragraph at lines 2--3
 \T1/lmtt/m/n/10 build_tables_and_figs.py \T1/lmr/m/n/10 (+20) from \T1/lmtt/m/n
-/10 results_blps.json\T1/lmr/m/n/10 (+20) ,
+/10 results_blps.json
  []
 
+[27
 
-Underfull \hbox (badness 10000) in paragraph at lines 22--23
+]
+Underfull \hbox (badness 10000) in paragraph at lines 31--32
 \T1/lmr/m/n/10 (+20) The man-i-fest's named BLPS KS gen-er-a-tor
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 22--23
+Underfull \hbox (badness 10000) in paragraph at lines 31--32
 \T1/lmr/m/n/10 (+20) is archived at $\T1/lmtt/m/n/10 reference _ generator _ sc
 ripts /
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 22--23
+Underfull \hbox (badness 10000) in paragraph at lines 31--32
 \T1/lmtt/m/n/10 generate _ blps _ ks _ references . py$\T1/lmr/m/n/10 (+20) , a
 nd its
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 22--23
+Underfull \hbox (badness 10000) in paragraph at lines 31--32
 \T1/lmr/m/n/10 (+20) SHA-256 matches the \T1/lmtt/m/n/10 generator_sha256 \T1/l
 mr/m/n/10 (+20) en-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 22--23
+Underfull \hbox (badness 10000) in paragraph at lines 31--32
 \T1/lmr/m/n/10 (+20) try in \T1/lmtt/m/n/10 reference_data_blps/manifest.json\T
 1/lmr/m/n/10 (+20) .
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 22--23
+Underfull \hbox (badness 10000) in paragraph at lines 31--32
 \T1/lmr/m/n/10 (+20) The [] and
  []
 
-[24
 
-] (./tables/tab_provenance.tex)) [25] [26] (./main.bbl
+Underfull \hbox (badness 10000) in paragraph at lines 31--32
+\T1/lmtt/m/n/10 prb / checks / temperature _ convention _ evidence . json$\T1/l
+mr/m/n/10 (+20) ;
+ []
+
+
+Underfull \hbox (badness 4341) in paragraph at lines 33--34
+\OML/lmm/m/it/10 ^^\[]=\OT1/lmr/m/n/10 (+20) (\OML/lmm/m/it/10 C[]U[]\OT1/lmr/m
+/n/10 (+20) )$ \T1/lmr/m/n/10 (+20) with $\OML/lmm/m/it/10 U \OT1/lmr/m/n/10 (+
+20) = \OML/lmm/m/it/10 R[]^^Z$\T1/lmr/m/n/10 (+20) , where $\OML/lmm/m/it/10 ^^
+\[] \OT1/lmr/m/n/10 (+20) =
+ []
+
+
+Underfull \hbox (badness 1082) in paragraph at lines 33--34
+\OMS/lmsy/m/n/10 jr[]j[]\OML/lmm/m/it/10 =\OT1/lmr/m/n/10 (+20) 2$ \T1/lmr/m/n/
+10 (+20) is the lo-cal en-ergy den-sity; in-ac-tive cells
+ []
+
+
+Underfull \hbox (badness 3792) in paragraph at lines 33--34
+\T1/lmr/m/n/10 (+20) frozen \T1/lmtt/m/n/10 sympy_expression() \T1/lmr/m/n/10 (
++20) in-stead de-clares $\OML/lmm/m/it/10 Z \OT1/lmr/m/n/10 (+20) =
+ []
+
+(./tables/tab_provenance.tex)) [28] [29
+
+] (./main.bbl
 Underfull \hbox (badness 10000) in paragraph at lines 24--31
 []\T1/lmr/m/n/10 (+20) DFTpy.  DFTpy: Python pack-ages for
  []
@@ -958,9 +1003,6 @@ Underfull \hbox (badness 1242) in paragraph at lines 48--53
  []
 
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
 Underfull \hbox (badness 2970) in paragraph at lines 62--68
 []\T1/lmr/m/n/10 (+20) V. V. Karasiev, R. S. Jones, S. B. Trickey,
  []
@@ -1008,9 +1050,7 @@ Underfull \hbox (badness 2828) in paragraph at lines 107--112
 (+20) , 98(4):041111(R), 2018.
  []
 
-[27
 
-]
 Underfull \hbox (badness 1424) in paragraph at lines 141--146
 \T1/lmr/m/n/10 (+20) b3406622cd129478002ef16e53044e175321ad71; Cre-
  []
@@ -1042,7 +1082,9 @@ Underfull \hbox (badness 10000) in paragraph at lines 165--169
 992.
  []
 
+[30
 
+]
 Underfull \hbox (badness 1509) in paragraph at lines 171--176
 \T1/lmr/m/n/10 (+20) fer-able lo-cal pseu-dopo-ten-tials de-rived via in-ver-
  []
@@ -1059,19 +1101,33 @@ Underfull \hbox (badness 2261) in paragraph at lines 171--176
  []
 
 )
+[leftcolumn badness]: 1000000 on 12.0pt
+[rightcolumn badness]: 1000000 on 12.0pt
+[leftcolumn badness]: 1000000 on 12.0pt
+[rightcolumn badness]: 1000000 on 12.0pt
+[leftcolumn badness]: 1000000 on 12.0pt
+[rightcolumn badness]: 1000000 on 12.0pt
+[leftcolumn badness]: 1000000 on 12.0pt
+[rightcolumn badness]: 1000000 on 12.0pt
+[leftcolumn badness]: 1000000 on 12.0pt
+[rightcolumn badness]: 1000000 on 12.0pt
+[leftcolumn badness]: 1000000 on 12.0pt
+[rightcolumn badness]: 1000000 on 12.0pt
+[leftcolumn badness]: 1000000 on 12.0pt
+[rightcolumn badness]: 1000000 on 12.0pt
 - LAST -
-Extra skip:12.0pt
-Left:194.0pt/2.22223pt
-Right:182.0pt/2.22223pt
-Split: 193.0pt
-Output:193.0pt
+Extra skip:20.27777pt
+Left:66.0pt/2.5pt
+Right:46.0pt/2.22223pt
+Split: 64.0pt
+Output:64.0pt
 Pageshrink: 0.0pt
 Pagestretch: 0.0pt
 @colht:695.96045pt
-FLUSHEND [output]: 193.0pt
-FLUSHEND [leftcolumn badness]: 2
-FUSHEND [rightcolumn badness]: 259
- [28] (./main.aux)
+FLUSHEND [output]: 64.0pt
+FLUSHEND [leftcolumn badness]: 100
+FUSHEND [rightcolumn badness]: 10000
+ [31] (./main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -1080,13 +1136,13 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 5B489E1DA3A2FEB5EE00DAF94D31323B;9849.
  ) 
 Here is how much of TeX's memory you used:
- 14849 strings out of 469438
- 230107 string characters out of 5468410
- 769767 words of memory out of 5000000
+ 14860 strings out of 469438
+ 230210 string characters out of 5468410
+ 778289 words of memory out of 5000000
  42671 multiletter control sequences out of 15000+600000
- 741715 words of font info for 286 fonts, out of 8000000 for 9000
+ 742050 words of font info for 290 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
- 75i,17n,79p,2072b,692s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,17n,79p,2446b,609s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/ty
 pe1/public/lm/lmbx12.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx5.pfb></us
 r/share/texmf/fonts/type1/public/lm/lmbx7.pfb></usr/share/texmf/fonts/type1/pub
@@ -1107,10 +1163,10 @@ re/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/share/texmf/fonts/type1/public/
 lm/lmtt8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols
 /msbm10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/
 msbm7.pfb>
-Output written on main.pdf (28 pages, 800614 bytes).
+Output written on main.pdf (31 pages, 826131 bytes).
 PDF statistics:
- 877 PDF objects out of 1000 (max. 8388607)
- 714 compressed objects within 8 object streams
- 212 named destinations out of 1000 (max. 500000)
+ 903 PDF objects out of 1000 (max. 8388607)
+ 735 compressed objects within 8 object streams
+ 215 named destinations out of 1000 (max. 500000)
  60213 words of extra memory for PDF output out of 61914 (max. 10000000)
 

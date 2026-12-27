@@ -1,0 +1,389 @@
+{
+  "schema": "w1-symbolic-provenance-sidecar-v1",
+  "candidate": "w1_coercive_q4_filteredconvex",
+  "disposition": "QUARANTINE archived exact/structural symbolic hashes as semantic and deduplication evidence; retain file-byte SHA-256 identity",
+  "declared_helper": {
+    "path": "round9_nonlocal_breakthrough/candidates/w1_coercive_q4_filteredconvex.py",
+    "function": "sympy_expression",
+    "lines": [
+      68,
+      77
+    ],
+    "Z": "S1(tau_vW)/S1(tau_TF)",
+    "U": "u1",
+    "canonical_expr": "T_vW+Integral((1-lambda)*eA+lambda*eB); eA=C_TF*rho^(5/3)*Phi(2*(u1/rho)^(5/3)-(u2/rho)^(5/3)); Phi=C2_monotone_singlet_TF_half_floor; u1=S1(rho);u2=S2(rho); eB=tau_TF*sech(4*sqrt(tau_vW/tau_TF)/3); lambda=S1(X/(1+2*X));X=(27*pi^2/25)*Z^2*exp(-Q)+3*pi^2*Q^4/(1+exp(Q)); Z=S1(tau_vW)/S1(tau_TF);Q=1-rho/U;U=u1; coercive_C2_singlet_floor_Q4_Helmholtz_filtered_convex_cap_purekf",
+    "exact_sha256": "51079a2b0182d0cc94fc94b888c9054c1543d6787b883bbaab2e925434031a8b",
+    "structural_sha256": "c94282f2a68a5547487a2edae1dbca9436a6b7d1c388295e82abf6b338f75bd6",
+    "structural_signature": "T_vW+Integral((NUM-lambda)*eA+lambda*eB); eA=C_TF*rho^(NUM/NUM)*Phi(NUM*(u1/rho)^(NUM/NUM)-(u2/rho)^(NUM/NUM)); Phi=C2_monotone_singlet_TF_half_floor; u1=S1(rho);u2=S2(rho); eB=tau_TF*sech(NUM*sqrt(tau_vW/tau_TF)/NUM); lambda=S1(X/(NUMNUM*X));X=(NUM*pi^NUM/NUM)*Z^NUM*exp(-Q)NUM*pi^NUM*Q^NUM/(NUM+exp(Q)); Z=S1(tau_vW)/S1(tau_TF);Q=NUM-rho/U;U=u1; coercive_C2_singlet_floor_Q4_Helmholtz_filtered_convex_cap_purekf"
+  },
+  "executed_core": {
+    "path": "round9_nonlocal_breakthrough/candidates/w1_coercive_q4_filteredconvex.py",
+    "function": "_core",
+    "lines": {
+      "local_tau_vW": "w_vw = 0.5 * gpsi2",
+      "integrated_T_vW_distinct": "t_vw = integrate(w_vw)",
+      "first_pole_solve": "u = solve(rho_p, ell)",
+      "U_is_first_pole": "U, ell1 = u, ell",
+      "TF_U_scale": "U53 = TF_C3 * np.maximum(U, 0.0) ** (5.0 / 3.0)",
+      "executed_Z": "Z = np.where(U_active, w_vw / U53_safe, 0.0)",
+      "executed_Q": "Q = np.where(U_active, 1.0 - rho_p / U_safe, 0.0)"
+    },
+    "active_branch": "Z = w_vw / (TF_C3 * U**(5/3)); Q = 1 - rho_p/U; U is first pole solve R1 rho",
+    "tau_vW_meaning": "w_vw = |grad sqrt(rho)|^2/2, a local energy density; t_vw=integrate(w_vw) is distinct",
+    "C_TF_meaning": "TF_C3 = (3/10)*(3*pi^2)^(2/3)",
+    "masked_domain": "U_active only; numerical zero guards elsewhere are not Gâteaux derivatives",
+    "sympy_expression_call_lines": []
+  },
+  "consequences": {
+    "file_byte_sha256_remains_valid": true,
+    "archived_exact_and_structural_hashes_reproduce_erroneous_helper": true,
+    "exact_and_structural_hashes_semantically_valid": false,
+    "exact_and_structural_hashes_valid_deduplication_evidence": false,
+    "numerical_core_energies_proven_wrong_by_this_discrepancy_alone": false,
+    "gate3_outcome_change_demonstrated": false,
+    "replacement_hashes_issued": false,
+    "frozen_records_modified_by_this_audit": false
+  },
+  "affected_records": [
+    {
+      "path": "round9_nonlocal_breakthrough/candidates/w1_coercive_q4_filteredconvex.py",
+      "sha256": "6f6178b3f4a597a5ee5d6b77fbfd07b61605e55e3159b6446bb754bab8f3c214",
+      "expected_sha256": "6f6178b3f4a597a5ee5d6b77fbfd07b61605e55e3159b6446bb754bab8f3c214"
+    },
+    {
+      "path": "runs/round9/w1_coercive_q4_filteredconvex_report.json",
+      "sha256": "a01c7afd0897882b46ff864b2ce0b07e4db09877122425b1253db22ce636d793",
+      "expected_sha256": "a01c7afd0897882b46ff864b2ce0b07e4db09877122425b1253db22ce636d793"
+    },
+    {
+      "path": "round9_nonlocal_breakthrough/summary_r9.csv",
+      "sha256": "8f2f48046c919350f936fb4354e6d314dec543ade2f8dadb4cb897b0f9f07447",
+      "expected_sha256": "8f2f48046c919350f936fb4354e6d314dec543ade2f8dadb4cb897b0f9f07447"
+    },
+    {
+      "path": "round9_nonlocal_breakthrough/worker1_coercive/machine_summary_w1.json",
+      "sha256": "59acad288f5f911c3136a83637ab6fe02ec81510367cbe3333f01154ce5a7f74",
+      "expected_sha256": "59acad288f5f911c3136a83637ab6fe02ec81510367cbe3333f01154ce5a7f74"
+    },
+    {
+      "path": "round9_nonlocal_breakthrough/worker1_coercive/REPORT_W1.md",
+      "sha256": "89dc9c54cf13bd0230b2f6f056ccbbf3f7bc65a31b34826d3e4161b447a46286",
+      "expected_sha256": "89dc9c54cf13bd0230b2f6f056ccbbf3f7bc65a31b34826d3e4161b447a46286"
+    },
+    {
+      "path": "round9_nonlocal_breakthrough/REPORT_R9.md",
+      "sha256": "b1c313e4b703e45b9dd014f7225fa193730b552d25cdf5f2787eac0c1346acb2",
+      "expected_sha256": "b1c313e4b703e45b9dd014f7225fa193730b552d25cdf5f2787eac0c1346acb2"
+    },
+    {
+      "path": "runs/round9/gate3_budget.json",
+      "sha256": "c38296e1c995f28f629bc99c2f6cc6f0dd66010c8a2d572a1175dd2994162b2a",
+      "expected_sha256": "c38296e1c995f28f629bc99c2f6cc6f0dd66010c8a2d572a1175dd2994162b2a"
+    },
+    {
+      "path": "external_validation_blps/run_blps_validation.py",
+      "sha256": "90ee0d779458e87e78038bd24d9709b9a884999a7dfdb07e89bc650c1eb8b965",
+      "expected_sha256": "90ee0d779458e87e78038bd24d9709b9a884999a7dfdb07e89bc650c1eb8b965"
+    },
+    {
+      "path": "external_validation_blps/results_blps.json",
+      "sha256": "826da206d0a66cf51a024b28987b414258f97ce1bfd0efdbd59ce5bc65e10a87",
+      "expected_sha256": "826da206d0a66cf51a024b28987b414258f97ce1bfd0efdbd59ce5bc65e10a87"
+    },
+    {
+      "path": "external_validation_blps/REPORT_BLPS_EXTERNAL.md",
+      "sha256": "a9179c94da0d2947b2be4c0a7d59ccf9578a9d5e3976c8bc269059b63b3cc4ac",
+      "expected_sha256": "a9179c94da0d2947b2be4c0a7d59ccf9578a9d5e3976c8bc269059b63b3cc4ac"
+    },
+    {
+      "path": "verifier/schema.py",
+      "sha256": "003c19c37c8a463c0a16f0d2c1bd4056ded9cfb3be9ca2fca241219473d41f6d",
+      "expected_sha256": "003c19c37c8a463c0a16f0d2c1bd4056ded9cfb3be9ca2fca241219473d41f6d"
+    },
+    {
+      "path": "verifier/evaluate_candidate.py",
+      "sha256": "232c745d3a9349b379ff26ea0893a5d4367ed6697dd87040c38bc0c5cf735486",
+      "expected_sha256": "232c745d3a9349b379ff26ea0893a5d4367ed6697dd87040c38bc0c5cf735486"
+    }
+  ],
+  "summary_row": {
+    "candidate_file_sha256": "6f6178b3f4a597a5ee5d6b77fbfd07b61605e55e3159b6446bb754bab8f3c214",
+    "report_sha256": "a01c7afd0897882b46ff864b2ce0b07e4db09877122425b1253db22ce636d793",
+    "exact_sha256": "51079a2b0182d0cc94fc94b888c9054c1543d6787b883bbaab2e925434031a8b",
+    "structural_sha256": "c94282f2a68a5547487a2edae1dbca9436a6b7d1c388295e82abf6b338f75bd6",
+    "gate3_status": "SKIPPED_DISABLED",
+    "gate3_budget_slot": ""
+  },
+  "external_provenance": {
+    "file_sha256": "6f6178b3f4a597a5ee5d6b77fbfd07b61605e55e3159b6446bb754bab8f3c214",
+    "structural_sha256": "c94282f2a68a5547487a2edae1dbca9436a6b7d1c388295e82abf6b338f75bd6",
+    "exact_symbolic_sha256": "51079a2b0182d0cc94fc94b888c9054c1543d6787b883bbaab2e925434031a8b",
+    "expected_file_sha256": "6f6178b3f4a597a5ee5d6b77fbfd07b61605e55e3159b6446bb754bab8f3c214",
+    "expected_structural_sha256": "c94282f2a68a5547487a2edae1dbca9436a6b7d1c388295e82abf6b338f75bd6",
+    "expected_exact_symbolic_sha256": "51079a2b0182d0cc94fc94b888c9054c1543d6787b883bbaab2e925434031a8b",
+    "matches_frozen_summary": true
+  },
+  "gate3": {
+    "archived_report": {
+      "status": "SKIPPED_DISABLED",
+      "reason": "allow_gate3_not_passed",
+      "budget_used": 0,
+      "budget_max": 3
+    },
+    "archived_budget_snapshot": {
+      "ledger_path": "runs/round9/gate3_budget.json",
+      "max_unique_evaluations": 3,
+      "used_unique_evaluations": 0,
+      "entries": []
+    },
+    "current_ledger_candidates": [
+      "synth_nl_a",
+      "w2_windowed_vw_reg",
+      "synth_nl_b"
+    ],
+    "current_w1_entries": []
+  },
+  "manuscript_snapshot_sha256": {
+    "manuscript_prb/main.tex": "0611f580eb0fcd99b2c48f74aac8dcc68971bdaf89d7b642024279ce81edb28f",
+    "manuscript_prb/build_tables_and_figs.py": "7700766b9c6606c6bb84addef5840dde8b6487b122051781a66dfa542831a34c",
+    "manuscript_prb/sections/appendix_repro.tex": "4cde64512f885b0ab9844181aac12f15cfdb7b1f70554a3780c34e46b7202772",
+    "manuscript_prb/sections/limitations.tex": "daa2d1700ff8780204d88ee29cf7017604bd8929326d494f9f0b06e6ddb387dc",
+    "manuscript_prb/sections/constructions.tex": "a3d536d99546c3b564712bdfc8b7340d33ce687bce1026ec5e9a9a1ae17437b8",
+    "manuscript_prb/tables/tab_provenance.tex": "1f45056de6fa1ff752dd20e99c280249759326bc96112a62aa09ef24f564e8c0",
+    "manuscript_prb/README.md": "7c7c8abee665282403cc00d5ead1f2804b3bf67de0bf0c708a24c829a24871c6",
+    "CITATION.cff": "c77b84b8c6bdbef9a10d29e88780f20f7854380f414347ff77e1744a38624dad"
+  },
+  "verification": {
+    "script": "swarm member m12: .ultramath/smy52ong4/m12/verify_w1_provenance.py",
+    "script_sha256": "c8196c278ed494880e2bbd67257e850b5eac336d3e7a8ea73c28840919169aa3",
+    "check_counts": {
+      "total": 13,
+      "passed": 13,
+      "failed": 0
+    },
+    "checks": [
+      {
+        "id": "frozen_record_byte_hashes_unchanged",
+        "status": "PASS",
+        "evidence": {
+          "round9_nonlocal_breakthrough/candidates/w1_coercive_q4_filteredconvex.py": "6f6178b3f4a597a5ee5d6b77fbfd07b61605e55e3159b6446bb754bab8f3c214",
+          "runs/round9/w1_coercive_q4_filteredconvex_report.json": "a01c7afd0897882b46ff864b2ce0b07e4db09877122425b1253db22ce636d793",
+          "round9_nonlocal_breakthrough/summary_r9.csv": "8f2f48046c919350f936fb4354e6d314dec543ade2f8dadb4cb897b0f9f07447",
+          "round9_nonlocal_breakthrough/worker1_coercive/machine_summary_w1.json": "59acad288f5f911c3136a83637ab6fe02ec81510367cbe3333f01154ce5a7f74",
+          "round9_nonlocal_breakthrough/worker1_coercive/REPORT_W1.md": "89dc9c54cf13bd0230b2f6f056ccbbf3f7bc65a31b34826d3e4161b447a46286",
+          "round9_nonlocal_breakthrough/REPORT_R9.md": "b1c313e4b703e45b9dd014f7225fa193730b552d25cdf5f2787eac0c1346acb2",
+          "runs/round9/gate3_budget.json": "c38296e1c995f28f629bc99c2f6cc6f0dd66010c8a2d572a1175dd2994162b2a",
+          "external_validation_blps/run_blps_validation.py": "90ee0d779458e87e78038bd24d9709b9a884999a7dfdb07e89bc650c1eb8b965",
+          "external_validation_blps/results_blps.json": "826da206d0a66cf51a024b28987b414258f97ce1bfd0efdbd59ce5bc65e10a87",
+          "external_validation_blps/REPORT_BLPS_EXTERNAL.md": "a9179c94da0d2947b2be4c0a7d59ccf9578a9d5e3976c8bc269059b63b3cc4ac",
+          "verifier/schema.py": "003c19c37c8a463c0a16f0d2c1bd4056ded9cfb3be9ca2fca241219473d41f6d",
+          "verifier/evaluate_candidate.py": "232c745d3a9349b379ff26ea0893a5d4367ed6697dd87040c38bc0c5cf735486"
+        }
+      },
+      {
+        "id": "helper_declares_mismatched_Z_and_U",
+        "status": "PASS",
+        "evidence": {
+          "line": 75,
+          "fragment": "Z=S1(tau_vW)/S1(tau_TF);Q=1-rho/U;U=u1;"
+        }
+      },
+      {
+        "id": "executed_active_branch_formula_present",
+        "status": "PASS",
+        "evidence": {
+          "missing": [],
+          "lines": {
+            "local_tau_vW": 118,
+            "integrated_T_vW_distinct": 120,
+            "first_pole_solve": 130,
+            "U_is_first_pole": 132,
+            "TF_U_scale": 154,
+            "executed_Z": 157,
+            "executed_Q": 158
+          },
+          "active_domain": "U_active = active & (U > 0.0); inactive/masked cells use numerical zero guards",
+          "interpretation": "On U_active, Z=tau_vW/(C_TF*U^(5/3)), tau_vW=w_vw (local density), C_TF=TF_C3, U=R1 rho."
+        }
+      },
+      {
+        "id": "numerical_code_does_not_call_symbolic_helper",
+        "status": "PASS",
+        "evidence": {
+          "call_lines": []
+        }
+      },
+      {
+        "id": "archived_exact_hash_reproduced_from_erroneous_string",
+        "status": "PASS",
+        "evidence": {
+          "recomputed": "51079a2b0182d0cc94fc94b888c9054c1543d6787b883bbaab2e925434031a8b",
+          "archived": "51079a2b0182d0cc94fc94b888c9054c1543d6787b883bbaab2e925434031a8b"
+        }
+      },
+      {
+        "id": "archived_structural_hash_reproduced_from_erroneous_string",
+        "status": "PASS",
+        "evidence": {
+          "recomputed": "c94282f2a68a5547487a2edae1dbca9436a6b7d1c388295e82abf6b338f75bd6",
+          "archived": "c94282f2a68a5547487a2edae1dbca9436a6b7d1c388295e82abf6b338f75bd6",
+          "structural_signature": "T_vW+Integral((NUM-lambda)*eA+lambda*eB); eA=C_TF*rho^(NUM/NUM)*Phi(NUM*(u1/rho)^(NUM/NUM)-(u2/rho)^(NUM/NUM)); Phi=C2_monotone_singlet_TF_half_floor; u1=S1(rho);u2=S2(rho); eB=tau_TF*sech(NUM*sqrt(tau_vW/tau_TF)/NUM); lambda=S1(X/(NUMNUM*X));X=(NUM*pi^NUM/NUM)*Z^NUM*exp(-Q)NUM*pi^NUM*Q^NUM/(NUM+exp(Q)); Z=S1(tau_vW)/S1(tau_TF);Q=NUM-rho/U;U=u1; coercive_C2_singlet_floor_Q4_Helmholtz_filtered_convex_cap_purekf"
+        }
+      },
+      {
+        "id": "report_symbolic_copies_match_helper",
+        "status": "PASS",
+        "evidence": {
+          "top_level": {
+            "parsed_as_sympy": false,
+            "canonical_expr": "T_vW+Integral((1-lambda)*eA+lambda*eB); eA=C_TF*rho^(5/3)*Phi(2*(u1/rho)^(5/3)-(u2/rho)^(5/3)); Phi=C2_monotone_singlet_TF_half_floor; u1=S1(rho);u2=S2(rho); eB=tau_TF*sech(4*sqrt(tau_vW/tau_TF)/3); lambda=S1(X/(1+2*X));X=(27*pi^2/25)*Z^2*exp(-Q)+3*pi^2*Q^4/(1+exp(Q)); Z=S1(tau_vW)/S1(tau_TF);Q=1-rho/U;U=u1; coercive_C2_singlet_floor_Q4_Helmholtz_filtered_convex_cap_purekf",
+            "structural_signature": "T_vW+Integral((NUM-lambda)*eA+lambda*eB); eA=C_TF*rho^(NUM/NUM)*Phi(NUM*(u1/rho)^(NUM/NUM)-(u2/rho)^(NUM/NUM)); Phi=C2_monotone_singlet_TF_half_floor; u1=S1(rho);u2=S2(rho); eB=tau_TF*sech(NUM*sqrt(tau_vW/tau_TF)/NUM); lambda=S1(X/(NUMNUM*X));X=(NUM*pi^NUM/NUM)*Z^NUM*exp(-Q)NUM*pi^NUM*Q^NUM/(NUM+exp(Q)); Z=S1(tau_vW)/S1(tau_TF);Q=NUM-rho/U;U=u1; coercive_C2_singlet_floor_Q4_Helmholtz_filtered_convex_cap_purekf",
+            "exact_sha256": "51079a2b0182d0cc94fc94b888c9054c1543d6787b883bbaab2e925434031a8b",
+            "structural_sha256": "c94282f2a68a5547487a2edae1dbca9436a6b7d1c388295e82abf6b338f75bd6",
+            "free_symbols": [
+              "C2_monotone_singlet_TF_half_floor",
+              "C_TF",
+              "Integral",
+              "Phi",
+              "Q",
+              "S1",
+              "S2",
+              "T_vW",
+              "U",
+              "X",
+              "Z",
+              "coercive_C2_singlet_floor_Q4_Helmholtz_filtered_convex_cap_purekf",
+              "eA",
+              "eB",
+              "exp",
+              "lambda",
+              "pi",
+              "rho",
+              "sech",
+              "sqrt",
+              "tau_TF",
+              "tau_vW",
+              "u1",
+              "u2"
+            ]
+          },
+          "gate0": {
+            "parsed_as_sympy": false,
+            "canonical_expr": "T_vW+Integral((1-lambda)*eA+lambda*eB); eA=C_TF*rho^(5/3)*Phi(2*(u1/rho)^(5/3)-(u2/rho)^(5/3)); Phi=C2_monotone_singlet_TF_half_floor; u1=S1(rho);u2=S2(rho); eB=tau_TF*sech(4*sqrt(tau_vW/tau_TF)/3); lambda=S1(X/(1+2*X));X=(27*pi^2/25)*Z^2*exp(-Q)+3*pi^2*Q^4/(1+exp(Q)); Z=S1(tau_vW)/S1(tau_TF);Q=1-rho/U;U=u1; coercive_C2_singlet_floor_Q4_Helmholtz_filtered_convex_cap_purekf",
+            "structural_signature": "T_vW+Integral((NUM-lambda)*eA+lambda*eB); eA=C_TF*rho^(NUM/NUM)*Phi(NUM*(u1/rho)^(NUM/NUM)-(u2/rho)^(NUM/NUM)); Phi=C2_monotone_singlet_TF_half_floor; u1=S1(rho);u2=S2(rho); eB=tau_TF*sech(NUM*sqrt(tau_vW/tau_TF)/NUM); lambda=S1(X/(NUMNUM*X));X=(NUM*pi^NUM/NUM)*Z^NUM*exp(-Q)NUM*pi^NUM*Q^NUM/(NUM+exp(Q)); Z=S1(tau_vW)/S1(tau_TF);Q=NUM-rho/U;U=u1; coercive_C2_singlet_floor_Q4_Helmholtz_filtered_convex_cap_purekf",
+            "exact_sha256": "51079a2b0182d0cc94fc94b888c9054c1543d6787b883bbaab2e925434031a8b",
+            "structural_sha256": "c94282f2a68a5547487a2edae1dbca9436a6b7d1c388295e82abf6b338f75bd6",
+            "free_symbols": [
+              "C2_monotone_singlet_TF_half_floor",
+              "C_TF",
+              "Integral",
+              "Phi",
+              "Q",
+              "S1",
+              "S2",
+              "T_vW",
+              "U",
+              "X",
+              "Z",
+              "coercive_C2_singlet_floor_Q4_Helmholtz_filtered_convex_cap_purekf",
+              "eA",
+              "eB",
+              "exp",
+              "lambda",
+              "pi",
+              "rho",
+              "sech",
+              "sqrt",
+              "tau_TF",
+              "tau_vW",
+              "u1",
+              "u2"
+            ]
+          }
+        }
+      },
+      {
+        "id": "summary_row_matches_frozen_archive",
+        "status": "PASS",
+        "evidence": {
+          "candidate_file_sha256": "6f6178b3f4a597a5ee5d6b77fbfd07b61605e55e3159b6446bb754bab8f3c214",
+          "report_sha256": "a01c7afd0897882b46ff864b2ce0b07e4db09877122425b1253db22ce636d793",
+          "exact_sha256": "51079a2b0182d0cc94fc94b888c9054c1543d6787b883bbaab2e925434031a8b",
+          "structural_sha256": "c94282f2a68a5547487a2edae1dbca9436a6b7d1c388295e82abf6b338f75bd6",
+          "gate3_status": "SKIPPED_DISABLED",
+          "gate3_budget_slot": ""
+        }
+      },
+      {
+        "id": "external_results_match_archive_not_semantics",
+        "status": "PASS",
+        "evidence": {
+          "fields": {
+            "file_sha256": "6f6178b3f4a597a5ee5d6b77fbfd07b61605e55e3159b6446bb754bab8f3c214",
+            "structural_sha256": "c94282f2a68a5547487a2edae1dbca9436a6b7d1c388295e82abf6b338f75bd6",
+            "exact_symbolic_sha256": "51079a2b0182d0cc94fc94b888c9054c1543d6787b883bbaab2e925434031a8b",
+            "expected_file_sha256": "6f6178b3f4a597a5ee5d6b77fbfd07b61605e55e3159b6446bb754bab8f3c214",
+            "expected_structural_sha256": "c94282f2a68a5547487a2edae1dbca9436a6b7d1c388295e82abf6b338f75bd6",
+            "expected_exact_symbolic_sha256": "51079a2b0182d0cc94fc94b888c9054c1543d6787b883bbaab2e925434031a8b",
+            "matches_frozen_summary": true
+          },
+          "meaning": "matches_frozen_summary establishes archived-record consistency only; it does not validate the symbolic formula."
+        }
+      },
+      {
+        "id": "runner_pins_the_same_archived_hashes",
+        "status": "PASS",
+        "evidence": {
+          "file_sha256": "6f6178b3f4a597a5ee5d6b77fbfd07b61605e55e3159b6446bb754bab8f3c214",
+          "exact": "51079a2b0182d0cc94fc94b888c9054c1543d6787b883bbaab2e925434031a8b",
+          "structural": "c94282f2a68a5547487a2edae1dbca9436a6b7d1c388295e82abf6b338f75bd6"
+        }
+      },
+      {
+        "id": "machine_summary_repeats_structural_hash",
+        "status": "PASS",
+        "evidence": {
+          "structural_sha256": "c94282f2a68a5547487a2edae1dbca9436a6b7d1c388295e82abf6b338f75bd6",
+          "gate_status": {
+            "gate0": "PASS",
+            "gate1": "PASS",
+            "gate2": "PASS",
+            "gate3": "SKIPPED_DISABLED"
+          }
+        }
+      },
+      {
+        "id": "w1_gate3_was_not_executed",
+        "status": "PASS",
+        "evidence": {
+          "archived_gate3": {
+            "status": "SKIPPED_DISABLED",
+            "reason": "allow_gate3_not_passed",
+            "budget_used": 0,
+            "budget_max": 3
+          },
+          "archived_budget_snapshot": {
+            "ledger_path": "runs/round9/gate3_budget.json",
+            "max_unique_evaluations": 3,
+            "used_unique_evaluations": 0,
+            "entries": []
+          },
+          "current_ledger_candidates": [
+            "synth_nl_a",
+            "w2_windowed_vw_reg",
+            "synth_nl_b"
+          ],
+          "current_w1_entries": [],
+          "consequence": "No Gate-3 outcome change is demonstrated. A corrected-fingerprint historical counterfactual is not reconstructed or revalidated."
+        }
+      },
+      {
+        "id": "manuscript_equation_and_existing_caveats_match_execution",
+        "status": "PASS",
+        "evidence": "Executed equation and existing appendix/limitations caveats located"
+      }
+    ],
+    "note": "PASS for digest reproduction means archived-byte consistency only, never semantic validity."
+  },
+  "sidecar_markdown_sha256": "c9e929721b84a5f248a99639b8c131991583bb1a55ff1fb04f9a8183143f7b61"
+}

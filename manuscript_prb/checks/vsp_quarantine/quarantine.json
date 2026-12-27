@@ -1,0 +1,185 @@
+{
+  "schema": "vsp_quarantine_1",
+  "status": "RETIRED_AS_CURRENT_EVIDENCE__VALUES_QUARANTINED",
+  "archived_13_of_13_valid_current_evidence": false,
+  "decision": "Formally retire the archived Round-5 variable-field 13/13 certificate as current numerical evidence; quarantine every value in the two failed variable-field checks and the corresponding claims in both frozen Round-5 reports.",
+  "failed_check_ids": [
+    "numeric_full_field_22Bohr_additivity_failure",
+    "numeric_midplane_ell_growth_under_refinement"
+  ],
+  "archived_record": {
+    "path": "round5_closing/worker1_vsp/vsp_verification.json",
+    "sha256": "d5bb2f398968ee8415347dec34c368fb465ac73f82ceb405b9d794cacb8c8229",
+    "reported_checks_passed": 13,
+    "reported_checks_total": 13,
+    "reported_all_passed": true,
+    "disposition": "historical v2-operator record only; retired as current evidence"
+  },
+  "script_record": {
+    "path": "round5_closing/worker1_vsp/verify_vsp_r5.py",
+    "sha256": "57af4bfa86aa1177c5e4cf525401c8ece87853c06d9d52e1668b70c50f938f54",
+    "note": "Byte identity is established; byte identity does not pin imported operator implementations."
+  },
+  "current_record": {
+    "path": "manuscript_prb/checks/vsp_quarantine/current/vsp_verification.json",
+    "sha256": "5ba5eb9f2e014e2505bf8bea3da298d9c551d84385e1a0a9eb874030f1c44b3b",
+    "exit_code": 1,
+    "checks_passed": 11,
+    "checks_total": 13,
+    "all_passed": false,
+    "failed_check_ids": [
+      "numeric_full_field_22Bohr_additivity_failure",
+      "numeric_midplane_ell_growth_under_refinement"
+    ]
+  },
+  "current_repeat": {
+    "path": "manuscript_prb/checks/vsp_quarantine/current_repeat/vsp_verification.json",
+    "sha256": "5ba5eb9f2e014e2505bf8bea3da298d9c551d84385e1a0a9eb874030f1c44b3b",
+    "json_byte_identical_to_current": true
+  },
+  "v2_control": {
+    "path": "manuscript_prb/checks/vsp_quarantine/v2_control/vsp_verification.json",
+    "sha256": "d5bb2f398968ee8415347dec34c368fb465ac73f82ceb405b9d794cacb8c8229",
+    "operator_commit": "5368f4178bd529a6a184b1a9723f9258f45f561f",
+    "operator_sha256": "ecf3edaee00e4ffff51b1ed17f548b1aee5663742ccf3115ec404746444371d2",
+    "json_byte_identical_to_archive": true
+  },
+  "root_cause": {
+    "level": "imported numerical operator version and optimizer branch sensitivity",
+    "finding": "The byte-frozen script reproduces the archive exactly with v2 operators but returns 11/13 with current v3.1 operators. Current C and Python-fallback solves both fail the same two checks. Hybrid controls give 11/13 for v2-scalar/current-field and 12/13 for current-scalar/v2-field; only v2/v2 gives 13/13. Thus the archive was not self-contained with respect to operator versions, and its variable-field optimizer trajectory is branch-sensitive."
+  },
+  "quarantine_scope": {
+    "json": "Every field nested under either failed_check_ids entry in archived, current, fallback, and hybrid result files is quarantined as numerical evidence.",
+    "frozen_reports": [
+      {
+        "path": "round5_closing/worker1_vsp/REPORT_WORKER1_R5.md",
+        "affected_locations": [
+          "Section 7, Unrestricted variable-field numerical test",
+          "Section 8 statement Result: 13/13 checks PASS"
+        ],
+        "disposition": "variable-field numerical claims retired/quarantined; frozen bytes retained for provenance only"
+      },
+      {
+        "path": "round5_closing/REPORT_R5.md",
+        "affected_locations": [
+          "Section 1, item 4, Variable-field numerics",
+          "Any reliance on those values in the following Scope paragraph"
+        ],
+        "disposition": "variable-field numerical claims retired/quarantined; frozen bytes retained for provenance only"
+      }
+    ],
+    "primary_manuscript": "No additivity error, objective, optimizer status, screening length, reflection error, or refinement sequence from the failed checks may be used as evidence."
+  },
+  "independent_results_not_retired": [
+    "Analytical scalar-envelope positive lower bound and its derivation",
+    "Analytical reflection-symmetric planar midplane contradiction",
+    "numeric_21Bohr_scalar_supremum_size_consistency_obstruction as a separate scalar check",
+    "numeric_vacuum_midplane_EL_contradiction as a separate fixed-field check",
+    "Other certificates not derived from the two failed variable-field checks"
+  ],
+  "evidence_files": {
+    "operator_controls": "manuscript_prb/checks/vsp_quarantine/operator_controls.json",
+    "files": [
+      {
+        "path": "manuscript_prb/checks/vsp_quarantine/current/vsp_verification.json",
+        "sha256": "5ba5eb9f2e014e2505bf8bea3da298d9c551d84385e1a0a9eb874030f1c44b3b",
+        "bytes": 12182
+      },
+      {
+        "path": "manuscript_prb/checks/vsp_quarantine/current/verification_stdout.txt",
+        "sha256": "c4a257d775c5dc7f2c1084046f8e8973ece7eecaffc5bd1cffa6cc073d532bcd",
+        "bytes": 764
+      },
+      {
+        "path": "manuscript_prb/checks/vsp_quarantine/current_repeat/vsp_verification.json",
+        "sha256": "5ba5eb9f2e014e2505bf8bea3da298d9c551d84385e1a0a9eb874030f1c44b3b",
+        "bytes": 12182
+      },
+      {
+        "path": "manuscript_prb/checks/vsp_quarantine/current_repeat/verification_stdout.txt",
+        "sha256": "3cae41a3dbe6365c2f112ab446f5cf90be343104a435f77853ba7116db0f53d0",
+        "bytes": 771
+      },
+      {
+        "path": "manuscript_prb/checks/vsp_quarantine/v2_control/vsp_verification.json",
+        "sha256": "d5bb2f398968ee8415347dec34c368fb465ac73f82ceb405b9d794cacb8c8229",
+        "bytes": 12018
+      },
+      {
+        "path": "manuscript_prb/checks/vsp_quarantine/v2_control/verification_stdout.txt",
+        "sha256": "e379d2224d63037143cf8a9dcdd7b11f9a88428394efe888cbed8bce32a2f0c2",
+        "bytes": 766
+      },
+      {
+        "path": "manuscript_prb/checks/vsp_quarantine/current_python_fallback/vsp_verification.json",
+        "sha256": "c242d299a5cc3c6a017fe60a68edf6ab445da31ebaaca69c113b7898105fec8c",
+        "bytes": 12100
+      },
+      {
+        "path": "manuscript_prb/checks/vsp_quarantine/current_python_fallback/verification_stdout.txt",
+        "sha256": "6378fa77315140aa0b2e50cbfbb3c9989c320cb0c36972bdfe1c461f22584295",
+        "bytes": 771
+      },
+      {
+        "path": "manuscript_prb/checks/vsp_quarantine/hybrid_v2scalar_currentfield/vsp_verification.json",
+        "sha256": "45bec731033302c08c13343aa35cdb6be8f3493ca7a42bf59a745b44b2d85bdf",
+        "bytes": 12113
+      },
+      {
+        "path": "manuscript_prb/checks/vsp_quarantine/hybrid_v2scalar_currentfield/verification_stdout.txt",
+        "sha256": "0e9a490f30fd28e542942afb80dc9016d0726f96eaf0f6d6daa2b6da2d77e14c",
+        "bytes": 785
+      },
+      {
+        "path": "manuscript_prb/checks/vsp_quarantine/hybrid_currentscalar_v2field/vsp_verification.json",
+        "sha256": "e0aeb5165e968fb8ce2f4bcaf6a637ddbb5961c9ad8ab6b0e918c6ec49e4aa50",
+        "bytes": 12052
+      },
+      {
+        "path": "manuscript_prb/checks/vsp_quarantine/hybrid_currentscalar_v2field/verification_stdout.txt",
+        "sha256": "3f643953f06c2994d00f21a0e65363f5a46cb2e5e66d219e7f08e6339d664757",
+        "bytes": 785
+      }
+    ]
+  },
+  "frozen_input_hashes": {
+    "round5_closing/worker1_vsp/verify_vsp_r5.py": {
+      "sha256": "57af4bfa86aa1177c5e4cf525401c8ece87853c06d9d52e1668b70c50f938f54",
+      "bytes": 21258
+    },
+    "round5_closing/worker1_vsp/vsp_verification.json": {
+      "sha256": "d5bb2f398968ee8415347dec34c368fb465ac73f82ceb405b9d794cacb8c8229",
+      "bytes": 12018
+    },
+    "round5_closing/worker1_vsp/verification_stdout.txt": {
+      "sha256": "28770f16470057c292c3cf54826d6be6e62c67b667f9b6b8ad430e8170af4f78",
+      "bytes": 754
+    },
+    "round5_closing/worker1_vsp/REPORT_WORKER1_R5.md": {
+      "sha256": "7bcaca2888d550809ac1259b88f9c55802b411015aae0b444f9dbbfb503fe622",
+      "bytes": 13499
+    },
+    "round5_closing/REPORT_R5.md": {
+      "sha256": "4c5e3a337cb3f880259e6feb50bf0866d26438e72fe476df95274d9dae7a1e77",
+      "bytes": 10130
+    },
+    "verifier/operators.py": {
+      "sha256": "173e168c3af8c024c7f57b9177ee0764b02e5b83fed7bde95c69bce7f64ca359",
+      "bytes": 37991
+    },
+    "verifier/schema.py": {
+      "sha256": "003c19c37c8a463c0a16f0d2c1bd4056ded9cfb3be9ca2fca241219473d41f6d",
+      "bytes": 23034
+    },
+    "verifier/_helmholtz_mg.c": {
+      "sha256": "6a8cf7983e0421f2eaddca1d8d34c9e39a203267e167b66c57ebfce8ef237ab9",
+      "bytes": 25224
+    },
+    "verifier/_helmholtz_mg.so": {
+      "sha256": "195118d5298857f6384e7eec42866efc48d659d580d238b6ade5a4b219d4e545",
+      "bytes": 36776
+    }
+  },
+  "frozen_files_modified": false,
+  "generated_utc": "2026-12-26T23:57:31.531542+00:00"
+}

@@ -5,21 +5,21 @@
 \label{tab:scf-summary}
 \begin{tabular}{lrrrrrr}
 \toprule
-Functional & \multicolumn{2}{c}{Bulk mean} & \multicolumn{2}{c}{All-8 mean} & Converged & All-8 wall \\
+Functional & \multicolumn{2}{c}{Bulk mean} & \multicolumn{2}{c}{All-8 mean} & Converged & All-8 wall median [range] \\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}
 & $D_0$ (\%) & $|\Delta E|$ & $D_0$ (\%) & $|\Delta E|$ & bulk; all & (s) \\
 \midrule
-synth\_nl\_a & 2.319 & 590.6 & 2.720 & 603.6 & 6/6; 8/8 & 15.22 \\
-w2 & 2.539 & 654.6 & 2.937 & 626.7 & 6/6; 8/8 & 13.41 \\
-w1 & 2.330 & 593.3 & 3.121 & 1034.4 & 6/6; 8/8 & 20.35 \\
-TF+vW/9 & 8.904 & 2561.8 & 9.704 & 3312.1 & 6/6; 8/8 & 1.09 \\
-LKT & 2.998 & 585.1 & 4.022 & 1526.6 & 6/6; 8/8 & 1.67 \\
-synth\_a & 2.650 & 564.0 & 3.750 & 1262.5 & 6/6; 8/8 & 2.09 \\
+synth\_nl\_a & 2.319 & 590.6 & 2.720 & 603.6 & 6/6; 8/8 & $16.75\,[16.26,17.69]$ \\
+w2 & 2.539 & 654.6 & 2.937 & 626.7 & 6/6; 8/8 & $15.11\,[14.64,15.50]$ \\
+w1 & 2.330 & 593.3 & 3.121 & 1034.4 & 6/6; 8/8 & $22.43\,[21.74,24.97]$ \\
+TF+vW/9 & 8.904 & 2561.8 & 9.704 & 3312.1 & 6/6; 8/8 & -- \\
+LKT & 2.998 & 585.1 & 4.022 & 1526.6 & 6/6; 8/8 & $2.29\,[2.03,2.37]$ \\
+synth\_a & 2.650 & 564.0 & 3.750 & 1262.5 & 6/6; 8/8 & $2.48\,[2.46,3.04]$ \\
 WT & 1.268 & 169.2 & -- & -- & 6/6; 6/8 & -- \\
 LMGP & -- & -- & -- & -- & 4/6; 4/8 & -- \\
-MGP & 1.966 & 477.6 & 5.104 & 4805.5 & 6/6; 8/8 & 2.44 \\
+MGP & 1.966 & 477.6 & 5.104 & 4805.5 & 6/6; 8/8 & -- \\
 HC & 1.117 & 113.3 & -- & -- & 6/6; 6/8 & -- \\
 \bottomrule
 \end{tabular}
-\begin{minipage}{0.98\textwidth}\vspace{2pt}\footnotesize The all-8 wall-time mean is shown only for a complete all-8 group. `Converged' counts DFTpy-converged, monotone, finite, normalized calculations. Finite values from nonconverged LMGP rows remain in the detailed table but are excluded from complete means. $D_0$ is density distance and $\Delta E$ the total-energy difference per atom.\end{minipage}
+\begin{minipage}{0.98\textwidth}\vspace{2pt}\footnotesize Controlled wall entries give the median [minimum,maximum] over three rounds of the per-round all-8 arithmetic mean of fresh-process parent wall times for the five measured complete all-eight groups under the protocol of Sec.~\ref{sec:executed-options}; -- marks groups not benchmarked. `Converged' counts DFTpy-converged, monotone, finite, normalized calculations. Finite values from nonconverged LMGP rows remain in the detailed table but are excluded from complete means. $D_0$ is density distance and $\Delta E$ the total-energy difference per atom. Energy and density errors use the mixed-occupation convention of Sec.~\ref{sec:blps-protocol}; seven systems are smeared and diamond Si alone is zero-smearing, so all-eight means are not matched-ensemble or converged zero-temperature errors.\end{minipage}
 \end{table*}
